@@ -1,4 +1,4 @@
-const VERSION='lernstrom-shell-cd9c5f6964299f23'
+const VERSION='lernstrom-shell-e28fdae9e9b8bf80'
 const FAVORITES='lernstrom-saved-v1'
 const SCOPE=self.registration.scope
 const URLS=["app.js","engine.js","icon-192.png","icon-512.png","icons.js","index.html","library.json","manifest.webmanifest","mark.svg","panels.css","phone.css","player.js","practice.js","style.css"]

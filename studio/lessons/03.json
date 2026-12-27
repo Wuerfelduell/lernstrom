@@ -1,0 +1,294 @@
+[
+  {
+    "id": "betrag",
+    "unit": "m1",
+    "title": "Wo ist der Abstand kleiner als 3?",
+    "heading": "Betragsungleichungen",
+    "level": "Basis",
+    "idea": "Ein Betrag misst Abstand. Der Ausdruck ∣x − 2∣ < 3 beschreibt ein offenes Intervall um 2.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "∣x − 2∣ < 3",
+        "speech": "Die beiden Striche sehen harmlos aus. Wie bekommst du sie bei einer Ungleichung weg?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.2,
+        "formula": "Mitte bei 2",
+        "speech": "Stell dir ein Maßband vor. Der Abstand zur Zwei soll kleiner als drei sein."
+      },
+      {
+        "start": 11.7,
+        "end": 17.2,
+        "formula": "2 − 3 = −1",
+        "speech": "Geh von der Zwei drei Schritte nach links. Du landest bei minus eins."
+      },
+      {
+        "start": 17.7,
+        "end": 22.2,
+        "formula": "2 + 3 = 5",
+        "speech": "In der anderen Richtung kommst du bis zur Fünf."
+      },
+      {
+        "start": 22.7,
+        "end": 28.7,
+        "formula": "−1 < x < 5",
+        "speech": "Die Randpunkte gehören nicht dazu. Dort ist der Abstand genau drei, also schon zu groß."
+      },
+      {
+        "start": 29.2,
+        "end": 34.1,
+        "formula": "∣0 − 2∣ = 2 < 3",
+        "speech": "Probier die Null. Ihr Abstand zur Zwei ist zwei. Sie liegt tatsächlich drin."
+      }
+    ],
+    "seconds": 35,
+    "code": "Reduce[Abs[x - 2] < 3, x, Reals]",
+    "answer": "−1 < x < 5",
+    "extra": "Für r > 0 gilt ∣x − a∣ < r genau zwischen a − r und a + r. Bei ≤ gehören die Randpunkte dazu. Bei > liegen die Lösungen außerhalb des Intervalls.",
+    "questions": [
+      {
+        "q": "Welche Zahlen erfüllen ∣x − 4∣ ≤ 2?",
+        "choices": [
+          "2 ≤ x ≤ 6",
+          "−2 ≤ x ≤ 2",
+          "2 < x < 6"
+        ],
+        "why": "Die Mitte ist 4. Zwei Einheiten in beide Richtungen ergeben 2 und 6. Das Gleichheitszeichen schließt beide ein."
+      },
+      {
+        "q": "Wann gilt ∣x + 1∣ > 3?",
+        "choices": [
+          "x < −4 oder x > 2",
+          "−4 < x < 2",
+          "x < −2 oder x > 4"
+        ],
+        "why": "Die Mitte ist −1. Mehr als drei Einheiten Abstand heißt links von −4 oder rechts von 2."
+      }
+    ]
+  },
+  {
+    "id": "projektion",
+    "unit": "m3",
+    "title": "Wie viel Zug kommt vorne an?",
+    "heading": "Skalarprodukt und Projektion",
+    "level": "Basis",
+    "idea": "Das Skalarprodukt mit einem Einheitsvektor misst den Anteil eines Vektors in der gewählten Richtung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.3,
+        "formula": "F = (4, 3) N",
+        "speech": "Du ziehst einen Wagen schräg nach oben. Wie viel Kraft wirkt nach vorne?"
+      },
+      {
+        "start": 5.8,
+        "end": 11.2,
+        "formula": "4² + 3² = 25",
+        "speech": "Vier Newton wirken nach rechts, drei nach oben. Zusammen ist das eine Kraft von fünf Newton."
+      },
+      {
+        "start": 11.7,
+        "end": 17.3,
+        "formula": "e = (1, 0)",
+        "speech": "Für die Fahrtrichtung nehmen wir einen Pfeil mit der Länge eins. Er zeigt genau nach rechts."
+      },
+      {
+        "start": 17.8,
+        "end": 23.6,
+        "formula": "F · e = 4 · 1 + 3 · 0",
+        "speech": "Multipliziere jeweils die passenden Komponenten und addiere die beiden Produkte. Das ist das Skalarprodukt."
+      },
+      {
+        "start": 24.1,
+        "end": 29.1,
+        "formula": "F · e = 4 N",
+        "speech": "Nur die vier Newton nach rechts bleiben übrig. Schau auf den Schatten des Pfeils."
+      },
+      {
+        "start": 29.6,
+        "end": 35.8,
+        "formula": "F · (−e) = −4 N",
+        "speech": "Dreh jetzt den Richtungspfeil um. Der Anteil wird negativ. Die Kraft wirkt deiner neuen Richtung entgegen."
+      }
+    ],
+    "seconds": 36.7,
+    "code": "{4, 3} . Normalize[{1, 0}]",
+    "answer": "4",
+    "extra": "Teile die gewünschte Richtung zuerst durch ihre Länge. Das Skalarprodukt mit diesem Einheitsvektor gibt eine vorzeichenbehaftete Zahl. Für den projizierten Vektor multiplizierst du sie wieder mit dem Einheitsvektor.",
+    "questions": [
+      {
+        "q": "Wie groß ist die Komponente von (3, 5) in Richtung (0, 2)?",
+        "choices": [
+          "5",
+          "10",
+          "3"
+        ],
+        "why": "Normiere (0, 2) zu (0, 1). Das Skalarprodukt ist 3 · 0 + 5 · 1."
+      },
+      {
+        "q": "Das Skalarprodukt zweier von null verschiedener Vektoren ist null. Was folgt?",
+        "choices": [
+          "Sie stehen senkrecht.",
+          "Sie sind parallel.",
+          "Ihre Längen sind gleich."
+        ],
+        "why": "Für zwei von null verschiedene Vektoren kann nur der Faktor cos(φ) im Skalarprodukt verschwinden. Der Winkel ist 90°."
+      }
+    ]
+  },
+  {
+    "id": "ebene",
+    "unit": "m4",
+    "title": "Der kürzeste Weg zur Ebene",
+    "heading": "Lot und Abstand",
+    "level": "Aufbau",
+    "idea": "Der Normalenvektor zeigt auf dem kürzesten Weg zur Ebene. Sein Betrag korrigiert die Skalierung der Ebenengleichung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "E ∶  3x + 4y = 10",
+        "speech": "Ein Punkt schwebt vor einer Ebene. Wie kommt er auf kürzestem Weg dorthin?"
+      },
+      {
+        "start": 5.7,
+        "end": 11.1,
+        "formula": "n = (3, 4, 0)",
+        "speech": "Senkrecht zur Ebene. Lies die drei Koeffizienten ab. Weil z fehlt, ist die letzte Zahl null."
+      },
+      {
+        "start": 11.6,
+        "end": 17.6,
+        "formula": "P = (2, 6, 1)",
+        "speech": "Setze die Koordinaten des Punktes ein. Dreimal zwei plus viermal sechs ergibt dreißig."
+      },
+      {
+        "start": 18.1,
+        "end": 23.6,
+        "formula": "30 − 10 = 20",
+        "speech": "Zieh die Zehn auf der rechten Seite ab. Die zwanzig ist noch kein Abstand."
+      },
+      {
+        "start": 24.1,
+        "end": 29.2,
+        "formula": "∥n∥ = √(9 + 16) = 5",
+        "speech": "Der Normalenvektor ist fünf Einheiten lang. Genau diesen Faktor musst du herausrechnen."
+      },
+      {
+        "start": 29.7,
+        "end": 35.4,
+        "formula": "d = ∣20∣ / 5 = 4",
+        "speech": "Nimm den Betrag und teile durch fünf. Der kürzeste Weg ist vier Einheiten lang."
+      },
+      {
+        "start": 35.9,
+        "end": 42.4,
+        "formula": "H = (−0,4 ; 2,8 ; 1)",
+        "speech": "Geh vier Einheiten gegen die normierte Richtung. Zur Probe muss der neue Punkt die Ebenengleichung erfüllen."
+      }
+    ],
+    "seconds": 43.3,
+    "code": "With[{n = {3, 4, 0}, p = {2, 6, 1}}, p - ((n . p - 10)/(n . n)) n]",
+    "answer": "{−2/5, 14/5, 1}",
+    "extra": "Für n · x = c ist der Lotfuß H = P − ((n · P − c)/(n · n)) n. Der Faktor ist hier 20/25. Die Probe 3 · (−0,4) + 4 · 2,8 = 10 stimmt. Der Film zeigt den Schnitt bei z = 1.",
+    "questions": [
+      {
+        "q": "Wie weit liegt (1, 2, 7) von der Ebene 2z = 6 entfernt?",
+        "choices": [
+          "4",
+          "8",
+          "1"
+        ],
+        "why": "Die Ebene liegt bei z = 3. Der Abstand ist ∣7 − 3∣ = 4."
+      },
+      {
+        "q": "Was passiert mit dem Abstand, wenn du beide Seiten einer Ebenengleichung verdoppelst?",
+        "choices": [
+          "Er bleibt gleich.",
+          "Er verdoppelt sich.",
+          "Er halbiert sich."
+        ],
+        "why": "Zähler und Länge der Normalen wachsen beide um den Faktor zwei. Im Quotienten kürzt er sich."
+      }
+    ]
+  },
+  {
+    "id": "zaun",
+    "unit": "m9",
+    "title": "Wie viel Garten passt in 20 Meter?",
+    "heading": "Fläche maximieren",
+    "level": "Basis",
+    "idea": "Eine feste Zaunlänge koppelt die beiden Seitenlängen. Damit lässt sich das Flächenmaximum mit nur einer Variablen bestimmen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 6.1,
+        "formula": "2x + 2y = 20",
+        "speech": "Zwanzig Meter Zaun für alle vier Seiten. Welches Rechteck umschließt damit die größte Fläche?"
+      },
+      {
+        "start": 6.6,
+        "end": 11.8,
+        "formula": "x + y = 10",
+        "speech": "Jede Seitenlänge kommt zweimal vor. Also müssen Länge und Breite zusammen zehn Meter ergeben."
+      },
+      {
+        "start": 12.3,
+        "end": 17.3,
+        "formula": "2 · 8 = 16 m²",
+        "speech": "Zwei mal acht liefert sechzehn Quadratmeter. Mach das Rechteck jetzt etwas breiter."
+      },
+      {
+        "start": 17.8,
+        "end": 22.6,
+        "formula": "A(x) = x · (10 − x)",
+        "speech": "Für jede Breite x bleiben zehn minus x Meter als Länge."
+      },
+      {
+        "start": 23.1,
+        "end": 28.7,
+        "formula": "A′(x) = 10 − 2x",
+        "speech": "Multipliziere aus und leite ab. Die Steigung ist zehn minus zweimal x."
+      },
+      {
+        "start": 29.2,
+        "end": 34.3,
+        "formula": "10 − 2x = 0  ⇒  x = 5",
+        "speech": "Setze die Steigung gleich null. Genau bei fünf Metern wechselt sie von positiv zu negativ."
+      },
+      {
+        "start": 34.8,
+        "end": 40.9,
+        "formula": "5 · 5 = 25 m²",
+        "speech": "Das Quadrat gewinnt mit fünfundzwanzig Quadratmetern. An beiden Rändern schrumpft die Fläche auf null."
+      }
+    ],
+    "seconds": 41.8,
+    "code": "Maximize[{x (10 - x), 0 <= x <= 10}, x]",
+    "answer": "{25, {x -> 5}}",
+    "extra": "Formuliere zuerst den Umfang, dann die Fläche. Nach dem Einsetzen ist A(x) = 10x − x² eine nach unten geöffnete Parabel. Die zweite Ableitung ist −2. Die Randwerte bei 0 und 10 sind beide null.",
+    "questions": [
+      {
+        "q": "24 m Zaun für vier Seiten. Welche Breite maximiert die Rechteckfläche?",
+        "choices": [
+          "6 m",
+          "12 m",
+          "4 m"
+        ],
+        "why": "x + y = 12. A′(x) = 12 − 2x ist bei x = 6 null. Das Quadrat hat die größte Fläche."
+      },
+      {
+        "q": "Eine Mauer ersetzt eine lange Zaunseite. Welche Bedingung gilt bei zwei Seiten x und einer Seite y?",
+        "choices": [
+          "2x + y = 20",
+          "2x + 2y = 20",
+          "x + y = 20"
+        ],
+        "why": "Die Mauer übernimmt eine Seite der Länge y. Für den Zaun bleiben zweimal x und einmal y."
+      }
+    ]
+  }
+]

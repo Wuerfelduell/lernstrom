@@ -197,7 +197,7 @@
       }
     ],
     "seconds": 35.3,
-    "code": "MaxValue[3 Sin[t] + 4 Cos[t], t]",
+    "code": "Norm[{3, 4}]",
     "answer": "5",
     "extra": "Für a sin(t) + b cos(t) gilt A = √(a² + b²). Die Formel setzt dieselbe Kreisfrequenz und die Darstellung in Sinus und Kosinus ohne weitere Phasenverschiebung voraus. Sonst erst mit den Additionstheoremen umformen.",
     "questions": [

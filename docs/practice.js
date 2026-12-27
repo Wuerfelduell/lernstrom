@@ -8,6 +8,10 @@ export function exercise(lesson,date,n=0){
   const x=int(2,8),y=int(1,7)
   const l=lesson.id
   switch(l){
+    case 'betrag':return answers('Bestimme die linke Grenze von ∣x − '+x+'∣ < '+y+'.',x-y,x+y,x-y-1,'Vom Mittelpunkt '+x+' gehst du '+y+' Schritte nach links. Die Grenze selbst ist ausgeschlossen.')
+    case 'projektion':return answers('Komponente von ('+x+', '+y+') in Richtung (−3, 0)?',-x,x,-3*x,'Zuerst auf Länge eins normieren. Das Skalarprodukt mit (−1, 0) ist −'+x+'.')
+    case 'ebene':return answers('Abstand von ('+x+', 2, '+(x+y)+') zur Ebene z = '+x+'?',y,x+y,2*x+y,'Bewege dich senkrecht zur Ebene, also in z-Richtung. Die Differenz ist '+(x+y)+' − '+x+' = '+y+'.')
+    case 'zaun':return answers('Ein Rechteck hat '+(x*4)+' m Umfang. Wie groß ist seine maximale Fläche?',x*x+' m²',x*x*2+' m²',x*x*4+' m²','Das Quadrat hat Seitenlänge '+x+' m. Multipliziere diese Länge mit sich selbst.')
     case 'drehung':return answers('Was ergibt ('+x+' + '+y+'i) · i?', '-'+y+' + '+x+'i',y+' + '+x+'i',x+' - '+y+'i','Der Realteil wird zum Imaginärteil. Das alte '+y+'i liefert nach der Multiplikation den Realteil −'+y+'.')
     case 'gauss':return answers('x + y = '+(x+y)+' und 2x + y = '+(2*x+y)+'. Wie groß ist x?',x,x+1,x+y+2,'Ziehe die erste Zeile von der zweiten ab. Rechts bleibt '+(2*x+y)+' − '+(x+y)+' = '+x+'.')
     case 'amplitude':{

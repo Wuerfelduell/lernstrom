@@ -252,10 +252,15 @@ async function boot(){
        status.textContent='Speichere '+(done+1)+' von '+list.length+' …'
        for(const url of [posterURL(l),mediaURL(l)]){
          if(!await cache.match(url)){
-           const r=await fetch(url)
-           if(r.status!==200)throw Error('offline')
-           if(url===mediaURL(l)&&Number(r.headers.get('Content-Length')||l.bytes)!==l.bytes)throw Error('incomplete')
-           await cache.put(url,r)
+           // A preceding <video> request can leave a partial response in the HTTP cache.
+           const r=await fetch(url,{cache:'no-store'})
+           if(r.status!==200&&r.status!==206)throw Error('offline')
+           const bytes=await r.arrayBuffer(),isMovie=url===mediaURL(l)
+           if(!bytes.byteLength||isMovie&&bytes.byteLength!==l.bytes)throw Error('incomplete')
+           if(r.status===206&&r.headers.get('Content-Range')!=='bytes 0-'+(bytes.byteLength-1)+'/'+bytes.byteLength)throw Error('range')
+           await cache.put(url,new Response(bytes,{headers:{
+             'Content-Length':String(bytes.byteLength),'Content-Type':isMovie?'video/mp4':'image/webp','Accept-Ranges':'bytes'
+           }}))
          }
        }
        done++;progress.value=done

@@ -9,6 +9,8 @@ const base=path.resolve(__dirname,'..'), output=path.join(base,'docs')
 const source=path.resolve(process.env.VOICE_DIR||path.join(base,'../Studio-Lokal/ton'))
 const flags=process.argv.slice(2),selected=flags.filter(n=>!n.startsWith('-'))
 const fps=24
+// Leave headroom for true peaks and for the AAC encode on phone speakers.
+const audioOptions=['-af','loudnorm=I=-17:TP=-3.0:LRA=9,aresample=48000,alimiter=limit=0.82:level=false:latency=true','-c:a','aac','-ac','1','-ar','48000','-b:a','96k','-metadata:s:a:0','language=deu']
 function audioFile(id){
   const filename=['-mix','-klar',''].map(ext=>path.join(source,id+ext+'.wav')).find(f=>fs.existsSync(f))
   if (!filename) throw new Error('No approved narration for '+id)
@@ -17,18 +19,25 @@ function audioFile(id){
 async function render(lesson){
   const id=lesson.id, audio=audioFile(id)
   const video=path.join(output,'media',id+'.mp4'),poster=path.join(output,'posters',id+'.webp')
-  if(fs.existsSync(video)&&!flags.includes('--replace'))return
+  if(fs.existsSync(video)&&!flags.includes('--replace')&&!flags.includes('--audio'))return
   const secs=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',audio],{windowsHide:true}))
   if (Math.abs(secs-lesson.seconds)>.12)throw new Error('Narration length mismatch for '+id+': '+secs)
-  const frame=makeFrame(lesson)
   const temp=video+'.tmp'
   console.time(id)
+  if(flags.includes('--audio')){
+    execFileSync('ffmpeg',['-hide_banner','-v','error','-y','-i',video,'-i',audio,
+      '-map','0:v:0','-map','1:a:0','-map_metadata','-1','-c:v','copy','-movflags','+faststart',
+      ...audioOptions,'-t',String(secs),'-f','mp4',temp],{windowsHide:true})
+    fs.renameSync(temp,video)
+    console.timeEnd(id)
+    return
+  }
+  const frame=makeFrame(lesson)
   const encoder=spawn('ffmpeg',['-hide_banner','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r',String(fps),'-i','pipe:0','-i',audio,
     '-map','0:v:0','-map','1:a:0','-map_metadata','-1',
     '-c:v','libx264','-threads','4','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-profile:v','high','-level','3.1',
     '-g',String(fps*2),'-movflags','+faststart',
-    '-af','loudnorm=I=-16:TP=-1.5:LRA=9','-c:a','aac','-ac','1','-ar','48000','-b:a','96k',
-    '-metadata:s:a:0','language=deu','-t',String(secs),'-f','mp4',temp],{windowsHide:true,stdio:['pipe','ignore','inherit']})
+    ...audioOptions,'-t',String(secs),'-f','mp4',temp],{windowsHide:true,stdio:['pipe','ignore','inherit']})
   const finished=once(encoder,'close')
   try{
     for(let n=0;n<Math.ceil(fps*secs);n++){
