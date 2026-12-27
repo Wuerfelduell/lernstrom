@@ -1,0 +1,92 @@
+[
+  {
+    "id": "faktor",
+    "track": "quiz-31",
+    "offset": 0,
+    "prompt": "p(−5) = 0. Welcher Faktor gehört dazu?",
+    "choices": [
+      "x − 5",
+      "x + 5",
+      "5x"
+    ],
+    "correct": 1,
+    "note": "Bei x = −5 wird x + 5 zu null.",
+    "question": "Ein Polynom hat bei minus fünf eine Nullstelle. Welcher Faktor gehört dazu?",
+    "solution": "B stimmt. Setze minus fünf in die Klammer ein. Minus fünf plus fünf ergibt null.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17.6
+  },
+  {
+    "id": "diskriminante",
+    "track": "quiz-31",
+    "offset": 17.6,
+    "prompt": "Wie viele reelle Nullstellen hat x² + 7x + 9?",
+    "choices": [
+      "keine",
+      "eine doppelte",
+      "zwei verschiedene"
+    ],
+    "correct": 2,
+    "note": "D = 49 − 36 = 13 > 0",
+    "question": "Wie viele verschiedene reelle Nullstellen siehst du bei dieser Parabel voraus?",
+    "solution": "C ist richtig. Die Diskriminante ist dreizehn, also positiv. Das ergibt zwei verschiedene Nullstellen.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.6
+  },
+  {
+    "id": "cosnull",
+    "track": "quiz-31",
+    "offset": 35.2,
+    "prompt": "cos x = −½. Welcher Winkel liegt im 3. Quadranten?",
+    "choices": [
+      "240°",
+      "120°",
+      "300°"
+    ],
+    "correct": 0,
+    "note": "360° − 120° = 240°",
+    "question": "Der Kosinus ist minus ein Halb. Welcher Winkel liegt im dritten Quadranten?",
+    "solution": "A ist richtig. Dreihundertsechzig Grad minus hundertzwanzig Grad ergibt zweihundertvierzig Grad.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 18.1
+  },
+  {
+    "id": "cosh",
+    "track": "quiz-31",
+    "offset": 53.3,
+    "prompt": "Was ergibt cosh² x − sinh² x?",
+    "choices": [
+      "0",
+      "1",
+      "cosh(2x)"
+    ],
+    "correct": 1,
+    "note": "cosh(x − x) = cosh(0) = 1",
+    "question": "Was ergibt die Differenz der Quadrate von Hyperbelkosinus und Hyperbelsinus?",
+    "solution": "Richtig ist B. Mit dem Minus erhältst du den Hyperbelkosinus von null. Das ist eins.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 18
+  },
+  {
+    "id": "saettigung",
+    "track": "quiz-31",
+    "offset": 71.3,
+    "prompt": "g′ = 3 − (g − 6)²/12. Wie groß ist g′ bei g = 6?",
+    "choices": [
+      "3",
+      "6",
+      "12"
+    ],
+    "correct": 0,
+    "note": "3 − 0²/12 = 3",
+    "question": "Die Anzeige zeigt sechs. Wie groß ist in diesem Moment ihre Steigung?",
+    "solution": "A stimmt. Sechs minus sechs ergibt null. Vom ersten Term bleibt die volle drei übrig.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.1
+  }
+]

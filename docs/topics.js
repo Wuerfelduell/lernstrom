@@ -1,8 +1,18 @@
 import {cleanText,randomFrom,shuffle} from './engine.js'
+import {sheetMatch,worksheets} from './rounds.js'
 
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Weg-Zeit-Diagramm Kinematik Ort Bewegung Knick Geschwindigkeit als Steigung','wegzeit tempo beschleunigung tangente fallform'],
+ ['Kosten Abzweig Leitung Stamm Verzweigung Wurzel Optimierung Minimum','ast spiegelweg extrem kette randtest'],
+ ['Kanal Querschnitt Optimierung Winkel Maximum Dreieck Sinus Kosinus','kanal balkenopt extrem produktregel randtest'],
+ ['Spiegeln Weg kürzeste Verbindung Geraden Optimierung','spiegelweg spiegel ast projektion extrem'],
+ ['Messpunkte Interpolationspolynom InterpolatingPolynomial Expand Zwischenwerte Spline','randwelle interpolation spline symmetrie'],
+ ['Nullstellen Polynomdivision Polynom Faktorisierung Linearfaktor quadratische Ergänzung Diskriminante','faktor diskriminante vielfach polstelle asymptote'],
+ ['Gleichung lösen Einheitskreis Spiegelung Kosinus arccos Bogenmaß','cosnull intervall arcsin sinus wellenbild'],
+ ['Additionstheorem Hyperbelkosinus Hyperbelsinus Mathematica TrigToExp FullSimplify Exponentialform','cosh tanh zeitpunkt exponent'],
+ ['Sättigung begrenztes Wachstum logistische Funktion Wendepunkt maximale Steigung','saettigung wende quotient exponent extrem'],
  ['Produktzeichen Laufindex multiplizieren kürzen Teleskopprodukt Product','produktzeichen summe pascal produkt'],
  ['Formeln umformen umstellen Bruchgleichung nach einer Variable auflösen','umstellen gleichheit logarithmus exponent'],
  ['Himmelsrichtung Osten Norden Strecke Punkt Weg Betrag Vektor','kompass linearkombi tempo projektion'],
@@ -121,10 +131,13 @@ export function searchIndex(lessons,units){
  const index=new Map()
  for(const l of lessons){
    const tags=clusters.filter(g=>g.ids.includes(l.id)).map(g=>g.label)
-   const terms=fold([...words(l),...units[l.unit].slice(0,2),...tags].join(' '))
+   const linked=worksheets.flat().filter(t=>t.ids.includes(l.id)).map(t=>t.title)
+   const terms=fold([...words(l),...units[l.unit].slice(0,2),...tags,...linked].join(' '))
    index.set(l.id,terms+' '+terms.replace(/\s/g,''))
  }
  return query=>{
+   const item=sheetMatch(query)
+   if(item)return l=>item.ids.includes(l.id)
    const tokens=fold(query).trim().split(/\s+/).filter(Boolean)
    return l=>tokens.every(t=>index.get(l.id)?.includes(t))
  }

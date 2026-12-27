@@ -4,6 +4,22 @@ const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
 const {searchIndex,related}=require('../docs/topics.js')
+test('Worksheet numbers resolve exactly without confusing fractions or nearby tasks',()=>{
+ const {worksheets,sheetMatch,sets}=require('../docs/rounds.js')
+ const active=lessons.filter(l=>l.quiz)
+ const matches=searchIndex(active,units)
+ for(const [k,sheet] of worksheets.entries()){
+   assert.deepEqual(sheetMatch('Blatt '+(k+1)).ids,sets[k].ids)
+   for(const t of sheet)for(const text of [
+     t.sheet+'.'+t.number, 'Blatt '+t.sheet+' · Aufgabe '+t.number,
+     'Übungsblatt 0'+t.sheet+' Aufg. '+t.number,'B'+t.sheet+' A'+t.number]){
+     assert.equal(sheetMatch(text)?.title,t.title,text)
+     assert.deepEqual(new Set(active.filter(matches(text)).map(l=>l.id)),new Set(t.ids),text)
+   }
+ }
+ for(const math of ['1/2','0.5','3.14','x^2','3.1x','x − 7.4','tan','b²'])assert.equal(sheetMatch(math),null)
+ for(const missing of ['Blatt 8','Blatt 1 Aufgabe 10','7.11'])assert.equal(active.filter(matches(missing)).length,0)
+})
 test('Task numbers are stable, cover all seven practice sheets and filter offline',()=>{
  const {sections,worksheets,availableSets}=require('../docs/rounds.js')
  const active=lessons.filter(l=>l.quiz)

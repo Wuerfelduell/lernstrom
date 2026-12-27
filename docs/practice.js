@@ -246,6 +246,19 @@ export function exercise(lesson,date,n=0){
     case 'kompass':return answers('Du gehst '+(x*3)+' km nach Westen und '+(x*4)+' km nach Norden. Wie weit ist der Start entfernt?',(x*5)+' km',(x*7)+' km',x+' km','Bilde die Wurzel aus der Summe der beiden Quadrate. Die Strecken bilden ein skaliertes 3-4-5-Dreieck.')
     case 'schatten':return answers('Ein Strahl trifft den Boden bei z = 0. Es gilt z(t) = '+(x*y)+' − '+x+'t. Wie groß ist t?',y,y+1,-y,'Setze die Höhe null und teile '+(x*y)+' durch '+x+'. Die positive Zeit liegt auf dem Strahl.')
     case 'kofaktor':return answers('Erste Zeile (0, '+x+', 0). Die Unterdeterminante zum mittleren Eintrag ist '+y+'. Was ergibt det A?',-x*y,x*y,0,'Die mittlere Position in Zeile eins hat den Vorzeichenfaktor −1. Daher ergibt sich −'+x+' · '+y+'.')
+    case 'faktor':return answers('p(−'+x+') = 0. Welcher Ausdruck teilt das Polynom p garantiert ohne Rest?','x + '+x,'x − '+x,'x + '+(x+1),'Zum Wert −'+x+' gehört der Linearfaktor x − (−'+x+'). Das doppelte Minus wird zu Plus.')
+    case 'diskriminante':return answers('Für welches positive b hat x² + bx + '+x*x+' genau eine reelle Nullstelle?',2*x,x,3*x,'Die Diskriminante b² − '+4*x*x+' muss null sein. Wähle die positive Wurzel.')
+    case 'cosnull':{
+      const k=15*x
+      return answers('Welcher andere Winkel in [0°, 360°) hat denselben Kosinus wie '+k+'°?',(360-k)+'°',(180-k)+'°',(k+15)+'°','Spiegle den Punkt an der waagrechten Achse. Ziehe dazu '+k+'° von 360° ab.')
+    }
+    case 'cosh':return answers('Was ergibt cosh²('+x+') − sinh²('+x+')?',1,0,x,'Die Differenz der Quadrate ergibt cosh('+x+' − '+x+'). Der Hyperbelkosinus von null ist eins.')
+    case 'saettigung':return answers('g′ = g · (1 − g/'+(4*x)+'). Bei welchem g wird die Steigung maximal?',2*x,x,4*x,'Die Steigung ist eine nach unten geöffnete Parabel in g. Ihr Scheitel liegt genau zwischen 0 und '+4*x+'.')
+    case 'wegzeit':return answers('Der Ort sinkt in '+x+' s von '+(x*y+y)+' m auf '+y+' m. Bestimme die mittlere Geschwindigkeit.',-y+' m/s',y+' m/s',-(x*y)+' m/s','Endwert minus Startwert ergibt −'+(x*y)+' m. Teile die Ortsänderung durch '+x+' Sekunden.')
+    case 'ast':return answers('Ein Stamm ist '+x+' m lang, zwei Äste je '+y+' m. Der Stamm kostet 6 je Meter, jeder Ast 5 je Meter. Wie hoch sind die Gesamtkosten?',6*x+10*y,6*x+5*y,12*x+10*y,'Für den Stamm rechnest du 6 · '+x+'. Die zwei Äste kosten zusammen 2 · 5 · '+y+'.')
+    case 'spiegelweg':return answers('Der Weg von (0, '+x+') nach ('+(3*y)+', '+(2*x)+') soll die x-Achse berühren. Welche x-Koordinate minimiert seine Länge?',y,2*y,3*y,'Spiegle den ersten Punkt nach unten. Der Höhenanteil bis zur Achse ist ein Drittel. Nimm deshalb ein Drittel von '+(3*y)+'.')
+    case 'kanal':return answers('Vier Streifen sind je '+x+' Einheiten breit. Zwei sind senkrecht, zwei bilden einen flachen Boden. Wie groß ist die Querschnittsfläche?',2*x*x,x*x,4*x*x,'Das Rechteck ist '+(2*x)+' Einheiten breit und '+x+' Einheiten hoch.')
+    case 'randwelle':return answers('Das Polynom p ist gerade und p('+x+') = '+y+'. Was ergibt p(−'+x+')?',y,-y,0,'Die Spiegelung an der senkrechten Achse verändert den Funktionswert nicht. Es gilt p(−x) = p(x).')
     default:return null
   }
 }

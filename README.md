@@ -21,7 +21,7 @@ Die Reihenfolge hängt vom lokalen Datum ab. In einer vollständigen Runde ersch
 
 ## Unterwegs
 
-Für eine bestimmte Aufgabe öffnest du „Themen“ → „Lernrunden“ → „Übungsblätter“. Wähle dein Blatt und anschließend die Aufgabennummer. Die Filme erklären die Rechenmethode an eigenen Beispielen. In der Aufgabenauswahl kannst du auch nur die zugehörigen Filmfragen spielen oder alle Beispiele der Aufgabe merken.
+Für eine bestimmte Aufgabe öffnest du „Themen“ → „Lernrunden“ → „Übungsblätter“. Wähle dein Blatt und anschließend die Aufgabennummer. Schneller geht es direkt in der Themensuche. „7.4“ und „Blatt 7 Aufgabe 4“ zeigen die Videos zur vierten Aufgabe auf Blatt 7 an. Mit „Blatt 7“ bekommst du die gesamte Auswahl zum Blatt. Die Filme erklären die Rechenmethode an eigenen Beispielen. In der Aufgabenauswahl kannst du auch nur die zugehörigen Filmfragen spielen oder alle Beispiele der Aufgabe merken.
 
 Unter „Gemerkt“ lassen sich Videos für unterwegs speichern. Vor dem Download zeigt die App die Datenmenge. Erscheint eine neue Fassung, kannst du mit „Downloads aktualisieren“ gezielt deine bisherigen Downloads erneuern. Weitere gemerkte Videos bleiben dabei online. Mit „Nur Downloads abspielen“ kannst du dich auch bei bestehender Verbindung auf die gespeicherten Filme beschränken. Entfernst du eine Markierung, entfernt die App auch die lokal gespeicherten Mediendateien dieses Videos.
 

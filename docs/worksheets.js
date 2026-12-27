@@ -40,24 +40,24 @@ export const sheetTasks=[
     ["Funktionswerte und Umkehrbarkeit","umkehrung symmetrie zielmenge"],
     ["Injektiv, surjektiv und bijektiv","zielmenge umkehrung"],
     ["Umkehren und verketten","verkettung umkehrung"],
-    ["Nullstellen von Polynomen","vielfach grenzwert"],
-    ["Anzahl reeller Nullstellen","vielfach parameter"],
-    ["Linearfaktoren und Kurvenverlauf","vielfach wende symmetrie"],
+    ["Nullstellen von Polynomen","faktor vielfach grenzwert"],
+    ["Anzahl reeller Nullstellen","diskriminante vielfach parameter"],
+    ["Linearfaktoren und Kurvenverlauf","faktor diskriminante vielfach wende symmetrie"],
     ["Rationale Funktionen analysieren","polstelle asymptote vorzeichen"],
     ["Polstellen mit Parametern","polstelle grenzwert vorzeichen"],
-    ["Polynomdivision mit Mathematica","asymptote grenzwert"],
+    ["Polynomdivision mit Mathematica","faktor asymptote grenzwert"],
     ["Sinus und Kosinus aus Tabellenwerten","sinus phase wellenbild"],
     ["Ein Polynom durch Punkte legen","interpolation spline"]
   ],
   [
     ["Hochpunkte und Nullstellen","sinspitze sinus intervall"],
-    ["Verschobener Kosinus","phase periode wellenbild intervall"],
+    ["Verschobener Kosinus","cosnull phase periode wellenbild intervall"],
     ["Schwingung aus dem Graphen","wellenbild amplitude periode"],
-    ["Mittellinie und erste Nullstellen","wellenbild sinspitze intervall"],
+    ["Mittellinie und erste Nullstellen","cosnull wellenbild sinspitze intervall"],
     ["Halbwertszeit und Alter","halbwert logarithmus"],
     ["Exponentielles Wachstum","exponent logarithmus"],
     ["Zwei Abklingkurven kombinieren","lichtmix halbwert linsolve fixpunkt"],
-    ["Hyperbelfunktionen umformen","tanh zeitpunkt exponent"],
+    ["Hyperbelfunktionen umformen","cosh tanh zeitpunkt exponent"],
     ["Potenz- und Exponentialformeln","umstellen logarithmus exponent"],
     ["Unbekannte im Exponenten","logarithmus exponent gleichheit"],
     ["Exponentialgleichungen lösen","exponent logarithmus"]
@@ -68,21 +68,21 @@ export const sheetTasks=[
     ["Produkt-, Quotienten- und Kettenregel","produktregel quotient kette"],
     ["Wurzeln mit innerer Funktion","kette ableitung"],
     ["Allgemeine Ableitungsregeln","kette produktregel quotient"],
-    ["Begrenztes Wachstum untersuchen","quotient exponent wende"],
+    ["Begrenztes Wachstum untersuchen","saettigung quotient exponent wende"],
     ["Kurvendiskussion eines Bruchs","vorzeichen polstelle quotient extrem"],
     ["Nullstellen, Extrema und Tangenten","fixpunkt randtest tangentenschnitt ableitung"],
     ["Überlagerung und globale Extrema","randtest intervall sinspitze"],
-    ["Vom Weg zum Tempo","tempo beschleunigung tangente"]
+    ["Vom Weg zum Tempo","wegzeit tempo beschleunigung tangente"]
   ],
   [
     ["Oberfläche eines Silos","silo dose"],
     ["Balkenquerschnitt optimieren","balkenopt extrem"],
     ["Schachtelvolumen maximieren","schachtel produktregel"],
-    ["Verzweigung mit verschiedenen Kosten","extrem zaun kette"],
-    ["Kanalquerschnitt maximieren","extrem produktregel sinus"],
-    ["Kürzeste Verbindung zu zwei Punkten","spiegel extrem kette"],
+    ["Verzweigung mit verschiedenen Kosten","ast extrem zaun kette"],
+    ["Kanalquerschnitt maximieren","kanal extrem produktregel sinus"],
+    ["Kürzeste Verbindung zu zwei Punkten","spiegelweg spiegel extrem kette"],
     ["Fallzeit, Tempo und Beschleunigung","fallzeit zeitpunkt tanh tempowechsel"],
     ["Glatte Übergänge","spline interpolation"],
-    ["Messkurve und Zwischenwerte","interpolation spline"]
+    ["Messkurve und Zwischenwerte","randwelle interpolation spline"]
   ]
 ]

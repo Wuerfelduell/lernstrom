@@ -1,0 +1,388 @@
+[
+  {
+    "id": "wegzeit",
+    "unit": "m8",
+    "title": "Wie zeichnest du aus dem Ort die Geschwindigkeit?",
+    "heading": "Ort und Geschwindigkeit",
+    "level": "Klausur",
+    "idea": "Lies den Ortsgraphen von links nach rechts. Die Steigung an jeder Stelle bestimmt die Höhe im Geschwindigkeitsdiagramm.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "v(t) = x′(t)",
+        "speech": "Oben siehst du den Ort eines Wagens. Wie sieht darunter seine Geschwindigkeit aus?"
+      },
+      {
+        "start": 6.4,
+        "end": 11.9,
+        "formula": "0 < t < 2    x(t) = t²",
+        "speech": "Zuerst wird die Kurve immer steiler. Beim Quadrat der Zeit steigt die Geschwindigkeit gleichmäßig."
+      },
+      {
+        "start": 12.4,
+        "end": 17.6,
+        "formula": "2 < t < 4    v = 0",
+        "speech": "Der Ort bleibt gleich. Der Wagen steht. Zeichne unten ein Stück der Zeitachse nach."
+      },
+      {
+        "start": 18.1,
+        "end": 23.6,
+        "formula": "4 < t < 6    v = −1",
+        "speech": "Auf dem Rückweg fällt die Gerade. Die Geschwindigkeit ist konstant und negativ."
+      },
+      {
+        "start": 24.1,
+        "end": 29.7,
+        "formula": "6 < t < 8    v = (t − 8)/2",
+        "speech": "Zuletzt bremst der Wagen. Die Steigung bleibt negativ, nähert sich aber der Null."
+      },
+      {
+        "start": 30.2,
+        "end": 36,
+        "formula": "t = 2    v links = 4    v rechts = 0",
+        "speech": "Was passiert am ersten Knick? Von links bekommst du vier und von rechts null."
+      },
+      {
+        "start": 36.5,
+        "end": 41.1,
+        "formula": "x′(2) und x′(4) sind undefiniert",
+        "speech": "An beiden Knicken fehlt eine eindeutige Ableitung. Lass die Punkte unten offen."
+      }
+    ],
+    "seconds": 42,
+    "code": "D[{t^2, 4, 8 - t, 1 + (t - 8)^2/4}, t]",
+    "answer": "{2t, 0, −1, (t − 8)/2}",
+    "extra": "Die vier Ausdrücke gehören der Reihe nach zu den Zeitabschnitten zwischen 0, 2, 4, 6 und 8. Bei t = 6 treffen sich zwei Teile mit gleicher Steigung −1. Bei t = 2 und t = 4 springen die Steigungen. Das Tempo ist der Betrag ∣v∣ und kann niemals negativ sein.",
+    "questions": [
+      {
+        "q": "Was bedeutet v = −1 bei dieser Bewegung auf einer Geraden?",
+        "choices": [
+          "x nimmt pro Sekunde um 1 ab",
+          "Der Ort ist negativ",
+          "Der Wagen steht"
+        ],
+        "why": "Die Geschwindigkeit beschreibt die Änderung des Orts. Das Vorzeichen verrät die Richtung."
+      },
+      {
+        "q": "Welche Steigung hat x(t) = t² bei t = 1,5?",
+        "choices": [
+          "3",
+          "2,25",
+          "1,5"
+        ],
+        "why": "Die Ableitung ist 2t. Setze 1,5 erst nach dem Ableiten ein."
+      }
+    ]
+  },
+  {
+    "id": "ast",
+    "unit": "m9",
+    "title": "Wo lohnt sich die Verzweigung?",
+    "heading": "Kosten einer Strecke",
+    "level": "Klausur",
+    "idea": "Ein gemeinsamer Weg teilt sich symmetrisch in zwei Äste. Gewichte die Längen mit ihren unterschiedlichen Preisen, bevor du minimierst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "Breite 8    Höhe 6",
+        "speech": "Zwei Ziele liegen acht Einheiten auseinander. Du startest mittig, sechs Einheiten darunter."
+      },
+      {
+        "start": 6.4,
+        "end": 12.4,
+        "formula": "Stamm 6    Ast 5    je Längeneinheit",
+        "speech": "Der Stamm kostet sechs pro Meter. Bei den Ästen zahlst du fünf pro Meter."
+      },
+      {
+        "start": 12.9,
+        "end": 18.4,
+        "formula": "0 ≤ q ≤ 6    Stamm = 6 − q",
+        "speech": "Der Höhenunterschied vom Abzweig zu den Zielen heißt q. Das verkürzt den Stamm."
+      },
+      {
+        "start": 18.9,
+        "end": 24.6,
+        "formula": "Ast = √(4² + q²)",
+        "speech": "Jeder Ast ist die längste Seite eines rechtwinkligen Dreiecks. Die halbe Breite beträgt vier."
+      },
+      {
+        "start": 25.1,
+        "end": 30.7,
+        "formula": "K = 6(6 − q) + 10√(16 + q²)",
+        "speech": "Zähle beide Äste mit. Daher steht vor der Wurzel zweimal fünf, also zehn."
+      },
+      {
+        "start": 31.2,
+        "end": 37.1,
+        "formula": "K′ = −6 + 10q/√(16 + q²)",
+        "speech": "Setze die Ableitung gleich null. Der Bruch mit q muss genau sechs ergeben."
+      },
+      {
+        "start": 37.6,
+        "end": 43.7,
+        "formula": "q = 3    K = 6 · 3 + 10 · 5 = 68",
+        "speech": "Bei drei passt das. Die Steigung wechselt von minus auf plus. Das Minimum kostet achtundsechzig."
+      }
+    ],
+    "seconds": 44.6,
+    "code": "Minimize[{6 (6 - q) + 10 Sqrt[16 + q^2], 0 <= q <= 6}, q]",
+    "answer": "{68, {q → 3}}",
+    "extra": "Aus 10q = 6√(16 + q²) folgt 100q² = 576 + 36q², also q² = 9. Nur q = 3 ist zulässig. Da K″ = 160/(16 + q²)^(3/2) durchgehend positiv ist, steigt K′ streng. Prüfe auch die Randwerte 76 und 20√13.",
+    "questions": [
+      {
+        "q": "Wie lang ist ein Ast bei q = 3 und halber Breite 4?",
+        "choices": [
+          "5",
+          "7",
+          "25"
+        ],
+        "why": "Die Länge ist die Wurzel aus 3² + 4²."
+      },
+      {
+        "q": "Was kosten zwei Äste der Länge 5 bei einem Preis von 5 pro Einheit zusammen?",
+        "choices": [
+          "50",
+          "25",
+          "10"
+        ],
+        "why": "Multipliziere zwei Äste mit je fünf Längeneinheiten und fünf Geldeinheiten."
+      }
+    ]
+  },
+  {
+    "id": "spiegelweg",
+    "unit": "m9",
+    "title": "Kürzester Weg mit einem Zwischenstopp?",
+    "heading": "Spiegelung als Optimierung",
+    "level": "Klausur",
+    "idea": "Der Zwischenstopp darf frei auf der waagrechten Achse liegen. Spiegle das erste Ziel und zeichne die direkte Verbindung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "A = (0, 3)    B = (12, 6)",
+        "speech": "Du willst von A nach B. Unterwegs musst du die waagrechte Achse berühren."
+      },
+      {
+        "start": 6.2,
+        "end": 11.6,
+        "formula": "S = (x, 0)",
+        "speech": "Verschiebe den Zwischenstopp. Der erste Weg wird länger und der zweite gleichzeitig kürzer."
+      },
+      {
+        "start": 12.1,
+        "end": 17.7,
+        "formula": "A′ = (0, −3)    ∣AS∣ = ∣A′S∣",
+        "speech": "Spiegle den Startpunkt an der Achse. Bis zum Stopp bleibt die Entfernung gleich."
+      },
+      {
+        "start": 18.2,
+        "end": 23.7,
+        "formula": "∣A′S∣ + ∣SB∣ ≥ ∣A′B∣",
+        "speech": "Hier siehst du die Abkürzung. Der kürzeste Weg verläuft ohne Knick auf dieser Geraden."
+      },
+      {
+        "start": 24.2,
+        "end": 29.8,
+        "formula": "x / 12 = 3 / 9",
+        "speech": "Von unten bis zur Achse schaffst du ein Drittel des Höhenunterschieds. Waagrecht gilt dasselbe."
+      },
+      {
+        "start": 30.3,
+        "end": 35.8,
+        "formula": "S = (4, 0)",
+        "speech": "Ein Drittel von zwölf ergibt vier. Genau dort musst du die Achse berühren."
+      },
+      {
+        "start": 36.3,
+        "end": 41.6,
+        "formula": "L = √(12² + 9²) = 15",
+        "speech": "Die gesamte Strecke kannst du direkt im großen Dreieck ablesen. Sie beträgt fünfzehn."
+      }
+    ],
+    "seconds": 42.5,
+    "code": "Minimize[{Sqrt[x^2 + 9] + Sqrt[(12 - x)^2 + 36], 0 <= x <= 12}, x]",
+    "answer": "{15, {x → 4}}",
+    "extra": "Jeder Punkt auf der Spiegelachse hat zum Original und zum Spiegelbild denselben Abstand. Die Summe der beiden Strecken ist am kleinsten, wenn der Zwischenpunkt auf der Verbindung von A′ nach B liegt. Zur Probe ergeben die einzelnen Längen 5 und 10.",
+    "questions": [
+      {
+        "q": "Beide Ziele sind gleich weit über der Achse. Ihre Lotpunkte liegen bei 0 und 10. Wo liegt der optimale Stopp?",
+        "choices": [
+          "Bei 5",
+          "Bei 0",
+          "Bei 10"
+        ],
+        "why": "Bei gleichen Höhen verläuft die Gerade durch die Mitte der beiden Lotpunkte."
+      },
+      {
+        "q": "Warum wird die erste Entfernung durch die Spiegelung nicht verändert?",
+        "choices": [
+          "S liegt auf der Spiegelachse",
+          "Die beiden Ziele sind gleich hoch",
+          "Der Winkel ist immer 45°"
+        ],
+        "why": "Die Spiegelachse ist die Mittelsenkrechte zwischen A und A′."
+      }
+    ]
+  },
+  {
+    "id": "kanal",
+    "unit": "m9",
+    "title": "Welcher Winkel lässt am meisten Platz?",
+    "heading": "Querschnitt maximieren",
+    "level": "Klausur",
+    "idea": "Vier gleich breite Streifen bilden einen offenen Kanal. Zerlege den Querschnitt in ein Rechteck und ein Dreieck, bevor du nach dem Winkel ableitest.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 6.1,
+        "formula": "Seitenlänge 1    0 ≤ α ≤ π/2",
+        "speech": "Vier gleich breite Streifen bilden den Kanal. Zwei stehen senkrecht. Die unteren bilden ein V."
+      },
+      {
+        "start": 6.6,
+        "end": 12.2,
+        "formula": "Breite = 2 cos α",
+        "speech": "Miss den Winkel zur Waagrechten. Jede schräge Seite trägt ihren Kosinus zur Breite bei."
+      },
+      {
+        "start": 12.7,
+        "end": 18.2,
+        "formula": "Höhe unten = sin α",
+        "speech": "Die Tiefe des Dreiecks ist der Sinus. Oben bleibt die Höhe immer eins."
+      },
+      {
+        "start": 18.7,
+        "end": 24.5,
+        "formula": "A = 2 cos α + sin α · cos α",
+        "speech": "Zum Rechteck kommt das Dreieck. Rechne dafür die halbe Breite mal die Tiefe."
+      },
+      {
+        "start": 25,
+        "end": 30.4,
+        "formula": "A′ = −2 sin α + cos(2α)",
+        "speech": "Leite im Bogenmaß ab. Beim Produkt hilft die Formel für den doppelten Winkel."
+      },
+      {
+        "start": 30.9,
+        "end": 36.5,
+        "formula": "s = sin α    1 − 2s − 2s² = 0",
+        "speech": "Ersetze den Sinus durch s. Jetzt löst du eine quadratische Gleichung."
+      },
+      {
+        "start": 37,
+        "end": 42.5,
+        "formula": "s = (√3 − 1)/2    α ≈ 21,47°",
+        "speech": "Nur die positive Lösung passt. Der Arkussinus liefert ungefähr einundzwanzig Komma fünf Grad."
+      },
+      {
+        "start": 43,
+        "end": 48.8,
+        "formula": "A(0) = 2    Maximum ≈ 2,20    A(π/2) = 0",
+        "speech": "Vergleiche mit den Rändern. Im Inneren ist die Fläche größer. Das ist das Maximum."
+      }
+    ],
+    "seconds": 49.7,
+    "code": "With[{u = ArcSin[(Sqrt[3] - 1)/2]}, N[{u/Degree, 2 Cos[u] + Sin[u] Cos[u]}]]",
+    "answer": "{21,4707°, 2,20183}",
+    "extra": "Für das Dreieck gilt A = ½ · 2 cos α · sin α. Die Ableitung dieses Produkts ist cos² α − sin² α = 1 − 2 sin² α. Die einzige Lösung von 2s² + 2s − 1 = 0 in [0, 1] ist (√3 − 1)/2. Die zweite Lösung ist negativ.",
+    "questions": [
+      {
+        "q": "Welche Breite hat das Rechteck bei α = 60° und Seitenlänge 1?",
+        "choices": [
+          "1",
+          "2",
+          "½"
+        ],
+        "why": "Die Gesamtbreite ist zweimal der Kosinus von 60°."
+      },
+      {
+        "q": "Wie verändert sich die optimale Winkelgröße, wenn alle Streifen doppelt so breit werden?",
+        "choices": [
+          "Sie bleibt gleich",
+          "Sie halbiert sich",
+          "Sie verdoppelt sich"
+        ],
+        "why": "Alle Flächen vervierfachen sich. Ein positiver konstanter Faktor ändert den maximierenden Winkel nicht."
+      }
+    ]
+  },
+  {
+    "id": "randwelle",
+    "unit": "cas",
+    "title": "Kann die Kurve höher als alle Messpunkte sein?",
+    "heading": "Interpolation in Mathematica",
+    "level": "Klausur",
+    "idea": "Ein Polynom verläuft genau durch fünf Messpunkte. Schon zwischen den mittleren Punkten kann es den größten Messwert übersteigen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "x = −2, −1, 0, 1, 2",
+        "speech": "Fünf Messpunkte liegen vor dir. Die mittleren drei haben alle die Höhe eins."
+      },
+      {
+        "start": 6.4,
+        "end": 11.9,
+        "formula": "p = InterpolatingPolynomial[d, x]",
+        "speech": "Mathematica legt ein Polynom durch alle fünf Punkte. Die Liste der Paare heißt d."
+      },
+      {
+        "start": 12.4,
+        "end": 18.1,
+        "formula": "p(x) = 1 + (x² − x⁴)/12",
+        "speech": "Mit Expand siehst du die einzelnen Terme. Die höchste Potenz ist x hoch vier."
+      },
+      {
+        "start": 18.6,
+        "end": 24.3,
+        "formula": "p(0) = p(1) = 1",
+        "speech": "Vergrößere den Bereich zwischen null und eins. Die Kurve wölbt sich nach oben."
+      },
+      {
+        "start": 24.8,
+        "end": 30.2,
+        "formula": "p(½) = 1 + (¼ − 1/16)/12",
+        "speech": "Prüfe die Mitte des Abschnitts. Setze ein Halb als exakten Bruch ein."
+      },
+      {
+        "start": 30.7,
+        "end": 36.5,
+        "formula": "p(½) = 65/64 > 1",
+        "speech": "Das Ergebnis liegt um ein Vierundsechzigstel über dem größten Messwert. Das ist kein Rundungsfehler."
+      },
+      {
+        "start": 37,
+        "end": 42.4,
+        "formula": "Linear zwischen 0 und 1    y = 1",
+        "speech": "Verbinde dieselben Punkte mit Geraden. Der Zwischenwert hängt davon ab, welches Modell du wählst."
+      }
+    ],
+    "seconds": 43.3,
+    "code": "With[{d = {{-2,0},{-1,1},{0,1},{1,1},{2,0}}}, With[{p = InterpolatingPolynomial[d, x]}, {Expand[p], p /. x -> 1/2}]]",
+    "answer": "{1 + x²/12 − x⁴/12, 65/64}",
+    "extra": "An den Stellen −2 und 2 verschwindet p. Bei −1, 0 und 1 steht der Wert eins. Die stückweise lineare Alternative erhältst du mit Interpolation[d, InterpolationOrder -> 1]. Andere Interpolationsverfahren können dazwischen ebenfalls andere Werte liefern.",
+    "questions": [
+      {
+        "q": "Welcher Mathematica-Befehl multipliziert die Klammern des Polynoms p aus?",
+        "choices": [
+          "Expand[p]",
+          "Factor[p]",
+          "D[p, x]"
+        ],
+        "why": "Expand ordnet den Ausdruck als Summe der ausmultiplizierten Terme."
+      },
+      {
+        "q": "Welchen Wert hat p bei −½?",
+        "choices": [
+          "65/64",
+          "−65/64",
+          "1"
+        ],
+        "why": "Das Polynom ist gerade. Es nimmt bei −½ und ½ denselben Wert an."
+      }
+    ]
+  }
+]

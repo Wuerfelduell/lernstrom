@@ -1,0 +1,382 @@
+[
+  {
+    "id": "faktor",
+    "unit": "m6",
+    "title": "Wie knackst du den dritten Grad?",
+    "heading": "Polynomdivision",
+    "level": "Klausur",
+    "idea": "Eine gefundene Nullstelle senkt den Grad um eins. Danach lässt sich die quadratische Klammer direkt zerlegen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "p(x) = x³ − 4x² + x + 6",
+        "speech": "Bei diesem Polynom dritten Grades lohnt sich ein Versuch mit kleinen ganzen Zahlen."
+      },
+      {
+        "start": 6.1,
+        "end": 11.5,
+        "formula": "p(−1) = −1 − 4 − 1 + 6 = 0",
+        "speech": "Teste minus eins. Die ersten drei Summanden ergeben minus sechs. Am Ende steht null."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "p(x) = (x + 1) · q(x)",
+        "speech": "Damit kennst du den ersten Faktor. In der Klammer steht x plus eins."
+      },
+      {
+        "start": 17.7,
+        "end": 23.5,
+        "formula": "x³ / x = x²",
+        "speech": "Teile den höchsten Term durch x. Schreibe das Quadrat hin, multipliziere zurück und ziehe ab."
+      },
+      {
+        "start": 24,
+        "end": 30.2,
+        "formula": "q(x) = x² − 5x + 6",
+        "speech": "Wiederhole das mit minus fünf x und dann mit sechs. Der Rest verschwindet."
+      },
+      {
+        "start": 30.7,
+        "end": 36.5,
+        "formula": "p(x) = (x + 1)(x − 2)(x − 3)",
+        "speech": "Welche Zahlen ergeben zusammen minus fünf und als Produkt sechs? Minus zwei und minus drei!"
+      },
+      {
+        "start": 37,
+        "end": 42.1,
+        "formula": "x ∈ {−1, 2, 3}",
+        "speech": "Setze jede Klammer einzeln gleich null. So findest du alle drei Nullstellen."
+      }
+    ],
+    "seconds": 43,
+    "code": "Factor[x^3 - 4 x^2 + x + 6]",
+    "answer": "(x − 3)(x − 2)(x + 1)",
+    "extra": "Nach dem ersten Abziehen bleibt −5x² + x + 6. Ziehe (−5x)(x + 1) ab. Das ergibt 6x + 6. Dieser Ausdruck ist genau 6(x + 1). Multipliziere zur Probe alle drei Faktoren wieder aus.",
+    "questions": [
+      {
+        "q": "Welcher Faktor gehört zur Nullstelle −4?",
+        "choices": [
+          "x + 4",
+          "x − 4",
+          "4x"
+        ],
+        "why": "Setze die Nullstelle ein. Nur die Klammer x + 4 wird bei −4 zu null."
+      },
+      {
+        "q": "Was bleibt bei der Division von x³ − 4x² + x + 6 durch x − 1 als Rest?",
+        "choices": [
+          "4",
+          "0",
+          "−2"
+        ],
+        "why": "Der Rest bei Division durch x − a ist p(a). Hier gilt p(1) = 1 − 4 + 1 + 6 = 4."
+      }
+    ]
+  },
+  {
+    "id": "diskriminante",
+    "unit": "m6",
+    "title": "Wann berührt die Parabel die Achse?",
+    "heading": "Quadratische Ergänzung",
+    "level": "Klausur",
+    "idea": "Die Höhe des Scheitels verrät, wie viele verschiedene reelle Nullstellen eine nach oben geöffnete Parabel besitzt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "f(x) = x² + bx + 9    b ≥ 0",
+        "speech": "Dreh am Regler. Bei welchem Wert von b berührt die Parabel die Achse?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "x² + bx + (b/2)²",
+        "speech": "Halbiere den Faktor vor x. Addiere das Quadrat dieser Hälfte zum Anfang."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "f(x) = (x + b/2)² + 9 − b²/4",
+        "speech": "Zieh dieselbe Zahl wieder ab. Jetzt kannst du ein vollständiges Quadrat ablesen."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "f(−b/2) = 9 − b²/4",
+        "speech": "Am tiefsten Punkt verschwindet das Quadrat. Der Rest verrät dir die Höhe."
+      },
+      {
+        "start": 22.9,
+        "end": 28.2,
+        "formula": "9 − b²/4 = 0   ⇒   b = 6",
+        "speech": "Für eine Berührung muss diese Höhe null sein. Als positive Lösung bekommst du sechs."
+      },
+      {
+        "start": 28.7,
+        "end": 33.8,
+        "formula": "f(x) = (x + 3)²",
+        "speech": "Die einzige Nullstelle liegt bei minus drei. Sie zählt doppelt."
+      },
+      {
+        "start": 34.3,
+        "end": 39.7,
+        "formula": "D = b² − 36",
+        "speech": "Dreh weiter. Jetzt liegt der Scheitel unter der Achse. Zwei verschiedene Nullstellen entstehen."
+      }
+    ],
+    "seconds": 40.6,
+    "code": "Reduce[b >= 0 && b^2 - 4*9 == 0, b, Reals]",
+    "answer": "b = 6",
+    "extra": "Die Diskriminante D ist hier das Negative der vierfachen Scheitelhöhe. D < 0 bedeutet keine reelle Nullstelle. D = 0 bedeutet eine doppelte Nullstelle. Bei D > 0 gibt es zwei verschiedene reelle Lösungen. Ohne die Vorgabe b ≥ 0 wäre auch b = −6 ein Berührungsfall.",
+    "questions": [
+      {
+        "q": "Wie viele verschiedene reelle Nullstellen hat x² + 4x + 9?",
+        "choices": [
+          "Keine",
+          "Eine",
+          "Zwei"
+        ],
+        "why": "Der Scheitel liegt bei (−2, 5). Die ganze Parabel verläuft über der Achse."
+      },
+      {
+        "q": "Was ist die Scheitelhöhe bei b = 8?",
+        "choices": [
+          "−7",
+          "7",
+          "−4"
+        ],
+        "why": "Berechne 9 − 64/4. Die Höhe ist −7 und die x-Koordinate ist −4."
+      }
+    ]
+  },
+  {
+    "id": "cosnull",
+    "unit": "m7",
+    "title": "Wieso liefert die Taste nur einen Winkel?",
+    "heading": "Kosinus am Einheitskreis",
+    "level": "Basis",
+    "idea": "Markiere den gesuchten Kosinus als waagrechte Koordinate. Eine senkrechte Linie schneidet den Einheitskreis an den passenden Winkeln.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "1 + 2 cos x = 0",
+        "speech": "In einer ganzen Umdrehung suchen wir alle Winkel, die diese Gleichung lösen."
+      },
+      {
+        "start": 6.2,
+        "end": 11.1,
+        "formula": "cos x = −½",
+        "speech": "Zieh eins ab und teile durch zwei. Gesucht ist ein negativer Kosinus."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "formula": "x₁ = arccos(−½) = 2π/3",
+        "speech": "Die Umkehrtaste liefert hundertzwanzig Grad. Das entspricht zwei Dritteln von Pi."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "P = (−½, √3/2)",
+        "speech": "Am Einheitskreis liest du den Kosinus waagrecht ab. Zieh hier eine senkrechte Linie."
+      },
+      {
+        "start": 23.4,
+        "end": 28.9,
+        "formula": "Q = (−½, −√3/2)",
+        "speech": "Auch der Punkt unten hat denselben Kosinus. Nur der Sinus wechselt sein Vorzeichen."
+      },
+      {
+        "start": 29.4,
+        "end": 34.6,
+        "formula": "x₂ = 2π − 2π/3 = 4π/3",
+        "speech": "Zieh den ersten Winkel von einer vollen Drehung ab. Das liefert zweihundertvierzig Grad."
+      },
+      {
+        "start": 35.1,
+        "end": 40.2,
+        "formula": "x ∈ {2π/3, 4π/3}",
+        "speech": "Beide Winkel liegen im gesuchten Bereich. Bei weiteren Umdrehungen wiederholen sich die Lösungen."
+      }
+    ],
+    "seconds": 41.1,
+    "code": "Reduce[1 + 2 Cos[x] == 0 && 0 <= x < 2 Pi, x, Reals]",
+    "answer": "x = 2π/3 oder x = 4π/3",
+    "extra": "Der Hauptwert von arccos liegt zwischen 0 und π. Im Bereich 0 ≤ x < 2π ergibt die Spiegelung an der waagrechten Achse die zweite Lösung. Bei cos x = ±1 treffen beide Punkte zusammen. Zähle sie dann nur einmal pro Umdrehung.",
+    "questions": [
+      {
+        "q": "Welcher zweite Winkel hat denselben Kosinus wie 60° in einer vollen Umdrehung?",
+        "choices": [
+          "300°",
+          "120°",
+          "240°"
+        ],
+        "why": "Spiegle an der waagrechten Achse. 360° − 60° ergibt 300°."
+      },
+      {
+        "q": "Was ist bei beiden Lösungen von 1 + 2 cos x = 0 im Intervall [0, 2π) gleich?",
+        "choices": [
+          "Die erste Koordinate",
+          "Die zweite Koordinate",
+          "Das Vorzeichen des Sinus"
+        ],
+        "why": "Die erste Koordinate ist der Kosinus und damit in beiden Fällen −½."
+      }
+    ]
+  },
+  {
+    "id": "cosh",
+    "unit": "cas",
+    "title": "Warum steht beim Hyperbelkosinus ein Plus?",
+    "heading": "TrigToExp und FullSimplify",
+    "level": "Klausur",
+    "idea": "Schreibe die Hyperbelfunktionen als Exponentialterme. Beim Addieren verschwinden die beiden gemischten Terme.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 6,
+        "formula": "cosh(a + b) = ?",
+        "speech": "Beim Kosinus einer Summe kennst du das Minus. Was gilt beim Hyperbelkosinus?"
+      },
+      {
+        "start": 6.5,
+        "end": 11.9,
+        "formula": "cosh x = (eˣ + e⁻ˣ)/2",
+        "speech": "Nimm eine Exponentialfunktion und ihr Spiegelbild. Ihr Mittelwert ergibt den Hyperbelkosinus."
+      },
+      {
+        "start": 12.4,
+        "end": 17.2,
+        "formula": "sinh x = (eˣ − e⁻ˣ)/2",
+        "speech": "Für den Hyperbelsinus bildest du die halbe Differenz. Achte auf das Minus."
+      },
+      {
+        "start": 17.7,
+        "end": 23.6,
+        "formula": "4 cosh a cosh b",
+        "speech": "Multipliziere zwei Hyperbelkosinuswerte. Mit vier multipliziert bleiben diese vier positiven Terme übrig."
+      },
+      {
+        "start": 24.1,
+        "end": 29.9,
+        "formula": "4 sinh a sinh b",
+        "speech": "Beim zweiten Produkt tragen die gemischten Terme ein Minus. Die äußeren bleiben positiv."
+      },
+      {
+        "start": 30.4,
+        "end": 35.9,
+        "formula": "cosh a cosh b + sinh a sinh b",
+        "speech": "Addiere beide Produkte. Die gemischten Terme heben sich auf. Teile wieder durch vier."
+      },
+      {
+        "start": 36.4,
+        "end": 42,
+        "formula": "cosh(a + b) = (eᵃ⁺ᵇ + e⁻ᵃ⁻ᵇ)/2",
+        "speech": "Übrig bleibt der Hyperbelkosinus der Summe. Mathematica bestätigt die Formel mit einem Plus."
+      }
+    ],
+    "seconds": 42.9,
+    "code": "FullSimplify[TrigToExp[Cosh[a + b] - Cosh[a] Cosh[b] - Sinh[a] Sinh[b]]]",
+    "answer": "0",
+    "extra": "TrigToExp wandelt die Hyperbelfunktionen in Exponentialausdrücke um. FullSimplify vereinfacht die Differenz aus linker und rechter Seite zu null. Bei einem Minus zwischen den Produkten erhieltest du stattdessen cosh(a − b).",
+    "questions": [
+      {
+        "q": "Welchen Wert hat sinh(0)?",
+        "choices": [
+          "0",
+          "1",
+          "½"
+        ],
+        "why": "Bei null haben beide Exponentialterme den Wert eins. Die Differenz verschwindet."
+      },
+      {
+        "q": "Wie lautet cosh(2a) nach der Summenformel?",
+        "choices": [
+          "cosh² a + sinh² a",
+          "cosh² a − sinh² a",
+          "2 cosh a"
+        ],
+        "why": "Setze b = a ein. Die beiden Produkte werden zu zwei Quadraten."
+      }
+    ]
+  },
+  {
+    "id": "saettigung",
+    "unit": "m8",
+    "title": "Wann wächst die Anzeige am schnellsten?",
+    "heading": "Begrenztes Wachstum",
+    "level": "Klausur",
+    "idea": "Ein Wert nähert sich der Grenze zwölf. Seine Steigung ist am größten, wenn er die Hälfte davon erreicht.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "g(t) = 12eᵗ / (3 + eᵗ)",
+        "speech": "Die Anzeige steigt erst langsam, dann schnell und zum Schluss wieder langsam."
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "g(t) = 12 / (1 + 3e⁻ᵗ)",
+        "speech": "Teile oben und unten durch die Exponentialfunktion. Die obere Grenze zwölf wird sichtbar."
+      },
+      {
+        "start": 11.8,
+        "end": 17.4,
+        "formula": "g′(t) = 36eᵗ / (3 + eᵗ)²",
+        "speech": "Jetzt suchen wir die steilste Stelle. Dafür brauchen wir die Ableitung des Bruchs."
+      },
+      {
+        "start": 17.9,
+        "end": 23.8,
+        "formula": "g′(t) = g(t) · (1 − g(t)/12)",
+        "speech": "Schreib die Ableitung als Produkt. Der angezeigte Wert wächst, der zweite Faktor schrumpft."
+      },
+      {
+        "start": 24.3,
+        "end": 30,
+        "formula": "g′ = 3 − (g − 6)² / 12",
+        "speech": "Ergänze zum Quadrat. Du ziehst von drei eine Zahl ab, die mindestens null ist."
+      },
+      {
+        "start": 30.5,
+        "end": 36,
+        "formula": "g = 6   ⇒   eᵗ = 3",
+        "speech": "Die Steigung erreicht also höchstens drei. Das passiert genau beim Anzeigewert sechs."
+      },
+      {
+        "start": 36.5,
+        "end": 41.9,
+        "formula": "t = ln 3    g′(ln 3) = 3",
+        "speech": "Die zugehörige Zeit ist der natürliche Logarithmus von drei. Hier liegt der Wendepunkt."
+      }
+    ],
+    "seconds": 42.8,
+    "code": "With[{f = 12 Exp[t]/(3 + Exp[t])}, {f, D[f, t], D[f, {t, 2}]} /. t -> Log[3]]",
+    "answer": "{6, 3, 0}",
+    "extra": "Die Steigung ist eine nach unten geöffnete Parabel in der Variablen g. Sie wächst bis g = 6 und fällt danach. Da g für alle reellen Zeiten streng wächst, wechselt hier die Krümmung. Eine Nullstelle der zweiten Ableitung allein reicht als Nachweis nicht aus.",
+    "questions": [
+      {
+        "q": "Welchen Wert zeigt g(t) = 12eᵗ/(3 + eᵗ) zum Zeitpunkt null?",
+        "choices": [
+          "3",
+          "0",
+          "6"
+        ],
+        "why": "Setze e⁰ = 1 ein. Der Bruch ergibt 12/4."
+      },
+      {
+        "q": "Was passiert mit g′(t) für sehr große positive t?",
+        "choices": [
+          "Sie geht gegen null",
+          "Sie geht gegen zwölf",
+          "Sie geht gegen drei"
+        ],
+        "why": "Der Anzeigewert geht gegen zwölf und der Faktor 1 − g/12 geht gegen null."
+      }
+    ]
+  }
+]

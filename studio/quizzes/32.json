@@ -1,0 +1,92 @@
+[
+  {
+    "id": "wegzeit",
+    "track": "quiz-32",
+    "offset": 0,
+    "prompt": "Ort in 2 s von 7 m auf 3 m. Mittlere Geschwindigkeit?",
+    "choices": [
+      "+2 m/s",
+      "−4 m/s",
+      "−2 m/s"
+    ],
+    "correct": 2,
+    "note": "(3 − 7) m / 2 s = −2 m/s",
+    "question": "Von sieben auf drei Meter in zwei Sekunden. Wie groß ist die mittlere Geschwindigkeit?",
+    "solution": "Richtig ist C. Minus vier Meter durch zwei Sekunden ergibt minus zwei Meter pro Sekunde.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.9
+  },
+  {
+    "id": "ast",
+    "track": "quiz-32",
+    "offset": 17.9,
+    "prompt": "Zwei Äste je 5 m. Jeder Meter kostet 4. Beide zusammen?",
+    "choices": [
+      "20",
+      "40",
+      "10"
+    ],
+    "correct": 1,
+    "note": "2 · 5 · 4 = 40",
+    "question": "Zwei Äste sind je fünf Meter lang. Jeder Meter kostet vier. Was kosten beide zusammen?",
+    "solution": "B ist richtig. Zehn Meter mal vier ergeben vierzig. Den gemeinsamen Stamm zählen wir hier noch nicht.",
+    "askEnd": 6.9,
+    "reveal": 10.7,
+    "duration": 18.1
+  },
+  {
+    "id": "spiegelweg",
+    "track": "quiz-32",
+    "offset": 36,
+    "prompt": "A = (0, 2), B = (9, 4). Kürzester Weg über welchen Punkt der x-Achse?",
+    "choices": [
+      "x = 3",
+      "x = 6",
+      "x = 4,5"
+    ],
+    "correct": 0,
+    "note": "9 · 2 / (2 + 4) = 3",
+    "question": "Die Höhen sind zwei und vier. Wo liegt der optimale Stopp auf der waagrechten Achse?",
+    "solution": "A stimmt. Zwei von sechs ist ein Drittel. Ein Drittel der waagrechten Strecke von neun ergibt drei.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 18.2
+  },
+  {
+    "id": "kanal",
+    "track": "quiz-32",
+    "offset": 54.2,
+    "prompt": "Kanal aus vier Streifen der Breite 1. Fläche bei flachem Boden?",
+    "choices": [
+      "1",
+      "0",
+      "2"
+    ],
+    "correct": 2,
+    "note": "Breite 2 mal Höhe 1",
+    "question": "Der Boden liegt jetzt völlig flach. Wie groß ist die Fläche des Kanalquerschnitts?",
+    "solution": "C ist richtig. Die beiden unteren Streifen bilden eine Breite von zwei. Die Höhe bleibt eins.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.5
+  },
+  {
+    "id": "randwelle",
+    "track": "quiz-32",
+    "offset": 71.7,
+    "prompt": "Gerade durch (0, 1) und (1, 1). Wie hoch liegt sie bei x = ½?",
+    "choices": [
+      "65/64",
+      "1",
+      "½"
+    ],
+    "correct": 1,
+    "note": "Die Gerade ist waagrecht.",
+    "question": "Verbinde zwei Punkte auf der Höhe eins durch eine Gerade. Welche Höhe hat die Mitte?",
+    "solution": "B stimmt. Die Gerade bleibt überall auf der Höhe eins. Hier gibt es keine Wölbung.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.6
+  }
+]

@@ -3,7 +3,7 @@ import {makePlayer} from './player.js'
 import {dateKey, secondsText, Stream, streak, sanitize, initial, shuffle, activeDay, recordAnswer, recordFilm, matches, randomFrom, readMix, mixLink} from './engine.js'
 import {exercise} from './practice.js'
 import {searchIndex,related} from './topics.js'
-import {sections,sets,todaySet,availableSets} from './rounds.js'
+import {sections,sets,todaySet,availableSets,sheetMatch} from './rounds.js'
 const $=id=>document.getElementById(id)
 const storeName='lernstrom-v1'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -253,11 +253,13 @@ async function boot(){
    stream=new Stream(pool(),k,dateKey())
    state.settings.filter=k;save();showClip(1)
  }
- function startSelection(){
+ function startSelection(kind){
    const subset=listed.filter(l=>pool().includes(l))
    if(!subset.length)return
    const label=mode==='topics'?(unseen?'Ungesehen · ':'Suche · ')+(search.trim().slice(0,64)||filters[listFilter]):mode==='saved'?'Gemerkt':'Wiederholen'
-   collection={label,ids:new Set(subset.map(l=>l.id))}
+   const exercise=mode==='topics'&&sheetMatch(search)
+   if(kind==='quiz'||kind==='video')quizFirst=kind==='quiz'
+   collection={label:exercise?.label||label,ids:new Set(subset.map(l=>l.id)),linked:!!exercise}
    close(false)
    stream=new Stream(subset,'all',dateKey(),null,0,now().id)
    showClip(1)
@@ -405,34 +407,50 @@ async function boot(){
  function browse(key='topics'){
    listFilter='all';search='';recentFirst=false;unseen=false
    const titles={topics:'Themen',saved:'Gemerkt',history:'Zuletzt angesehen',repeat:'Zum Wiederholen'}
-   const header=key==='topics'?'<div class="find-group"><label class="search">'+ic('search',21)+'<input type="search" id="searchBox" placeholder="Thema oder Formel" aria-label="Videos suchen" autocomplete="off"></label>'+btn('rounds',ic('book',17)+'Lernrunden','ghost')+'</div><div id="chips"></div>':''
+   const header=key==='topics'?'<div class="find-group"><label class="search">'+ic('search',21)+'<input type="search" id="searchBox" placeholder="Thema oder Formel" aria-label="Videos suchen" aria-describedby="searchHelp" autocomplete="off"></label>'+btn('rounds',ic('book',17)+'Lernrunden','ghost')+'</div><div id="searchHelp">Mit <button type="button" class="task-example" data-act="example">7.4</button> findest du Blatt 7, Aufgabe 4.</div><div id="chips"></div>':''
    modal(key,titles[key],header+'<div id="listHead"></div><div id="list"></div>')
-   if(key==='topics')$('searchBox').addEventListener('input',e=>{search=e.target.value;refreshList()})
+   if(key==='topics'){
+     $('searchBox').addEventListener('input',e=>{search=e.target.value;refreshList()})
+     $('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.currentTarget.blur()})
+   }
    refreshList()
  }
  function refreshList(){
-   let rows=lessons
+   let rows=lessons,exercise=null
    if(mode==='topics'){
      const selected=primaryFilters.slice()
      const math=listFilter==='mathe'||/^m[1-9]$/.test(listFilter)
      if(math)selected.push(...Object.keys(units).filter(x=>/^m[1-9]$/.test(x)))
-     $('chips').innerHTML=chips(selected,'libraryFilter',listFilter)+
+     const controls=chips(selected,'libraryFilter',listFilter)+
        '<div class="list-tools">'+btn('unseen',ic('check',15)+'Ungesehen','chip','aria-pressed="'+unseen+'"')+
        btn('recent',ic('clock',15)+'Neueste zuerst','chip','aria-pressed="'+recentFirst+'"')+'</div>'
      const fits=searchFor(search)
+     exercise=sheetMatch(search)
+     if(exercise){
+       const expanded=$('chips').querySelector('details')?.open
+       const desc=[filters[listFilter],unseen&&'Ungesehen',recentFirst&&'Neueste zuerst'].filter(Boolean).join(' · ')
+       $('chips').innerHTML='<details class="task-filters"'+(expanded?' open':'')+'><summary>Filter · '+esc(desc)+'</summary>'+controls+'</details>'
+     }else $('chips').innerHTML=controls
      rows=lessons.filter(l=>matches(l,listFilter)&&fits(l)&&(!unseen||!state.seen[l.id]))
      if(recentFirst)rows.reverse()
+     else if(exercise)rows.sort((l,r)=>exercise.ids.indexOf(l.id)-exercise.ids.indexOf(r.id))
    }
    if(mode==='saved')rows=state.saved.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='repeat')rows=lessons.filter(needsRetry)
    if((!connected||onlyLocal)&&playable.length)rows=rows.filter(l=>playable.includes(l))
    listed=rows
-   const suffix=!rows.length?'':mode==='topics'&&!search.trim()&&!unseen?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):
+   if(mode==='topics')$('searchHelp').hidden=!!search.trim()
+   const suffix=!rows.length?'':
+     exercise?btn('byTask',ic('play',14,true)+'Videos','link-btn','data-key="video"')+btn('byTask',ic('quiz',16)+'Quiz','link-btn','data-key="quiz"'):
+     mode==='topics'&&!search.trim()&&!unseen?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):
      ['topics','repeat','saved'].includes(mode)?btn('selection',ic('play',14,true)+'Als Feed starten','link-btn'):''
    $('listHead').innerHTML='<span class="dim-label">'+rows.length+(rows.length===1?' Video':' Videos')+'</span>'+suffix
-   const empty=mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
-   $('list').innerHTML=rows.length?rows.map(row).join(''):'<div class="empty">'+ic(mode==='saved'?'save':'search',32)+'<h3>'+empty[0]+'</h3><p>'+empty[1]+'</p>'+btn('home','Zum Feed','ghost')+'</div>'
+   if(exercise){
+     $('listHead').insertAdjacentHTML('afterbegin','<div class="matched-task"><small>'+esc(exercise.label)+'</small><b>'+esc(exercise.title||'Keine passende Aufgabe')+'</b></div>')
+   }
+   const empty=exercise&&!exercise.title?['Nummer prüfen','In den Lernrunden findest du die Blätter 1 bis 7 mit allen Aufgabennummern.']:mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
+   $('list').innerHTML=rows.length?rows.map(row).join(''):'<div class="empty">'+ic(mode==='saved'?'save':'search',32)+'<h3>'+empty[0]+'</h3><p>'+empty[1]+'</p>'+(exercise?btn('roundList','Zu den Übungsblättern','ghost'):btn('home','Zum Feed','ghost'))+'</div>'
    if(mode==='saved'&&connected){
      $('list').insertAdjacentHTML('beforebegin','<div class="row" id="downloads"></div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
      downloadOptions()
@@ -643,6 +661,9 @@ async function boot(){
      case 'choose':choose(key);break
      case 'shuffle':choose(stream.filter,true);break
      case 'selection':startSelection();break
+     case 'byTask':startSelection(key);break
+     case 'roundList':rounds(sections[0]);break
+     case 'example':$('searchBox').value=search='7.4';refreshList();$('listHead').setAttribute('tabindex','-1');$('listHead').focus({preventScroll:true});break
      case 'rounds':rounds();break
      case 'section':rounds(key,true);break
      case 'task':taskPage(key);break

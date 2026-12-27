@@ -28,27 +28,27 @@ const groups={
     ['13 · Determinanten als Volumen','determinante sarrus kofaktor spat kreuz'],
     ['14 · Funktionen verketten und umkehren','verkettung umkehrung zielmenge symmetrie extrem'],
     ['15 · Folgen und Grenzwerte','folge grenzwert sinlimit'],
-    ['16 · Polynome aus Bedingungen','vielfach interpolation spline'],
+    ['16 · Polynome aus Bedingungen','faktor diskriminante vielfach interpolation randwelle spline'],
     ['17 · Pole, Lücken und Asymptoten','polstelle vorzeichen asymptote grenzwert'],
-    ['18 · Sinus und Arkussinus','sinus arcsin periode'],
+    ['18 · Sinus und Arkussinus','sinus arcsin cosnull periode'],
     ['19 · Logarithmen und Exponenten','logarithmus exponent halbwert'],
-    ['20 · Stetigkeit und Hyperbelfunktionen','tanh fallzeit tempowechsel fallform grenzwert spline'],
+    ['20 · Stetigkeit und Hyperbelfunktionen','tanh cosh fallzeit tempowechsel fallform grenzwert spline'],
     ['21 · Komplexe Potenzen und Wurzeln','polar potenz wurzeln drehung quotientpolar'],
     ['22 · Phase und Amplitude','amplitude phase periode sinspitze wellenbild'],
     ['23 · Ableitungsregeln anwenden','tangente produktregel quotient kette ableitung'],
-    ['24 · Ableiten und Nullstellen annähern','wende ableitung newton fixpunkt'],
+    ['24 · Ableiten und Nullstellen annähern','wende saettigung ableitung newton fixpunkt'],
     ['25 · Grenzwerte und Krümmung','hopital extrem wende kruemmung'],
-    ['26 · Kurven und Extremstellen','extrem randtest wende erloes zaun balkenopt'],
+    ['26 · Kurven und Extremstellen','extrem randtest wende erloes zaun balkenopt ast kanal spiegelweg'],
     ['27 · Volumen und Oberfläche optimieren','dose schachtel silo taylor'],
     ['28 · Taylor und Tangente','taylor reihe tangente'],
-    ['29 · Kinematik von Bahnkurven','tempo tanh zeitpunkt fallzeit tempowechsel beschleunigung kruemmung'],
+    ['29 · Kinematik von Bahnkurven','wegzeit tempo tanh zeitpunkt fallzeit tempowechsel beschleunigung kruemmung'],
     ['30 · Beide Prüfungen im Wechsel','parameter wurzeln parallel quotient dose funktion genau gleichheit pistelle ungleichung schnitt ableitung']
   ],
   'Mathematica':[
     ['Eingabe und Genauigkeit','funktion genau gleichheit pistelle summe produktzeichen'],
     ['Gleichungen und Lösungsregeln','regel gleichheit ungleichung lichtmix intervall fixpunkt'],
     ['Rechnen mit Matrizen','skalar produkt transpose spat linsolve schnitt inverse jordan'],
-    ['Funktionen und Ableitungen','ableitung tangentenschnitt interpolation reihe asymptote fallform zeitpunkt fallzeit randtest']
+    ['Funktionen und Ableitungen','cosh ableitung tangentenschnitt interpolation randwelle reihe asymptote fallform zeitpunkt fallzeit randtest']
   ],
   'Technik':[
     ['Kräfte und Gleichgewicht','hebel moment kraefte freischnitt schwerpunkt reibung rampe'],
@@ -75,6 +75,23 @@ export const sets=sections.flatMap((section,j)=>groups[section].map(([title,list
   ids:[...new Set(list.split(' ').concat(j===0?worksheets[i].flatMap(t=>t.ids):[]))],
   tasks:j===0?worksheets[i]:[]
 })))
+// A dot separates sheet and exercise numbers. Keep fractions and other
+// mathematical input, including a decimal such as 0.25, searchable as usual.
+export function sheetQuery(raw){
+  const s=raw.trim().toLowerCase().replace(/^ü/,'u').replace(/^ue/,'u')
+  const m=/^(?:(?:ubungs)?blatt|ub|b)\s*(\d{1,2})(?:\s*(?:[.·,:/-]\s*)?(?:aufgabe|aufg\.?|a|nr\.?)?\s*(\d{1,2}))?$/.exec(s)
+  const n=m||/^0?([1-7])\s*\.\s*(0?[1-9]|1[01])$/.exec(s)
+  return n?{sheet:Number(n[1]),number:n[2]===undefined?null:Number(n[2])}:null
+}
+export function sheetMatch(raw){
+  const ref=sheetQuery(raw)
+  if(!ref)return null
+  const {sheet,number}=ref
+  const group=sets.find(s=>s.key==='0-'+(sheet-1))
+  const item=number===null?group:group?.tasks[number-1]
+  return {...ref,label:'Blatt '+sheet+(number===null?'':' · Aufgabe '+number),
+    title:item?.title.replace(/^\d+ · /,''),ids:item?.ids||[]}
+}
 export function availableSets(section,pool){
   const valid=new Set(pool.map(l=>l.id))
   const narrow=s=>({...s,ids:s.ids.filter(id=>valid.has(id))})

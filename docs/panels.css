@@ -52,6 +52,15 @@ dialog::backdrop{background:#03060bbb;backdrop-filter:blur(8px);-webkit-backdrop
 .find-group .search{flex:1;padding:1px 10px;gap:8px;min-width:0}
 .find-group .search input{width:100%;min-width:0;font-size:16px}
 .find-group button{flex-shrink:0;color:var(--mint);padding-inline:10px;font-size:13px;border-radius:14px}
+#searchHelp{font-size:13px;color:var(--soft);margin:7px 0 0;line-height:1.55}
+.task-example{display:inline;padding:0 6px;min-height:26px;font-size:14px;color:var(--mint);border:1px solid #61efd044;border-radius:7px;background:#61efd011}
+.task-filters{margin:8px 0 7px;border-bottom:1px solid var(--line)}
+.task-filters summary{padding:10px 0;font-size:13px;font-weight:600;line-height:1.55;color:var(--soft);cursor:pointer}
+.task-filters summary:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.matched-task{flex:0 0 100%;display:grid;gap:4px;padding-top:5px}
+.matched-task small{color:var(--mint);font-size:13px}
+.matched-task b{font-size:18px;line-height:1.32;overflow-wrap:anywhere}
+.matched-task + .dim-label{margin-right:auto}
 .study-round{border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .study-round summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none;padding:17px 0}
 .study-round summary::-webkit-details-marker{display:none}
