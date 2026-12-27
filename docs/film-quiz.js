@@ -22,7 +22,7 @@ export function filmQuiz(video,root,onResult,prefs,resume){
  const observer=new ResizeObserver(fit)
  observer.observe(video);observer.observe(root)
  function reset(lesson){
-   current=lesson.id;question=lesson.quiz;pick=null;scored=false;phase='hidden'
+   current=lesson.id;question=lesson.quiz;pick=prefs.getPick?.(current)??null;scored=pick!==null;phase='hidden'
    hold(false);offered=false;jumpingToAnswer=false
    root.dataset.phase=phase;label.textContent=''
    windowEl.replaceChildren()
@@ -71,7 +71,7 @@ export function filmQuiz(video,root,onResult,prefs,resume){
      label.textContent='Richtig ist '+question.choices[question.correct]+'. '+question.solution
      if(!scored&&pick!==null){
        scored=true
-       onResult(current,pick===question.correct)
+       onResult(current,pick===question.correct,pick)
      }
    }
    for(const [j,btn] of buttons.entries()){

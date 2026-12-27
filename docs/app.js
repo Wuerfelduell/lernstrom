@@ -4,6 +4,7 @@ import {dateKey, secondsText, Stream, streak, sanitize, initial, shuffle, active
 import {exercise} from './practice.js'
 import {searchIndex,related} from './topics.js'
 import {sections,sets,todaySet,availableSets,sheetMatch} from './rounds.js'
+import {SelfTest} from './selftest.js'
 const $=id=>document.getElementById(id)
 const storeName='lernstrom-v1'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -62,6 +63,7 @@ async function boot(){
  let filter=state.settings.filter
  if(first&&!matches(first,filter))filter='all'
  if(!hasVideo(filter))filter='all'
+ let test=null
  let collection=null,listed=[],recentFirst=false,unseen=false,quizFirst=false,section=sections[0]
  function fromLink(){
    const mix=readMix(location.hash,byId)
@@ -98,6 +100,12 @@ async function boot(){
      if(connected)next.push(...lessons)
    }
    playable=next
+   if(test){
+     if(connected&&!$('error').hidden&&!sheet.open)showClip()
+     else {updateFilters();notes()}
+     if(event)notice(connected?'Wieder online':offlineText())
+     return
+   }
    const current=now(),filter=hasVideo(stream.filter)?stream.filter:'all'
    stream=new Stream(listForStream(),filter,dateKey(),current.id)
    if(stream.current!==current.id||!$('error').hidden&&connected)showClip()
@@ -111,6 +119,7 @@ async function boot(){
    const next=await available(!onlyLocal)
    if(!next.length){notice('Speichere zuerst ein Video für unterwegs.');return}
    if(sheet.open)close(false)
+   restoreFeed()
    onlyLocal=!onlyLocal
    collection=null
    playable=next
@@ -140,10 +149,11 @@ async function boot(){
      return file.size===l.bytes?file:null
    }catch{return null}
  }
- function onFilmResult(id,ok){
+ function onFilmResult(id,ok,pick){
+   if(test&&!test.record(id,pick))return
    recordFilm(state,id,ok);save();sideStats()
  }
- const player=makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline:()=>!connected,onFilmResult,questionStream:()=>quizFirst})
+ const player=makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline:()=>!connected,onFilmResult,questionStream:()=>quizFirst,getTest:()=>test})
  function sideStats(){
    const days=streak(state.days),cnt=seenCount()
    $('stats').innerHTML='<span class="stat-icon">'+ic('spark',22)+'</span><span><b>'+days+(days===1?' Lerntag':' Lerntage')+'</b><small>'+cnt+' von '+lessons.length+' gesehen</small></span>'
@@ -157,6 +167,12 @@ async function boot(){
    $('quiz').innerHTML=ic('quiz',18)+'Quiz'
  }
  function updateFilters(){
+   if(test){
+     $('pickSmall').innerHTML='<span>'+test.label+'</span>'+ic('next',15)
+     $('pickSmall').title=test.label
+     $('quick').innerHTML='<div class="kicker">Selbsttest</div>'+btn('testProgress',ic('quiz',17)+test.label)+btn('testEnd',ic('check',16)+'Auswerten')+btn('testReturn',ic('left',16)+'Zurück zum Feed')
+     return
+   }
    $('pickSmall').innerHTML='<span>'+(quizFirst?'Quiz · ':'')+(!connected?'Offline · ':onlyLocal?'Downloads · ':'')+esc(collectionName())+'</span>'+ic('next',15)
    $('pickSmall').title=collectionName()
    $('quick').innerHTML='<div class="kicker">'+(!connected?'Offline':onlyLocal?'Nur Downloads':'Im Feed')+'</div>'+(onlyLocal&&connected?btn('localFeed',ic('left',16)+'Alle Videos'):'')+primaryFilters.filter(hasVideo).map(k=>{
@@ -168,14 +184,22 @@ async function boot(){
    $('quick').insertAdjacentHTML('beforeend',quizToggle(''))
  }
  function quizToggle(cls='ghost wide'){
+   if(test)return btn('testProgress',ic('quiz',17)+test.label,cls)
    return btn('questionStream',ic(quizFirst?'feed':'quiz',17)+(quizFirst?'Ganze Videos ansehen':'Quiz-Feed starten'),cls,'aria-pressed="'+quizFirst+'"')
  }
  function setQuizButton(){
+   if(test){
+     $('quiz').innerHTML=ic('quiz',18)+(test.index+1)+' / '+test.list.length
+     $('quiz').setAttribute('aria-label',test.label+' · Teststand öffnen')
+     $('quiz').dataset.act='testProgress'
+     return
+   }
    $('quiz').innerHTML=ic(quizFirst?'feed':'quiz',18)+(quizFirst?'Video':'Quiz')
    $('quiz').setAttribute('aria-label',quizFirst?'Quiz-Feed verlassen und ganzes Video ansehen':'Zur Frage im Video')
    $('quiz').dataset.act=quizFirst?'questionStream':'filmquiz'
  }
  function toggleQuestionStream(){
+   if(test){testPanel();return}
    if(sheet.open)close(false)
    quizFirst=!quizFirst
    setQuizButton();updateFilters()
@@ -207,6 +231,13 @@ async function boot(){
    return '<div class="segment">'+btn('tab',ic('book',17)+left,'','data-key="method" aria-pressed="'+(tab==='method')+'"')+btn('tab',ic(math?'code':'spark',17)+right,'','data-key="code" aria-pressed="'+(tab==='code')+'"')+'</div><div class="guide-body">'+explanation+'</div>'
  }
  function notes(){
+   if(test){
+     const l=now()
+     const items=test.list.map((x,j)=>'<div class="test-preview'+(j===test.index?' current':'')+'"><span>'+(j+1)+'</span>'+esc(x.heading)+'</div>').join('')
+     $('notes').innerHTML='<header><span class="kicker">'+test.label+' · '+(l.unit==='cas'?'Mathematica':'Handrechnung')+'</span><h1>'+esc(l.heading)+'</h1><p>Die Frage läuft im Video. Tippe auf eine Antwort oder drücke 1, 2 oder 3. Die erste gewertete Antwort zählt.</p></header><div>'+items+'</div>'+btn('testProgress',ic('quiz',17)+'Zum Teststand','ghost wide')
+     $('notes').scrollTop=0
+     return
+   }
    const l=now()
    $('notes').innerHTML='<header><span class="kicker">'+ic('spark',15)+esc(l.level)+' · '+esc(unit(l)[1])+'</span><h1>'+esc(l.heading)+'</h1><p>'+esc(l.idea)+'</p></header><div>'+switcher(l)+btn('guide','Zum Videotext '+ic('arrow',17),'link-btn')+'</div><div class="upnext"><span class="kicker">Als Nächstes</span>'+row(byId.get(stream.next))+'</div><div class="keyhint"><kbd>↑</kbd><kbd>↓</kbd> Video wechseln</div>'
    $('notes').scrollTop=0
@@ -226,7 +257,8 @@ async function boot(){
  }
  function move(n){
    if(sheet.open)return
-   if(stream.date!==dateKey())checkDay()
+   if(test&&n>0&&!test.next){testPanel(true);return}
+   if(!test&&stream.date!==dateKey())checkDay()
    if(n<0&&!stream.prev){notice('Hier beginnt dein Feed. Wische nach oben.');return}
    stream.go(n);showClip(Math.sign(n))
  }
@@ -234,6 +266,10 @@ async function boot(){
    if(!byId.has(id))return
    if(!pool().includes(byId.get(id))){notice('Dieses Video ist nicht offline gespeichert.');return}
    if(sheet.open)close(false)
+   if(test){
+     restoreFeed()
+     if(id===stream.current){showClip();return}
+   }
    if(id===stream.current){player.start();return}
    if(id===stream.next){move(1);return}
    if(collection&&!collection.ids.has(id))collection=null
@@ -244,6 +280,7 @@ async function boot(){
  function choose(k,reshuffle=false){
    if(!filters[k]||!hasVideo(k)){notice('In diesem Thema ist kein Video offline gespeichert.');return}
    if(sheet.open)close(false)
+   restoreFeed()
    if(reshuffle){
      stream=stream.reshuffled()
      showClip(1)
@@ -256,6 +293,7 @@ async function boot(){
  function startSelection(kind){
    const subset=listed.filter(l=>pool().includes(l))
    if(!subset.length)return
+   restoreFeed()
    const label=mode==='topics'?(unseen?'Ungesehen · ':'Suche · ')+(search.trim().slice(0,64)||filters[listFilter]):mode==='saved'?'Gemerkt':'Wiederholen'
    const exercise=mode==='topics'&&sheetMatch(search)
    if(kind==='quiz'||kind==='video')quizFirst=kind==='quiz'
@@ -278,6 +316,7 @@ async function boot(){
  }
  function close(play=true){
    if(!sheet.open)return
+   if(test&&play&&mode==='testDone'){endTest();return}
    sheet.close();mode='';imported=null
    lastFocused?.focus?.({preventScroll:true});player.resume(play)
  }
@@ -325,6 +364,77 @@ async function boot(){
    }
    return fresh.length
  }
+ function testButton(daily=todaySet(pool())){
+   if(test)return btn('testProgress',ic('quiz',17)+'Zum laufenden Selbsttest','ghost wide')
+   if(!daily.ids.length)return ''
+   const n=daily.ids.length
+   return btn('selfTest',ic('quiz',17)+'Selbsttest · '+n+(n===1?' Frage':' Fragen'),'ghost wide test-start','data-day="'+dateKey()+'"')
+ }
+ function dailyTest(day=dateKey()){
+   const list=todaySet(pool(),day).ids.map(id=>byId.get(id))
+   if(!list.length){notice('Aktuell sind keine Prüfungsfragen verfügbar.');return false}
+   startTest(list)
+   return true
+ }
+ function startTest(list){
+   if(!list.length){notice('Aktuell sind keine Fragen verfügbar.');return}
+   const previous=test?.previous||{stream,collection,quizFirst}
+   if(sheet.open)close(false)
+   test=new SelfTest(list,previous)
+   stream=test;collection=null;quizFirst=true
+   showClip(1)
+   notice('Nach der Frage hast du Zeit. Tippe auf A, B oder C.')
+ }
+ function restoreFeed(){
+   if(!test)return
+   const old=test.previous
+   test=null;collection=old.collection;quizFirst=old.quizFirst
+   const list=listForStream(),filter=hasVideo(old.stream.filter)?old.stream.filter:'all'
+   const same=old.stream.list.length===list.length&&old.stream.list.every(l=>list.includes(l))
+   stream=same&&old.stream.date===dateKey()?old.stream:new Stream(list,filter,dateKey(),old.stream.current)
+ }
+ function endTest(){
+   if(!test)return
+   if(sheet.open)close(false)
+   restoreFeed()
+   showClip(-1)
+ }
+ function testPanel(done=false){
+   if(!test)return
+   const {right,wrong,skipped}=test.results
+   const metric=(value,label,cls)=>'<div class="metric '+cls+'"><strong>'+value+'</strong><span>'+label+'</span></div>'
+   const total=right.length+wrong.length
+   let html='<div class="metric-grid test-result">'+metric(right.length,'Richtig','hit')+metric(wrong.length,'Falsch','miss')+metric(skipped.length,done?'Ausgelassen':'Offen','skip')+'</div>'
+   const message=!done?'Das Video wartet nach der Frage. Tippe auf A, B oder C. Die erste gewertete Antwort zählt. Mit Play hörst du die Lösung auch ohne Antwort.':
+     total===0?'Du hast keine Filmfrage beantwortet. Ausgelassene Fragen zählen nicht als Fehler.':
+     right.length===test.list.length?'Alle Fragen richtig gelöst!':
+     right.length+' von '+total+' beantworteten Fragen richtig.'+(skipped.length?' Ausgelassene Fragen zählen nicht als Fehler.':'')
+   html+='<p class="small">'+message+'</p>'
+   if(done){
+     if(wrong.length)html+=btn('testErrors',ic('redo',17)+'Nur Fehler wiederholen','primary wide')
+     if(skipped.length)html+=btn('testOpen',ic('quiz',17)+'Ausgelassene üben',(wrong.length?'ghost':'primary')+' wide')
+     html+=btn('testReturn',ic('left',17)+'Zurück zum Feed',(!wrong.length&&!skipped.length?'primary':'ghost')+' wide')
+   }else{
+     html+=btn('close',ic('play',16,true)+'Test fortsetzen','primary wide')+
+       btn('testEnd',ic('check',16)+'Jetzt auswerten','ghost wide')+
+       btn('testReturn',ic('left',16)+'Zum Feed zurück','link-btn')
+   }
+   html+='<div class="test-list">'
+   for(const [j,l] of test.list.entries()){
+     const choice=test.answers.get(l.id),answered=choice!==undefined,ok=choice===l.quiz.correct
+     const cls=answered?(ok?'hit':'miss'):'skip'
+     const verdict=answered?(ok?'Richtig':'Falsch'):(done?'Ausgelassen':'Offen')
+     const part=l.unit==='cas'?'Mathematica':'Handrechnung'
+     const heading='<span class="test-number">'+(j+1)+'</span><span class="test-name"><small>'+part+'</small><b>'+esc(l.heading)+'</b></span><span class="verdict">'+verdict+'</span>'
+     if(answered){
+       const answer=ok?'':'<p class="small">Deine Wahl war '+esc(l.quiz.choices[choice])+'.</p>'
+       html+='<details class="test-question '+cls+'"><summary>'+heading+ic('next',16)+'</summary><div><b>'+esc(l.quiz.prompt)+'</b>'+answer+'<p class="small"><strong>Richtig ist '+esc(l.quiz.choices[l.quiz.correct])+'.</strong> '+esc(l.quiz.solution)+'</p></div></details>'
+     }else html+='<div class="test-question skip"><div class="test-row">'+heading+'</div></div>'
+   }
+   html+='</div>'
+   if(done)html+=btn('testReplay',ic('redo',17)+'Ganzen Test wiederholen','ghost wide')
+   modal(done?'testDone':'testProgress',done?'Dein Ergebnis':test.label,html)
+ }
  function rounds(group=section,keep=false){
    if(!sections.includes(group))return
    section=group
@@ -343,8 +453,8 @@ async function boot(){
        btn('task','<span>'+String(task.number).padStart(2,'0')+'</span><b>'+esc(task.title)+'</b>'+ic('next',16),'task-pick','data-key="'+task.key+'"')
      ).join('')+'</div>':''
      return '<details class="study-round'+(quick?' daily':'')+'"'+(quick?' open':'')+'><summary><span><b>'+esc(s.title)+'</b><small>'+stat+'</small></span>'+ic('next',16)+'</summary>'+
-       (quick?'<p class="small">Jeden Tag eine neue Auswahl für Mathe I und Mathematica.</p>':'')+
-       '<div class="round-menu">'+menu+'</div>'+(quick?'<p class="daily-titles">'+vids.map(l=>esc(l.heading)).join(' · ')+'</p>':tasks||'<ul>'+vids.map(l=>'<li>'+esc(l.heading)+'</li>').join('')+'</ul>')+'</details>'
+       (quick?'<p class="small">Die Auswahl wechselt täglich. Videos und Quiz laufen im Feed. Der Selbsttest endet mit einer Auswertung.</p>':'')+
+       '<div class="round-menu">'+menu+'</div>'+(quick?'<p class="daily-titles">'+vids.map(l=>esc(l.heading)).join(' · ')+'</p>'+testButton(s):tasks||'<ul>'+vids.map(l=>'<li>'+esc(l.heading)+'</li>').join('')+'</ul>')+'</details>'
    }
    const chips=sections.map(k=>btn('section',esc(k),'chip','data-key="'+esc(k)+'" aria-pressed="'+(k===section)+'"')).join('')
    const html=btn('topics',ic('left',16)+'Alle Themen','link-btn')+
@@ -390,6 +500,7 @@ async function boot(){
    }
    const list=cur.ids.map(id=>byId.get(id))
    close(false)
+   restoreFeed()
    quizFirst=action==='quizRound'
    collection={label:cur.sheet?'Blatt '+cur.sheet+' · Aufgabe '+cur.number:cur.title,ids:new Set(cur.ids),linked:true}
    stream=new Stream(list,'all',dateKey(),null,0,now().id)
@@ -397,6 +508,7 @@ async function boot(){
    notice(cur.title+' · '+(quizFirst?'Quiz':'Videos'))
  }
  function filterMenu(){
+   if(test){testPanel();return}
    const selection=(upgrade?btn('applyUpdate',ic('down',16)+esc($('update').textContent),'primary wide'):'')+quizToggle()+(collection?'<p class="small">'+esc(collection.linked?'Deine Auswahl':collection.label)+' · '+stream.list.length+(stream.list.length===1?' Video':' Videos')+'</p>'+btn('shareSelection',ic('link',16)+'Link zur Auswahl kopieren','ghost wide'):'')
    if(onlyLocal&&connected){
      modal('filter','Nur Downloads',selection+btn('localFeed',ic('left',18)+'Alle Videos zeigen','primary wide')+chips(primaryFilters,'choose',collection?'':stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
@@ -526,7 +638,7 @@ async function boot(){
    if(currentQuiz.id!==now().id)return
    const ok=order[k]===currentQuiz.correct
    currentQuiz.done=true
-   if(currentQuiz.film)onFilmResult(currentQuiz.id,ok)
+   if(currentQuiz.film)onFilmResult(currentQuiz.id,ok,order[k])
    else{recordAnswer(state,currentQuiz.id,ok,currentQuiz.idx,dateKey(),currentQuiz.variant);save();sideStats()}
    const all=content.querySelectorAll('.option')
    all.forEach((b,j)=>{
@@ -543,7 +655,7 @@ async function boot(){
    let html='<div class="metric-grid">'+metric(streak(state.days),'Tage in Folge')+metric(viewed,'Gesehen')+metric(n.right+'/'+n.total,'Quiz richtig')+'</div>'
    html+='<p class="small">Ein Clip zählt ab 80 % Wiedergabe. Ein Lerntag zählt auch nach einer Quizantwort.</p>'
    if(countWrong())html+=btn('repeat',ic('redo',17)+countWrong()+' zum Wiederholen','primary wide')
-   html+=quizToggle()+'<div class="row">'+btn('history',ic('clock',18)+'Verlauf','ghost')+btn('settings',ic('gear',18)+'Einstellungen','ghost')+'</div><hr><h3>Deine Themen</h3>'
+   html+=(test?'':testButton())+quizToggle()+'<div class="row">'+btn('history',ic('clock',18)+'Verlauf','ghost')+btn('settings',ic('gear',18)+'Einstellungen','ghost')+'</div><hr><h3>Deine Themen</h3>'
    for(const [id,unit] of Object.entries(units)){
      const pool=lessons.filter(l=>l.unit===id),v=pool.filter(l=>state.seen[l.id]).length
      html+=btn('choose',esc(unit[1])+' '+ic('right',14),'link-btn','data-key="'+id+'"')+' <span class="label">'+v+' von '+pool.length+'</span><div class="bar"><i style="width:'+(v/pool.length*100)+'%;background:'+palettes[unit[2]][0]+'"></i></div>'
@@ -654,7 +766,14 @@ async function boot(){
  function actions(act,el){
    const {key,id,idx,time}=el?.dataset||{}
    switch(act){
-     case 'home':if(sheet.open)close();break
+     case 'home':if(test)endTest();else if(sheet.open)close();break
+     case 'selfTest':dailyTest(el.dataset.day);break
+     case 'testProgress':testPanel();break
+     case 'testEnd':testPanel(true);break
+     case 'testReturn':endTest();break
+     case 'testReplay':if(test)startTest(test.list);break
+     case 'testOpen':if(test)startTest(test.results.skipped);break
+     case 'testErrors':if(test)startTest(test.results.wrong);break
      case 'topics':case 'saved':case 'repeat':case 'history':browse(act);break
      case 'stats':stats();break
      case 'filter':filterMenu();break
@@ -753,7 +872,10 @@ async function boot(){
    if(action){e.preventDefault();actions(action)}
  })
  window.addEventListener('hashchange',()=>{
-   if(location.hash.startsWith('#mix/')){
+   if(location.hash==='#selbsttest')dailyTest()
+   else if(location.hash.startsWith('#mix/')){
+     const choice=readMix(location.hash,byId)
+     if(test&&choice&&pool().some(l=>choice.ids.has(l.id)))restoreFeed()
      const next=fromLink()
      if(!next){notice('Diese Auswahl ist gerade nicht verfügbar.');return}
      if(sheet.open)close(false)
@@ -800,7 +922,7 @@ async function boot(){
  // Refresh the upcoming queue when the local calendar day changes, keeping the open video.
  const checkDay=()=>{
    if(!document.hidden)checkUpdates()
-   if(!document.hidden&&stream.date!==dateKey()){
+   if(!document.hidden&&!test&&stream.date!==dateKey()){
      stream=new Stream(listForStream(),stream.filter,dateKey(),now().id);$('prev').disabled=true;sideStats();notes()
    }
  }
@@ -809,7 +931,8 @@ async function boot(){
  window.addEventListener('online',connectionChanged)
  window.addEventListener('offline',connectionChanged)
  const unavailable=location.hash.startsWith('#mix/')&&!collection
- setup();showClip()
+ setup()
+ if(location.hash!=='#selbsttest'||!dailyTest())showClip()
  if(unavailable)notice('Diese Auswahl ist gerade nicht verfügbar. Du siehst deinen Feed.')
  if(connected)checkUpdates()
  if(!connected)notice(offlineText())

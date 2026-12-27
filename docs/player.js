@@ -2,11 +2,14 @@ import {icon} from './icons.js'
 import {secondsText, speeds} from './engine.js'
 import {filmQuiz} from './film-quiz.js'
 const $=id=>document.getElementById(id)
-export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline,onFilmResult,questionStream}){
+export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline,onFilmResult,questionStream,getTest=()=>null}){
  const video=$('film'),screen=$('screen'),wrapper=$('movie'),seek=$('seek'),glass=$('glass')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const prefs=state.settings
- const inFilm=filmQuiz(video,$('filmQuiz'),onFilmResult,prefs,start)
+ const inFilm=filmQuiz(video,$('filmQuiz'),onFilmResult,{
+   get think(){return !!getTest()||prefs.think},
+   getPick:id=>getTest()?.answers.get(id)
+ },start)
  let active,seq=0,lastTime=0,watchedFor=0,marked=false,timer,lock=false,bufferTimer,ended=false,rememberPlaying=false,ducked=false
  let startCount=false,blocked=false,localURL=null
  const mainSound=()=>{
@@ -137,6 +140,10 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
  })
  video.addEventListener('ended',()=>{
    ended=true;update()
+   if(getTest()){
+     if(!$('sheet').open&&!document.hidden)move(1)
+     return
+   }
    if(prefs.loop){inFilm.reset(active);seekTo(initialTime());start();return}
    if(prefs.advance&&!$('sheet').open&&!document.hidden)move(1)
  })
