@@ -1,0 +1,92 @@
+[
+  {
+    "id": "skalar",
+    "track": "quiz-29",
+    "offset": 0,
+    "prompt": "Was liefert {1, 2, 0} . {2, 3, 4} in Mathematica?",
+    "choices": [
+      "{2, 6, 0}",
+      "8",
+      "{3, 5, 4}"
+    ],
+    "correct": 1,
+    "note": "1 · 2 + 2 · 3 + 0 · 4 = 8",
+    "question": "Zwischen den Listen steht ein Punkt. Was liefert Mathematica für dieses Produkt?",
+    "solution": "B stimmt. Addiere die Einzelprodukte zwei, sechs und null. Zusammen sind das acht.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "jordan",
+    "track": "quiz-29",
+    "offset": 17.3,
+    "prompt": "Bei [A ∣ I] steht links zuletzt I. Was steht rechts?",
+    "choices": [
+      "A⁻¹",
+      "Noch einmal I",
+      "Aᵀ"
+    ],
+    "correct": 0,
+    "note": "[A ∣ I] wird zu [I ∣ A⁻¹].",
+    "question": "Nach dem Umformen steht links die Einheitsmatrix. Was liest du rechts ab?",
+    "solution": "A ist richtig. Die gleichen Zeilenoperationen haben rechts aus der Einheitsmatrix die Inverse gemacht.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.5
+  },
+  {
+    "id": "zielmenge",
+    "track": "quiz-29",
+    "offset": 34.8,
+    "prompt": "Welcher Wert fehlt im Bild von f(x) = e⁻ˣ für reelle x?",
+    "choices": [
+      "½",
+      "1",
+      "0"
+    ],
+    "correct": 2,
+    "note": "Die Achse wird nie erreicht.",
+    "question": "Welchen dieser drei Werte erreicht die fallende Exponentialfunktion nie?",
+    "solution": "C stimmt. Die Funktionswerte bleiben strikt positiv, auch wenn sie sich der Null nähern.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.2
+  },
+  {
+    "id": "wellenbild",
+    "track": "quiz-29",
+    "offset": 52,
+    "prompt": "Hochpunkt bei 7, Tiefpunkt bei −1. Wie groß ist die Amplitude?",
+    "choices": [
+      "3",
+      "4",
+      "8"
+    ],
+    "correct": 1,
+    "note": "Die halbe Spannweite ist 4.",
+    "question": "Die Schwingung reicht von minus eins bis sieben. Wie groß ist ihre Amplitude?",
+    "solution": "B ist richtig. Die gesamte Spannweite beträgt acht. Die Hälfte davon ist vier.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 17.1
+  },
+  {
+    "id": "fixpunkt",
+    "track": "quiz-29",
+    "offset": 69.1,
+    "prompt": "Stetig und Vorzeichenwechsel. Was gilt für die Nullstellen?",
+    "choices": [
+      "Genau eine",
+      "Gar keine",
+      "Mindestens eine"
+    ],
+    "correct": 2,
+    "note": "Eine ist sicher. Es können mehr sein.",
+    "question": "Die stetige Kurve startet oberhalb der Achse und endet darunter. Was folgt daraus?",
+    "solution": "C ist richtig. Sie muss die Achse mindestens einmal treffen. Weitere Treffer sind möglich.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.5
+  }
+]

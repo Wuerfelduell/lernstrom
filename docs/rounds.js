@@ -4,11 +4,11 @@ import {dateKey, matches, shuffle, randomFrom} from './engine.js'
 const groups={
   'Übungsblätter':[
     ['01 · Logik, Zahlen und Anordnungen','mengen demorgan dnf betrag binaer sitzplan pascal'],
-    ['02 · Komplexe Zahlen und Vektoren','konjugiert quotientpolar drehung linearkombi winkel projektion kreuz kraefte'],
-    ['03 · Geometrie und Gleichungssysteme','gerade ebene punktlinie spiegel kreuz gauss determinante sarrus inverse linsolve regel'],
-    ['04 · Funktionen und Grenzwerte','umkehrung verkettung fallform grenzwert vorzeichen polstelle asymptote interpolation'],
-    ['05 · Schwingungen und Polarform','sinus amplitude periode wurzeln polar phase sinspitze halbwert lichtmix intervall'],
-    ['06 · Ableitungen und Kurven','tangente tangentenschnitt kette ableitung produktregel quotient extrem randtest hopital wende'],
+    ['02 · Komplexe Zahlen und Vektoren','konjugiert quotientpolar drehung linearkombi skalar winkel projektion kreuz kraefte'],
+    ['03 · Geometrie und Gleichungssysteme','gerade ebene punktlinie spiegel kreuz gauss determinante sarrus inverse jordan linsolve regel'],
+    ['04 · Funktionen und Grenzwerte','umkehrung zielmenge verkettung fallform grenzwert vorzeichen polstelle asymptote interpolation'],
+    ['05 · Schwingungen und Polarform','sinus amplitude periode wellenbild wurzeln polar phase sinspitze halbwert lichtmix intervall'],
+    ['06 · Ableitungen und Kurven','tangente tangentenschnitt kette ableitung produktregel quotient extrem randtest fixpunkt hopital wende'],
     ['07 · Optima und Näherungen','silo balkenopt tanh zeitpunkt fallzeit tempowechsel beschleunigung spline zaun schachtel erloes dose taylor reihe newton']
   ],
   'Mathe I':[
@@ -18,14 +18,14 @@ const groups={
     ['04 · Zählen und vergleichen','betrag ungleichung pascal sitzplan binaer pistelle'],
     ['05 · Komplexe Zahlenebene','konjugiert quotientpolar drehung polar'],
     ['06 · Vektoren zusammensetzen','linearkombi winkel projektion kreuz'],
-    ['07 · Projektion per Skalarprodukt','winkel projektion'],
+    ['07 · Projektion per Skalarprodukt','winkel projektion skalar'],
     ['08 · Kreuzprodukt und Drehmoment','kreuz moment spat'],
     ['09 · Geraden im Raum','gerade punktlinie windschief'],
     ['10 · Ebenen schneiden und spiegeln','ebene spiegel parallel schnitt'],
-    ['11 · Matrizen und ihre Inversen','produkt transpose inverse'],
+    ['11 · Matrizen und ihre Inversen','produkt transpose inverse jordan'],
     ['12 · Lösbarkeit mit Gauß','gauss rang parameter frei schnitt linsolve regel'],
     ['13 · Determinanten als Volumen','determinante sarrus spat kreuz'],
-    ['14 · Funktionen verketten und umkehren','verkettung umkehrung symmetrie extrem'],
+    ['14 · Funktionen verketten und umkehren','verkettung umkehrung zielmenge symmetrie extrem'],
     ['15 · Folgen und Grenzwerte','folge grenzwert sinlimit'],
     ['16 · Polynome aus Bedingungen','vielfach interpolation spline'],
     ['17 · Pole, Lücken und Asymptoten','polstelle vorzeichen asymptote grenzwert'],
@@ -33,9 +33,9 @@ const groups={
     ['19 · Logarithmen und Exponenten','logarithmus exponent halbwert'],
     ['20 · Stetigkeit und Hyperbelfunktionen','tanh fallzeit tempowechsel fallform grenzwert spline'],
     ['21 · Komplexe Potenzen und Wurzeln','polar potenz wurzeln drehung quotientpolar'],
-    ['22 · Phase und Amplitude','amplitude phase periode sinspitze'],
+    ['22 · Phase und Amplitude','amplitude phase periode sinspitze wellenbild'],
     ['23 · Ableitungsregeln anwenden','tangente produktregel quotient kette ableitung'],
-    ['24 · Ableiten und Nullstellen annähern','wende ableitung newton'],
+    ['24 · Ableiten und Nullstellen annähern','wende ableitung newton fixpunkt'],
     ['25 · Grenzwerte und Krümmung','hopital extrem wende kruemmung'],
     ['26 · Kurven und Extremstellen','extrem randtest wende erloes zaun balkenopt'],
     ['27 · Volumen und Oberfläche optimieren','dose schachtel silo taylor'],
@@ -45,18 +45,18 @@ const groups={
   ],
   'Mathematica':[
     ['Eingabe und Genauigkeit','funktion genau gleichheit pistelle summe'],
-    ['Gleichungen und Lösungsregeln','regel gleichheit ungleichung lichtmix intervall'],
-    ['Rechnen mit Matrizen','produkt transpose spat linsolve schnitt inverse'],
+    ['Gleichungen und Lösungsregeln','regel gleichheit ungleichung lichtmix intervall fixpunkt'],
+    ['Rechnen mit Matrizen','skalar produkt transpose spat linsolve schnitt inverse jordan'],
     ['Funktionen und Ableitungen','ableitung tangentenschnitt interpolation reihe asymptote fallform zeitpunkt fallzeit randtest']
   ],
   'Technik':[
-    ['Kräfte und Gleichgewicht','hebel moment kraefte freischnitt schwerpunkt reibung'],
-    ['Balken, Stäbe und Federn','balken fachwerk feder stab spannung dehnung elastisch'],
+    ['Kräfte und Gleichgewicht','hebel moment kraefte freischnitt schwerpunkt reibung rampe'],
+    ['Balken, Stäbe und Federn','balken streckenlast fachwerk feder federreihe stab spannung dehnung elastisch'],
     ['Werkstoffe und Gefüge','dichte gitter koerner defekt hebelregel'],
     ['Zugversuch und Steifigkeit','bleibend dehnung elastisch verbund stab'],
     ['Konstruktion und Fertigung','massstab toleranz fraesen'],
     ['Antrieb und Förderung','welle zahnrad uebersetzung band rolle'],
-    ['Energie und Druck','viertakt waerme gegenstrom druck']
+    ['Energie und Druck','viertakt waerme gegenstrom gas druck hydraulik']
   ],
   'Mathe plus':[
     ['Integrale und Anfangswerte','integral stamm substitution partiell trapez dgl'],

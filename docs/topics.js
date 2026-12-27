@@ -3,6 +3,16 @@ import {cleanText,randomFrom,shuffle} from './engine.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Vektorrechnung Dot Times Cross Stern Skalarprodukt Kreuzprodukt Vektorprodukt Mathematica','skalar kreuz projektion winkel spat'],
+ ['Gauß Jordan Eliminationsverfahren Matrix Inverse Einheitsmatrix RowReduce','jordan inverse gauss determinante linsolve'],
+ ['Umkehrbarkeit Injektiv Surjektiv Bijektiv Bildmenge Wertemenge Zielmenge Monotonie','zielmenge umkehrung verkettung exponent'],
+ ['Schwingung Kreisfrequenz Nullphasenwinkel Kosinus Mittellinie Schaubild','wellenbild periode sinspitze sinus phase amplitude'],
+ ['Schnittpunkt Nullstelle Eindeutigkeit FindRoot Startwert Zwischenwertsatz numerisch','fixpunkt newton intervall randtest gleichheit'],
+ ['Schiefe Ebene Normalkraft Hangabtriebskraft Gewichtskraft Neigung','rampe kraefte reibung projektion freischnitt'],
+ ['Federn Ersatzsteifigkeit Serienschaltung Reihenschaltung parallel Hooke Weg','federreihe feder stab elastisch'],
+ ['Balken Gleichlast Streckenlast Linienlast Moment Lagerkraft Schwerpunkt','streckenlast balken freischnitt schwerpunkt moment'],
+ ['Druckübersetzung hydraulische Presse Kolben Volumen Arbeit Kraft','hydraulik druck rolle hebel'],
+ ['Thermodynamik Druck Ideales Gas Volumen Isotherme Boyle Mariotte','gas waerme druck viertakt'],
  ['Fallzeit Umkehrfunktion ArcCosh Tangens Hyperbolicus Beschleunigung Fallmodell','fallzeit tanh zeitpunkt tempowechsel beschleunigung'],
  ['Kurvendiskussion globales Maximum Minimum Randwerte Intervall Mathematica Table Solve','randtest extrem intervall ableitung wende'],
  ['Determinante Regel von Sarrus Matrix Diagonalen invertierbar','sarrus determinante spat inverse'],

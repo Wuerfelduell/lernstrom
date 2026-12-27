@@ -1,0 +1,352 @@
+[
+  {
+    "id": "skalar",
+    "unit": "cas",
+    "title": "Mal, Punkt oder Kreuz?",
+    "heading": "Vektorprodukte in Mathematica",
+    "level": "Basis",
+    "idea": "Drei Schreibweisen liefern drei verschiedene Ergebnisse. Entscheide zuerst, ob du eine Zahl, ein komponentenweises Produkt oder einen senkrechten Vektor suchst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "a = (2, 1, 0)    b = (3, −1, 2)",
+        "speech": "Diese beiden Listen kannst du in Mathematica auf drei verschiedene Arten multiplizieren."
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "a * b   →   {6, −1, 0}",
+        "speech": "Mit dem Stern rechnest du paarweise. Du bekommst sechs, minus eins und null."
+      },
+      {
+        "start": 11.8,
+        "end": 17.2,
+        "formula": "a . b   →   6 − 1 + 0 = 5",
+        "speech": "Der Punkt addiert diese Produkte. Als Skalarprodukt erhältst du hier die einzelne Zahl fünf."
+      },
+      {
+        "start": 17.7,
+        "end": 22.9,
+        "formula": "Cross[a, b]   →   {2, −4, −5}",
+        "speech": "Das Kreuzprodukt zeigt senkrecht zu beiden Vektoren."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "a . Cross[a, b]   →   0",
+        "speech": "Kontrolliere die Richtung mit dem Punkt. Vier minus vier plus null ergibt null."
+      },
+      {
+        "start": 29.1,
+        "end": 34.4,
+        "formula": "Cross[b, a] = −Cross[a, b]",
+        "speech": "Beim Vertauschen der Reihenfolge dreht sich das Kreuzprodukt um. Das Skalarprodukt bleibt gleich."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "With[{a = {2, 1, 0}, b = {3, -1, 2}}, {a*b, a.b, Cross[a, b]}]",
+    "answer": "{{6, −1, 0}, 5, {2, −4, −5}}",
+    "extra": "Für zwei reelle Vektoren gleicher Länge erzeugt Times mit dem Stern eine Liste aus Einzelprodukten. Dot mit dem Punkt bildet ihre Summe. Cross liefert in drei Dimensionen einen Vektor, dessen Länge die Fläche des aufgespannten Parallelogramms angibt.",
+    "questions": [
+      {
+        "q": "Was liefert {1, 2, 3} . {3, 2, 1}?",
+        "choices": [
+          "10",
+          "{3, 4, 3}",
+          "6"
+        ],
+        "why": "Die Produkte sind 3, 4 und 3. Der Punkt addiert sie zu zehn."
+      },
+      {
+        "q": "Welcher Befehl erzeugt für nicht parallele Vektoren im Raum eine gemeinsame Normale?",
+        "choices": [
+          "Cross[a, b]",
+          "a . b",
+          "a*b"
+        ],
+        "why": "Das Kreuzprodukt steht senkrecht auf beiden. Nicht parallele Richtungen geben eine Normale mit positiver Länge."
+      }
+    ]
+  },
+  {
+    "id": "jordan",
+    "unit": "m5",
+    "title": "Die Inverse wächst rechts mit",
+    "heading": "Gauß-Jordan-Verfahren",
+    "level": "Klausur",
+    "idea": "Forme eine erweiterte Matrix um. Wenn links die Einheitsmatrix steht, kannst du rechts die Inverse ablesen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "[ A  ∣  I ]",
+        "speech": "Wir wollen diese Matrix umkehren. Rechts ergänzen wir eine Einheitsmatrix mit zwei Zeilen."
+      },
+      {
+        "start": 6.2,
+        "end": 11.4,
+        "formula": "Z₁ ↔ Z₂",
+        "speech": "Eine Eins oben links macht es einfacher. Tausche beide Zeilen, auch rechts vom Strich."
+      },
+      {
+        "start": 11.9,
+        "end": 17.2,
+        "formula": "Z₂ ← Z₂ − 2Z₁",
+        "speech": "Ziehe von der unteren Zeile zweimal die obere ab. Links unten steht jetzt null."
+      },
+      {
+        "start": 17.7,
+        "end": 22.8,
+        "formula": "Z₂ ← −Z₂",
+        "speech": "In der zweiten Zeile steht noch minus eins. Wechsle alle Vorzeichen dieser Zeile."
+      },
+      {
+        "start": 23.3,
+        "end": 28.5,
+        "formula": "Z₁ ← Z₁ − Z₂",
+        "speech": "Ziehe jetzt die zweite Zeile von der ersten ab. Links entsteht die Einheitsmatrix."
+      },
+      {
+        "start": 29,
+        "end": 34.4,
+        "formula": "[ I  ∣  A⁻¹ ]",
+        "speech": "Rechts steht die gesuchte Inverse. Die Multiplikation mit der ursprünglichen Matrix ergibt die Einheitsmatrix."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "With[{a = {{2, 1}, {1, 1}}}, RowReduce[Join[a, IdentityMatrix[2], 2]]]",
+    "answer": "{{1, 0, 1, −1}, {0, 1, −1, 2}}",
+    "extra": "Jede Zeilenoperation betrifft beide Hälften. Die Folge der Operationen bildet A auf I ab. Dieselbe Folge bildet I auf A⁻¹ ab. Eine quadratische Matrix mit fehlender Pivotposition hat keine Inverse.",
+    "questions": [
+      {
+        "q": "Welcher Eintrag steht rechts unten in der Inversen von A mit Zeilen (2, 1) und (1, 1)?",
+        "choices": [
+          "2",
+          "1",
+          "−1"
+        ],
+        "why": "Die rechte Hälfte hat zuletzt die Zeilen (1, −1) und (−1, 2)."
+      },
+      {
+        "q": "Was bedeutet eine vollständige Nullzeile nur in der linken Hälfte?",
+        "choices": [
+          "A ist nicht invertierbar",
+          "Die Inverse ist fertig",
+          "Die Zeile darf wegfallen"
+        ],
+        "why": "Links kann keine Einheitsmatrix mehr entstehen. Die Ausgangsmatrix hat zu kleinen Rang."
+      }
+    ]
+  },
+  {
+    "id": "zielmenge",
+    "unit": "m6",
+    "title": "Streng fallend und doch nicht bijektiv?",
+    "heading": "Zielmenge und Bildmenge",
+    "level": "Transfer",
+    "idea": "Eine umkehrbare Funktion hängt von ihrem Definitionsbereich und ihrer Zielmenge ab. Prüfe getrennt, ob Werte doppelt vorkommen und ob welche fehlen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "f ∶ ℝ → ℝ    f(x) = e⁻ˣ",
+        "speech": "Diese Kurve fällt überall streng. Reicht das schon für eine bijektive Funktion?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.3,
+        "formula": "x₁ < x₂  ⇒  f(x₁) > f(x₂)",
+        "speech": "Zwei verschiedene Eingaben liefern verschiedene Werte. Kein Funktionswert kommt doppelt vor."
+      },
+      {
+        "start": 11.8,
+        "end": 17.2,
+        "formula": "f(x) > 0",
+        "speech": "Verschiebe die Gerade unter die Achse. Dort gibt es keinen einzigen Treffer."
+      },
+      {
+        "start": 17.7,
+        "end": 22.9,
+        "formula": "Bild = (0, ∞)",
+        "speech": "Auch null wird nie erreicht. Von den reellen Zahlen fehlen also alle nichtpositiven Werte."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "f ∶ ℝ → (0, ∞)",
+        "speech": "Beschränke die Zielmenge auf die positiven Zahlen. Jeder erlaubte Wert wird jetzt genau einmal getroffen."
+      },
+      {
+        "start": 29.2,
+        "end": 34.5,
+        "formula": "f⁻¹(y) = −ln y    y > 0",
+        "speech": "Für die Umkehrfunktion nimmst du den natürlichen Logarithmus und wechselst dann das Vorzeichen."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "FunctionRange[Exp[-x], x, y, Reals]",
+    "answer": "y > 0",
+    "extra": "Injektiv bedeutet höchstens ein Urbild pro Zielwert. Surjektiv bedeutet mindestens ein Urbild für jeden Wert der angegebenen Zielmenge. Mit der Bildmenge als neuer Zielmenge ist diese streng fallende Funktion bijektiv.",
+    "questions": [
+      {
+        "q": "Wie viele reelle Lösungen hat e⁻ˣ = 0?",
+        "choices": [
+          "Keine",
+          "Eine",
+          "Unendlich viele"
+        ],
+        "why": "Die Kurve kommt der waagrechten Achse beliebig nahe, erreicht sie aber nie."
+      },
+      {
+        "q": "Was ist das Urbild von 1?",
+        "choices": [
+          "0",
+          "1",
+          "−1"
+        ],
+        "why": "Es gilt e⁰ = 1 und damit −ln(1) = 0."
+      }
+    ]
+  },
+  {
+    "id": "wellenbild",
+    "unit": "m7",
+    "title": "Wie liest du die Kurve rückwärts?",
+    "heading": "Kosinus aus dem Schaubild",
+    "level": "Klausur",
+    "idea": "Lies Hochpunkt, Tiefpunkt und Periodendauer ab. Starte die Kosinuskurve am ersten Hochpunkt und verschiebe sie in der Zeit.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "s(t) = c + A cos(ω(t − t₀))",
+        "speech": "Gesucht ist eine Formel für diese Schwingung. Beginne ganz oben und ganz unten."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "c = (4 + (−2)) / 2 = 1",
+        "speech": "Die Kurve reicht von minus zwei bis vier. Genau dazwischen liegt die Mittellinie bei eins."
+      },
+      {
+        "start": 12,
+        "end": 17.1,
+        "formula": "A = (4 − (−2)) / 2 = 3",
+        "speech": "Von unten nach oben sind es sechs. Die halbe Höhe ergibt drei."
+      },
+      {
+        "start": 17.6,
+        "end": 22.7,
+        "formula": "T = 5 − 1 = 4",
+        "speech": "Die Hochpunkte liegen bei eins und fünf. Eine volle Periode dauert vier Zeiteinheiten."
+      },
+      {
+        "start": 23.2,
+        "end": 28.5,
+        "formula": "ω = 2π / T = π/2",
+        "speech": "Teile zwei Pi durch vier. So erhältst du die Kreisfrequenz von einem halben Pi."
+      },
+      {
+        "start": 29,
+        "end": 34.3,
+        "formula": "s(t) = 1 + 3 cos(π(t − 1)/2)",
+        "speech": "Unser erster Hochpunkt liegt bei eins. Dorthin verschieben wir den Kosinus."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "Table[1 + 3 Cos[Pi (t - 1)/2], {t, 0, 5}]",
+    "answer": "{1, 4, 1, −2, 1, 4}",
+    "extra": "Hier wählen wir A positiv. Ein Hochpunkt liegt dann dort, wo das Argument des Kosinus null ist. Wenn du ausmultiplizierst, lautet der Phasenwinkel −π/2. Die zeitliche Verschiebung beträgt dagegen eine Einheit nach rechts.",
+    "questions": [
+      {
+        "q": "Welchen Wert hat die Schwingung bei t = 3?",
+        "choices": [
+          "−2",
+          "1",
+          "4"
+        ],
+        "why": "Zwei Zeiteinheiten nach dem Hochpunkt ist eine halbe Periode vergangen. Das ist der Tiefpunkt."
+      },
+      {
+        "q": "Welche Phasenverschiebung steht in cos(πt/2 + φ)?",
+        "choices": [
+          "−π/2",
+          "−1",
+          "π"
+        ],
+        "why": "Verteile den Faktor π/2 auf die Klammer t − 1. Der konstante Anteil im Argument ist −π/2."
+      }
+    ]
+  },
+  {
+    "id": "fixpunkt",
+    "unit": "cas",
+    "title": "Wo trifft der Kosinus die Diagonale?",
+    "heading": "FindRoot und Eindeutigkeit",
+    "level": "Klausur",
+    "idea": "Berechne eine numerische Lösung mit Startwert. Zeige zusätzlich mit Stetigkeit und Monotonie, dass im Intervall genau eine Lösung liegt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "cos x = x    0 ≤ x ≤ 1",
+        "speech": "An welcher Stelle trifft der Kosinus die Diagonale? Wir rechnen im Bogenmaß."
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "g(x) = cos x − x",
+        "speech": "Bringe beide Seiten zusammen. Ein Schnittpunkt entspricht einer Nullstelle der Differenz."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "g(0) = 1    g(1) ≈ −0,46",
+        "speech": "Links ist die Differenz positiv, rechts negativ. Die stetige Kurve muss dazwischen die Achse schneiden."
+      },
+      {
+        "start": 17.5,
+        "end": 22.8,
+        "formula": "g′(x) = −sin x − 1 < 0",
+        "speech": "Die Ableitung ist im ganzen Intervall negativ. Deshalb gibt es genau einen Treffer."
+      },
+      {
+        "start": 23.3,
+        "end": 28.5,
+        "formula": "FindRoot[Cos[x] == x, {x, 0.5}]",
+        "speech": "Starte die numerische Suche bei null Komma fünf. Achte beim Eingeben auf den Punkt."
+      },
+      {
+        "start": 29,
+        "end": 34.3,
+        "formula": "x ≈ 0,739085",
+        "speech": "Der Schnitt liegt ungefähr bei null Komma sieben drei neun. Beide Koordinaten stimmen überein."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "FindRoot[Cos[x] == x, {x, 0.5}]",
+    "answer": "{x → 0,739085…}",
+    "extra": "Der Zwischenwertsatz liefert hier die Existenz, die streng negative Ableitung die Eindeutigkeit. FindRoot liefert mit einem Startwert eine einzelne numerische Näherung. Ein solcher Treffer allein sagt nichts über weitere Lösungen aus.",
+    "questions": [
+      {
+        "q": "Was ist die zweite Koordinate des Schnittpunkts von y = cos x und y = x?",
+        "choices": [
+          "Ebenfalls etwa 0,739",
+          "Genau 1",
+          "Genau 0"
+        ],
+        "why": "Auf der Diagonalen sind beide Koordinaten gleich."
+      },
+      {
+        "q": "Welche Aussage folgt aus dem einzelnen Ergebnis von FindRoot allein?",
+        "choices": [
+          "Es gibt einen numerischen Kandidaten",
+          "Weitere Lösungen sind ausgeschlossen",
+          "Die Lösung ist exakt"
+        ],
+        "why": "Prüfe durch Einsetzen und untersuche den Verlauf, um den Treffer einzuordnen."
+      }
+    ]
+  }
+]

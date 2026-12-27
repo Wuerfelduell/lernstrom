@@ -1,0 +1,352 @@
+[
+  {
+    "id": "rampe",
+    "unit": "mech",
+    "title": "Was zieht den Klotz bergab?",
+    "heading": "Kraft auf der schiefen Ebene",
+    "level": "Basis",
+    "idea": "Zerlege die Gewichtskraft parallel und senkrecht zur Ebene. Halte die beiden Komponenten von der Normalkraft der Unterlage auseinander.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "G = 80 N    α = 30°",
+        "speech": "Dieser Klotz wiegt achtzig Newton. Wie viel davon zieht ihn die Rampe hinunter?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "G zeigt senkrecht nach unten",
+        "speech": "Die Gewichtskraft zeigt immer nach unten. Jetzt drehen wir unser Koordinatensystem zur Rampe."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "Hangabtrieb   G · sin α",
+        "speech": "Gegenüber dem Winkel liegt die Kraft entlang der Rampe. Du brauchst den Sinus."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "80 N · sin 30° = 40 N",
+        "speech": "Der Sinus von dreißig Grad ist ein Halb. Bergab wirken vierzig Newton."
+      },
+      {
+        "start": 22.9,
+        "end": 28.2,
+        "formula": "Senkrecht   80 N · cos 30°",
+        "speech": "Der Kosinus liefert den Anteil senkrecht zur Ebene. Das sind rund neunundsechzig Newton."
+      },
+      {
+        "start": 28.7,
+        "end": 34,
+        "formula": "Normalkraft   40√3 N",
+        "speech": "Die Unterlage drückt gleich stark zurück. Ohne Reibung bleibt nur die Kraft bergab übrig."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "Eine glatte Ebene ist um 30° geneigt. Der Körper hat 120 N Gewichtskraft. Bestimme den Anteil parallel zur Ebene.",
+    "answer": "120 N · sin(30°) = 60 N in Richtung Gefälle.",
+    "extra": "Die Normalkraft der Ebene und der senkrechte Anteil des Gewichts sind entgegengesetzt gerichtet. Sie gleichen sich aus, weil sich der Körper nicht senkrecht zur geraden Ebene bewegt. Außer Gewicht und Kontaktkraft greifen keine weiteren Kräfte an.",
+    "questions": [
+      {
+        "q": "Wie groß ist die Hangabtriebskraft bei einer waagrechten Unterlage?",
+        "choices": [
+          "0 N",
+          "80 N",
+          "40 N"
+        ],
+        "why": "Bei null Grad ist der Sinus null. Das gesamte Gewicht wirkt senkrecht zur Unterlage."
+      },
+      {
+        "q": "Welchen Betrag hat die Normalkraft bei 80 N Gewicht und 30° Neigung?",
+        "choices": [
+          "40√3 N",
+          "40 N",
+          "80 N"
+        ],
+        "why": "Die senkrechte Komponente beträgt 80 · cos(30°) N. Der Kosinus beträgt √3/2."
+      }
+    ]
+  },
+  {
+    "id": "federreihe",
+    "unit": "mech",
+    "title": "Zwei Federn hintereinander",
+    "heading": "Ersatzsteifigkeit in Reihe",
+    "level": "Transfer",
+    "idea": "In einer Reihenschaltung tragen beide Federn dieselbe Zugkraft. Die einzelnen Verlängerungen addieren sich.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "k₁ = 6 N/cm    k₂ = 3 N/cm",
+        "speech": "Zwei Federn hängen hintereinander. Ist das Paar steifer oder weicher als die einzelne Feder?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.6,
+        "formula": "F₁ = F₂ = 12 N",
+        "speech": "Zwölf Newton ziehen am Ende. Beide Federn übertragen dieselbe Kraft."
+      },
+      {
+        "start": 12.1,
+        "end": 17.3,
+        "formula": "s₁ = 12 / 6 = 2 cm",
+        "speech": "Zwölf durch sechs ergibt zwei. Die erste Feder verlängert sich um zwei Zentimeter."
+      },
+      {
+        "start": 17.8,
+        "end": 23,
+        "formula": "s₂ = 12 / 3 = 4 cm",
+        "speech": "Die zweite Feder gibt doppelt so weit nach. Sie wächst um vier Zentimeter."
+      },
+      {
+        "start": 23.5,
+        "end": 28.7,
+        "formula": "s = s₁ + s₂ = 6 cm",
+        "speech": "Addiere die beiden Wege. Das freie Ende hat sich um sechs Zentimeter bewegt."
+      },
+      {
+        "start": 29.2,
+        "end": 34.4,
+        "formula": "k = F / s = 2 N/cm",
+        "speech": "Zwölf durch sechs ergibt zwei Newton pro Zentimeter. Zusammen sind die Federn also weicher."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "Zwei lineare Federn mit jeweils 8 N/cm hängen in Reihe. Wie weit dehnen sie sich insgesamt bei 12 N?",
+    "answer": "Jede Feder verlängert sich um 1,5 cm. Zusammen ergibt das 3 cm bei einer Ersatzsteifigkeit von 4 N/cm.",
+    "extra": "Aus s = F/k₁ + F/k₂ folgt 1/k = 1/k₁ + 1/k₂. Die Ersatzsteifigkeit liegt unter dem kleineren Einzelwert. Parallel wäre der Weg gleich und die Kräfte würden sich addieren. Hier gilt statisches Gleichgewicht.",
+    "questions": [
+      {
+        "q": "Was ist bei zwei idealen Federn in Reihe gleich?",
+        "choices": [
+          "Die Zugkraft",
+          "Die Verlängerung",
+          "Die Steifigkeit"
+        ],
+        "why": "Ein masseloser Verbinder im Gleichgewicht überträgt die Kraft unverändert."
+      },
+      {
+        "q": "Wie groß ist k bei zwei gleichen Federn der Steifigkeit c in Reihe?",
+        "choices": [
+          "c/2",
+          "2c",
+          "c"
+        ],
+        "why": "Der Weg verdoppelt sich bei derselben Kraft. Die Steifigkeit halbiert sich."
+      }
+    ]
+  },
+  {
+    "id": "streckenlast",
+    "unit": "mech",
+    "title": "Viele Pfeile, eine Kraft",
+    "heading": "Streckenlast ersetzen",
+    "level": "Klausur",
+    "idea": "Ersetze eine gleichmäßige Streckenlast zur Berechnung der Lagerkräfte durch eine einzelne Kraft im Schwerpunkt der Belastung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "L = 8 m    q = 3 kN/m",
+        "speech": "Eine Last verteilt sich auf einen Teil des Balkens. Wie viel trägt das rechte Lager?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.6,
+        "formula": "x = 1 m   bis   x = 5 m",
+        "speech": "Die Last beginnt einen Meter hinter dem linken Lager und endet bei fünf Metern."
+      },
+      {
+        "start": 12.1,
+        "end": 17.2,
+        "formula": "F = 3 kN/m · 4 m = 12 kN",
+        "speech": "Auf vier Metern wirken je dreitausend Newton. Insgesamt also zwölftausend Newton."
+      },
+      {
+        "start": 17.7,
+        "end": 22.8,
+        "formula": "xₛ = (1 + 5) / 2 = 3 m",
+        "speech": "Die Lastfläche hat ihre Mitte bei drei Metern. Dort greift die Ersatzkraft an."
+      },
+      {
+        "start": 23.3,
+        "end": 28.5,
+        "formula": "B · 8 m = 12 kN · 3 m",
+        "speech": "Bilde die Momente um das linke Lager. Rechts müssen wir den längeren Hebelarm beachten."
+      },
+      {
+        "start": 29,
+        "end": 34.4,
+        "formula": "B = 4,5 kN    A = 7,5 kN",
+        "speech": "Rechts wirken viertausendfünfhundert Newton. Die restlichen siebentausendfünfhundert wirken links."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "Auf einen beidseitig gelagerten Balken von 8 m wirkt von x = 2 m bis x = 6 m eine konstante Last von 5 kN/m. Bestimme beide Auflagerkräfte.",
+    "answer": "20 kN greifen bei x = 4 m an. Die Lager tragen jeweils 10 kN nach oben.",
+    "extra": "Die Fläche unter dem Lastdiagramm ist die Gesamtkraft. Für die Auflagerreaktionen bleibt das Moment der Last beim Ersetzen erhalten. Im belasteten Teil des Balkens brauchst du für einen Schnitt die tatsächlich bis zum Schnitt wirkende Teillast. Das Eigengewicht wird hier vernachlässigt.",
+    "questions": [
+      {
+        "q": "Wodurch teilst du das Moment um A zur Bestimmung von B?",
+        "choices": [
+          "Den Lagerabstand",
+          "Die belastete Länge",
+          "Die Last pro Meter"
+        ],
+        "why": "Die Reaktionskraft B wirkt hier in acht Metern Abstand zum Bezugspunkt A."
+      },
+      {
+        "q": "Welche Einheit hat die Fläche unter einem q-x-Diagramm mit q in kN/m und x in m?",
+        "choices": [
+          "kN",
+          "kN/m",
+          "kNm"
+        ],
+        "why": "Die Länge in Metern kürzt die Meter im Nenner der Linienlast."
+      }
+    ]
+  },
+  {
+    "id": "hydraulik",
+    "unit": "tech",
+    "title": "Mehr Kraft aus demselben Druck?",
+    "heading": "Hydraulische Übersetzung",
+    "level": "Basis",
+    "idea": "Vergleiche bei zwei idealen Kolben die Kräfte und Wege. Der Gewinn an Kraft geht mit einem kürzeren Weg einher.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "A₁ = 2 cm²    A₂ = 8 cm²",
+        "speech": "Zwei Kolben teilen sich eine Flüssigkeit. Der rechte hat die vierfache Fläche."
+      },
+      {
+        "start": 6.3,
+        "end": 11.5,
+        "formula": "F₁ = 20 N",
+        "speech": "Links drücken zwanzig Newton. Auf wie viel Fläche verteilt sich die Kraft?"
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "p = F₁ / A₁ = 10 N/cm²",
+        "speech": "Teile durch zwei Quadratzentimeter. Das ergibt zehn Newton pro Quadratzentimeter an zusätzlichem Druck."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "F₂ = p · A₂ = 80 N",
+        "speech": "Rechts wirkt derselbe Druck auf die größere Fläche. So entstehen achtzig Newton."
+      },
+      {
+        "start": 23.5,
+        "end": 28.6,
+        "formula": "A₁s₁ = A₂s₂",
+        "speech": "Die Flüssigkeit behält ihr Volumen. Der größere Kolben bewegt sich also weniger weit."
+      },
+      {
+        "start": 29.1,
+        "end": 34.5,
+        "formula": "s₁ = 4 cm   ⇒   s₂ = 1 cm",
+        "speech": "Links vier Zentimeter hinein, rechts einer heraus. Kraft mal Weg bleibt auf beiden Seiten gleich."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "Im idealen Modell ist die Ausgangsfläche dreimal so groß wie die Eingangsfläche. Was folgt aus 15 N Eingangskraft und 6 cm Eingangsweg?",
+    "answer": "Die Ausgangskraft beträgt 45 N und der Ausgangsweg 2 cm. Beide Seiten übertragen 90 Ncm oder 0,9 J.",
+    "extra": "Wir rechnen mit zwei idealen Kolben, einer inkompressiblen Flüssigkeit, vernachlässigbaren Höhenunterschieden und ohne Reibungsverluste. Die angegebenen Drücke sind Druckdifferenzen gegenüber der Umgebung. Die Breite der Balken im Bild steht für die Fläche.",
+    "questions": [
+      {
+        "q": "Welche Größe ist auf beiden Seiten gleich?",
+        "choices": [
+          "Die Druckänderung",
+          "Die Kolbenkraft",
+          "Der Kolbenweg"
+        ],
+        "why": "Das Modell überträgt dieselbe zusätzliche Druckbelastung auf beide Kolben."
+      },
+      {
+        "q": "Welches Volumen verdrängt die Eingangsseite bei 2 cm² Fläche und 4 cm Weg?",
+        "choices": [
+          "8 cm³",
+          "6 cm³",
+          "2 cm³"
+        ],
+        "why": "Das Volumen ist das Produkt aus Kolbenfläche und Weg."
+      }
+    ]
+  },
+  {
+    "id": "gas",
+    "unit": "tech",
+    "title": "Halber Raum, doppelter Druck?",
+    "heading": "Isotherme Zustandsänderung",
+    "level": "Transfer",
+    "idea": "Untersuche das Produkt aus absolutem Druck und Volumen bei gleichbleibender Temperatur und fester Stoffmenge.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "T konstant    n konstant",
+        "speech": "Wir verkleinern das Volumen eines idealen Gases. Temperatur und Gasmenge bleiben gleich."
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "p · V = n · R · T",
+        "speech": "In der Gasgleichung bleibt die rechte Seite konstant. Was folgt für den Druck?"
+      },
+      {
+        "start": 11.8,
+        "end": 17,
+        "formula": "p₁ = 2 bar    V₁ = 6 l",
+        "speech": "Zu Beginn sind es zwei Bar absolut und sechs Liter. Das Produkt ist zwölf."
+      },
+      {
+        "start": 17.5,
+        "end": 22.7,
+        "formula": "p₂ · 3 l = 12 bar · l",
+        "speech": "Beim halben Volumen bleiben drei Liter. Das Produkt bleibt dagegen gleich."
+      },
+      {
+        "start": 23.2,
+        "end": 28.5,
+        "formula": "p₂ = 12 / 3 = 4 bar",
+        "speech": "Zwölf geteilt durch drei ergibt vier Bar. Das halbe Volumen führt zum doppelten Druck."
+      },
+      {
+        "start": 29,
+        "end": 34.4,
+        "formula": "p(V) = (12 bar · l) / V",
+        "speech": "Die Kurve ist eine Hyperbel. Bei vier Litern liest du drei Bar ab."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "Ein ideales Gas nimmt bei einem absoluten Druck von 3 bar ein Volumen von 4 l ein. Die Temperatur bleibt konstant. Bestimme den absoluten Druck bei 6 l.",
+    "answer": "p₂ = 3 bar · 4 l / 6 l = 2 bar bei gleicher Gasmenge.",
+    "extra": "Der Druck wird vom absoluten Nullpunkt des Drucks aus gemessen. Mit V in Litern erhältst du p in bar. Eine isotherme Änderung setzt konstante Temperatur voraus. Eine bloße Volumenänderung garantiert das nicht.",
+    "questions": [
+      {
+        "q": "Welcher Druck gehört in pV = nRT?",
+        "choices": [
+          "Absolutdruck",
+          "Nur der Überdruck",
+          "Nur der Umgebungsdruck"
+        ],
+        "why": "Die thermische Zustandsgleichung verwendet absolute Drücke und die absolute Temperatur."
+      },
+      {
+        "q": "Wie sieht die Kurve p(V) für positives Volumen bei festem n und T aus?",
+        "choices": [
+          "Fallende Hyperbel",
+          "Steigende Gerade",
+          "Waagrechte Gerade"
+        ],
+        "why": "Aus p = Konstante/V folgt eine umgekehrte Proportionalität."
+      }
+    ]
+  }
+]
