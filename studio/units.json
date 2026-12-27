@@ -1,0 +1,98 @@
+{
+  "m1": [
+    "Mathe I",
+    "Logik & Zahlen",
+    "mint",
+    1
+  ],
+  "m2": [
+    "Mathe I",
+    "Komplexe Zahlen",
+    "violet",
+    2
+  ],
+  "m3": [
+    "Mathe I",
+    "Vektoren",
+    "blue",
+    3
+  ],
+  "m4": [
+    "Mathe I",
+    "Geraden & Ebenen",
+    "blue",
+    4
+  ],
+  "m5": [
+    "Mathe I",
+    "Lineare Algebra",
+    "amber",
+    5
+  ],
+  "m6": [
+    "Mathe I",
+    "Funktionen",
+    "coral",
+    6
+  ],
+  "m7": [
+    "Mathe I",
+    "Wellen & Wachstum",
+    "mint",
+    7
+  ],
+  "m8": [
+    "Mathe I",
+    "Ableitungen",
+    "violet",
+    8
+  ],
+  "m9": [
+    "Mathe I",
+    "Optimierung",
+    "amber",
+    9
+  ],
+  "cas": [
+    "Mathematica",
+    "Mathematica",
+    "blue",
+    10
+  ],
+  "mech": [
+    "Mechanik",
+    "Mechanik",
+    "amber",
+    11
+  ],
+  "chem": [
+    "Chemie",
+    "Chemie",
+    "blue",
+    12
+  ],
+  "werk": [
+    "Werkstoffkunde",
+    "Werkstoffkunde",
+    "violet",
+    13
+  ],
+  "mm": [
+    "Marketing",
+    "Marketing",
+    "coral",
+    14
+  ],
+  "tech": [
+    "Technik",
+    "Konstruktion",
+    "mint",
+    15
+  ],
+  "plus": [
+    "Mathe plus",
+    "Mathe plus",
+    "coral",
+    16
+  ]
+}

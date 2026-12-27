@@ -1,0 +1,14 @@
+node_modules/
+*.wav
+*.dat
+*.transfer
+*.tmp
+.env*
+*.key
+*.log
+private/
+studio/out/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db

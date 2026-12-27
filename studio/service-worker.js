@@ -1,0 +1,50 @@
+const VERSION='lernstrom-shell-__REV__'
+const FAVORITES='lernstrom-saved-v1'
+const SCOPE=self.registration.scope
+const URLS=/*FILES*/[]
+const core=URLS.concat(['','fonts/manrope.woff2','fonts/space-grotesk.woff2','fonts/ibm-plex-mono.woff2']).map(s=>new URL(s,SCOPE).href)
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const shell=await caches.open(VERSION)
+  await shell.addAll(core.map(url=>new Request(url,{cache:'reload'})))
+  await self.skipWaiting()
+})()))
+self.addEventListener('activate',ev=>ev.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith('lernstrom-shell-')&&key!==VERSION)await caches.delete(key)
+  await self.clients.claim()
+})()))
+async function localVideo(response,range){
+ if(!range)return response
+ const bytes=await response.arrayBuffer(),n=bytes.byteLength
+ const parts=/^bytes=(\d*)-(\d*)$/.exec(range.trim())
+ if(!parts||!(parts[1]||parts[2]))return response416(n)
+ let lo=parts[1]?Number(parts[1]):Math.max(0,n-Number(parts[2]))
+ let hi=parts[1]&&parts[2]?Math.min(Number(parts[2]),n-1):n-1
+ if(lo>=n||hi<lo)return response416(n)
+ return new Response(bytes.slice(lo,hi+1),{status:206,headers:{
+  'Content-Range':'bytes '+lo+'-'+hi+'/'+n,'Accept-Ranges':'bytes','Content-Length':String(hi-lo+1),'Content-Type':'video/mp4'
+ }})
+}
+function response416(n){return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}})}
+self.addEventListener('fetch',ev=>{
+ const req=ev.request
+ if(req.method!=='GET'||!req.url.startsWith(SCOPE))return
+ const rel=req.url.slice(SCOPE.length)
+ if(rel.startsWith('media/')||rel.startsWith('posters/')){
+   ev.respondWith((async()=>{
+     const hit=await (await caches.open(FAVORITES)).match(req.url)
+     if(!hit)return fetch(req)
+     return rel.startsWith('media/')?localVideo(hit,req.headers.get('range')):hit
+   })())
+   return
+ }
+ const url=req.mode==='navigate'?SCOPE:new URL(req.url.split('?')[0]).href
+ if(!core.includes(url))return
+ ev.respondWith((async()=>{
+   const cache=await caches.open(VERSION)
+   try{
+     const r=await fetch(req)
+     if(r.ok)return r
+     return (await cache.match(url))||r
+   }catch{return (await cache.match(url))||Response.error()}
+ })())
+})

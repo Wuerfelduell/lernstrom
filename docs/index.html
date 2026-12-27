@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="Kurze animierte Lernvideos mit deutscher Stimme. Rechne selbst, entdecke Mathematica und wiederhole knifflige Aufgaben.">
+  <title>Lernstrom – Lernvideos</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./panels.css">
+  <link rel="stylesheet" href="./phone.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div id="shell" class="shell">
+    <aside class="rail">
+      <a class="brand" href="./" aria-label="Lernstrom, zum Feed" data-act="home"><img src="./mark.svg" alt="" width="42" height="42">Lernstrom</a>
+      <button id="pickSmall" class="filter-phone" data-act="filter">Alle Fächer</button>
+      <button id="soundSmall" class="bubble sound-phone" data-act="sound" aria-label="Ton einschalten"></button>
+      <nav id="nav" aria-label="Hauptnavigation"></nav>
+      <section id="quick" aria-label="Fachauswahl"></section>
+      <div class="foot">
+        <button id="stats" data-act="stats"></button>
+        <button class="text-btn" data-act="settings" id="settings"></button>
+      </div>
+    </aside>
+    <main>
+      <section class="reel" aria-label="Video-Feed">
+        <div id="movie" class="movie">
+          <div class="screen" id="screen">
+            <video id="film" playsinline muted preload="auto" aria-label="Lernvideo" aria-describedby="hint"></video>
+            <div class="glass" id="glass" role="button" tabindex="0" aria-label="Video abspielen"></div>
+            <div class="still" id="still" hidden></div>
+            <div class="indicator" hidden id="indicator" aria-hidden="true"></div>
+            <div class="loading" hidden id="loading" role="status">Video lädt …</div>
+            <button id="unlock" data-act="unmute" hidden></button>
+            <div id="error" hidden></div>
+          </div>
+          <div class="transport">
+            <input id="seek" aria-label="Videoposition" type="range" min="0" max="100" step="0.05" value="0">
+            <div class="transport-row">
+              <button id="play" data-act="play" aria-label="Video abspielen"></button>
+              <span id="time">0:00 / 0:00</span>
+              <div class="spacer"></div>
+              <button id="unlockCompact" data-act="unmute" hidden>Ton an</button>
+              <button id="speed" data-act="speed" aria-label="Wiedergabegeschwindigkeit">1×</button>
+              <button id="sound" data-act="sound" aria-label="Ton einschalten"></button>
+              <button id="fullscreen" data-act="full" aria-label="Vollbild"></button>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button data-act="save" id="save" aria-pressed="false"></button>
+          <button data-act="guide" id="guide"></button>
+          <button data-act="quiz" id="quiz" class="accent"></button>
+          <button data-act="share" id="share" aria-label="Video teilen"></button>
+        </div>
+        <div class="skips">
+          <button class="bubble" data-act="prev" id="prev" title="Vorheriges Video (↑)" aria-label="Vorheriges Video"></button>
+          <button class="bubble" data-act="next" id="next" title="Nächstes Video (↓)" aria-label="Nächstes Video"></button>
+        </div>
+        <span id="hint" class="sr">Wische nach oben oder nutze die Pfeiltasten für das nächste Video. Tippen pausiert. Das Skript findest du im Rechenweg.</span>
+        <span id="now" class="sr" aria-live="polite"></span>
+      </section>
+      <aside class="notes" id="notes" aria-label="Zum aktuellen Lernvideo"></aside>
+    </main>
+  </div>
+  <dialog id="sheet" aria-labelledby="modalTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head"><h2 id="modalTitle"></h2><button class="bubble" data-act="close" id="close" aria-label="Schließen"></button></div>
+      <div class="sheet-content" id="content"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Aktiviere JavaScript, um den Video-Feed und die Übungen zu starten.</noscript>
+</body>
+</html>

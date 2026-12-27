@@ -1,0 +1,75 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {lessons,units}=require('../studio/catalog.cjs')
+const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
+const {exercise}=require('../docs/practice.js')
+test('A complete daily pass has every lesson exactly once, with sane cycle transitions',()=>{
+ for(const f of ['all','mathe',...Object.keys(units)]){
+  const pool=lessons.filter(l=>matches(l,f))
+  if(!pool.length)continue
+  for(let day=1;day<=30;day++){
+    const date=dateKey(new Date(2027,0,day)),xs=round(lessons,f,date)
+    assert.deepEqual(xs,round(lessons,f,date))
+    assert.deepEqual([...xs].sort(),pool.map(l=>l.id).sort())
+    const queue=new Stream(lessons,f,date)
+    for(let i=0;i<pool.length*3+12;i++){
+      assert.ok(queue.current&&queue.next)
+      if(pool.length>1)assert.notEqual(queue.current,queue.next)
+      const current=queue.current;queue.go(1);assert.equal(queue.prev,current)
+    }
+  }
+ }
+ assert.notDeepEqual(round(lessons,'all','2027-01-02'),round(lessons,'all','2027-01-03'))
+})
+test('Sharable link plays first exactly once. No runaway history.',()=>{
+ for(const l of lessons){
+  const s=new Stream(lessons,'all','2026-12-27',l.id)
+  assert.equal(s.current,l.id)
+  assert.equal(new Set(s.ids.slice(0,lessons.length)).size,lessons.length)
+  for(let j=0;j<600;j++)s.go(1)
+  assert.ok(s.ids.length<170+lessons.length)
+ }
+})
+test('Dates handle leap days and daylight changes using local time',()=>{
+ assert.equal(yesterday('2024-03-01'),'2024-02-29')
+ assert.equal(yesterday('2026-03-30'),'2026-03-29')
+ assert.equal(yesterday('2027-01-01'),'2026-12-31')
+ assert.equal(streak(['2026-12-30','2026-12-31'],'2027-01-01'),2)
+ assert.equal(streak(['2026-12-30','2026-12-31'],'2027-01-02'),0)
+})
+test('Invalid imports are ignored and the retry flag clears on a correct answer',()=>{
+ const s=initial(),id=lessons[0].id
+ s.saved=[id,id,'<script>'];s.days=['2024-02-31','invalid']
+ s.settings.speed=1000;s.settings.filter='all";'
+ recordAnswer(s,id,false,0,'2026-12-26')
+ assert.equal(s.answers[id].review,true)
+ recordAnswer(s,id,true,0,'2026-12-27')
+ const v=sanitize(s,lessons)
+ assert.deepEqual(v.saved,[id]);assert.deepEqual(v.days,['2026-12-26','2026-12-27'])
+ assert.equal(v.settings.speed,1);assert.equal(v.settings.filter,'all')
+ assert.deepEqual(v.answers[id],{total:2,right:1,idx:0,review:false,pending:[]})
+ recordAnswer(v,id,false,0)
+ recordAnswer(v,id,true,1)
+ assert.deepEqual(v.answers[id].pending,[0])
+ assert.throws(()=>sanitize({version:4},lessons))
+})
+test('Every exercise has three distinct answers and every scene has voice and content',()=>{
+ assert.equal(lessons.length,new Set(lessons.map(l=>l.id)).size)
+ for(let lesson of lessons){
+   assert.match(lesson.id,/^[a-z0-9-]+$/)
+   assert.ok(units[lesson.unit])
+   assert.ok(lesson.seconds>=15&&lesson.seconds<=150)
+   assert.ok(lesson.questions.length>=2)
+   let end=0
+   for(const scene of lesson.scenes){
+     assert.ok(scene.start>=end&&scene.end>scene.start&&scene.end<lesson.seconds,lesson.id)
+     assert.ok(scene.formula&&scene.speech)
+     end=scene.end
+   }
+   for(const q of lesson.questions.concat(Array.from({length:200},(_,i)=>exercise(lesson,'2027-01-01',i))).filter(Boolean)){
+     assert.ok(q.q&&q.why)
+     assert.equal(new Set(q.choices).size,3,lesson.id+' '+q.q)
+     assert.deepEqual(shuffle(q.choices).sort(),[...q.choices].sort())
+   }
+ }
+})

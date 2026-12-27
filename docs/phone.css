@@ -1,0 +1,114 @@
+@media (min-width:1000px) and (max-width:1180px){
+  .shell{grid-template-columns:197px minmax(0,1fr)}
+  .rail{padding-inline:13px}
+  .notes{width:min(27vw,300px)}
+  .reel{width:min(calc((100dvh - 148px)*.5625),39vw)}
+  main{gap:80px;padding-inline:16px}
+}
+@media (max-width:999px){
+  .notes{display:none}
+  .shell{grid-template-columns:211px minmax(0,1fr)}
+  main{padding-right:70px}
+  .reel{width:min(calc((100dvh - 148px)*.5625),515px,calc(100vw - 325px))}
+}
+@media (max-height:730px) and (min-width:701px){
+ .rail{gap:19px;padding-block:17px}
+ .foot{gap:5px}
+ .actions button,.actions #share{min-height:39px;font-size:12px;padding:7px;gap:4px}
+ .actions{gap:4px}
+ .reel{min-width:0;width:min(42vw,calc((100dvh - 124px)*.5625));gap:7px}
+ main{padding-block:8px}
+ .keyhint{display:none}
+ .notes{gap:14px}
+}
+@media (max-width:700px) and (orientation:portrait),(max-width:700px) and (min-height:580px){
+  body{background:#080d19}
+  .shell{display:flex;flex-direction:column;max-width:520px;--footer:calc(59px + var(--bottom));padding-bottom:var(--footer)}
+  .rail{flex-direction:row;align-items:center;justify-content:space-between;padding:calc(6px + var(--top)) 14px 5px;flex-shrink:0;gap:8px;border:0;min-height:calc(52px + var(--top));z-index:5}
+  .brand{font-size:22px;gap:6px;letter-spacing:-.9px}
+  .brand img{height:31px;width:31px}
+  #quick,.foot,.skips{display:none}
+  .filter-phone{display:flex;font-size:12px;gap:6px;max-width:46%;padding:7px 10px 7px 13px;border:1px solid var(--line);border-radius:24px;color:#d4deef;font-weight:650;margin-left:auto}
+  .filter-phone span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .bubble.sound-phone{display:flex;background:transparent;border:0;width:38px;height:38px}
+  .rail nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:fixed;inset:auto 0 0;background:#0b111efa;border-top:1px solid var(--line);height:var(--footer);padding:4px 5px calc(5px + var(--bottom));max-width:520px;margin:auto}
+  .rail nav button{gap:3px;flex-direction:column;justify-content:center;align-items:center;line-height:1.35;font-size:11px;padding:0;min-height:0;border:0;color:#a6b3ca}
+  .rail nav button[aria-current=page]{background:none}
+  main,.reel,.movie{flex:1;align-self:stretch;min-height:0;width:100%;padding:0}
+  main{display:flex;flex-direction:column;align-items:stretch}
+  .reel{gap:0;min-width:0;max-height:none;overflow:hidden}
+  .movie{box-shadow:none;border:0;border-radius:0}
+  .screen{flex:1;aspect-ratio:auto}
+  #film,.still{height:106%;top:-4%}
+  .transport{padding:0 12px}
+  #seek{margin-top:-2px}
+  .transport-row{height:34px}
+  .transport-row button{height:36px;min-width:40px}
+  #time{font-size:11.5px}
+  #sound{display:none}
+  .actions{padding:5px 12px 9px;justify-content:space-between;gap:7px}
+  .actions button{min-height:42px;font-size:13px;padding:7px 8px;gap:6px}
+  .actions #share{flex:0 0 42px}
+  #unlock{top:calc(100% - 21px);font-size:12px;min-height:32px;padding:5px 13px}
+  dialog{width:100%;max-width:530px;max-height:94dvh;border-radius:24px 24px 0 0;margin:auto auto 0;border-bottom:0}
+  .sheet-head{padding:14px 17px 12px}
+  .sheet-inner{max-height:93dvh}
+  .sheet-content{padding:18px 17px calc(24px + var(--bottom))}
+  .sheet-head h2{font-size:23px}
+  .sheet-head .bubble{width:39px;height:39px}
+}
+@media (max-width:375px) and (orientation:portrait){
+  .brand{font-size:20px}.actions{gap:5px;padding-inline:8px}
+  .actions button{padding-inline:6px;font-size:12px;gap:4px}
+  .actions #share{flex-basis:34px}
+  .rail{padding-inline:9px;gap:5px}
+  .rail nav button{font-size:10px}
+  .filter-phone{max-width:42%}
+}
+@media (max-width:700px) and (max-height:735px) and (orientation:portrait){
+  .shell{--footer:calc(50px + var(--bottom))}
+  .rail{min-height:calc(42px + var(--top));padding-block:calc(var(--top) + 1px) 2px}
+  .actions{padding-block:3px 6px}
+  .actions button{min-height:37px;padding-block:6px}
+  .transport-row{height:30px}
+  .transport-row button{min-width:36px}
+  .rail nav button{gap:2px}
+  .rail nav svg{width:19px;height:19px}
+  #unlock{min-height:28px;top:calc(100% - 15px);font-size:11px}
+}
+@media (max-width:700px) and (max-height:785px) and (orientation:portrait){
+  #film,.still{height:112%;top:-5%}
+  #unlock{display:none}
+  #unlockCompact{display:flex;font-size:12px;min-width:55px;min-height:25px;height:26px;margin-right:5px;border-radius:20px;color:var(--mint);background:#6cf0cf15}
+  .movie.focus #unlockCompact,.movie:fullscreen #unlockCompact{display:none}
+}
+@media (max-width:340px) and (orientation:portrait){
+  .actions button{font-size:11.5px}
+}
+@media (max-height:565px) and (orientation:landscape){
+ .shell{display:grid;grid-template-columns:155px 1fr}
+ .rail{padding:10px;gap:10px;min-width:0;overflow:auto}
+ .rail nav>#unused,.foot #stats,#quick,.notes{display:none}
+ .foot{margin-top:0}
+ .brand{font-size:19px;gap:5px}
+ .brand img{width:26px;height:26px}
+ .rail nav button,.text-btn{font-size:12px;gap:7px;padding:4px 7px;min-height:35px}
+ main{padding:0;min-height:0;overflow:hidden}
+ .reel{width:100%;height:100%;min-width:0;flex-direction:row;justify-content:center;gap:12px}
+ .movie{height:100%;width:min(49%,calc(100dvh * .6));border-radius:0;min-width:0;border:0}
+ .screen{flex:1;aspect-ratio:auto}
+ .actions,.skips{display:flex;flex-direction:column;width:auto;gap:7px;position:static}
+ .actions button,.actions #share{min-height:34px;font-size:11px;flex:0 0 auto;padding:7px}
+ .transport{padding:0 2px 3px}
+ .transport-row{height:26px}
+ .transport-row button{min-width:27px}
+ .transport-row button svg{width:17px}
+ #time{display:none}
+ #speed{font-size:11px;padding:0 4px}
+ #unlock{font-size:10px;min-height:23px;padding:3px 7px}
+}
+.movie:fullscreen,.movie.focus{position:fixed;inset:0;z-index:12;width:100%;height:100%;border:0;border-radius:0;padding:var(--top) 0 var(--bottom)}
+.movie:fullscreen .screen,.movie.focus .screen{flex:1;aspect-ratio:auto}
+.movie:fullscreen #sound,.movie.focus #sound{display:inline-flex}
+.movie:fullscreen .transport,.movie.focus .transport{width:min(100%,760px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation-duration:1ms!important}}

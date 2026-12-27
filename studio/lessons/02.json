@@ -1,0 +1,230 @@
+[
+  {
+    "id": "tangente",
+    "unit": "m8",
+    "title": "Wie steil ist ein einziger Punkt?",
+    "heading": "Von der Sekante zur Tangente",
+    "level": "Basis",
+    "idea": "Die Steigung einer Tangente ist der Grenzwert der Sekantensteigungen. Für x² an der Stelle 1 ergibt das genau 2.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.3,
+        "formula": "f(x) = x²",
+        "speech": "Zwei Punkte bestimmen eine Steigung. Aber was machst du mit einem einzigen Punkt?"
+      },
+      {
+        "start": 5.8,
+        "end": 11.2,
+        "formula": "P = (1, 1)    Q = (3, 9)",
+        "speech": "Nimm die Parabel und starte bei eins. Einen zweiten Punkt setzt du erst mal bei drei."
+      },
+      {
+        "start": 11.7,
+        "end": 17.2,
+        "formula": "m = 8 / 2 = 4",
+        "speech": "Zwei Schritte nach rechts und acht nach oben. Die Steigung der Verbindungsgeraden ist also vier."
+      },
+      {
+        "start": 17.7,
+        "end": 23.6,
+        "formula": "Q = (1 + h, (1 + h)²)",
+        "speech": "Zieh den zweiten Punkt näher heran. Den Abstand in horizontaler Richtung nennen wir jetzt h."
+      },
+      {
+        "start": 24.1,
+        "end": 29.7,
+        "formula": "m = (2h + h²) / h",
+        "speech": "Oben steht die Höhendifferenz. Ausmultipliziert sind das zweimal h plus h hoch zwei."
+      },
+      {
+        "start": 30.2,
+        "end": 36.5,
+        "formula": "m = 2 + h",
+        "speech": "Solange der Abstand noch positiv ist, darfst du ihn kürzen. Übrig bleibt zwei plus h."
+      },
+      {
+        "start": 37,
+        "end": 43.8,
+        "formula": "f′(1) = 2",
+        "speech": "Jetzt lass h gegen null gehen. Die Gerade wird zur Tangente. Von links kommst du auf dieselbe Steigung, nämlich zwei."
+      }
+    ],
+    "seconds": 44.7,
+    "code": "Limit[((1 + h)^2 - 1)/h, h -> 0]",
+    "answer": "2",
+    "extra": "Für x = 1 ist der Funktionswert 1. Der zweite Wert ist 1 + 2h + h². Bilde zuerst die Differenz und teile durch h ≠ 0. Erst nach dem Kürzen darfst du hier h = 0 in den vereinfachten Term einsetzen.",
+    "questions": [
+      {
+        "q": "Welche Steigung hat x² bei x = 3?",
+        "choices": [
+          "6",
+          "9",
+          "3"
+        ],
+        "why": "Der Differenzenquotient wird zu 6 + h. Im Grenzwert bleibt 6."
+      },
+      {
+        "q": "Warum darfst du im ursprünglichen Quotienten nicht direkt h = 0 einsetzen?",
+        "choices": [
+          "Der Nenner wäre null.",
+          "Die Kurve verschwindet.",
+          "Die Steigung wäre null."
+        ],
+        "why": "Ein Quotient mit Nenner null ist undefiniert. Deshalb wird der Grenzwert untersucht."
+      }
+    ]
+  },
+  {
+    "id": "gleichheit",
+    "unit": "cas",
+    "title": "Ein Zeichen zu wenig?",
+    "heading": "Gleichungen in Mathematica",
+    "level": "Basis",
+    "idea": "Ein Gleichheitszeichen speichert einen Wert. Zwei Gleichheitszeichen formulieren eine Gleichung für Solve.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.9,
+        "formula": "x = 3",
+        "speech": "Du willst eine Gleichung lösen. Doch der Rechner merkt sich plötzlich eine Drei."
+      },
+      {
+        "start": 5.4,
+        "end": 10.2,
+        "formula": "x + 4   →   7",
+        "speech": "Ein einzelnes Gleichheitszeichen weist einen Wert zu. Ab jetzt steht x für drei."
+      },
+      {
+        "start": 10.7,
+        "end": 15.8,
+        "formula": "Clear[x]",
+        "speech": "Lösch zuerst diese Belegung mit dem Befehl Clear. In den eckigen Klammern steht x."
+      },
+      {
+        "start": 16.3,
+        "end": 21.4,
+        "formula": "2 x + 1 == 7",
+        "speech": "Schreib jetzt zweimal x plus eins und dann zwei Gleichheitszeichen vor die Sieben."
+      },
+      {
+        "start": 21.9,
+        "end": 27.5,
+        "formula": "Solve[2 x + 1 == 7, x]",
+        "speech": "Pack die Gleichung in Solve. Hinter dem Komma steht die Variable, nach der du auflösen willst."
+      },
+      {
+        "start": 28,
+        "end": 33.8,
+        "formula": "{{x → 3}}",
+        "speech": "Das Ergebnis ist eine Regel. Der Pfeil sagt dir, was du für x einsetzen kannst."
+      },
+      {
+        "start": 34.3,
+        "end": 39.9,
+        "formula": "2 · 3 + 1 = 7",
+        "speech": "Die Probe geht im Kopf. Zweimal drei plus eins ergibt sieben. Und x bleibt frei."
+      }
+    ],
+    "seconds": 40.8,
+    "code": "Clear[x]\\nSolve[2 x + 1 == 7, x]",
+    "answer": "{{x -> 3}}",
+    "extra": "Führe die beiden Zeilen in getrennten Eingabezellen aus. In der ersten wird nur x zurückgesetzt. Die Lösungsliste verändert x nicht. Einsetzen geht mit 2 x + 1 /. First[Solve[2 x + 1 == 7, x]].",
+    "questions": [
+      {
+        "q": "Welche Eingabe löst eine Gleichung für ein unbelegtes x?",
+        "choices": [
+          "Solve[x + 3 == 8, x]",
+          "Solve[x + 3 = 8, x]",
+          "Solve(x + 3 == 8, x)"
+        ],
+        "why": "Doppelte Gleichheitszeichen formulieren die Gleichung. Funktionsargumente stehen in eckigen Klammern."
+      },
+      {
+        "q": "Wie entfernst du gezielt eine frühere Belegung von x?",
+        "choices": [
+          "Clear[x]",
+          "x == 0",
+          "x = 0"
+        ],
+        "why": "Clear[x] entfernt die Definition von x. Eine Zuweisung von null wäre wieder ein fester Wert."
+      }
+    ]
+  },
+  {
+    "id": "polstelle",
+    "unit": "m6",
+    "title": "Loch oder Polstelle?",
+    "heading": "Rationale Funktionen",
+    "level": "Aufbau",
+    "idea": "Kürzen vereinfacht einen Bruch. Ausgeschlossene Stellen bleiben im ursprünglichen Definitionsbereich ausgeschlossen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "f(x) = (x² − 1) / (x − 1)",
+        "speech": "Dieser Bruch sieht fast aus wie eine Gerade. An einer Stelle fehlt aber ein Punkt."
+      },
+      {
+        "start": 5.9,
+        "end": 11.5,
+        "formula": "x ≠ 1",
+        "speech": "Schau zuerst auf den Nenner. Bei eins wird er null. Merk dir diese verbotene Stelle."
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "x² − 1 = (x − 1)(x + 1)",
+        "speech": "Faktorisiere den Zähler. Die dritte binomische Formel liefert x minus eins mal x plus eins."
+      },
+      {
+        "start": 17.8,
+        "end": 23.5,
+        "formula": "f(x) = x + 1   für x ≠ 1",
+        "speech": "Kürze den gemeinsamen Faktor. Jetzt siehst du die Gerade. Bei eins bleibt trotzdem ein Loch."
+      },
+      {
+        "start": 24,
+        "end": 29.7,
+        "formula": "x → 1    ⇒    f(x) → 2",
+        "speech": "Von beiden Seiten näherst du dich der Höhe zwei. Wir nennen das eine hebbare Lücke."
+      },
+      {
+        "start": 30.2,
+        "end": 36.4,
+        "formula": "g(x) = 1 / (x − 1)",
+        "speech": "Und wenn oben nur eine Eins steht? Dann kannst du nichts kürzen. Die Kurve schießt nach oben oder unten."
+      },
+      {
+        "start": 36.9,
+        "end": 41.1,
+        "formula": "Polstelle bei x = 1",
+        "speech": "Das ist eine Polstelle. Der Unterschied steckt im gemeinsamen Faktor."
+      }
+    ],
+    "seconds": 42,
+    "code": "Cancel[(x^2 - 1)/(x - 1)]",
+    "answer": "1 + x",
+    "extra": "Notiere die verbotenen Werte vor Cancel. Die gekürzte Vorschrift allein enthält diese Einschränkung nicht mehr. Bei einer rationalen Funktion bleibt genau dann ein Pol zurück, wenn nach vollständigem Kürzen der Nenner dort noch null wird.",
+    "questions": [
+      {
+        "q": "Was passiert bei x = 2 mit (x² − 4)/(x − 2)?",
+        "choices": [
+          "Loch bei (2, 4)",
+          "Polstelle",
+          "Nullstelle"
+        ],
+        "why": "Nach dem Kürzen bleibt x + 2. Die ursprüngliche Funktion ist an der Stelle 2 weiterhin undefiniert."
+      },
+      {
+        "q": "Welche Funktion hat bei 3 einen Pol?",
+        "choices": [
+          "1/(x − 3)²",
+          "(x − 3)/(x − 3)",
+          "x − 3"
+        ],
+        "why": "Bei 1/(x − 3)² bleibt der Nenner nach dem Kürzen an der Stelle 3 null. Der Betrag wächst ohne Grenze."
+      }
+    ]
+  }
+]

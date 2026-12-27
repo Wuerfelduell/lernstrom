@@ -1,0 +1,224 @@
+[
+  {
+    "id": "drehung",
+    "unit": "m2",
+    "title": "Was macht das i mit deinem Pfeil?",
+    "heading": "Drehung um 90°",
+    "level": "Basis",
+    "idea": "Multiplikation mit i dreht jede komplexe Zahl um eine Vierteldrehung gegen den Uhrzeigersinn.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.35,
+        "formula": "z = 3 + 2i",
+        "speech": "Du drehst einen Pfeil, ohne ihn anzufassen. Wie geht das?"
+      },
+      {
+        "start": 4.85,
+        "end": 10.4,
+        "formula": "z ↦ i · z",
+        "speech": "In der komplexen Ebene reicht dafür eine Multiplikation mit der Zahl i."
+      },
+      {
+        "start": 10.9,
+        "end": 16.9,
+        "formula": "Re = 3    Im = 2",
+        "speech": "Unser Pfeil zeigt drei Schritte nach rechts und zwei nach oben. Also drei plus zwei i."
+      },
+      {
+        "start": 17.4,
+        "end": 22.3,
+        "formula": "3i + 2i²",
+        "speech": "Mal i ergibt das drei i plus zwei mal i zum Quadrat."
+      },
+      {
+        "start": 22.8,
+        "end": 29.3,
+        "formula": "i² = −1",
+        "speech": "Jetzt kommt der Trick. i zum Quadrat ist minus eins. Damit bleibt minus zwei plus drei i."
+      },
+      {
+        "start": 29.8,
+        "end": 35.65,
+        "formula": "−2 + 3i",
+        "speech": "Zwei nach links, drei nach oben. Der Pfeil ist immer noch gleich lang."
+      },
+      {
+        "start": 36.15,
+        "end": 41.8,
+        "formula": "(a, b) ↦ (−b, a)",
+        "speech": "Er zeigt jetzt genau neunzig Grad weiter nach links. Was passiert bei der nächsten Drehung?"
+      }
+    ],
+    "seconds": 42.7,
+    "code": "I (3 + 2 I)",
+    "answer": "−2 + 3 I",
+    "extra": "Schreibe i(a + bi) als ai + bi². Wegen i² = −1 wird daraus −b + ai. Für die Länge gilt vorher wie nachher √(a² + b²). Mathematica verwendet das große I.",
+    "questions": [
+      {
+        "q": "Du drehst 3 + 2i zweimal mit i. Wo landest du?",
+        "choices": [
+          "−3 − 2i",
+          "2 − 3i",
+          "3 − 2i"
+        ],
+        "why": "Zwei Vierteldrehungen ergeben eine halbe Drehung. i² multipliziert beide Koordinaten mit −1."
+      },
+      {
+        "q": "Was ist i · (4 − i)?",
+        "choices": [
+          "1 + 4i",
+          "−1 + 4i",
+          "4 + i"
+        ],
+        "why": "4i − i² ergibt 4i + 1. Das Minus vor i² dreht das Vorzeichen erneut."
+      }
+    ]
+  },
+  {
+    "id": "gauss",
+    "unit": "m5",
+    "title": "Wie verschwindet das x?",
+    "heading": "Gauß-Verfahren",
+    "level": "Basis",
+    "idea": "Ersetze eine Gleichung durch die Differenz zweier Zeilen. Dann lässt sich eine Unbekannte sofort ablesen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.3,
+        "formula": "x + y = 7",
+        "speech": "Zwei Zahlen ergeben zusammen sieben. Welche beiden könnten das sein?"
+      },
+      {
+        "start": 5.8,
+        "end": 10.9,
+        "formula": "2x + y = 11",
+        "speech": "Ein zweiter Hinweis. Verdopple nur die erste Zahl, dann ist die Summe elf."
+      },
+      {
+        "start": 11.4,
+        "end": 16.8,
+        "formula": "II − 2 · I",
+        "speech": "Beim Gauß-Verfahren wollen wir erst mal das x loswerden. Verdopple dafür die ganze erste Zeile."
+      },
+      {
+        "start": 17.3,
+        "end": 22.7,
+        "formula": "2x + 2y = 14",
+        "speech": "Da steht jetzt zweimal x plus zweimal y gleich vierzehn. Auch die rechte Seite zählt."
+      },
+      {
+        "start": 23.2,
+        "end": 29.4,
+        "formula": "−y = −3",
+        "speech": "Zieh diese Zeile von der zweiten ab. Die beiden x fallen weg. Minus y ist gleich minus drei."
+      },
+      {
+        "start": 29.9,
+        "end": 34.9,
+        "formula": "y = 3   ⇒   x = 4",
+        "speech": "Also ist y drei. Und was fehlt dann noch auf sieben? Genau, vier."
+      },
+      {
+        "start": 35.4,
+        "end": 40.2,
+        "formula": "2 · 4 + 3 = 11",
+        "speech": "Mach die Probe in der zweiten Zeile. Zweimal vier plus drei ergibt elf."
+      }
+    ],
+    "seconds": 41.1,
+    "code": "LinearSolve[{{1, 1}, {2, 1}}, {7, 11}]",
+    "answer": "{4, 3}",
+    "extra": "Schreibe die Koeffizienten zeilenweise in eine Matrix. Die rechte Seite kommt als eigener Vektor dazu. Die Antwort steht in der Reihenfolge der Spalten, hier x vor y.",
+    "questions": [
+      {
+        "q": "Aus x + y = 5 und 2x + y = 8 wird mit II − 2 I welche Zeile?",
+        "choices": [
+          "−y = −2",
+          "y = −2",
+          "−y = 3"
+        ],
+        "why": "Links bleiben y − 2y, rechts 8 − 10. Das ergibt −y = −2 und damit y = 2."
+      },
+      {
+        "q": "Was bedeutet die letzte Zeile 0 = 5 bei Gauß?",
+        "choices": [
+          "Keine Lösung",
+          "Unendlich viele Lösungen",
+          "x = 5"
+        ],
+        "why": "Die Zeile stellt einen Widerspruch dar. Keine Wahl der Unbekannten kann diese Zeile erfüllen."
+      }
+    ]
+  },
+  {
+    "id": "amplitude",
+    "unit": "m7",
+    "title": "Warum ergeben 3 und 4 nur 5?",
+    "heading": "Wellen addieren",
+    "level": "Aufbau",
+    "idea": "Bei gleicher Frequenz und einer Viertelperiode Versatz bestimmen Sinus und Kosinus die Katheten eines rechtwinkligen Dreiecks.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "3 sin(t) + 4 cos(t)",
+        "speech": "Eine Welle hat die Amplitude drei, die andere vier. Erreicht ihre Summe sieben?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.4,
+        "formula": "Δφ = π/2",
+        "speech": "Beobachte die beiden Spitzen. Sie kommen um eine Viertelperiode versetzt an."
+      },
+      {
+        "start": 11.9,
+        "end": 17.4,
+        "formula": "sin(t)  und  cos(t)",
+        "speech": "Wenn der Kosinus ganz oben ist, läuft der Sinus gerade durch die Nulllinie."
+      },
+      {
+        "start": 17.9,
+        "end": 24.5,
+        "formula": "A² = 3² + 4²",
+        "speech": "Zeichne die beiden Anteile als senkrechte Pfeile. Die Länge der Diagonale ist die gesuchte Amplitude."
+      },
+      {
+        "start": 25,
+        "end": 28.1,
+        "formula": "A = √(9 + 16) = 5",
+        "speech": "Die Wurzel daraus ist fünf."
+      },
+      {
+        "start": 28.6,
+        "end": 34.4,
+        "formula": "−5 ≤ s(t) ≤ 5",
+        "speech": "Schau auf die gemeinsame Kurve. Sie erreicht fünf. Sieben gäbe es nur bei gleichzeitigen Spitzen."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "MaxValue[3 Sin[t] + 4 Cos[t], t]",
+    "answer": "5",
+    "extra": "Für a sin(t) + b cos(t) gilt A = √(a² + b²). Die Formel setzt dieselbe Kreisfrequenz und die Darstellung in Sinus und Kosinus ohne weitere Phasenverschiebung voraus. Sonst erst mit den Additionstheoremen umformen.",
+    "questions": [
+      {
+        "q": "Welche Amplitude hat 5 sin(2t) − 12 cos(2t)?",
+        "choices": [
+          "13",
+          "7",
+          "17"
+        ],
+        "why": "√(5² + (−12)²) ergibt √169. Das Minus beeinflusst die Phase."
+      },
+      {
+        "q": "Zwei gleichphasige Wellen lauten 3 sin(t) und 4 sin(t). Wie hoch ist das Maximum ihrer Summe?",
+        "choices": [
+          "7",
+          "5",
+          "1"
+        ],
+        "why": "Beide Spitzen fallen zusammen. Ausklammern liefert 7 sin(t)."
+      }
+    ]
+  }
+]
