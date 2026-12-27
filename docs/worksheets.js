@@ -7,7 +7,7 @@ export const sheetTasks=[
     ["Summen und Produkte schreiben","summe produktzeichen"],
     ["Eine Formel umstellen","umstellen gleichheit"],
     ["Betrags- und Bruchungleichungen","betrag vorzeichen ungleichung"],
-    ["Mit komplexen Zahlen rechnen","reellimag drehung konjugiert potenz"],
+    ["Mit komplexen Zahlen rechnen","reellimag drehung konjugiert potenz hauptwinkel"],
     ["Binomialkoeffizienten","pascal sitzplan"]
   ],
   [
@@ -16,7 +16,7 @@ export const sheetTasks=[
     ["Realteil und Imaginärteil","impedanz reellimag konjugiert quotientpolar"],
     ["Vektoren kombinieren und messen","linearkombi kraefte kompass"],
     ["Geschwindigkeit in eine Richtung","projektion normalweg tempo winkel"],
-    ["Kreuzprodukt überprüfen","kreuz skalar"],
+    ["Kreuzprodukt überprüfen","kreuz skalar achsmoment"],
     ["Vektorprodukte in Mathematica","skalar kreuz projektion"],
     ["Wegstrecke und Abstand","kompass linearkombi"],
     ["Winkel im Raum","wuerfelwinkel gradmass winkel projektion"],
@@ -41,7 +41,7 @@ export const sheetTasks=[
     ["Injektiv, surjektiv und bijektiv","wertemenge zielmenge umkehrung"],
     ["Umkehren und verketten","verkettung umkehrung annehmen scheinloesung"],
     ["Nullstellen von Polynomen","faktor vielfach grenzwert"],
-    ["Anzahl reeller Nullstellen","diskriminante vielfach parameter"],
+    ["Anzahl reeller Nullstellen","diskriminante vielfach einmal parameter"],
     ["Linearfaktoren und Kurvenverlauf","faktor diskriminante vielfach wende symmetrie"],
     ["Rationale Funktionen analysieren","polstelle asymptote vorzeichen wertemenge bruchrest"],
     ["Polstellen mit Parametern","polstelle grenzwert vorzeichen"],
@@ -50,7 +50,7 @@ export const sheetTasks=[
     ["Ein Polynom durch Punkte legen","interpolation spline"]
   ],
   [
-    ["Hochpunkte und Nullstellen","sinspitze sinus intervall"],
+    ["Hochpunkte und Nullstellen","sinspitze sinus intervall doppelwinkel"],
     ["Verschobener Kosinus","cosnull phase periode wellenbild intervall"],
     ["Schwingung aus dem Graphen","wellenbild amplitude periode zeiger"],
     ["Mittellinie und erste Nullstellen","cosnull wellenbild sinspitze intervall"],

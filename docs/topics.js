@@ -4,6 +4,12 @@ import {sheetMatch,worksheets} from './rounds.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Doppelwinkel Additionstheorem Sinusgleichung Kosinus Substitution trigonometrische Gleichung','doppelwinkel sinus arcsin cosnull intervall'],
+ ['Union DeleteDuplicates verschiedene Lösungen Vielfachheit Solve Lösungen zählen','einmal regel vielfach scheinloesung'],
+ ['periodischer Dualbruch Binärsystem Rest Verdoppeln Nachkommastellen Zweiersystem RealDigits','restzyklus binaer pistelle genau'],
+ ['Drehmoment Achse Achsenmoment Hebelarm Projektion Skalarprodukt','achsmoment moment projektion kreuz skalar'],
+ ['Hauptwinkel Hauptintervall Argument dritte Wurzel Einheit Einheitskreis komplex','hauptwinkel wurzeln polar quotientpolar'],
+ ['Umsatz Nachfrage Preis Maximum Maximize Optimierung Randwerte Preisgrenze Mathematica','preisgrenze randtest erloes extrem'],
  ['Sitzordnung Kreis Permutation Rundtisch Anordnungen Fakultät Rotation Drehung','rundtisch sitzplan pascal'],
  ['Part Mathematica Spalten Zeilen einzelne Elemente wählen Listenzugriff Index All','teile produkt skalar transpose pistelle'],
  ['Scheinlösung Wurzelgleichung Quadrieren Probe Lösungen auswählen Select Kandidaten Vorzeichen','scheinloesung annehmen regel gleichheit'],

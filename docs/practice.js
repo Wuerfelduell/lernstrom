@@ -298,6 +298,12 @@ export function exercise(lesson,date,n=0){
     case 'scheinloesung':return answers('Welche Zahl erfüllt √(t + '+(x*x-x)+') = t?',x,1-x,0,'Die rechte Seite muss nichtnegativ sein. Nur bei '+x+' gibt es eine Übereinstimmung. Die Wurzel aus '+x*x+' ist '+x+'.')
     case 'entwicklung':return answers('Ziel x = '+(x+y)+', Entwicklung um '+x+'. Was ist h?',y,-y,x+y,'Berechne h als Differenz aus Ziel und Entwicklungsstelle. Der Schritt beträgt '+y+'.')
     case 'zeiger':return answers('Amplitude von '+3*x+' sin(t) − '+4*x+' cos(t)?',5*x,7*x,x,'Die Koeffizienten bilden ein skaliertes Dreieck mit den Seiten 3, 4 und 5. Der Betrag ist '+5*x+'.')
+    case 'doppelwinkel':{const k=int(2,7);return answers('Wie groß ist cos(2t) bei sin(t) = 1/'+k+'?',(k*k-2)+'/'+(k*k),(k*k-1)+'/'+(k*k),'-1/'+k,'Aus 1 − 2 sin²(t) wird 1 − 2/'+(k*k)+'. Kürze das Ergebnis bei Bedarf.')}
+    case 'einmal':{const k=int(3,8);return answers('Wie viele verschiedene Werte hat die Liste Join[Range['+k+'], {'+k+', 1}]?',k,k+2,k-1,'Die Zahlen von 1 bis '+k+' sind schon vollständig enthalten. Beide angehängten Werte wiederholen sich.')}
+    case 'restzyklus':{const k=int(1,9),rest=2*k%10;return answers('Dein Dezimalrest ist 0,'+k+'. Welcher Rest folgt nach einem Schritt zum Dualbruch?',rest/10,k/10,1+rest/10,'Verdopple zuerst. Trenne dann die Vorkommastelle ab. Die neue Nachkommastelle lautet '+rest+'.')}
+    case 'achsmoment':return answers('Moment (0, '+(5*x)+', 0) Nm. Welchen Wert hat es um die Richtung (0, 3, 4)?',3*x+' Nm',4*x+' Nm',5*x+' Nm','Multipliziere die zweite Komponente mit 3/5. Die Richtung hat vor dem Normieren die Länge fünf.')
+    case 'hauptwinkel':{const k=x;return answers('Welcher Hauptwinkel im Bereich (−π, π] gehört zu '+(2*k-1)+'π/'+k+'?','−π/'+k,'π/'+k,'−'+(2*k-1)+'π/'+k,'Ziehe eine ganze Umdrehung von '+(2*k)+'π/'+k+' ab. So bleibt −π/'+k+'.')}
+    case 'preisgrenze':return answers('Bei welchem p ist p('+3*x+' − p)² auf [0, '+3*x+'] am größten?',x,3*x,2*x,'Die Ableitung ist ('+3*x+' − p)('+3*x+' − 3p). Beide Randwerte sind null. Bei p = '+x+' liegt das innere Maximum.')
     default:return null
   }
 }

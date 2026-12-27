@@ -1,0 +1,422 @@
+[
+  {
+    "id": "doppelwinkel",
+    "unit": "m7",
+    "title": "Zwei Sinuswerte, drei Winkel",
+    "heading": "Doppelwinkel und Sinusgleichung",
+    "level": "Prüfung",
+    "idea": "Finde alle Lösungen von cos(2x) = sin(x) zwischen −π und π. Ein Sinuswert sitzt ganz unten am Kreis.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "cos(2x) = sin(x)",
+        "speech": "Für welche Winkel zwischen minus Pi und Pi gilt diese Gleichung?"
+      },
+      {
+        "start": 5.7,
+        "end": 10.9,
+        "formula": "cos(2x) = 1 − 2 sin²(x)",
+        "speech": "Ersetze den Kosinus des doppelten Winkels durch eins minus zweimal Sinusquadrat."
+      },
+      {
+        "start": 11.4,
+        "end": 16.9,
+        "formula": "u = sin(x)     2u² + u − 1 = 0",
+        "speech": "Nenne den Sinus u. Auf einer Seite steht jetzt eine quadratische Gleichung."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "(2u − 1)(u + 1) = 0",
+        "speech": "Zerlege in zwei Faktoren. Für u bleibt ein Halb oder minus eins."
+      },
+      {
+        "start": 23.4,
+        "end": 28.9,
+        "formula": "sin(x) = ½     π/6  oder  5π/6",
+        "speech": "Die halbe Höhe trifft den Kreis zweimal. Bei dreißig und bei hundertfünfzig Grad."
+      },
+      {
+        "start": 29.4,
+        "end": 35.4,
+        "formula": "x ∈ {−π/2, π/6, 5π/6}",
+        "speech": "Ganz unten liegt nur ein Punkt. Mit minus neunzig Grad sind es drei Winkel."
+      }
+    ],
+    "seconds": 36.3,
+    "code": "Module[{x}, Union[x /. Solve[Cos[2 x] == Sin[x] && -Pi <= x <= Pi, x, Reals]]]",
+    "answer": "{−π/2, π/6, 5π/6}",
+    "extra": "Mit cos(2x) = 1 − 2 sin²(x) wird die Gleichung zu 2u² + u − 1 = 0. Für u = ½ gibt es zwei Winkel, für u = −1 genau einen im gewählten Intervall. 3π/2 liegt außerhalb. Ziehe 2π ab, um −π/2 zu erhalten.",
+    "questions": [
+      {
+        "q": "Was ist cos(2x) bei sin(x) = ½?",
+        "choices": [
+          "½",
+          "0",
+          "−½"
+        ],
+        "why": "Es gilt 1 − 2 · (½)² = ½."
+      },
+      {
+        "q": "Welcher Winkel im Intervall [−π, π] hat den Sinus −1?",
+        "choices": [
+          "−π/2",
+          "3π/2",
+          "π/2"
+        ],
+        "why": "3π/2 führt zum gleichen Punkt, ist aber größer als π."
+      }
+    ]
+  },
+  {
+    "id": "einmal",
+    "unit": "cas",
+    "title": "Warum steht die Zwei doppelt da?",
+    "heading": "Verschiedene Lösungen mit Union",
+    "level": "Prüfung",
+    "idea": "Unterscheide in Mathematica die Zahl der Lösungsregeln von der Anzahl verschiedener Nullstellen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "(x − 2)² (x + 1) = 0",
+        "speech": "Drei Ergebnisse, aber nur zwei Stellen auf der Zahlengeraden?"
+      },
+      {
+        "start": 5.6,
+        "end": 10.9,
+        "formula": "x /. Solve[p == 0, x]",
+        "speech": "Lass Mathematica das Polynom lösen und setze die Regeln für x ein."
+      },
+      {
+        "start": 11.4,
+        "end": 16.1,
+        "formula": "{−1, 2, 2}",
+        "speech": "Minus eins, zwei und nochmals zwei. Die Zwei kommt wegen des Quadrats doppelt vor."
+      },
+      {
+        "start": 16.6,
+        "end": 22.3,
+        "formula": "p(x) = (x − 2)² (x + 1)",
+        "speech": "Bei minus eins geht die Kurve durch die Achse. Bei zwei berührt sie die Achse."
+      },
+      {
+        "start": 22.8,
+        "end": 27.9,
+        "formula": "Union[{−1, 2, 2}]",
+        "speech": "Mit Union entfernst du doppelte Einträge und bekommst die Werte sortiert zurück."
+      },
+      {
+        "start": 28.4,
+        "end": 34.1,
+        "formula": "Length[Union[werte]] = 2",
+        "speech": "Zähle diese Liste für verschiedene Nullstellen. Die ursprünglichen Faktoren verraten ihre Vielfachheiten."
+      }
+    ],
+    "seconds": 35,
+    "code": "Module[{x, werte}, werte = x /. Solve[(x-2)^2 (x+1) == 0, x]; {werte, Union[werte], Length[Union[werte]]}]",
+    "answer": "{{−1, 2, 2}, {−1, 2}, 2}",
+    "extra": "Bei einer doppelten Nullstelle enthält die vollständig faktorisierte Form den passenden Linearfaktor zweimal. Union sortiert eine Liste und behält jeden identischen Eintrag einmal. DeleteDuplicates erhält die erste Reihenfolge. Arbeite bei solchen Vergleichen möglichst mit exakten Zahlen.",
+    "questions": [
+      {
+        "q": "Wie lang ist Union[{4, 4, −1, 4}]?",
+        "choices": [
+          "2",
+          "4",
+          "3"
+        ],
+        "why": "Nur die Werte −1 und 4 sind verschieden."
+      },
+      {
+        "q": "Was erhältst du mit DeleteDuplicates[{3, 1, 3}]?",
+        "choices": [
+          "{3, 1}",
+          "{1, 3}",
+          "{3, 3}"
+        ],
+        "why": "DeleteDuplicates behält jeweils das erste Vorkommen und dessen Reihenfolge."
+      }
+    ]
+  },
+  {
+    "id": "restzyklus",
+    "unit": "m1",
+    "title": "Vier Bits und wieder am Anfang",
+    "heading": "Periodische Dualbrüche",
+    "level": "Aufbau",
+    "idea": "Verwandle die Dezimalzahl 0,4 durch wiederholtes Verdoppeln in einen unendlichen Dualbruch.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "0,4₁₀ = 0, … ₂",
+        "speech": "Kannst du null Komma vier mit endlich vielen Stellen im Zweiersystem schreiben?"
+      },
+      {
+        "start": 5.7,
+        "end": 10.7,
+        "formula": "2 · 0,4 = 0,8",
+        "speech": "Verdopple den Nachkommateil. Die Null vor dem Komma ist dein erstes Bit."
+      },
+      {
+        "start": 11.2,
+        "end": 16,
+        "formula": "2 · 0,8 = 1,6",
+        "speech": "Verdopple erneut. Notiere eine Eins und behalte null Komma sechs."
+      },
+      {
+        "start": 16.5,
+        "end": 21.7,
+        "formula": "2 · 0,6 = 1,2",
+        "speech": "Noch eine Eins. Der Rest ist jetzt null Komma zwei."
+      },
+      {
+        "start": 22.2,
+        "end": 27.6,
+        "formula": "2 · 0,2 = 0,4",
+        "speech": "Die nächste Ziffer ist null. Den Rest kennst du schon vom Anfang!"
+      },
+      {
+        "start": 28.1,
+        "end": 34.2,
+        "formula": "0,4₁₀ = 0,0110 0110 …₂",
+        "speech": "Ab hier wiederholt sich alles. Null, eins, eins, null. Vier Bits pro Runde, ohne Ende."
+      }
+    ],
+    "seconds": 35.1,
+    "code": "RealDigits[2/5, 2, 12, -1]",
+    "answer": "{{0,1,1,0,0,1,1,0,0,1,1,0}, 0}",
+    "extra": "Multipliziere bei jedem Schritt den aktuellen Rest mit zwei, notiere den ganzzahligen Anteil und rechne mit dem Rest weiter. Für 2/5 erhältst du die Folge 4/5, 3/5, 1/5, 2/5. Der erste Rest kehrt zurück. Die Gruppe 0110 beginnt direkt nach dem Komma.",
+    "questions": [
+      {
+        "q": "Welchen Rest behältst du nach 2 · 0,7 = 1,4?",
+        "choices": [
+          "0,4",
+          "0,7",
+          "1,4"
+        ],
+        "why": "Die Eins wird als Bit notiert, nach dem Komma bleibt 0,4."
+      },
+      {
+        "q": "Welcher Dualbruch endet nach zwei Nachkommastellen?",
+        "choices": [
+          "0,75₁₀",
+          "0,2₁₀",
+          "0,4₁₀"
+        ],
+        "why": "0,75 ist ½ + ¼ und wird zu 0,11₂."
+      }
+    ]
+  },
+  {
+    "id": "achsmoment",
+    "unit": "m3",
+    "title": "Wie viel dreht um die Achse?",
+    "heading": "Drehmoment auf eine Achse projizieren",
+    "level": "Prüfung",
+    "idea": "Berechne zuerst das gesamte Moment und dann den Anteil um eine schräge Drehachse durch den Bezugspunkt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "r = (2, 0, 0) m",
+        "speech": "Ein Hebel zeigt zwei Meter in Richtung der positiven x-Achse."
+      },
+      {
+        "start": 5.7,
+        "end": 10.8,
+        "formula": "F = (0, 0, −10) N",
+        "speech": "Am Ende ziehen zehn Newton nach unten, also in negative z-Richtung."
+      },
+      {
+        "start": 11.3,
+        "end": 16.6,
+        "formula": "M = r × F = (0, 20, 0) Nm",
+        "speech": "Das Kreuzprodukt zeigt entlang der zweiten Achse. Das Moment beträgt zwanzig Newtonmeter."
+      },
+      {
+        "start": 17.1,
+        "end": 22.6,
+        "formula": "e = (0, 3, 4) / 5",
+        "speech": "Die Drehachse liegt schräg. Ihr Richtungsvektor hat die Länge fünf. Normiere ihn."
+      },
+      {
+        "start": 23.1,
+        "end": 28.1,
+        "formula": "M · e = 20 · 3/5",
+        "speech": "Für das Skalarprodukt brauchst du hier nur die jeweils zweite Komponente."
+      },
+      {
+        "start": 28.6,
+        "end": 33.9,
+        "formula": "Mₐ = 12 Nm",
+        "speech": "Um diese Achse wirken zwölf Newtonmeter. Mit umgekehrter Bezugsrichtung wechselt das Vorzeichen."
+      }
+    ],
+    "seconds": 34.8,
+    "code": "Cross[{2,0,0},{0,0,-10}].Normalize[{0,3,4}]",
+    "answer": "12",
+    "extra": "Der Hebelarm beginnt auf der Achse. Das Skalarprodukt von Moment und Einheitsrichtung ergibt den vorzeichenbehafteten Achsenwert in Nm. Für den projizierten Vektor multiplizierst du 12 noch einmal mit der Einheitsrichtung. So entsteht (0, 36/5, 48/5) Nm.",
+    "questions": [
+      {
+        "q": "Was ist die Länge des Vektors (0, 3, 4)?",
+        "choices": [
+          "5",
+          "7",
+          "25"
+        ],
+        "why": "Die Länge ist die Wurzel aus 3² + 4²."
+      },
+      {
+        "q": "Was ergibt ein Moment senkrecht zur Achse als Achsenwert?",
+        "choices": [
+          "0",
+          "Den vollen Betrag",
+          "Immer −1"
+        ],
+        "why": "Bei einem rechten Winkel ist das Skalarprodukt null."
+      }
+    ]
+  },
+  {
+    "id": "hauptwinkel",
+    "unit": "m2",
+    "title": "Drei Wurzeln, ein Winkel zu groß",
+    "heading": "Komplexe Wurzeln im Hauptintervall",
+    "level": "Prüfung",
+    "idea": "Zeichne die drei Lösungen von z³ = −1 und gib jeden Winkel im Bereich (−π, π] an.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "z³ = −1",
+        "speech": "Welche drei Punkte ergeben hoch drei jeweils minus eins?"
+      },
+      {
+        "start": 5.6,
+        "end": 10.7,
+        "formula": "∣−1∣ = 1     Arg(−1) = π",
+        "speech": "Links auf dem Einheitskreis ist der Betrag eins, der Winkel Pi."
+      },
+      {
+        "start": 11.2,
+        "end": 16.3,
+        "formula": "φ₀ = π/3",
+        "speech": "Der Betrag bleibt eins. Teile den Winkel durch drei. Das ergibt sechzig Grad."
+      },
+      {
+        "start": 16.8,
+        "end": 22.2,
+        "formula": "Δφ = 2π/3",
+        "speech": "Zweimal um hundertzwanzig Grad weiter und schon entsteht ein gleichseitiges Dreieck."
+      },
+      {
+        "start": 22.7,
+        "end": 28,
+        "formula": "5π/3 − 2π = −π/3",
+        "speech": "Der letzte Winkel ist zu groß. Ziehe einfach dreihundertsechzig Grad ab."
+      },
+      {
+        "start": 28.5,
+        "end": 34.7,
+        "formula": "φ ∈ {−π/3, π/3, π}",
+        "speech": "So passen alle Winkel ins Intervall. Auf der linken Seite zählt nur die positive Grenze."
+      }
+    ],
+    "seconds": 35.6,
+    "code": "Module[{z}, Sort[Arg /@ (z /. Solve[z^3 == -1, z])] // FullSimplify]",
+    "answer": "{−π/3, π/3, π}",
+    "extra": "Der Betrag aller Lösungen ist eins. Für die Winkel gilt (π + 2πk)/3 mit k = 0, 1, 2. Die letzte Darstellung 5π/3 und der Hauptwinkel −π/3 zeigen auf denselben Punkt. Die linke Grenze des Hauptintervalls (−π, π] ist offen.",
+    "questions": [
+      {
+        "q": "Welcher Hauptwinkel gehört zu 7π/4?",
+        "choices": [
+          "−π/4",
+          "π/4",
+          "−3π/4"
+        ],
+        "why": "Ziehe 2π oder acht Viertel von sieben Vierteln ab."
+      },
+      {
+        "q": "Welche Figur bilden die drei verschiedenen Lösungen von z³ = 8?",
+        "choices": [
+          "Gleichseitiges Dreieck",
+          "Quadrat",
+          "Strecke"
+        ],
+        "why": "Der Radius ist zwei, der Winkelschritt beträgt ein Drittel des Vollkreises."
+      }
+    ]
+  },
+  {
+    "id": "preisgrenze",
+    "unit": "cas",
+    "title": "Das Maximum braucht Grenzen",
+    "heading": "Umsatz und Preisbereich mit Maximize",
+    "level": "Prüfung",
+    "idea": "Prüfe, wie ein sinnvoller Preisbereich das Ergebnis der Umsatzoptimierung verändert.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "q(p) = (6 − p)²",
+        "speech": "Wie viele Stück verkaufst du bei welchem Preis? Das beschreibt diese Funktion."
+      },
+      {
+        "start": 5.7,
+        "end": 11.1,
+        "formula": "0 ≤ p ≤ 6",
+        "speech": "Bei sechs ist die Nachfrage null. Danach stiege sie wieder. Hier endet unser Modell."
+      },
+      {
+        "start": 11.6,
+        "end": 16.6,
+        "formula": "U(p) = p (6 − p)²",
+        "speech": "Für den Umsatz multiplizierst du den Preis mit der verkauften Stückzahl."
+      },
+      {
+        "start": 17.1,
+        "end": 22.3,
+        "formula": "Maximize[{U, 0 ≤ p ≤ 6}, p]",
+        "speech": "Gib Mathematica den Umsatz und die Grenzen gemeinsam in geschweiften Klammern."
+      },
+      {
+        "start": 22.8,
+        "end": 28,
+        "formula": "p = 2     q = 16     U = 32",
+        "speech": "Beim Preis zwei verkaufst du sechzehn Stück. Der maximale Umsatz beträgt also zweiunddreißig."
+      },
+      {
+        "start": 28.5,
+        "end": 34.3,
+        "formula": "U(0) = U(6) = 0",
+        "speech": "An beiden Grenzen ergibt sich null. Ohne die obere Grenze wächst der Umsatz unbegrenzt."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "Maximize[{p (6-p)^2, 0 <= p <= 6}, p]",
+    "answer": "{32, {p → 2}}",
+    "extra": "Auf dem fallenden Nachfrageast von 0 bis 6 passt das Modell. Die Ableitung (6 − p)(6 − 3p) verschwindet bei 2 und 6. Prüfe zusätzlich den linken Rand. Lässt du den Preis beliebig wachsen, steigt die kubische Umsatzfunktion unbegrenzt.",
+    "questions": [
+      {
+        "q": "Was gibt Maximize an erster Stelle zurück?",
+        "choices": [
+          "Den größten Funktionswert",
+          "Die kleinste Stelle",
+          "Die erste Ableitung"
+        ],
+        "why": "Danach folgen Regeln für die Variablen."
+      },
+      {
+        "q": "Wie groß ist p(6 − p)² bei p = 3?",
+        "choices": [
+          "27",
+          "9",
+          "18"
+        ],
+        "why": "Es gilt 3 · 3² = 27."
+      }
+    ]
+  }
+]

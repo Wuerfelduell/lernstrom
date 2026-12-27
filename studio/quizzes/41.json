@@ -1,0 +1,110 @@
+[
+  {
+    "id": "doppelwinkel",
+    "track": "quiz-41",
+    "offset": 0,
+    "prompt": "sin(x) = −½. Wie viele Lösungen in [−π,π]?",
+    "choices": [
+      "Einer",
+      "Zwei",
+      "Drei"
+    ],
+    "correct": 1,
+    "note": "Bei −150° und −30° ist der Sinus −½.",
+    "question": "Wie viele Winkel zwischen minus Pi und Pi haben den Sinus minus ein Halb?",
+    "solution": "Zwei. Minus hundertfünfzig und minus dreißig Grad treffen dieselbe Höhe unter der Achse.",
+    "askEnd": 6.5,
+    "reveal": 10.3,
+    "duration": 17.5
+  },
+  {
+    "id": "einmal",
+    "track": "quiz-41",
+    "offset": 17.5,
+    "prompt": "Was ergibt Union[{3,1,3}]?",
+    "choices": [
+      "{3, 1}",
+      "{1, 3, 3}",
+      "{1, 3}"
+    ],
+    "correct": 2,
+    "note": "Union sortiert die Werte und entfernt die zweite Drei.",
+    "question": "Die Liste enthält drei, eins, drei. Was gibt Union zurück?",
+    "solution": "Zuerst die Eins, dann die Drei. Die zweite Drei fällt beim Sortieren mit Union weg.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.7
+  },
+  {
+    "id": "restzyklus",
+    "track": "quiz-41",
+    "offset": 34.2,
+    "prompt": "Der Rest ist 0,5. Was folgt beim Verdoppeln?",
+    "choices": [
+      "Bit 1, Rest 0",
+      "Bit 0, Rest 0,5",
+      "Bit 1, Rest 0,5"
+    ],
+    "correct": 0,
+    "note": "Zweimal 0,5 ist genau 1. Der Bruch endet.",
+    "question": "Der Rest beträgt null Komma fünf. Was passiert beim nächsten Verdoppeln?",
+    "solution": "Die nächste Ziffer ist eins. Es bleibt kein Rest. Du bist fertig.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17
+  },
+  {
+    "id": "achsmoment",
+    "track": "quiz-41",
+    "offset": 51.2,
+    "prompt": "Du kehrst nur die Achsenrichtung um. Was wird aus +12 Nm?",
+    "choices": [
+      "+12 Nm",
+      "−12 Nm",
+      "0 Nm"
+    ],
+    "correct": 1,
+    "note": "Das Skalarprodukt wechselt sein Vorzeichen.",
+    "question": "Die Richtung der Achse wird umgekehrt. Was wird aus den zwölf Newtonmetern?",
+    "solution": "Minus zwölf Newtonmeter. Der Richtungsvektor wechselt sein Vorzeichen und damit auch das Skalarprodukt.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.6
+  },
+  {
+    "id": "hauptwinkel",
+    "track": "quiz-41",
+    "offset": 68.8,
+    "prompt": "Welcher Hauptwinkel entspricht 3π/2?",
+    "choices": [
+      "π/2",
+      "−π",
+      "−π/2"
+    ],
+    "correct": 2,
+    "note": "Ziehe 2π ab. Der Punkt bleibt derselbe.",
+    "question": "Welcher Hauptwinkel gehört zu drei halben Pi, also zweihundertsiebzig Grad?",
+    "solution": "Minus Pi halbe. Zieh eine volle Umdrehung ab. Der Punkt liegt unten auf dem Kreis.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.4
+  },
+  {
+    "id": "preisgrenze",
+    "track": "quiz-41",
+    "offset": 86.2,
+    "prompt": "U(p) = p(6 − p)². Wie hoch ist der Umsatz bei p = 4?",
+    "choices": [
+      "16",
+      "4",
+      "8"
+    ],
+    "correct": 0,
+    "note": "Vier mal zwei zum Quadrat ergibt 16.",
+    "question": "Der Preis steigt auf vier. Wie hoch ist jetzt der Umsatz im Modell?",
+    "solution": "Sechzehn. Die Nachfrage sinkt auf vier Stück. Vier mal vier ergibt sechzehn.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.3
+  }
+]
