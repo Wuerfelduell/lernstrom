@@ -1,0 +1,352 @@
+[
+  {
+    "id": "moment",
+    "unit": "m3",
+    "title": "Was passiert bei schräger Kraft?",
+    "heading": "Drehmoment mit dem Kreuzprodukt",
+    "level": "Klausur",
+    "idea": "Berechne Richtung und Betrag des Drehmoments, wenn eine Kraft schräg am Hebel angreift.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "r = (3, 0, 0) m",
+        "speech": "Ein drei Meter langer Hebel steht nach rechts. Am Ende ziehst du schräg."
+      },
+      {
+        "start": 6.1,
+        "end": 11.5,
+        "formula": "F = (4, 5, 0) N",
+        "speech": "Vier Newton wirken entlang des Hebels. Fünf Newton ziehen senkrecht nach oben."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "M = r × F",
+        "speech": "Welche Komponente dreht ihn? Die vier Newton zeigen genau durch den Drehpunkt."
+      },
+      {
+        "start": 17.7,
+        "end": 22.9,
+        "formula": "Mz = 3 · 5 − 0 · 4",
+        "speech": "Im Kreuzprodukt bleibt nur die dritte Komponente. Drei mal fünf ergibt fünfzehn."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "M = (0, 0, 15) Nm",
+        "speech": "Mit der rechten Hand findest du die Richtung. Der Daumen zeigt aus dem Bild."
+      },
+      {
+        "start": 29.1,
+        "end": 34.1,
+        "formula": "F × r = −M",
+        "speech": "Vorsicht bei der Reihenfolge. Vertauschst du die Vektoren, dreht sich das Vorzeichen um."
+      }
+    ],
+    "seconds": 35,
+    "code": "Cross[{3, 0, 0}, {4, 5, 0}]",
+    "answer": "{0, 0, 15}",
+    "extra": "Der Radiusvektor zeigt vom Drehpunkt zum Angriffspunkt. In der xy-Ebene ist Mz = rx Fy − ry Fx. Die zum Hebel parallele Kraft erzeugt kein Moment um den Drehpunkt.",
+    "questions": [
+      {
+        "q": "Eine Kraft wirkt entlang des Radiusvektors. Wie groß ist das Drehmoment um den Ursprung?",
+        "choices": [
+          "Null",
+          "So groß wie die Kraft",
+          "Unendlich"
+        ],
+        "why": "Der senkrechte Hebelarm der Kraft ist null."
+      },
+      {
+        "q": "Was gilt für F × r im Vergleich zu r × F?",
+        "choices": [
+          "Entgegengesetztes Vorzeichen",
+          "Immer identisch",
+          "Doppelter Betrag"
+        ],
+        "why": "Das Kreuzprodukt ist antikommutativ."
+      }
+    ]
+  },
+  {
+    "id": "winkel",
+    "unit": "m3",
+    "title": "Spitz oder stumpf in einem Schritt?",
+    "heading": "Winkel per Skalarprodukt",
+    "level": "Basis",
+    "idea": "Das Vorzeichen des Skalarprodukts verrät schon vor dem Rechnen, wie der Winkel aussieht.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "a = (2, 0)    b = (−1, 1)",
+        "speech": "Ein Pfeil zeigt nach rechts. Einer schräg links hinauf. Welchen Winkel bilden sie?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.2,
+        "formula": "a · b = 2 · (−1) + 0 · 1",
+        "speech": "Multipliziere die passenden Koordinaten und addiere. Das Skalarprodukt ergibt minus zwei."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "a · b < 0",
+        "speech": "Ein negatives Ergebnis heißt bei diesen Pfeilen, der Winkel ist größer als neunzig Grad."
+      },
+      {
+        "start": 17.4,
+        "end": 22.3,
+        "formula": "∥a∥ = 2      ∥b∥ = √2",
+        "speech": "Die Pfeile haben verschiedene Längen. Teile durch das Produkt ihrer beiden Längen."
+      },
+      {
+        "start": 22.8,
+        "end": 28.2,
+        "formula": "cos φ = −2 / (2√2)",
+        "speech": "Übrig bleibt minus eins durch Wurzel zwei. Das ist der Kosinus des Winkels."
+      },
+      {
+        "start": 28.7,
+        "end": 34.2,
+        "formula": "φ = 135°",
+        "speech": "Der Arkuskosinus liefert hundertfünfunddreißig Grad. Das passt zum stumpfen Winkel im Bild."
+      }
+    ],
+    "seconds": 35.1,
+    "code": "180 VectorAngle[{2, 0}, {-1, 1}]/Pi",
+    "answer": "135",
+    "extra": "Die Formel setzt zwei von null verschiedene Vektoren voraus. Teile das Skalarprodukt durch beide Normen. Das Ergebnis liegt zwischen −1 und 1. Mit arccos erhältst du den Winkel von 0 bis 180 Grad.",
+    "questions": [
+      {
+        "q": "Zwei von null verschiedene Vektoren haben Skalarprodukt null. Wie stehen sie zueinander?",
+        "choices": [
+          "Senkrecht",
+          "Parallel",
+          "Entgegengesetzt"
+        ],
+        "why": "Der Kosinus verschwindet bei 90°."
+      },
+      {
+        "q": "Was passiert mit dem Winkel, wenn du den ersten Pfeil verdoppelst?",
+        "choices": [
+          "Er bleibt gleich",
+          "Er verdoppelt sich",
+          "Er wird null"
+        ],
+        "why": "Der positive Faktor kürzt sich zwischen dem Skalarprodukt und der Norm."
+      }
+    ]
+  },
+  {
+    "id": "parallel",
+    "unit": "m4",
+    "title": "Zwei Ebenen, aber nur ein Abstand?",
+    "heading": "Abstand paralleler Ebenen",
+    "level": "Klausur",
+    "idea": "Gleiche die Normalenvektoren vor der Differenzbildung an. Erst dann darfst du die rechten Seiten subtrahieren.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "E₁    3x + 4y = 5",
+        "speech": "Die erste Ebene läuft senkrecht durch den Raum. Wir schauen von oben auf ihre Spur."
+      },
+      {
+        "start": 6.3,
+        "end": 11.7,
+        "formula": "E₂    6x + 8y = 30",
+        "speech": "Bei der zweiten Ebene sind die Koeffizienten links verdoppelt. Die Ebenen sind parallel."
+      },
+      {
+        "start": 12.2,
+        "end": 17.2,
+        "formula": "E₂    3x + 4y = 15",
+        "speech": "Teile die ganze zweite Gleichung durch zwei. Rechts bleibt jetzt fünfzehn."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "n = (3, 4, 0)",
+        "speech": "Die kürzeste Verbindung geht senkrecht durch beide Ebenen. Sie folgt dem Normalenvektor."
+      },
+      {
+        "start": 23.5,
+        "end": 28.8,
+        "formula": "∥n∥ = √(9 + 16) = 5",
+        "speech": "Der Normalenvektor hat die Länge fünf. Diese Länge steckt noch in der Differenz."
+      },
+      {
+        "start": 29.3,
+        "end": 34.6,
+        "formula": "d = ∣15 − 5∣ / 5 = 2",
+        "speech": "Teile zehn durch fünf. Die Ebenen liegen genau zwei Längeneinheiten auseinander."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "Abs[30/2 - 5]/Norm[{3, 4, 0}]",
+    "answer": "2",
+    "extra": "Nach dem Angleichen der linken Seiten gilt für n · x = a und n · x = b die Formel d = ∣b − a∣ / ∥n∥. Das fehlende z entspricht dem Koeffizienten null.",
+    "questions": [
+      {
+        "q": "Welche Ebene ist identisch zu 3x + 4y = 5?",
+        "choices": [
+          "6x + 8y = 10",
+          "6x + 8y = 5",
+          "3x + 4y = 10"
+        ],
+        "why": "Bei einer Skalierung müssen beide Seiten der Gleichung mit demselben Faktor multipliziert werden."
+      },
+      {
+        "q": "Wie weit sind 3x + 4y = 5 und 3x + 4y = 20 auseinander?",
+        "choices": [
+          "3",
+          "15",
+          "5"
+        ],
+        "why": "Die Differenz 15 wird durch die Norm 5 geteilt."
+      }
+    ]
+  },
+  {
+    "id": "punktlinie",
+    "unit": "m4",
+    "title": "Wo liegt der nächste Punkt auf der Geraden?",
+    "heading": "Lot auf eine Gerade",
+    "level": "Klausur",
+    "idea": "Minimiere einen Abstand, indem du den Verbindungsvektor senkrecht zur Geraden stellst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "P = (4, 1)     g(t) = (t, t)",
+        "speech": "Du stehst neben einem geraden Weg. Wo erreichst du ihn auf der kürzesten Strecke?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.6,
+        "formula": "Q = (t, t)",
+        "speech": "Der Weg verläuft entlang der Diagonalen. Verschiebe den Zielpunkt auf dieser Linie."
+      },
+      {
+        "start": 12.1,
+        "end": 17.2,
+        "formula": "P − Q = (4 − t, 1 − t)",
+        "speech": "Der Pfeil zum Ausgangspunkt ändert seine Länge. Im Minimum steht er senkrecht zum Weg."
+      },
+      {
+        "start": 17.7,
+        "end": 23.1,
+        "formula": "(P − Q) · (1, 1) = 0",
+        "speech": "Das Skalarprodukt mit der Richtung muss deshalb null sein. Addiere die beiden Komponenten."
+      },
+      {
+        "start": 23.6,
+        "end": 28.7,
+        "formula": "5 − 2t = 0    ⇒    t = 2,5",
+        "speech": "Fünf minus zweimal der Parameter ist null. Der passende Wert ist also zweieinhalb."
+      },
+      {
+        "start": 29.2,
+        "end": 34.6,
+        "formula": "Q = (2,5 ∣ 2,5)     d = 3 / √2",
+        "speech": "Setze ein und miss die Länge des Restpfeils. Das sind etwa zwei Komma zwölf."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "EuclideanDistance[{4, 1}, {5/2, 5/2}] // Simplify",
+    "answer": "3/√2",
+    "extra": "Für g(t) = A + t u gilt t = ((P − A) · u) / (u · u). Das ist eine unbeschränkte Gerade. Bei einer Strecke musst du zusätzlich die Endpunkte beachten, wenn das Lot außerhalb liegt.",
+    "questions": [
+      {
+        "q": "Welcher Punkt der Geraden y = x liegt (6, 2) am nächsten?",
+        "choices": [
+          "(4, 4)",
+          "(6, 6)",
+          "(2, 2)"
+        ],
+        "why": "Die beiden Koordinaten des Lotfußes entsprechen hier dem Mittelwert."
+      },
+      {
+        "q": "Der Punkt liegt bereits auf der Geraden. Wie groß ist der Abstand?",
+        "choices": [
+          "0",
+          "1",
+          "Nicht definiert"
+        ],
+        "why": "Wähle den Punkt selbst als Lotfuß."
+      }
+    ]
+  },
+  {
+    "id": "schnitt",
+    "unit": "cas",
+    "title": "Treffen sich alle drei Ebenen?",
+    "heading": "Drei Ebenen mit LinearSolve",
+    "level": "Klausur",
+    "idea": "Übertrage ein räumliches Gleichungssystem in Mathematica und kontrolliere das Ergebnis durch Einsetzen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "x + y = 5      y + z = 4",
+        "speech": "Zwei Ebenen schneiden sich in einer Geraden. Eine dritte Ebene kommt hinzu."
+      },
+      {
+        "start": 6.1,
+        "end": 11.4,
+        "formula": "x + z = 3",
+        "speech": "Die dritte Bedingung lässt hier nur einen Punkt übrig. Wie findest du ihn am Rechner?"
+      },
+      {
+        "start": 11.9,
+        "end": 17.6,
+        "formula": "a = {{1,1,0},{0,1,1},{1,0,1}}",
+        "speech": "Jede Zeile enthält die Faktoren vor den drei Variablen. Für fehlende Variablen steht eine Null."
+      },
+      {
+        "start": 18.1,
+        "end": 23,
+        "formula": "b = {5, 4, 3}",
+        "speech": "Schreibe die rechten Seiten in derselben Reihenfolge in eine zweite Liste."
+      },
+      {
+        "start": 23.5,
+        "end": 28.7,
+        "formula": "LinearSolve[a, b]",
+        "speech": "Linear Solve liefert die Koordinaten zwei, drei und eins. Ist die Lösung richtig?"
+      },
+      {
+        "start": 29.2,
+        "end": 34.6,
+        "formula": "a . {2, 3, 1} == b",
+        "speech": "Zur Kontrolle multiplizierst du mit dem Punktoperator. Alle drei rechten Seiten stimmen."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "LinearSolve[{{1,1,0},{0,1,1},{1,0,1}}, {5,4,3}]",
+    "answer": "{2, 3, 1}",
+    "extra": "Die Zeilen der Matrix sind die drei Normalenvektoren. Hier ist die Determinante 2, also ist der Schnittpunkt eindeutig. Die Probe ergibt 2 + 3 = 5, 3 + 1 = 4 und 2 + 1 = 3.",
+    "questions": [
+      {
+        "q": "Welche Koeffizientenzeile gehört zu 2x − z = 7 in der Reihenfolge x, y, z?",
+        "choices": [
+          "{2, 0, −1}",
+          "{2, −1, 7}",
+          "{2, −1, 0}"
+        ],
+        "why": "Die Variable y kommt nicht vor. Die 7 gehört zur rechten Seite."
+      },
+      {
+        "q": "Welche Bedingung garantiert bei einer quadratischen Koeffizientenmatrix genau eine Lösung?",
+        "choices": [
+          "Det[a] ≠ 0",
+          "Det[a] = 0",
+          "Alle Einträge sind positiv"
+        ],
+        "why": "Eine von null verschiedene Determinante macht die Matrix invertierbar."
+      }
+    ]
+  }
+]

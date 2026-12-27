@@ -1,0 +1,92 @@
+[
+  {
+    "id": "moment",
+    "track": "quiz-09",
+    "offset": 0,
+    "prompt": "r = (2, 0, 0) m und F = (3, −4, 0) N. Was ist Mz?",
+    "choices": [
+      "6 Nm",
+      "−8 Nm",
+      "8 Nm"
+    ],
+    "correct": 1,
+    "note": "2 · (−4) = −8 Nm",
+    "question": "Zwei Meter Hebel, vier Newton nach unten. Was ist die dritte Komponente des Moments?",
+    "solution": "Minus acht Newtonmeter. Die Kraft dreht im Uhrzeigersinn und der Pfeil zeigt ins Bild.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.4
+  },
+  {
+    "id": "winkel",
+    "track": "quiz-09",
+    "offset": 17.4,
+    "prompt": "a = (1, 0) und b = (1, 1). Wie groß ist der Winkel?",
+    "choices": [
+      "45°",
+      "90°",
+      "135°"
+    ],
+    "correct": 0,
+    "note": "cos φ = 1 / √2",
+    "question": "Der zweite Pfeil zeigt jetzt diagonal nach rechts oben. Wie groß ist der Winkel?",
+    "solution": "Fünfundvierzig Grad. Das Skalarprodukt ist positiv und die Diagonale halbiert den rechten Winkel.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.6
+  },
+  {
+    "id": "parallel",
+    "track": "quiz-09",
+    "offset": 34,
+    "prompt": "E₁ hat x + 2y = 3 und E₂ hat 2x + 4y = 16. Welcher Abstand stimmt?",
+    "choices": [
+      "13 / √5",
+      "5",
+      "√5"
+    ],
+    "correct": 2,
+    "note": "(8 − 3) / √5 = √5",
+    "question": "Noch zwei Ebenen mit verschiedenen Faktoren. Welcher Abstand bleibt nach dem Angleichen?",
+    "solution": "Wurzel fünf. Teile erst die zweite Gleichung durch zwei. Dann rechne fünf durch Wurzel fünf.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "punktlinie",
+    "track": "quiz-09",
+    "offset": 51.3,
+    "prompt": "Welcher Punkt auf y = x ist am nächsten an P = (7, 3)?",
+    "choices": [
+      "(3, 3)",
+      "(5, 5)",
+      "(7, 7)"
+    ],
+    "correct": 1,
+    "note": "(7 + 3) / 2 = 5",
+    "question": "Gleicher Weg, neuer Startpunkt. Wo liegt das Lot von sieben und drei?",
+    "solution": "Bei fünf und fünf. Zwei Schritte nach links und zwei nach oben führen senkrecht zur Diagonalen.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.9
+  },
+  {
+    "id": "schnitt",
+    "track": "quiz-09",
+    "offset": 68.2,
+    "prompt": "x + y = 5, y + z = 3, x + z = 4. Wo liegt der Schnitt?",
+    "choices": [
+      "{2, 3, 1}",
+      "{3, 2, 1}",
+      "{1, 4, 2}"
+    ],
+    "correct": 1,
+    "note": "Die Probe ergibt {5, 3, 4}",
+    "question": "Neue rechte Seiten. Welcher Punkt erfüllt dieses Gleichungssystem?",
+    "solution": "Drei, zwei und eins. Die drei Summen ergeben jetzt fünf, drei und vier.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.1
+  }
+]

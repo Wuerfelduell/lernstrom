@@ -28,11 +28,13 @@ async function boot(){
  const cardsURL=l=>new URL('./cards/'+l.id+'.webp?v='+l.cardRev,location.href).href
  const storageBytes=l=>l.bytes+(l.cardBytes||0)+(l.posterBytes||0)
  const cacheKey='lernstrom-saved-v1'
- async function available(){
-   if(connected||!('caches' in window))return lessons
+ let onlyLocal=false
+ async function available(localOnly=onlyLocal){
+   if(connected&&!localOnly)return lessons
+   if(!('caches' in window))return []
    try{
      const keys=new Set((await (await caches.open(cacheKey)).keys()).map(k=>k.url))
-     return lessons.filter(l=>keys.has(mediaURL(l)))
+     return lessons.filter(l=>keys.has(mediaURL(l))&&keys.has(posterURL(l))&&keys.has(cardsURL(l)))
    }catch{return []}
  }
  let playable=await available()
@@ -62,13 +64,28 @@ async function boot(){
  async function connectionChanged(event){
    if(event)connected=navigator.onLine
    const next=await available()
+   if(onlyLocal&&!next.length){
+     onlyLocal=false
+     if(connected)next.push(...lessons)
+   }
    playable=next
    const current=now(),filter=hasVideo(stream.filter)?stream.filter:'all'
    stream=new Stream(pool(),filter,dateKey(),current.id)
    if(stream.current!==current.id||!$('error').hidden&&connected)showClip()
    else{$('prev').disabled=true;updateFilters();notes()}
    if(mode==='topics'||mode==='saved')browse(mode)
-   notice(connected?'Wieder online':offlineText())
+   if(event)notice(connected?(onlyLocal?'Weiter mit Downloads':'Wieder online'):offlineText())
+ }
+ async function localFeed(){
+   if(offlineBusy)return
+   const next=await available(!onlyLocal)
+   if(!next.length){notice('Speichere zuerst ein Video für unterwegs.');return}
+   if(sheet.open)close(false)
+   onlyLocal=!onlyLocal
+   playable=next
+   stream=new Stream(pool(),'all',dateKey(),now().id)
+   showClip()
+   notice(onlyLocal?'Nur Downloads · '+next.length:'Alle Videos sind wieder verfügbar.')
  }
  function offlineText(){
    return playable.length?'Offline · '+playable.length+(playable.length===1?' Video verfügbar':' Videos verfügbar'):'Offline · Erklärungen und Quiz bleiben verfügbar.'
@@ -109,8 +126,8 @@ async function boot(){
    $('quiz').innerHTML=ic('quiz',18)+'Quiz'
  }
  function updateFilters(){
-   $('pickSmall').innerHTML='<span>'+(connected?'':'Offline · ')+esc(filters[stream.filter])+'</span>'+ic('next',15)
-   $('quick').innerHTML='<div class="kicker">'+(connected?'Im Feed':'Offline')+'</div>'+primaryFilters.filter(hasVideo).map(k=>{
+   $('pickSmall').innerHTML='<span>'+(!connected?'Offline · ':onlyLocal?'Downloads · ':'')+esc(filters[stream.filter])+'</span>'+ic('next',15)
+   $('quick').innerHTML='<div class="kicker">'+(!connected?'Offline':onlyLocal?'Nur Downloads':'Im Feed')+'</div>'+(onlyLocal&&connected?btn('localFeed',ic('left',16)+'Alle Videos'):'')+primaryFilters.filter(hasVideo).map(k=>{
      const tone=k==='all'?'#86f2d3':k==='pruefung'?'#fff':k==='mathe'?'#c5a5ff':palettes[units[k][2]][0]
      const selected=k===stream.filter||k==='mathe'&&/^m[1-9]$/.test(stream.filter)
      return btn('choose','<span class="point" style="--dot:'+tone+'"></span>'+esc(filters[k]),'','data-key="'+k+'" aria-pressed="'+selected+'"')
@@ -228,6 +245,10 @@ async function boot(){
    return '<div class="chips">'+keys.filter(hasVideo).map(k=>btn(action,esc(filters[k]),'chip','data-key="'+k+'" aria-pressed="'+(k===selected)+'"')).join('')+'</div>'
  }
  function filterMenu(){
+   if(onlyLocal&&connected){
+     modal('filter','Nur Downloads',btn('localFeed',ic('left',18)+'Alle Videos zeigen','primary wide')+chips(primaryFilters,'choose',stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
+     return
+   }
    modal('filter','Dein Feed',chips(primaryFilters,'choose',stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+'<hr><span class="kicker">Mathe I nach Thema</span>'+chips(Object.keys(units).filter(k=>/^m[1-9]$/.test(k)),'choose',stream.filter)+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
  }
  function browse(key='topics'){
@@ -251,12 +272,31 @@ async function boot(){
    if(mode==='saved')rows=state.saved.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='repeat')rows=lessons.filter(needsRetry)
-   if(!connected&&playable.length)rows=rows.filter(l=>playable.includes(l))
+   if((!connected||onlyLocal)&&playable.length)rows=rows.filter(l=>playable.includes(l))
    const suffix=mode==='topics'&&rows.length&&!search?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):''
    $('listHead').innerHTML='<span class="dim-label">'+rows.length+(rows.length===1?' Video':' Videos')+'</span>'+suffix
    const empty=mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
    $('list').innerHTML=rows.length?rows.map(row).join(''):'<div class="empty">'+ic(mode==='saved'?'save':'search',32)+'<h3>'+empty[0]+'</h3><p>'+empty[1]+'</p>'+btn('home','Zum Feed','ghost')+'</div>'
-   if(mode==='saved'&&rows.length&&connected)$('list').insertAdjacentHTML('beforebegin','<div class="row">'+btn('offline',ic('down',17)+'Offline speichern · '+(rows.reduce((s,l)=>s+storageBytes(l),0)/1e6).toFixed(1).replace('.',',')+' MB','ghost')+'</div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
+   if(mode==='saved'&&connected){
+     $('list').insertAdjacentHTML('beforebegin','<div class="row" id="downloads"></div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
+     downloadOptions()
+   }
+ }
+ async function downloadOptions(){
+   const header=$('downloads')
+   if(!header)return
+   const files=await available(true)
+   if(header!==$('downloads'))return
+   const done=new Set(files.map(l=>l.id))
+   const mb=bytes=>(bytes/1e6).toFixed(1).replace('.',',')+' MB'
+   const missing=state.saved.map(id=>byId.get(id)).filter(l=>l&&!done.has(l.id))
+   header.innerHTML=(missing.length&&!onlyLocal?btn('offline',ic('down',17)+'Offline speichern · '+mb(missing.reduce((s,l)=>s+storageBytes(l),0)),'ghost',offlineBusy?'disabled':''):'')+
+     (files.length||onlyLocal?btn('localFeed',ic('feed',17)+(onlyLocal?'Alle Videos zeigen':'Nur Downloads abspielen'),'ghost',offlineBusy?'disabled':''):'')
+   if(files.length&&!offlineBusy)$('cacheStatus').textContent=files.length+(files.length===1?' Video ist':' Videos sind')+' offline verfügbar · '+mb(files.reduce((s,l)=>s+storageBytes(l),0))
+   if(offlineBusy)$('cacheStatus').textContent='Speicherung läuft …'
+   for(const el of document.querySelectorAll('#list .lesson-row')){
+     if(done.has(el.dataset.id)&&!el.querySelector('.download-label'))el.querySelector('small').insertAdjacentHTML('beforeend','<span class="download-label"> · Offline</span>')
+   }
  }
  function playQuiz(){
    const l=now()
@@ -341,11 +381,13 @@ async function boot(){
    const status=$('cacheStatus'),progress=$('downloadProgress')
    if(!('caches' in window)||!navigator.serviceWorker?.controller){status.textContent='Öffne die App einmal online neu, damit der Offline-Speicher bereit ist.';return}
    offlineBusy=true;let done=0
+   for(const el of document.querySelectorAll('#downloads button'))el.disabled=true
    const list=state.saved.map(id=>byId.get(id)).filter(Boolean)
    try{
      const cache=await caches.open(cacheKey)
      progress.hidden=false;progress.max=list.length;progress.value=0
      for(const l of list){
+       if(!saved(l.id))continue
        status.textContent='Speichere '+(done+1)+' von '+list.length+' …'
        for(const url of [posterURL(l),cardsURL(l),mediaURL(l)]){
          if(!await cache.match(url)){
@@ -361,11 +403,32 @@ async function boot(){
            }}))
          }
        }
-       done++;progress.value=done
+       if(!saved(l.id))await removeDownloads(l)
+       else{
+         // Keep the new version before pruning older cuts of this lesson.
+         await removeDownloads(l,true)
+         done++;progress.value=done
+       }
      }
      status.textContent=done+(done===1?' Video ist':' Videos sind')+' offline verfügbar.'
    }catch{status.textContent=done+' von '+list.length+' gespeichert. Prüfe Verbindung und freien Speicher.'}
-   finally{offlineBusy=false;progress.hidden=true}
+   finally{
+     offlineBusy=false;progress.hidden=true
+     if(mode==='saved'&&$('downloads')){
+       const message=status.textContent
+       await downloadOptions()
+       if(done<list.length&&$('cacheStatus'))$('cacheStatus').textContent=message
+     }
+   }
+ }
+ async function removeDownloads(l,keepCurrent=false){
+   if(!('caches' in window))return
+   const cache=await caches.open(cacheKey)
+   const urls=[mediaURL(l),posterURL(l),cardsURL(l)]
+   const names=urls.map(url=>url.split('?')[0])
+   for(const key of await cache.keys()){
+     if(names.includes(key.url.split('?')[0])&&(!keepCurrent||!urls.includes(key.url)))await cache.delete(key)
+   }
  }
 
 
@@ -384,7 +447,7 @@ async function boot(){
    const l=now()
    if(saved(l.id)){
      state.saved=state.saved.filter(id=>id!==l.id)
-     if('caches' in window)caches.open(cacheKey).then(c=>Promise.all([c.delete(mediaURL(l)),c.delete(posterURL(l)),c.delete(cardsURL(l))])).then(()=>{if(!connected)connectionChanged()}).catch(()=>{})
+     removeDownloads(l).then(()=>{if(!connected||onlyLocal)connectionChanged()}).catch(()=>{})
      notice('Aus der Merkliste entfernt')
    }else{state.saved.unshift(l.id);notice('Video gemerkt')}
    save();updateSave();notes()
@@ -443,6 +506,7 @@ async function boot(){
        location.reload()
        break
      case 'offline':offline();break
+     case 'localFeed':localFeed();break
    }
  }
  document.addEventListener('click',e=>{

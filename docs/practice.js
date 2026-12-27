@@ -106,6 +106,14 @@ export function exercise(lesson,date,n=0){
     }
     case 'newton':return answers('Newton für t² − '+(x*x-2*x+2*x*y)+' = 0 vom Startwert '+x+'. Was ist der nächste Wert?',x-1+y,x+y+1,x+y,'Setze in (t + c/t) / 2 mit c = '+(x*x-2*x+2*x*y)+' ein. Der neue Wert ist '+(x-1+y)+'.')
     case 'ableitung':return answers('Was ergibt D[t^2 + '+x+' t, t] /. t -> '+y+'?',2*y+x,2*y,2*y+x+1,'Die Ableitung ist 2t + '+x+'. Setze anschließend '+y+' ein.')
+    case 'moment':return answers('r = ('+x+', 0, 0) m, F = (1, −'+y+', 0) N. Bestimme das Moment um die z-Achse in Nm.',-x*y,x*y,0,'Die positive x-Komponente von r mal der negativen y-Komponente der Kraft ergibt −'+(x*y)+'.')
+    case 'winkel':{
+      const k=choose([-1,0,1]),angle=[135,90,45][k+1]
+      return answers('Wie groß ist der Winkel zwischen ('+x+', 0) und ('+fmt(k*y)+', '+y+')?',angle+'°',(angle===90?45:90)+'°',(angle===135?45:135)+'°','Der erste Vektor zeigt nach rechts. Der zweite zeigt '+(k===0?'senkrecht nach oben.':k<0?'nach links oben, um 45° über der negativen x-Achse.':'unter 45° nach rechts oben.'))
+    }
+    case 'parallel':return answers('Wie groß ist der Abstand zwischen 3x + 4y = '+y+' und 6x + 8y = '+2*(y+5*x)+'?',x,5*x,2*x,'Halbiere die zweite Gleichung. Die Differenz der rechten Seiten wird '+(5*x)+'. Die gemeinsame Norm ist 5.')
+    case 'punktlinie':return answers('Welcher Wert t liefert auf (t, t) den nächsten Punkt zu ('+(2*x+y)+', '+y+')?',x+y,y,2*x+y,'Für die Diagonale gilt t = ('+(2*x+y)+' + '+y+') / 2 = '+(x+y)+'.')
+    case 'schnitt':return answers('Gegeben sind x + y = '+(x+y)+', y + z = '+(y+1)+', x + z = '+(x+1)+'. Wie groß ist x?',x,x+1,x+y+1,'Addiere Gleichung eins und drei und ziehe die zweite ab. Dann bleibt 2x = '+2*x+'.')
     default:return null
   }
 }
