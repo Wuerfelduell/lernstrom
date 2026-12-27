@@ -1,0 +1,352 @@
+[
+  {
+    "id": "logiktest",
+    "unit": "cas",
+    "title": "Gilt der Umkehrschluss?",
+    "heading": "Aussagen mit Mathematica prüfen",
+    "level": "Aufbau",
+    "idea": "Eine einzige falsche Zeile genügt, um eine behauptete Gleichwertigkeit zu widerlegen. Prüfe Umkehrung und Kontraposition getrennt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "p ⇒ q",
+        "speech": "Wenn die Lampe leuchtet, fließt Strom. Muss bei Stromfluss auch die Lampe leuchten?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "q ⇒ p",
+        "speech": "Vielleicht fließt der Strom nur durch einen zweiten Zweig. Die Lampe bleibt dunkel."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "p = False    q = True",
+        "speech": "Die erste Aussage ist wahr, ihre Umkehrung falsch. Dieser eine Fall reicht."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "Equivalent[a, b]",
+        "speech": "In Mathematica vergleichst du beide Aussagen. Der äußere Test prüft jede mögliche Belegung."
+      },
+      {
+        "start": 23.4,
+        "end": 28.5,
+        "formula": "TautologyQ[ … ] → False",
+        "speech": "Ein Gegenbeispiel genügt für das Ergebnis falsch. Die Umkehrung ist also nicht gleichwertig."
+      },
+      {
+        "start": 29,
+        "end": 34.3,
+        "formula": "p ⇒ q  ⇔  ¬q ⇒ ¬p",
+        "speech": "Vertausche und verneine beide Seiten. Ohne Strom leuchtet die Lampe nicht. Das ist gleichwertig."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "With[{a = Implies[p, q]}, {TautologyQ[Equivalent[a, Implies[q, p]]], TautologyQ[Equivalent[a, Implies[Not[q], Not[p]]]]}]",
+    "answer": "{False, True}",
+    "extra": "p bedeutet, dass die Lampe leuchtet. q steht für einen Stromfluss im gesamten Stromkreis. Die Implikation p ⇒ q ist nur bei wahrem p und falschem q falsch. Die Kontraposition ¬q ⇒ ¬p hat genau dieselbe falsche Zeile. Equivalent vergleicht die Wahrheitswerte. TautologyQ prüft, ob der Vergleich immer wahr ist.",
+    "questions": [
+      {
+        "q": "Wie viele Zeilen brauchst du für zwei unabhängige Wahrheitswerte?",
+        "choices": [
+          "4",
+          "2",
+          "8"
+        ],
+        "why": "Jede der beiden Aussagen kann wahr oder falsch sein. Das ergibt zwei mal zwei Fälle."
+      },
+      {
+        "q": "Welche Aussage ist gleichwertig zu „Wenn A, dann B“?",
+        "choices": [
+          "Wenn nicht B, dann nicht A.",
+          "Wenn B, dann A.",
+          "Wenn nicht A, dann nicht B."
+        ],
+        "why": "Vertausche Voraussetzung und Folgerung und verneine beide."
+      }
+    ]
+  },
+  {
+    "id": "gradmass",
+    "unit": "cas",
+    "title": "Warum steht da Pi statt 45?",
+    "heading": "Winkel in Grad ausgeben",
+    "level": "Basis",
+    "idea": "Berechne den Winkel zwischen zwei Pfeilen und rechne das exakte Ergebnis von Radiant in Grad um.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "a = {1, 0}    b = {1, 1}",
+        "speech": "Der erste Pfeil zeigt nach rechts. Der zweite steigt schräg nach oben."
+      },
+      {
+        "start": 6,
+        "end": 11.5,
+        "formula": "VectorAngle[a, b]",
+        "speech": "Mathematica bestimmt den kleineren Winkel zwischen beiden Richtungen. Die Pfeillängen spielen dabei keine Rolle."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "π / 4",
+        "speech": "Du bekommst Pi durch vier. Dieser Winkel steht im Bogenmaß."
+      },
+      {
+        "start": 17.7,
+        "end": 22.7,
+        "formula": "1° = π / 180",
+        "speech": "Ein Grad entspricht Pi durch hundertachtzig. Wie viele Grad ergeben unseren Winkel?"
+      },
+      {
+        "start": 23.2,
+        "end": 28.4,
+        "formula": "FullSimplify[w/Degree] → 45",
+        "speech": "Teile durch den Wert für ein Grad. Pi kürzt sich und übrig bleibt fünfundvierzig."
+      },
+      {
+        "start": 28.9,
+        "end": 34.4,
+        "formula": "Sin[45 Degree] = √2 / 2",
+        "speech": "Bei der Eingabe ist es umgekehrt. Multipliziere die Gradzahl vor der Sinusberechnung mit der Einheit."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "With[{w = VectorAngle[{1, 0}, {1, 1}]}, {w, FullSimplify[w/Degree], Sin[45 Degree]}]",
+    "answer": "{π/4, 45, 1/√2}",
+    "extra": "Für nicht verschwindende reelle Vektoren liegt der Winkel von VectorAngle zwischen 0 und π. Verwechsle Sin[45] im Bogenmaß nicht mit Sin[45 Degree]. N[w] gibt weiterhin das Bogenmaß aus, nur als Dezimalzahl. Der Quotient w/Degree steht für die Gradzahl. Mathematica lässt ihn teilweise symbolisch stehen. FullSimplify[w/Degree] liefert hier die exakte 45. Mit N[w/Degree] erhältst du eine Näherung.",
+    "questions": [
+      {
+        "q": "Was ergibt FullSimplify[(Pi/3)/Degree]?",
+        "choices": [
+          "60",
+          "30",
+          "120"
+        ],
+        "why": "Multipliziere π/3 mit 180/π. Das ergibt 60."
+      },
+      {
+        "q": "Wie gibst du den Sinus von 90 Grad exakt ein?",
+        "choices": [
+          "Sin[90 Degree]",
+          "Sin[90]",
+          "Sin[90/Degree]"
+        ],
+        "why": "Für die Eingabe multiplizierst du mit Degree. Mathematica erhält π/2 und gibt 1 aus."
+      }
+    ]
+  },
+  {
+    "id": "annehmen",
+    "unit": "cas",
+    "title": "Wann bleibt ein Minus übrig?",
+    "heading": "Vorzeichen und Annahmen",
+    "level": "Basis",
+    "idea": "Trenne das Vorzeichen einer reellen Zahl von ihrem Betrag. Gib Mathematica die entscheidende Information über x mit.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "√(x²) = x ?",
+        "speech": "Wurzel und Quadrat heben sich auf. Gilt das wirklich bei jeder reellen Zahl?"
+      },
+      {
+        "start": 6,
+        "end": 11.1,
+        "formula": "x = −3",
+        "speech": "Teste minus drei. Das Quadrat ist neun und die Wurzel daraus ist drei."
+      },
+      {
+        "start": 11.6,
+        "end": 16.7,
+        "formula": "√(x²) = ∣x∣",
+        "speech": "Die Wurzel liefert hier den Abstand von null. Dafür brauchst du den Betrag."
+      },
+      {
+        "start": 17.2,
+        "end": 22.4,
+        "formula": "Assumptions → x < 0",
+        "speech": "In Mathematica gibst du beim Vereinfachen an, auf welcher Seite der Null du arbeitest."
+      },
+      {
+        "start": 22.9,
+        "end": 28.1,
+        "formula": "x < 0   ⇒   ∣x∣ = −x",
+        "speech": "Links von null kehrt das Minus das Vorzeichen um. Das Ergebnis ist positiv."
+      },
+      {
+        "start": 28.6,
+        "end": 33.8,
+        "formula": "x ≥ 0   ⇒   ∣x∣ = x",
+        "speech": "Rechts von null und bei null selbst darfst du das x direkt übernehmen."
+      }
+    ],
+    "seconds": 34.7,
+    "code": "{FullSimplify[Sqrt[x^2], Assumptions -> Element[x, Reals]], FullSimplify[Sqrt[x^2], Assumptions -> x < 0], FullSimplify[Sqrt[x^2], Assumptions -> x >= 0]}",
+    "answer": "{Abs[x], −x, x}",
+    "extra": "Die reelle Quadratwurzel bezeichnet die nichtnegative Lösung. Für x < 0 ist −x positiv. Unterscheide das von der Gleichung t² = 9 mit den beiden Lösungen t = 3 und t = −3. Die Formel √(x²) = ∣x∣ setzt ein reelles x voraus.",
+    "questions": [
+      {
+        "q": "Was ergibt √((−8)²)?",
+        "choices": [
+          "8",
+          "−8",
+          "±8"
+        ],
+        "why": "Das Quadrat ist 64. Das Wurzelsymbol gibt die nichtnegative Zahl 8."
+      },
+      {
+        "q": "Vereinfache √((x−1)²) unter x < 1.",
+        "choices": [
+          "1 − x",
+          "x − 1",
+          "x + 1"
+        ],
+        "why": "Hier ist x − 1 negativ. Der Betrag ist daher −(x − 1) = 1 − x."
+      }
+    ]
+  },
+  {
+    "id": "wertemenge",
+    "unit": "cas",
+    "title": "Welcher Wert fehlt der Kurve?",
+    "heading": "Wertebereich mit FunctionRange",
+    "level": "Aufbau",
+    "idea": "Verwechsle eine verbotene Eingabe mit einer unerreichbaren Ausgabe. Stelle die Gleichung nach x um und prüfe den Sonderfall.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "f(x) = x / (x + 1)",
+        "speech": "Bei minus eins darfst du nichts einsetzen. Aber welche Zahl kommt nie heraus?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "y = x / (x + 1)",
+        "speech": "Verschiebe eine waagerechte Linie. Liegt auf jeder Höhe ein Punkt der Kurve?"
+      },
+      {
+        "start": 11.8,
+        "end": 17.2,
+        "formula": "y(x + 1) = x",
+        "speech": "Multipliziere mit dem Nenner. Bei Höhe eins müsste x plus eins gleich x sein."
+      },
+      {
+        "start": 17.7,
+        "end": 22.9,
+        "formula": "1 = 0",
+        "speech": "Das ist unmöglich. Die ganze waagerechte Linie auf Höhe eins bleibt frei."
+      },
+      {
+        "start": 23.4,
+        "end": 28.8,
+        "formula": "x = y / (1 − y)",
+        "speech": "Für jede andere Höhe findest du eine passende Stelle. Löse dafür nach x auf."
+      },
+      {
+        "start": 29.3,
+        "end": 34.8,
+        "formula": "FunctionRange[f, x, y]",
+        "speech": "Mathematica bestätigt das Ergebnis. Alle reellen Werte unter und über eins sind erreichbar."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "FunctionRange[x/(x + 1), x, y, Reals]",
+    "answer": "y < 1 oder y > 1",
+    "extra": "Der Definitionsbereich schließt x = −1 aus. Der Wertebereich schließt y = 1 aus. Für y ≠ 1 liefert x = y/(1 − y) immer ein zulässiges x, denn x + 1 = 1/(1 − y) ist nie null. Eine waagerechte Asymptote allein wäre noch kein Beweis, dass eine Höhe nie erreicht wird.",
+    "questions": [
+      {
+        "q": "Welcher x-Wert ist bei x/(x + 1) verboten?",
+        "choices": [
+          "−1",
+          "1",
+          "0"
+        ],
+        "why": "Bei x = −1 würde der Nenner verschwinden."
+      },
+      {
+        "q": "Welche reelle Zahl fehlt im Bild von 2 + 1/x?",
+        "choices": [
+          "2",
+          "0",
+          "1"
+        ],
+        "why": "Der Term 1/x ist für x ≠ 0 niemals null. Alle anderen Höhen erhältst du mit x = 1/(y − 2)."
+      }
+    ]
+  },
+  {
+    "id": "messfolge",
+    "unit": "cas",
+    "title": "Wann war die Fahrt schneller?",
+    "heading": "Differenzen von Messreihen",
+    "level": "Aufbau",
+    "idea": "Gleich große Streckenzuwächse müssen nicht gleiches Tempo bedeuten. Bilde in Mathematica die Differenzen der Wege und der zugehörigen Zeiten.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "t = {0, 2, 5} s",
+        "speech": "Drei Messungen, zwei Zeitabschnitte. Schau zuerst auf die Uhr. Die Abstände sind verschieden."
+      },
+      {
+        "start": 6.1,
+        "end": 11.1,
+        "formula": "s = {0, 6, 12} m",
+        "speech": "Wir fahren vorwärts. In beiden Abschnitten wächst der Weg um sechs Meter."
+      },
+      {
+        "start": 11.6,
+        "end": 16.8,
+        "formula": "Differences[s] → {6, 6}",
+        "speech": "Der Befehl für Differenzen zieht jeden Messwert von seinem direkten Nachfolger ab."
+      },
+      {
+        "start": 17.3,
+        "end": 22.4,
+        "formula": "Differences[t] → {2, 3}",
+        "speech": "Jetzt zur Zeit. Der erste Abschnitt dauert zwei Sekunden, der zweite drei."
+      },
+      {
+        "start": 22.9,
+        "end": 28.3,
+        "formula": "{6, 6} / {2, 3} = {3, 2}",
+        "speech": "Teile die Listen paarweise. Zuerst sind es drei, danach zwei Meter pro Sekunde."
+      },
+      {
+        "start": 28.8,
+        "end": 34.4,
+        "formula": "12 / 5 = 2,4 m/s",
+        "speech": "Teile den Gesamtweg durch die Gesamtzeit. Das ergibt zwei Komma vier Meter pro Sekunde."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "With[{t = {0, 2, 5}, s = {0, 6, 12}}, {Differences[s]/Differences[t], (Last[s] - First[s])/(Last[t] - First[t])}]",
+    "answer": "{{3, 2}, 12/5}",
+    "extra": "Wir betrachten die mittleren Geschwindigkeiten auf den Messintervallen. Für die Gesamtfahrt musst du die Zeitdauern als Gewichte verwenden. (3 · 2 + 2 · 3)/(2 + 3) ergibt 12/5. Der ungewichtete Mittelwert 2,5 wäre hier falsch. Die Zeitwerte müssen streng aufsteigen.",
+    "questions": [
+      {
+        "q": "Was ergibt Differences[{2, 5, 11}]?",
+        "choices": [
+          "{3, 6}",
+          "{2, 3, 6}",
+          "{7, 16}"
+        ],
+        "why": "Die Liste enthält zwei Nachbarpaare mit 5 − 2 = 3 und 11 − 5 = 6."
+      },
+      {
+        "q": "Wie viele mittlere Geschwindigkeiten ergeben fünf aufeinanderfolgende Messpunkte?",
+        "choices": [
+          "4",
+          "5",
+          "6"
+        ],
+        "why": "Zwischen fünf verschiedenen Zeitpunkten liegen vier aufeinanderfolgende Intervalle."
+      }
+    ]
+  }
+]

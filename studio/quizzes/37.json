@@ -1,0 +1,92 @@
+[
+  {
+    "id": "logiktest",
+    "track": "quiz-37",
+    "offset": 0,
+    "prompt": "Was ist gleichwertig zu p ⇒ q?",
+    "choices": [
+      "q ⇒ p",
+      "¬q ⇒ ¬p",
+      "¬p ⇒ ¬q"
+    ],
+    "correct": 1,
+    "note": "Tauschen und beide verneinen",
+    "question": "Wenn p gilt, dann gilt auch q. Welche Aussage ist gleichwertig?",
+    "solution": "Wenn q falsch ist, muss auch p falsch sein. Diese Umformung heißt Kontraposition.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "gradmass",
+    "track": "quiz-37",
+    "offset": 17.3,
+    "prompt": "π / 6 in Grad?",
+    "choices": [
+      "60°",
+      "90°",
+      "30°"
+    ],
+    "correct": 2,
+    "note": "180° geteilt durch 6",
+    "question": "Ein Winkel misst Pi durch sechs im Bogenmaß. Wie viele Grad sind das?",
+    "solution": "Dreißig Grad. Pi entspricht hundertachtzig Grad. Teile diesen Wert durch sechs.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.9
+  },
+  {
+    "id": "annehmen",
+    "track": "quiz-37",
+    "offset": 34.2,
+    "prompt": "x < 0. Was ist √(x²)?",
+    "choices": [
+      "−x",
+      "x",
+      "x²"
+    ],
+    "correct": 0,
+    "note": "Der Betrag von x ist positiv",
+    "question": "Für negative Zahlen, was ergibt die Wurzel aus x zum Quadrat?",
+    "solution": "Minus x. Weil x negativ ist, macht das Minus davor den Wert positiv. Genau das brauchen wir.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "wertemenge",
+    "track": "quiz-37",
+    "offset": 51.5,
+    "prompt": "Welche Höhe fehlt bei 3 + 1/x?",
+    "choices": [
+      "0",
+      "3",
+      "−1"
+    ],
+    "correct": 1,
+    "note": "Der Bruch wird nie null",
+    "question": "Drei plus eins durch x. Welche Höhe erreicht dieser Graph nie?",
+    "solution": "Die Höhe drei. Dafür müsste eins durch x gleich null sein. Das ist bei keiner reellen Zahl möglich.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17.4
+  },
+  {
+    "id": "messfolge",
+    "track": "quiz-37",
+    "offset": 68.9,
+    "prompt": "6 m in 2 s, 6 m in 4 s. Schnitt?",
+    "choices": [
+      "2,25 m/s",
+      "3 m/s",
+      "2 m/s"
+    ],
+    "correct": 2,
+    "note": "12 m in insgesamt 6 s",
+    "question": "Du fährst sechs Meter in zwei Sekunden, dann sechs in vier Sekunden. Wie hoch ist das Durchschnittstempo?",
+    "solution": "Zwei Meter pro Sekunde. Du legst zwölf Meter in sechs Sekunden zurück. Zwölf durch sechs ergibt zwei.",
+    "askEnd": 7,
+    "reveal": 10.8,
+    "duration": 18.3
+  }
+]

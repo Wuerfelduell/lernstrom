@@ -1,0 +1,92 @@
+[
+  {
+    "id": "reellimag",
+    "track": "quiz-36",
+    "offset": 0,
+    "prompt": "Was ist Im((2 + i)²)?",
+    "choices": [
+      "3",
+      "4i",
+      "4"
+    ],
+    "correct": 2,
+    "note": "2 · 2 · 1 = 4",
+    "question": "Zwei plus i in Klammern zum Quadrat. Wie lautet der Imaginärteil?",
+    "solution": "Vier ist richtig. Die beiden gemischten Produkte ergeben vier i. Gesucht ist nur der Faktor vier.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "normalweg",
+    "track": "quiz-36",
+    "offset": 17.3,
+    "prompt": "8 m Abstand. 2 m/s zur Wand. Zeit?",
+    "choices": [
+      "4 s",
+      "6 s",
+      "16 s"
+    ],
+    "correct": 0,
+    "note": "8 m geteilt durch 2 m/s",
+    "question": "Acht Meter Abstand. Pro Sekunde schrumpft die Lücke um zwei Meter. Wie lange dauert es?",
+    "solution": "Vier Sekunden. Teile den Abstand durch die Geschwindigkeit senkrecht zur Wand. Acht durch zwei ergibt vier.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.4
+  },
+  {
+    "id": "spiegelebene",
+    "track": "quiz-36",
+    "offset": 34.7,
+    "prompt": "Spiegle z = 7 an z = 5. Neues z?",
+    "choices": [
+      "5",
+      "3",
+      "−7"
+    ],
+    "correct": 1,
+    "note": "5 − (7 − 5) = 3",
+    "question": "Der Punkt liegt auf Höhe sieben, die Spiegelebene auf Höhe fünf. Wo liegt das Spiegelbild?",
+    "solution": "Auf Höhe drei. Du gehst zwei Schritte zur Ebene und danach noch einmal zwei nach unten.",
+    "askEnd": 6.7,
+    "reveal": 10.5,
+    "duration": 17.6
+  },
+  {
+    "id": "bruchrest",
+    "track": "quiz-36",
+    "offset": 52.3,
+    "prompt": "Rest von (x² + 2) durch (x − 2)?",
+    "choices": [
+      "6",
+      "4",
+      "0"
+    ],
+    "correct": 0,
+    "note": "Bei x = 2 bleibt 4 + 2",
+    "question": "Du teilst x Quadrat plus zwei durch x minus zwei. Was ist der Rest?",
+    "solution": "Der Rest ist sechs. Setze zwei in den Zähler ein. Vier plus zwei ergibt sechs.",
+    "askEnd": 6.5,
+    "reveal": 10.3,
+    "duration": 17.5
+  },
+  {
+    "id": "monoton",
+    "track": "quiz-36",
+    "offset": 69.8,
+    "prompt": "f′(2) = 0. Was ist sicher?",
+    "choices": [
+      "Hochpunkt",
+      "Tiefpunkt",
+      "Tangente waagerecht"
+    ],
+    "correct": 2,
+    "note": "Steigung null an dieser Stelle",
+    "question": "Die erste Ableitung ist an der Stelle zwei gleich null. Was weißt du sicher?",
+    "solution": "Die Tangente ist waagerecht. Für einen Hochpunkt oder Tiefpunkt musst du den Verlauf genauer untersuchen.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.7
+  }
+]

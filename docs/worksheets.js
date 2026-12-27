@@ -2,30 +2,30 @@
 export const sheetTasks=[
   [
     ["Mengen durch Bedingungen beschreiben","mengen betrag"],
-    ["Wahrheitstabellen vergleichen","demorgan dnf"],
+    ["Wahrheitstabellen vergleichen","logiktest demorgan dnf"],
     ["Schalter und logische Terme","dnf demorgan"],
     ["Summen und Produkte schreiben","summe produktzeichen"],
     ["Eine Formel umstellen","umstellen gleichheit"],
     ["Betrags- und Bruchungleichungen","betrag vorzeichen ungleichung"],
-    ["Mit komplexen Zahlen rechnen","drehung konjugiert potenz"],
+    ["Mit komplexen Zahlen rechnen","reellimag drehung konjugiert potenz"],
     ["Binomialkoeffizienten","pascal sitzplan"]
   ],
   [
     ["Mengen als Punkte darstellen","paare mengen"],
-    ["Logische Äquivalenz","demorgan dnf"],
-    ["Realteil und Imaginärteil","konjugiert quotientpolar"],
+    ["Logische Äquivalenz","logiktest demorgan dnf"],
+    ["Realteil und Imaginärteil","reellimag konjugiert quotientpolar"],
     ["Vektoren kombinieren und messen","linearkombi kraefte kompass"],
-    ["Geschwindigkeit in eine Richtung","projektion tempo winkel"],
+    ["Geschwindigkeit in eine Richtung","normalweg projektion tempo winkel"],
     ["Kreuzprodukt überprüfen","kreuz skalar"],
     ["Vektorprodukte in Mathematica","skalar kreuz projektion"],
     ["Wegstrecke und Abstand","kompass linearkombi"],
-    ["Winkel im Raum","winkel projektion"],
+    ["Winkel im Raum","gradmass winkel projektion"],
     ["Dreiecksfläche im Raum","kreuz skalar"],
     ["Ebene durch drei Punkte","ebene kreuz schatten"]
   ],
   [
     ["Schnitt von Geraden","gerade windschief gauss"],
-    ["Spiegelung an einer Ebene","spiegel ebene projektion"],
+    ["Spiegelung an einer Ebene","spiegelebene spiegel ebene projektion"],
     ["Länge eines Schattens","schatten gerade ebene"],
     ["Matrizen multiplizieren","produkt transpose"],
     ["Matrixprodukt mit Parameter","produkt parameter determinante"],
@@ -37,16 +37,16 @@ export const sheetTasks=[
     ["Gauß-Jordan Schritt für Schritt","jordan gauss inverse"]
   ],
   [
-    ["Funktionswerte und Umkehrbarkeit","umkehrung symmetrie zielmenge"],
-    ["Injektiv, surjektiv und bijektiv","zielmenge umkehrung"],
-    ["Umkehren und verketten","verkettung umkehrung"],
+    ["Funktionswerte und Umkehrbarkeit","wertemenge monoton umkehrung symmetrie zielmenge"],
+    ["Injektiv, surjektiv und bijektiv","wertemenge zielmenge umkehrung"],
+    ["Umkehren und verketten","annehmen verkettung umkehrung"],
     ["Nullstellen von Polynomen","faktor vielfach grenzwert"],
     ["Anzahl reeller Nullstellen","diskriminante vielfach parameter"],
     ["Linearfaktoren und Kurvenverlauf","faktor diskriminante vielfach wende symmetrie"],
-    ["Rationale Funktionen analysieren","polstelle asymptote vorzeichen"],
+    ["Rationale Funktionen analysieren","wertemenge polstelle asymptote vorzeichen"],
     ["Polstellen mit Parametern","polstelle grenzwert vorzeichen"],
-    ["Polynomdivision mit Mathematica","faktor asymptote grenzwert"],
-    ["Sinus und Kosinus aus Tabellenwerten","sinus phase wellenbild"],
+    ["Polynomdivision mit Mathematica","bruchrest faktor asymptote grenzwert"],
+    ["Sinus und Kosinus aus Tabellenwerten","gradmass sinus phase wellenbild"],
     ["Ein Polynom durch Punkte legen","interpolation spline"]
   ],
   [
@@ -63,7 +63,7 @@ export const sheetTasks=[
     ["Exponentialgleichungen lösen","exponent logarithmus"]
   ],
   [
-    ["Wurzeln und Exponenten ableiten","kette ableitung"],
+    ["Wurzeln und Exponenten ableiten","annehmen kette ableitung"],
     ["Zeitabhängige Größen ableiten","produktregel kette"],
     ["Produkt-, Quotienten- und Kettenregel","produktregel quotient kette"],
     ["Wurzeln mit innerer Funktion","kette ableitung"],
@@ -72,7 +72,7 @@ export const sheetTasks=[
     ["Kurvendiskussion eines Bruchs","vorzeichen polstelle quotient extrem"],
     ["Nullstellen, Extrema und Tangenten","fixpunkt randtest tangentenschnitt ableitung"],
     ["Überlagerung und globale Extrema","randtest intervall sinspitze"],
-    ["Vom Weg zum Tempo","wegzeit tempo beschleunigung tangente"]
+    ["Vom Weg zum Tempo","messfolge wegzeit tempo beschleunigung tangente"]
   ],
   [
     ["Oberfläche eines Silos","silo dose"],
@@ -83,6 +83,6 @@ export const sheetTasks=[
     ["Kürzeste Verbindung zu zwei Punkten","spiegelweg spiegel extrem kette"],
     ["Fallzeit, Tempo und Beschleunigung","fallzeit zeitpunkt tanh tempowechsel"],
     ["Glatte Übergänge","spline interpolation"],
-    ["Messkurve und Zwischenwerte","randwelle interpolation spline"]
+    ["Messkurve und Zwischenwerte","messfolge randwelle interpolation spline"]
   ]
 ]

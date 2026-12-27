@@ -278,6 +278,16 @@ export function exercise(lesson,date,n=0){
     }
     case 'quer':return answers('Die einachsige Längsdehnung beträgt '+x+' ‰. Bei ν = 0,25 ist die Querdehnung im elastischen Modell wie groß?',-x/4+' ‰',x/4+' ‰',-x+' ‰','Multipliziere die Längsdehnung mit −0,25. Das Minuszeichen steht für die Abnahme der Breite.')
     case 'zugmaximum':return answers('Die Höchstkraft beträgt '+(x*y)+' kN. Anfangsquerschnitt '+(y*10)+' mm². Zugfestigkeit?',100*x+' MPa',10*x+' MPa',1000*x+' MPa','Wandle zuerst in Newton um. Dann ergibt die Division durch den Anfangsquerschnitt die Zugfestigkeit in Megapascal.')
+    case 'reellimag':return answers('Imaginärteil von ('+x+' − '+y+'i)²?',-2*x*y,2*x*y,-x*y,'Der gemischte Term ist zweimal '+x+' mal (−'+y+') mal i. In die Antwort kommt nur der reelle Faktor.')
+    case 'normalweg':return answers('Die Lücke zur Wand ist '+x*y+' m. Sie schrumpft um '+x+' m je Sekunde. Dauer?',y+' s',(y+1)+' s',(x*y+y)+' s','Der senkrechte Abstand geteilt durch seine Abnahme je Sekunde ergibt '+y+' Sekunden.')
+    case 'spiegelebene':return answers('Spiegle einen Punkt mit z = '+(x+y)+' an der Ebene z = '+x+'. Welchen z-Wert erhältst du?',x-y,x,x+y,'Gehe von der Spiegelebene noch einmal '+y+' Schritte nach unten. Die Ebene halbiert den Verbindungsweg.')
+    case 'bruchrest':return answers('Rest bei Division von x² + '+y+' durch x − '+x+'?',x*x+y,x*x,x*x-y,'Setze die Nullstelle des linearen Teilers in x² + '+y+' ein. Du erhältst '+(x*x+y)+'.')
+    case 'monoton':return answers('Wo hat f(t) = (t − '+x+')³ eine waagerechte Tangente?',x,-x,0,'Die Ableitung 3(t − '+x+')² ist ausschließlich bei t = '+x+' gleich null. Die Funktion bleibt streng steigend.')
+    case 'logiktest':{const k=int(2,5);return answers('Wie viele Zeilen braucht die vollständige Wahrheitstabelle für '+k+' unabhängige Aussagen?',2**k,2**(k-1),2**(k+1),'Jede weitere Aussage verdoppelt die Zahl der Belegungen. Das ergibt zwei hoch '+k+'.')}
+    case 'gradmass':{const k=choose([2,3,4,5,6,9,10,12,18]);return answers('Wie viele Grad entsprechen π/'+k+'?',180/k+'°',360/k+'°',90/k+'°','π im Bogenmaß entspricht 180°. Teile 180 durch '+k+'.')}
+    case 'annehmen':return answers('Vereinfache √((t − '+x+')²) für t < '+x+'.',x+' − t','t − '+x,'t + '+x,'t − '+x+' ist negativ. Der Betrag kehrt sein Vorzeichen um.')
+    case 'wertemenge':return answers('Welche Höhe fehlt im Bild von '+x+' + '+y+'/t für reelle t ≠ 0?',x,-x,0,'Der Bruch '+y+'/t kann nie null werden. Jede andere Höhe lässt sich durch Auflösen nach t erreichen.')
+    case 'messfolge':return answers('Differences[{0, '+x+', '+(2*x+y)+'}] liefert welche Liste?', '{'+x+', '+(x+y)+'}', '{'+x+', '+(2*x+y)+'}', '{'+(x+y)+', '+x+'}', 'Ziehe jeweils den vorigen Wert ab. Die beiden Differenzen sind '+x+' und '+(x+y)+'.')
     default:return null
   }
 }

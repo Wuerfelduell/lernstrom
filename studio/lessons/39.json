@@ -1,0 +1,352 @@
+[
+  {
+    "id": "reellimag",
+    "unit": "cas",
+    "title": "Wo steckt der Imaginärteil?",
+    "heading": "Komplexe Ausdrücke zerlegen",
+    "level": "Aufbau",
+    "idea": "Zerlege das Quadrat einer komplexen Zahl in zwei reelle Koordinaten und prüfe das Vorzeichen mit einem Zahlenpaar.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "z = x + i y",
+        "speech": "Wir multiplizieren eine komplexe Zahl mit sich selbst. Was passiert mit ihrem Imaginärteil?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "z² = x² + 2 i x y + i² y²",
+        "speech": "Multipliziere beide Klammern aus. Das gemischte Produkt kommt zweimal vor."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "i² y² = −y²",
+        "speech": "Das letzte Stück wird reell. Denn i zum Quadrat ist minus eins."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "z² = x² − y² + i · 2xy",
+        "speech": "Lies den Faktor vor dem i ab. Er lautet zweimal x mal Ypsilon."
+      },
+      {
+        "start": 22.9,
+        "end": 28.6,
+        "formula": "ComplexExpand[ReIm[z²]]",
+        "speech": "In Mathematica zerlegt der innere Befehl die Zahl. Der äußere behandelt unsere Variablen als reell."
+      },
+      {
+        "start": 29.1,
+        "end": 34.8,
+        "formula": "(2 − i)² = 3 − 4i",
+        "speech": "Teste zwei minus i. Realteil drei, Imaginärteil minus vier. Das i selbst gehört nicht dazu."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "ComplexExpand[ReIm[(x + I y)^2]]",
+    "answer": "{x² − y², 2 x y}",
+    "extra": "ReIm gibt die beiden Koordinaten als Liste aus. ComplexExpand nimmt hier reelle x und y an. Nutze das große I als imaginäre Einheit. Mit x = 2 und y = −1 erhältst du {3, −4}. Prüfe auch den Betrag. √(3² + 4²) = 5 ist das Quadrat von √5.",
+    "questions": [
+      {
+        "q": "Was ist der Imaginärteil von 7 − 3i?",
+        "choices": [
+          "−3",
+          "−3i",
+          "7"
+        ],
+        "why": "Der Imaginärteil ist eine reelle Zahl. Lies den vorzeichenbehafteten Faktor von i ab."
+      },
+      {
+        "q": "Welche Liste gehört zum Quadrat von 1 + i?",
+        "choices": [
+          "{0, 2}",
+          "{1, 1}",
+          "{2, 0}"
+        ],
+        "why": "Die beiden reellen Quadrate heben sich auf. Der gemischte Term ist 2i."
+      }
+    ]
+  },
+  {
+    "id": "normalweg",
+    "unit": "m4",
+    "title": "Wann erreicht die Kugel die Wand?",
+    "heading": "Tempo in Normalenrichtung",
+    "level": "Aufbau",
+    "idea": "Vergleiche das tatsächliche Tempo mit dem Anteil, der die Lücke zur Ebene schließt. Beides liefert nur bei senkrechter Bewegung dieselbe Zeit.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "3x + 4y = 20",
+        "speech": "Eine kleine Kugel startet im Ursprung. Wann trifft ihr Mittelpunkt die eingezeichnete Ebene?"
+      },
+      {
+        "start": 6,
+        "end": 11.4,
+        "formula": "n = (3, 4, 0)    ∥n∥ = 5",
+        "speech": "Die Normale steht senkrecht auf der Wand. Ihre Länge ist fünf."
+      },
+      {
+        "start": 11.9,
+        "end": 17.2,
+        "formula": "d = 20 / 5 = 4",
+        "speech": "Teile die zwanzig durch diese Länge. Der senkrechte Abstand beträgt vier Meter."
+      },
+      {
+        "start": 17.7,
+        "end": 23.2,
+        "formula": "v = (0, 5, 0) m/s",
+        "speech": "Die Kugel fliegt schräg auf die Wand zu, mit fünf Metern pro Sekunde."
+      },
+      {
+        "start": 23.7,
+        "end": 29.6,
+        "formula": "vₙ = (v · n) / 5 = 4 m/s",
+        "speech": "Entlang der Normalen zählt das Skalarprodukt durch fünf. Das ergibt vier Meter pro Sekunde."
+      },
+      {
+        "start": 30.1,
+        "end": 35.2,
+        "formula": "t = 4 / 4 = 1 s",
+        "speech": "Nach einer Sekunde trifft sie die Wand. Sie hat fünf Meter zurückgelegt."
+      }
+    ],
+    "seconds": 36.1,
+    "code": "With[{n = {3, 4, 0}, v = {0, 5, 0}}, {20/Norm[n], v.n/Norm[n], 20/(v.n)}]",
+    "answer": "{4, 4, 1}",
+    "extra": "Wir betrachten die Kugel als Punkt und schneiden die Ebene bei z = 0. Die Normale zeigt vom Start zur Wand. Bei n · v > 0 erreicht die Kugel die Ebene nach t = (20 − n · P) / (n · v). Im Treffpunkt (0, 5, 0) stimmt 3 · 0 + 4 · 5 = 20. Bei Bewegung parallel zur Wand bleibt der Abstand konstant.",
+    "questions": [
+      {
+        "q": "Die Lücke ist 12 m groß. Sie schrumpft um 3 m je Sekunde. Wann ist sie zu?",
+        "choices": [
+          "Nach 4 s",
+          "Nach 9 s",
+          "Nach 36 s"
+        ],
+        "why": "Teile den senkrechten Abstand durch das Tempo in Richtung der Wand."
+      },
+      {
+        "q": "Was gilt bei v · n = 0 und vier Metern Anfangsabstand bei konstantem v?",
+        "choices": [
+          "Der Abstand bleibt gleich.",
+          "Sie trifft nach vier Sekunden.",
+          "Sie trifft sofort."
+        ],
+        "why": "Die Bewegung ist parallel zur Ebene oder es gibt gar keine Bewegung."
+      }
+    ]
+  },
+  {
+    "id": "spiegelebene",
+    "unit": "m4",
+    "title": "Spiegelbild im Raum konstruieren",
+    "heading": "Spiegelung an einer Ebene",
+    "level": "Aufbau",
+    "idea": "Laufe vom Punkt senkrecht bis zur Ebene und noch einmal genau denselben Weg weiter. Kontrolliere, ob der Mittelpunkt wirklich auf der Ebene liegt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "P = (4, 3, 7)    E ∶ x + 2z = 8",
+        "speech": "Dieser Punkt soll auf die andere Seite der Ebene. Welche Koordinate bleibt gleich?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.3,
+        "formula": "n = (1, 0, 2)",
+        "speech": "Die Normale hat in der Mitte eine Null. Die zweite Koordinate bleibt drei."
+      },
+      {
+        "start": 11.8,
+        "end": 17.4,
+        "formula": "n · P − 8 = 4 + 14 − 8 = 10",
+        "speech": "Setze den Punkt links ein und zieh die acht ab. Du bekommst zehn."
+      },
+      {
+        "start": 17.9,
+        "end": 23.2,
+        "formula": "λ = 10 / (1 + 4) = 2",
+        "speech": "Teile durch das Quadrat der Normalenlänge. Wir brauchen also zwei Normalenvektoren."
+      },
+      {
+        "start": 23.7,
+        "end": 29.2,
+        "formula": "H = P − 2n = (2, 3, 3)",
+        "speech": "Zieh zweimal die Normale ab. Du stehst jetzt auf der Ebene, genau in der Mitte."
+      },
+      {
+        "start": 29.7,
+        "end": 35.2,
+        "formula": "P′ = H − 2n = (0, 3, −1)",
+        "speech": "Geh noch einmal denselben Weg weiter. Der Spiegelpunkt ist null, drei, minus eins."
+      }
+    ],
+    "seconds": 36.1,
+    "code": "With[{p = {4, 3, 7}, n = {1, 0, 2}}, p - 2 ((n.p - 8)/(n.n)) n]",
+    "answer": "{0, 3, −1}",
+    "extra": "Für n · X = c lautet der Lotfuß H = P − λn mit λ = (n · P − c) / (n · n). Hier ist λ = 2. Die Entfernung bis zur Ebene beträgt 2√5. Das Spiegelbild ist P′ = 2H − P. Der Mittelpunkt (2, 3, 3) erfüllt 2 + 2 · 3 = 8 und P′ − P ist parallel zur Normalen.",
+    "questions": [
+      {
+        "q": "Wo liegt das Spiegelbild von (1, 4, 5) an z = 2?",
+        "choices": [
+          "(1, 4, −1)",
+          "(1, 4, 2)",
+          "(1, 4, −5)"
+        ],
+        "why": "Drei Schritte von z = 5 bis z = 2 und noch einmal drei Schritte bis z = −1."
+      },
+      {
+        "q": "Was gilt für einen Punkt auf der Spiegelebene?",
+        "choices": [
+          "Er bleibt an seinem Ort.",
+          "Er wandert zum Ursprung.",
+          "Er verdoppelt seinen Abstand zum Ursprung."
+        ],
+        "why": "Der Zähler n · P − c verschwindet. Die Verschiebung ist null."
+      }
+    ]
+  },
+  {
+    "id": "bruchrest",
+    "unit": "cas",
+    "title": "Polynomdivision mit Rest",
+    "heading": "Ganzer Anteil in Mathematica",
+    "level": "Aufbau",
+    "idea": "Hole Quotient und Rest mit einer einzigen Eingabe. Überprüfe den Rest in einem Schritt, bevor du den Bruch wieder zusammensetzt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "(x³ + 1) / (x − 2)",
+        "speech": "Dieser Bruch enthält ein ganzes Polynom und einen Rest. Wie trennst du die beiden?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.6,
+        "formula": "PolynomialQuotientRemainder",
+        "speech": "In Mathematica gibt es dafür einen gemeinsamen Befehl. Er liefert zwei Ergebnisse als Liste."
+      },
+      {
+        "start": 12.1,
+        "end": 17.5,
+        "formula": "[x³ + 1, x − 2, x]",
+        "speech": "Gib zuerst den Zähler ein, dann den Nenner und zum Schluss die Variable x."
+      },
+      {
+        "start": 18,
+        "end": 23.3,
+        "formula": "{x² + 2x + 4, 9}",
+        "speech": "Vorne steht der ganze Anteil. Hinten findest du die Neun. Das ist der Rest."
+      },
+      {
+        "start": 23.8,
+        "end": 28.8,
+        "formula": "2³ + 1 = 9",
+        "speech": "Prüfe den Rest. Setze die Nullstelle des Nenners in den Zähler ein."
+      },
+      {
+        "start": 29.3,
+        "end": 35.1,
+        "formula": "x² + 2x + 4 + 9 / (x − 2)",
+        "speech": "Beim Zusammensetzen kommt die Neun wieder über den Nenner. Die Stelle zwei bleibt ausgeschlossen."
+      }
+    ],
+    "seconds": 36,
+    "code": "PolynomialQuotientRemainder[x^3 + 1, x - 2, x]",
+    "answer": "{4 + 2x + x², 9}",
+    "extra": "Die Kontrolle ist eine Polynomgleichung. (x − 2)(x² + 2x + 4) + 9 = x³ + 1. Bei x = 2 fällt das Produkt weg. So kannst du den konstanten Rest prüfen, obwohl der ursprüngliche Bruch bei zwei nicht definiert ist. Für einen Teiler höheren Grades muss der Rest kein konstanter Wert sein.",
+    "questions": [
+      {
+        "q": "Welchen Rest hat x² + 1 bei Division durch x − 3?",
+        "choices": [
+          "10",
+          "4",
+          "9"
+        ],
+        "why": "An der Nullstelle des linearen Teilers bleibt vom Zähler 3² + 1 = 10."
+      },
+      {
+        "q": "Bei welchem Rest geht die Polynomdivision auf?",
+        "choices": [
+          "0",
+          "1",
+          "Beim Wert des Nenners"
+        ],
+        "why": "Nur beim Rest null ist der Zähler ein Vielfaches des Nenners."
+      }
+    ]
+  },
+  {
+    "id": "monoton",
+    "unit": "m6",
+    "title": "Waagerecht und trotzdem steigend?",
+    "heading": "Strenge Monotonie",
+    "level": "Aufbau",
+    "idea": "Eine waagerechte Tangente an einer einzelnen Stelle verträgt sich mit strengem Wachstum. Vergleiche einen flachen Punkt mit einem ganzen Plateau.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "f(x) = x³",
+        "speech": "Kann ein Graph streng steigen, obwohl er eine waagerechte Tangente hat?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.7,
+        "formula": "f′(x) = 3x²",
+        "speech": "Leite die dritte Potenz ab. Dreimal x zum Quadrat wird niemals negativ."
+      },
+      {
+        "start": 12.2,
+        "end": 17.3,
+        "formula": "f′(0) = 0",
+        "speech": "Nur im Ursprung ist die Steigung null. Schau links und rechts daneben."
+      },
+      {
+        "start": 17.8,
+        "end": 23.2,
+        "formula": "f(−1) = −1    f(1) = 1",
+        "speech": "Links steigt die Kurve bis zur Null. Rechts steigt sie sofort weiter."
+      },
+      {
+        "start": 23.7,
+        "end": 29.1,
+        "formula": "a < b  ⇒  a³ < b³",
+        "speech": "Vergleiche zwei verschiedene Stellen. Die rechte hat immer den größeren Wert. Das heißt streng steigend."
+      },
+      {
+        "start": 29.6,
+        "end": 35.1,
+        "formula": "g(0) = g(1)",
+        "speech": "Auf einem Plateau haben verschiedene Stellen denselben Wert. Dann fehlt die strenge Monotonie."
+      }
+    ],
+    "seconds": 36,
+    "code": "{D[x^3, x], Reduce[3 x^2 == 0, x, Reals], Resolve[ForAll[{a, b}, Implies[a < b, a^3 < b^3]], Reals]}",
+    "answer": "{3 x², x == 0, True}",
+    "extra": "Für a < b gilt b³ − a³ = (b − a)(a² + ab + b²). Der zweite Faktor ist (a + b/2)² + 3b²/4 und verschwindet nur bei a = b = 0. Damit ist der Unterschied positiv. f′ > 0 ist eine hinreichende Bedingung für strenges Wachstum. Sie ist nicht notwendig.",
+    "questions": [
+      {
+        "q": "Was liegt bei x = 0 auf dem Graphen von x³ vor?",
+        "choices": [
+          "Ein waagerechter Wendepunkt",
+          "Ein Hochpunkt",
+          "Ein Tiefpunkt"
+        ],
+        "why": "Die erste Ableitung ist null, die zweite wechselt das Vorzeichen. Die Steigung bleibt auf beiden Seiten positiv."
+      },
+      {
+        "q": "Welcher Befund widerlegt strenges Wachstum sofort?",
+        "choices": [
+          "f(2) = f(3)",
+          "f′(2) = 0",
+          "f(2) < f(3)"
+        ],
+        "why": "Zwei verschiedene Stellen mit demselben Wert verletzen die Definition."
+      }
+    ]
+  }
+]

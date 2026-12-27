@@ -4,6 +4,16 @@ import {sheetMatch,worksheets} from './rounds.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Wahrheitstabelle Implikation Umkehrschluss Kontraposition Equivalent TautologyQ Logik','logiktest dnf demorgan gleichheit'],
+ ['Winkel VectorAngle Degree Gradmaß Bogenmaß Radiant Grad Umrechnung','gradmass winkel sinus arcsin'],
+ ['Betrag Annahmen Wurzel Quadrat vereinfachen Vorzeichen FullSimplify Assumptions Abs','annehmen betrag umkehrung vorzeichen'],
+ ['FunctionRange Definitionsbereich Wertemenge Wertebereich Bild Asymptote','wertemenge zielmenge umkehrung asymptote polstelle'],
+ ['Messreihe Geschwindigkeit Durchschnitt Liste Differenzen Zeitabschnitt Differences','messfolge wegzeit tempo interpolation spline'],
+ ['Imaginärteil Realteil ComplexExpand ReIm Kartesische Form komplexe Zahl quadrieren','reellimag konjugiert quotientpolar potenz'],
+ ['Tempo senkrechter Abstand Wand Normalgeschwindigkeit Normalenvektor Treffzeit Flugbahn','normalweg projektion ebene gerade kompass'],
+ ['Lotfuß Spiegelpunkt Raum Spiegelung Ebene Mittelpunkt Hessesche Normalform','spiegelebene spiegel ebene schatten'],
+ ['Polynomdivision Rest ganzrationaler Anteil PolynomialQuotientRemainder Polynom Nullstelle','bruchrest faktor asymptote polstelle'],
+ ['Streng monoton steigend Plateau waagerechte Tangente Ableitung Injektivität','monoton zielmenge tangente wende extrem'],
  ['Kubisch raumzentriert krz kfz Elementarzelle Zählen Packungsdichte Gitter','innen gitter packung dichte'],
  ['Atom Kugelmodell Flächendiagonale Radius Volumen Packungsfaktor Kristall','packung innen gitter dichte'],
  ['Versetzungslinie Liniendefekt Stufenversetzung Gleiten plastische Verformung Halbebene Kristall','versetzung defekt koerner bleibend'],
