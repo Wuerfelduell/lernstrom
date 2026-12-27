@@ -1,10 +1,12 @@
 import {icon} from './icons.js'
 import {secondsText, speeds} from './engine.js'
+import {filmQuiz} from './film-quiz.js'
 const $=id=>document.getElementById(id)
-export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline}){
+export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline,onFilmResult}){
  const video=$('film'),screen=$('screen'),wrapper=$('movie'),seek=$('seek'),glass=$('glass')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const prefs=state.settings
+ const inFilm=filmQuiz(video,$('filmQuiz'),onFilmResult)
  let active,seq=0,lastTime=0,watchedFor=0,marked=false,timer,lock=false,bufferTimer,ended=false,rememberPlaying=false,ducked=false
  let startCount=false,blocked=false,localURL=null
  const mainSound=()=>{
@@ -89,6 +91,7 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
      video.animate([{transform:'translateY('+(100*dir)+'%)'},{transform:'translateY(0)'}],{duration:245,easing:'cubic-bezier(.22,.72,.24,1)'})
    }
    video.pause();seq++;active=l;marked=false;startCount=false;watchedFor=0;lastTime=0;ended=false
+   inFilm.reset(l)
    $('error').hidden=true;hideLoader();showLoader()
    video.setAttribute('aria-label',l.title)
    video.poster='./posters/'+l.id+'.webp?v='+l.rev
@@ -156,7 +159,7 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
    let dx=ev.clientX-drag.x,dy=ev.clientY-drag.y,dt=performance.now()-drag.at
    resetDrag()
    if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>(dt<310?29:52))move(dy<0?1:-1)
-   else if(Math.abs(dx)+Math.abs(dy)<15)toggle()
+   else if(Math.abs(dx)+Math.abs(dy)<15&&!inFilm.hit(ev.clientX,ev.clientY))toggle()
  })
  glass.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggle()}})
  let accumulated=0,lastWheel=0,lastSwitch=-1000
@@ -170,6 +173,6 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
    accumulated+=ev.deltaY*(ev.deltaMode===1?20:1)
    if(Math.abs(accumulated)>38){move(Math.sign(accumulated));lastSwitch=clock;accumulated=0}
  },{passive:false})
- return {load,start,toggle,sound,speed,full,resume,modalPause,seekTo,video,update,
+ return {load,start,toggle,sound,speed,full,resume,modalPause,seekTo,video,update,inFilm,
    jump:dt=>seekTo(video.currentTime+dt),retry:()=>load(active)}
 }

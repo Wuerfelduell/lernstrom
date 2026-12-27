@@ -52,6 +52,16 @@ export function exercise(lesson,date,n=0){
     case 'logarithmus':return answers('Was ist die strengste Bedingung für ln(x − '+x+') + ln(x + '+y+') über den reellen Zahlen?','x > '+x,'x ≥ '+x,'x > −'+y,'Beide Argumente müssen positiv sein. Die größere Untergrenze ist '+x+'.')
     case 'taylor':return answers('Für f″(0) = '+(x*2)+' gilt beim Taylorpolynom um null welcher Faktor vor x²?',x,x*2,4*x,'Teile '+(x*2)+' durch die Fakultät von zwei. Das ergibt '+x+'.')
     case 'spat':return answers('Spat mit rechteckiger Grundfläche '+x+' × '+y+' und senkrechter Höhe 3. Welches Volumen?',3*x*y,x*y,6*x*y,'Grundfläche mal senkrechte Höhe ergibt '+x*y+' · 3 = '+3*x*y+'.')
+    case 'rolle':{
+      const k=choose([2,3,4,6])
+      return answers('Wie weit ziehst du im idealen Modell für '+x*10+' cm Hub bei '+k+' tragenden Seilstücken?',k*x*10+' cm',x*10+' cm',k*x*20+' cm','Alle '+k+' tragenden Abschnitte werden um je '+x*10+' cm kürzer.')
+    }
+    case 'druck':return answers('Wie groß ist der Überdruck in Wasser bei '+x+' m Tiefe mit ρ = 1 000 kg/m³ und g ≈ 10 m/s²?',10*x+' kPa',x+' kPa',x*100+' kPa','Ein Meter Wassertiefe entspricht hier 10 kPa. Multipliziere mit '+x+'.')
+    case 'zahnrad':{
+      const k=int(2,5)
+      return answers('Das Rad mit 20 Zähnen dreht sich '+k*x*100+' Mal pro Minute. Wie oft dreht sich das angetriebene Rad mit '+k*20+' Zähnen in dieser Zeit?',x*100,k*x*100,k*k*x*100,'Das große Rad hat '+k+'-mal so viele Zähne. Teile die Eingangsdrehzahl durch '+k+'.')
+    }
+    case 'viertakt':return answers('Wie viele Arbeitstakte pro Minute hat ein einzelner Viertaktzylinder bei '+x*600+' Kurbelwellenumdrehungen pro Minute?',x*300,x*600,x*150,'In jedem Zyklus mit zwei Umdrehungen gibt es einen Arbeitstakt. Teile durch zwei.')
     default:return null
   }
 }

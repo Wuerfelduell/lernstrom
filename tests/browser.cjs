@@ -56,7 +56,8 @@ async function run(){
    await page.locator('#sheet .cue').nth(3).click()
    await ready()
    await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>=17})
-   await act('quiz')
+   await act('guide')
+   await click('#sheet [data-act="quiz"]')
    const right=lessons.find(x=>x.id==='drehung').questions[0].choices[0]
    const opts=await page.locator('.option span:last-child').allTextContents()
    const correct=opts.indexOf(right)
@@ -65,7 +66,7 @@ async function run(){
    assert.equal(await page.locator('.option.wrong').count(),1)
    await act('close');await act('stats');await act('repeat')
    assert.equal(await page.locator('#sheet .lesson-row').count(),1)
-   await click('#sheet .lesson-row');await act('quiz')
+   await click('#sheet .lesson-row')
    await page.locator('.option').filter({hasText:right}).click()
    assert.equal(await page.locator('.option.right').count(),1)
    await act('morequiz');await page.locator('.option').nth(0).click()

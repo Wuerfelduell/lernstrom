@@ -34,6 +34,7 @@
           <div class="screen" id="screen">
             <video id="film" playsinline muted preload="auto" aria-label="Lernvideo" aria-describedby="hint"></video>
             <div class="glass" id="glass" role="button" tabindex="0" aria-label="Video abspielen"></div>
+            <div class="film-quiz" id="filmQuiz" data-phase="hidden"></div>
             <div class="still" id="still" hidden></div>
             <div class="indicator" hidden id="indicator" aria-hidden="true"></div>
             <div class="loading" hidden id="loading" role="status">Video lädt …</div>
@@ -56,7 +57,7 @@
         <div class="actions">
           <button data-act="save" id="save" aria-pressed="false"></button>
           <button data-act="guide" id="guide"></button>
-          <button data-act="quiz" id="quiz" class="accent"></button>
+          <button data-act="filmquiz" id="quiz" class="accent"></button>
           <button data-act="share" id="share" aria-label="Video teilen"></button>
         </div>
         <div class="skips">

@@ -23,12 +23,19 @@ async function build(){
   if(video.length<50000)throw Error('Incomplete file '+l.id)
   const rev=createHash('sha256').update(video).update(read('posters/'+l.id+'.webp')).digest('hex').slice(0,12)
   const cards=read('cards/'+l.id+'.webp')
+  if(!['mm','chem'].includes(l.unit)&&!l.quiz)throw Error('Missing in-video question '+l.id)
   const cardRev=createHash('sha256').update(cards).digest('hex').slice(0,12)
-  items.push({...l,bytes:video.length,rev,cardRev,cardBytes:cards.length,posterBytes:read('posters/'+l.id+'.webp').length,code:l.code.replaceAll('\\n','\n')})
+  const item={...l,bytes:video.length,rev,cardRev,cardBytes:cards.length,posterBytes:read('posters/'+l.id+'.webp').length,code:l.code.replaceAll('\\n','\n')}
+  if(l.quiz){
+    const {track,offset,...quiz}=l.quiz
+    item.quiz=quiz
+  }
+  items.push(item)
  }
  if(!items.length||new Set(items.map(l=>l.id)).size!==items.length)throw Error('Invalid catalog')
- const active=Object.fromEntries(Object.entries(units).filter(([k])=>items.some(l=>l.unit===k)))
- const library=JSON.stringify({lessons:items,units:active,palettes})
+ const paused=l=>['mm','chem'].includes(l.unit)
+ const active=Object.fromEntries(Object.entries(units).filter(([k])=>items.some(l=>!paused(l)&&l.unit===k)))
+ const library=JSON.stringify({lessons:items.filter(l=>!paused(l)),archive:items.filter(paused),units:active,palettes})
  write('library.json',library+'\n')
  write('.nojekyll','')
  const core=fs.readdirSync(out).filter(f=>/\.(js|html|json|css|webmanifest|svg|png)$/.test(f)&&f!=='sw.js')
@@ -39,6 +46,6 @@ async function build(){
    const sw=fs.readFileSync(path.join(__dirname,'service-worker.js'),'utf8')
    write('sw.js',sw.replace('__REV__',version).replace('/*FILES*/[]',JSON.stringify(core)))
  }
- console.log(items.length+' Videos / '+(items.reduce((s,l)=>s+l.bytes,0)/1e6).toFixed(1)+' MB / '+version)
+ console.log(items.filter(l=>!paused(l)).length+' Videos im Feed / '+items.filter(paused).length+' im Archiv / '+(items.reduce((s,l)=>s+l.bytes,0)/1e6).toFixed(1)+' MB / '+version)
 }
 build().catch(e=>{console.error(e);process.exitCode=1})

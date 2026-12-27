@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rolle",
+    "track": "quiz-04",
+    "offset": 0,
+    "prompt": "Drei tragende Seilstücke, 450 N Last. Welche Zugkraft brauchst du ideal?",
+    "choices": [
+      "150 N",
+      "300 N",
+      "1 350 N"
+    ],
+    "correct": 0,
+    "note": "450 N / 3 = 150 N",
+    "question": "Drei gleich gespannte Seilstücke tragen zusammen vierhundertfünfzig Newton. Welche Kraft hat jedes einzelne?",
+    "solution": "Hundertfünfzig Newton. Du verteilst die Last gleichmäßig auf die drei tragenden Seilabschnitte.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 16.9
+  },
+  {
+    "id": "druck",
+    "track": "quiz-04",
+    "offset": 16.9,
+    "prompt": "Wie groß ist der Überdruck in Wasser bei 4 m Tiefe mit g ≈ 10 m/s²?",
+    "choices": [
+      "4 kPa",
+      "40 kPa",
+      "400 kPa"
+    ],
+    "correct": 1,
+    "note": "4 · 10 kPa = 40 kPa",
+    "question": "Gehen wir vier Meter tief. Welchen Überdruck liefert die gleiche Überschlagsrechnung?",
+    "solution": "Vierzig Kilopascal. Pro Meter kommen ungefähr zehn Kilopascal dazu. Rechne also vier mal zehn.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.9
+  },
+  {
+    "id": "zahnrad",
+    "track": "quiz-04",
+    "offset": 33.8,
+    "prompt": "15 Zähne treiben 45 an. Wie viel bleibt von 900 Umdrehungen pro Minute?",
+    "choices": [
+      "2 700",
+      "450",
+      "300"
+    ],
+    "correct": 2,
+    "note": "900 · 15 / 45 = 300",
+    "question": "Das zweite Rad hat dreimal so viele Zähne. Wie oft dreht es sich pro Minute?",
+    "solution": "Dreihundert Mal. Das große Rad braucht drei Umdrehungen des kleinen für eine eigene Runde.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.3
+  },
+  {
+    "id": "viertakt",
+    "track": "quiz-04",
+    "offset": 50.1,
+    "prompt": "Ein Viertaktzylinder. Wie viele Arbeitstakte pro Minute bei 2 000 U/min?",
+    "choices": [
+      "1 000",
+      "2 000",
+      "500"
+    ],
+    "correct": 0,
+    "note": "2 000 / 2 = 1 000",
+    "question": "Bei zweitausend Umdrehungen pro Minute, wie oft arbeitet dieser eine Zylinder pro Minute?",
+    "solution": "Tausend Mal. Ein Arbeitstakt braucht im Zyklus zwei Kurbelwellenumdrehungen. Also teilst du durch zwei.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 16.9
+  }
+]

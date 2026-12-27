@@ -1,0 +1,110 @@
+[
+  {
+    "id": "drehung",
+    "track": "quiz-01",
+    "offset": 0,
+    "prompt": "Von −2 + 3i noch 90° nach links. Wo landest du?",
+    "choices": [
+      "−2 + 3i",
+      "−3 − 2i",
+      "3 − 2i"
+    ],
+    "correct": 1,
+    "note": "i² · (3 + 2i) = −3 − 2i",
+    "question": "Dreh noch einmal nach links. Wo endet der Pfeil jetzt?",
+    "solution": "Bei minus drei minus zwei i. Zwei Vierteldrehungen ergeben eine halbe Drehung. Beide Vorzeichen wechseln.",
+    "askEnd": 4.8,
+    "reveal": 8.6,
+    "duration": 16.7
+  },
+  {
+    "id": "gauss",
+    "track": "quiz-01",
+    "offset": 16.7,
+    "prompt": "x + y = 9 und 2x + y = 13. Wie groß ist x?",
+    "choices": [
+      "4",
+      "5",
+      "9"
+    ],
+    "correct": 0,
+    "note": "13 − 9 = 4",
+    "question": "Jetzt bist du dran. Welche Zahl passt hier für x in beide Gleichungen?",
+    "solution": "Vier ist richtig. Zieh die obere Gleichung von der unteren ab. Übrig bleibt x gleich vier.",
+    "askEnd": 5.6,
+    "reveal": 9.4,
+    "duration": 16.3
+  },
+  {
+    "id": "amplitude",
+    "track": "quiz-01",
+    "offset": 33,
+    "prompt": "Welche Amplitude hat 5 sin t + 12 cos t?",
+    "choices": [
+      "7",
+      "17",
+      "13"
+    ],
+    "correct": 2,
+    "note": "√(25 + 144) = 13",
+    "question": "Neue Zahlen für dich. Welche Amplitude ergeben fünf mal Sinus und zwölf mal Kosinus?",
+    "solution": "Dreizehn. Fünf zum Quadrat plus zwölf zum Quadrat ergibt hundertneunundsechzig. Die Wurzel daraus ist dreizehn.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.8
+  },
+  {
+    "id": "tangente",
+    "track": "quiz-01",
+    "offset": 50.8,
+    "prompt": "Welche Steigung hat y = x² bei x = 3?",
+    "choices": [
+      "3",
+      "6",
+      "9"
+    ],
+    "correct": 1,
+    "note": "f′(3) = 2 · 3 = 6",
+    "question": "Gleiche Parabel, neuer Punkt. Wie steil ist sie an der Stelle drei?",
+    "solution": "Die Steigung ist sechs. Die Ableitung ist zweimal x. Neun wäre die Höhe an dieser Stelle.",
+    "askEnd": 5.5,
+    "reveal": 9.3,
+    "duration": 16.8
+  },
+  {
+    "id": "gleichheit",
+    "track": "quiz-01",
+    "offset": 67.6,
+    "prompt": "Wie prüfst du in Mathematica, ob x gleich 5 ist?",
+    "choices": [
+      "x = 5",
+      "x := 5",
+      "x == 5"
+    ],
+    "correct": 2,
+    "note": "Gleichung mit zwei Zeichen",
+    "question": "Du willst prüfen, ob x gleich fünf ist. Welche Schreibweise brauchst du?",
+    "solution": "Nimm zwei Gleichheitszeichen. Damit formulierst du die Bedingung, ohne der Variablen einen Wert zuzuweisen.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.8
+  },
+  {
+    "id": "polstelle",
+    "track": "quiz-01",
+    "offset": 84.4,
+    "prompt": "Was passiert bei x = 2 mit (x² − 4) / (x − 2)?",
+    "choices": [
+      "Loch bei (2, 4)",
+      "Pol bei x = 2",
+      "Nullstelle bei x = 2"
+    ],
+    "correct": 0,
+    "note": "x² − 4 = (x − 2)(x + 2)",
+    "question": "Und dieser Bruch? Was passiert an der Stelle zwei? Schau genau auf den Zähler.",
+    "solution": "Es bleibt ein Loch auf Höhe vier. Nach dem Kürzen erhältst du x plus zwei, aber die Zwei bleibt ausgeschlossen.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 18
+  }
+]

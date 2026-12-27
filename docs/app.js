@@ -1,6 +1,6 @@
 import {icon as ic} from './icons.js'
 import {makePlayer} from './player.js'
-import {dateKey, secondsText, Stream, streak, sanitize, cleanText, initial, shuffle, activeDay, recordAnswer, matches, randomFrom} from './engine.js'
+import {dateKey, secondsText, Stream, streak, sanitize, cleanText, initial, shuffle, activeDay, recordAnswer, recordFilm, matches, randomFrom} from './engine.js'
 import {exercise} from './practice.js'
 const $=id=>document.getElementById(id)
 const storeName='lernstrom-v1'
@@ -19,6 +19,7 @@ async function boot(){
  let connected=navigator.onLine&&!catalog.headers.has('X-Lernstrom-Offline')
  const lib=await catalog.json()
  const {lessons,units,palettes}=lib
+ const allLessons=lessons.concat(lib.archive||[])
  const byId=new Map(lessons.map(l=>[l.id,l]))
  const mediaURL=l=>new URL('./media/'+l.id+'.mp4?v='+l.rev,location.href).href
  const posterURL=l=>new URL('./posters/'+l.id+'.webp?v='+l.rev,location.href).href
@@ -40,7 +41,8 @@ async function boot(){
  const filters={all:'Alle Fächer',mathe:'Mathe I',...Object.fromEntries(Object.entries(units).map(([k,v])=>[k,v[1]]))}
  const primaryFilters=['all','mathe',...Object.keys(units).filter(k=>!/^m[1-9]$/.test(k))]
  let state=initial(),warn=false
- try{const x=localStorage.getItem(storeName);if(x)state=sanitize(JSON.parse(x),lessons)}catch{warn=true}
+ try{const x=localStorage.getItem(storeName);if(x)state=sanitize(JSON.parse(x),allLessons)}catch{warn=true}
+ if(!filters[state.settings.filter])state.settings.filter='all'
  const sheet=$('sheet'),content=$('content')
  let mode='',tab='method',listFilter='all',search='',currentQuiz,order,lastFocused,offlineBusy=false,imported=null,step=0
  const linkId=()=>location.hash.replace(/^#(?:clip\/)?/,'')
@@ -51,8 +53,10 @@ async function boot(){
  let stream=new Stream(pool(),filter,dateKey(),first?.id)
  const now=()=>byId.get(stream.current)
  const saved=id=>state.saved.includes(id)
- const totals=()=>Object.values(state.answers).reduce((s,a)=>({right:s.right+a.right,total:s.total+a.total}),{right:0,total:0})
- const countWrong=()=>Object.values(state.answers).filter(a=>a.review).length
+ const totals=()=>lessons.flatMap(l=>[state.answers[l.id],state.film[l.id]]).filter(Boolean).reduce((s,a)=>({right:s.right+a.right,total:s.total+a.total}),{right:0,total:0})
+ const needsRetry=l=>state.answers[l.id]?.review||state.film[l.id]?.review
+ const countWrong=()=>lessons.filter(needsRetry).length
+ const seenCount=()=>lessons.filter(l=>state.seen[l.id]).length
  async function connectionChanged(event){
    if(event)connected=navigator.onLine
    const next=await available()
@@ -86,9 +90,12 @@ async function boot(){
      return file.size===l.bytes?file:null
    }catch{return null}
  }
- const player=makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline:()=>!connected})
+ function onFilmResult(id,ok){
+   recordFilm(state,id,ok);save();sideStats()
+ }
+ const player=makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline:()=>!connected,onFilmResult})
  function sideStats(){
-   const days=streak(state.days),cnt=Object.keys(state.seen).length
+   const days=streak(state.days),cnt=seenCount()
    $('stats').innerHTML='<span class="stat-icon">'+ic('spark',22)+'</span><span><b>'+days+(days===1?' Lerntag':' Lerntage')+'</b><small>'+cnt+' von '+lessons.length+' gesehen</small></span>'
  }
  const btn=(act,body,cls='',attrs='')=>'<button data-act="'+act+'" class="'+cls+'" '+attrs+'>'+body+'</button>'
@@ -114,7 +121,7 @@ async function boot(){
    $('save').setAttribute('aria-label',active?'Aus der Merkliste entfernen':'Video merken')
  }
  function row(l){
-   const seen=state.seen[l.id],fav=saved(l.id),review=state.answers[l.id]?.review
+   const seen=state.seen[l.id],fav=saved(l.id),review=needsRetry(l)
    const tag=unit(l)[1]
    return btn('open','<span class="thumb"><img loading="lazy" src="'+esc(posterURL(l))+'" alt=""><span>'+secondsText(l.seconds)+'</span></span><span class="lesson-copy"><b>'+esc(l.heading)+'</b><small>'+esc(tag)+(seen?ic('check',15):'')+(fav?ic('save',13,true):'')+(review?' · Wiederholen':'')+'</small></span>'+ic('right',18),'lesson-row','data-id="'+l.id+'"')
  }
@@ -136,6 +143,8 @@ async function boot(){
    $('now').textContent=l.title
    $('prev').disabled=!stream.prev
    $('guide').innerHTML=ic('book',18)+(isMath(l)?'Rechenweg':'Erklärung')
+   $('quiz').innerHTML=ic('quiz',18)+'Quiz'
+   $('quiz').setAttribute('aria-label',l.quiz?'Zur Frage im Video':'Quiz öffnen')
    updateSave();updateFilters();notes();sideStats()
    history.replaceState(null,'',location.pathname+location.search+'#clip/'+l.id)
    player.load(l,dir)
@@ -183,7 +192,9 @@ async function boot(){
  }
  function guide(keep=false){
    const l=now()
-   modal('guide',l.heading,'<p>'+esc(l.idea)+'</p>'+btn('steps',ic('feed',18)+'Schritt für Schritt','ghost wide')+switcher(l)+'<hr><div class="pair"><h3>Im Video</h3>'+btn('quiz',ic('quiz',16)+'Quiz','link-btn')+'</div>'+l.scenes.map(s=>btn('cue','<span>'+secondsText(s.start)+'</span><span><b>'+esc(s.formula)+'</b>'+esc(s.speech)+'</span>','cue','data-time="'+s.start+'"')).join('')+btn('quiz','Zum Quiz '+ic('arrow',19),'primary wide'),keep)
+   const cue=s=>btn('cue','<span>'+secondsText(s.start)+'</span><span><b>'+esc(s.formula)+'</b>'+esc(s.speech)+'</span>','cue','data-time="'+s.start+'"')
+   const tail=l.quiz?btn('filmquiz',ic('quiz',18)+'Quiz im Video · '+secondsText(l.quiz.start),'ghost wide')+'<details class="solution"><summary>Auflösung nachlesen</summary><h3>'+esc(l.quiz.prompt)+'</h3><p>'+esc(l.quiz.solution)+'</p></details>':''
+   modal('guide',l.heading,'<p>'+esc(l.idea)+'</p>'+btn('steps',ic('feed',18)+'Schritt für Schritt','ghost wide')+switcher(l)+'<hr><div class="pair"><h3>Im Video</h3>'+btn('quiz',ic('quiz',16)+'Extra-Quiz','link-btn')+'</div>'+l.scenes.map(cue).join('')+tail+btn('quiz','Weiterüben '+ic('arrow',19),'primary wide'),keep)
  }
  function steps(index=0){
    const l=now(),len=l.scenes.length
@@ -235,13 +246,28 @@ async function boot(){
    }
    if(mode==='saved')rows=state.saved.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)
-   if(mode==='repeat')rows=lessons.filter(l=>state.answers[l.id]?.review)
+   if(mode==='repeat')rows=lessons.filter(needsRetry)
    if(!connected&&playable.length)rows=rows.filter(l=>playable.includes(l))
    const suffix=mode==='topics'&&rows.length&&!search?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):''
    $('listHead').innerHTML='<span class="dim-label">'+rows.length+(rows.length===1?' Video':' Videos')+'</span>'+suffix
    const empty=mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
    $('list').innerHTML=rows.length?rows.map(row).join(''):'<div class="empty">'+ic(mode==='saved'?'save':'search',32)+'<h3>'+empty[0]+'</h3><p>'+empty[1]+'</p>'+btn('home','Zum Feed','ghost')+'</div>'
    if(mode==='saved'&&rows.length&&connected)$('list').insertAdjacentHTML('beforebegin','<div class="row">'+btn('offline',ic('down',17)+'Offline speichern · '+(rows.reduce((s,l)=>s+storageBytes(l),0)/1e6).toFixed(1).replace('.',',')+' MB','ghost')+'</div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
+ }
+ function playQuiz(){
+   const l=now()
+   if(!l.quiz||!$('error').hidden){quiz();return}
+   if(sheet.open)close(false)
+   if(!player.video.duration){
+     const clip=l.id
+     player.video.addEventListener('loadedmetadata',()=>{if(now().id===clip&&!sheet.open)playQuiz()},{once:true})
+     notice('Das Video lädt gerade.')
+     return
+   }
+   player.inFilm.reset(l)
+   player.seekTo(l.quiz.start+.05)
+   player.inFilm.tick()
+   player.start()
  }
  function quiz(force=false){
    const l=now()
@@ -270,7 +296,7 @@ async function boot(){
    $('feedback').scrollIntoView({block:'nearest',behavior:'smooth'})
  }
  function stats(){
-   const n=totals(),viewed=Object.keys(state.seen).length
+   const n=totals(),viewed=seenCount()
    const metric=(v,s)=>'<div class="metric"><strong>'+v+'</strong><span>'+s+'</span></div>'
    let html='<div class="metric-grid">'+metric(streak(state.days),'Tage in Folge')+metric(viewed,'Gesehen')+metric(n.right+'/'+n.total,'Quiz richtig')+'</div>'
    html+='<p class="small">Ein Clip zählt ab 80 % Wiedergabe. Ein Lerntag zählt auch nach einer Quizantwort.</p>'
@@ -286,6 +312,10 @@ async function boot(){
    const toggle=(k,label,desc)=>'<label class="toggle"><span><b>'+label+'</b><small>'+desc+'</small></span><input type="checkbox" data-setting="'+k+'" '+(state.settings[k]?'checked':'')+'></label>'
    modal('settings','Einstellungen',toggle('advance','Automatisch weiter','Nach dem Ende startet der nächste Clip.')+toggle('loop','Clip wiederholen','Das gleiche Video läuft in einer Schleife.')+'<hr><h3>Deine Daten</h3><p>Merkliste, Verlauf und Quizstand bleiben in diesem Browser. Zum Gerätewechsel kannst du sie als Datei mitnehmen.</p><div class="row">'+btn('export',ic('down',17)+'Exportieren','ghost')+btn('import',ic('share',17)+'Importieren','ghost')+'<input hidden id="import" type="file" accept=".json,application/json"></div><div id="importStatus" role="status"></div><hr><h3>Offline lernen</h3><p>In „Gemerkt“ kannst du deine Videos für unterwegs speichern. Der Browser kann den Speicher bei Platzmangel freigeben.</p>'+btn('saved','Zur Merkliste '+ic('arrow',17),'link-btn')+'<hr><h3>Über Lernstrom</h3><p class="small">'+lessons.length+' selbst produzierte Videos mit synthetischer deutscher Stimme. Die Reihenfolge wechselt jeden Tag. Neue Filme erscheinen mit Inhaltsupdates. Die Mathematica-Beispiele setzen freie Variablen voraus.</p><div class="row">'+btn('refresh',ic('redo',16)+'Auf Updates prüfen','ghost')+'</div><p class="small muted" style="margin-top:12px">Tastatur: ↑ und ↓ blättern, Leertaste pausiert, M schaltet den Ton um, Q öffnet das Quiz und B setzt ein Lesezeichen.</p>')
    $('import').addEventListener('change',readImport)
+   const line=document.createElement('p')
+   line.className='small'
+   line.textContent='Mit „Quiz“ springst du zur Filmfrage. Tippe auf A, B oder C. Die Auflösung folgt automatisch und nur gewählte Antworten zählen. Zusätzliche Aufgaben findest du im Rechenweg oder unter Erklärung.'
+   content.prepend(line)
  }
  function exportFile(){
    const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}))
@@ -298,7 +328,7 @@ async function boot(){
      if(f.size>1500000)throw Error()
      const data=JSON.parse(await f.text())
      if(!Array.isArray(data.saved)||!data.answers||!data.settings||!Array.isArray(data.days))throw Error()
-     imported=sanitize(data,lessons)
+     imported=sanitize(data,allLessons)
      $('importStatus').innerHTML='<div class="feedback"><p>Diese Datei enthält '+imported.saved.length+' gemerkte Videos und '+Object.keys(imported.seen).length+' gesehene Clips. Dein aktueller Stand wird ersetzt.</p>'+btn('confirmImport','Diesen Stand übernehmen','primary wide')+'</div>'
    }catch{imported=null;if($('importStatus'))$('importStatus').textContent='Diese Datei ist kein gültiger Lernstrom-Export.'}
  }
@@ -365,13 +395,22 @@ async function boot(){
      case 'choose':choose(key);break
      case 'shuffle':choose(stream.filter,true);break
      case 'libraryFilter':listFilter=key;refreshList();break
-     case 'open':jump(id);break
+     case 'open':{
+       const repeat=mode==='repeat'
+       jump(id)
+       if(repeat&&now().id===id){
+         if(state.film[id]?.review&&now().quiz)playQuiz()
+         else quiz()
+       }
+       break
+     }
      case 'close':close();break
      case 'guide':guide();break
      case 'steps':steps();break
      case 'backstep':steps(step-1);break
      case 'nextstep':steps(step+1);break
      case 'quiz':quiz();break
+     case 'filmquiz':playQuiz();break
      case 'morequiz':quiz(true);break
      case 'answer':answer(Number(idx));break
      case 'advance':close(false);move(1);break
@@ -426,7 +465,8 @@ async function boot(){
      return
    }
    if(e.target.matches('input,textarea,select')||(e.key===' '&&e.target.closest('button')))return
-   const map={ArrowUp:'prev',ArrowDown:'next',j:'next',k:'prev',m:'sound',b:'save',q:'quiz',f:'full',' ':'play'}
+   if(['1','2','3'].includes(e.key)&&player.inFilm.select(Number(e.key)-1)){e.preventDefault();return}
+   const map={ArrowUp:'prev',ArrowDown:'next',j:'next',k:'prev',m:'sound',b:'save',q:'filmquiz',f:'full',' ':'play'}
    if(e.key==='Escape')$('movie').classList.remove('focus')
    if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();player.jump(e.key==='ArrowRight'?5:-5);return}
    const action=map[e.key]||map[e.key.toLowerCase()]

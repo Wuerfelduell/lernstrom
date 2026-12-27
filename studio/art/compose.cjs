@@ -1,5 +1,6 @@
 const { tools, createCanvas, tau, sat, lerp, ease, ramp } = require('./paint.cjs')
 const { units } = require('../catalog.cjs')
+const {makeQuiz}=require('./quiz.cjs')
 const fs = require('node:fs'),path=require('node:path')
 const animations = Object.assign({}, ...fs.readdirSync(__dirname).filter(n=>n.startsWith('scene-')&&n.endsWith('.cjs')).map(n=>require('./'+n)))
 function balanced(title,pen){
@@ -43,6 +44,7 @@ function base(lesson){
 function makeFrame(lesson,scale=1){
   const canvas=createCanvas(Math.round(720*scale),Math.round(1280*scale))
   const c=canvas.getContext('2d'),p=tools(c,lesson),sheet=base(lesson)
+  const drawQuiz=lesson.quiz&&makeQuiz(p,base({...lesson,title:''}))
   if(typeof animations[lesson.id]!=='function')throw new Error('Missing art for '+lesson.id)
   c.scale(scale,scale)
   const {a,b,d,sub,ink,white,layer,box,line,text,dot}=p
@@ -60,6 +62,10 @@ function makeFrame(lesson,scale=1){
     throw new Error('Caption needs a shorter cue in '+lesson.id+': '+s.speech)
   })
   return t=>{
+    if(drawQuiz&&t>=lesson.quiz.start){
+      drawQuiz(t-lesson.quiz.start)
+      return canvas
+    }
     c.drawImage(sheet,0,0)
     const scenes=lesson.scenes, i=Math.max(0,scenes.findLastIndex(s=>t>=s.start-.23)),s=scenes[i]
     const age=t-s.start+.23, dur=s.end-s.start+.5, u=sat(age/dur), intro=ease((age+.04)/.52)

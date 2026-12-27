@@ -1,0 +1,81 @@
+// The question, the timer and the explanation live in the MP4 itself.
+// This optional layer keeps the physical tap targets aligned with object-fit.
+const bounds=[402,541,680]
+export function filmQuiz(video,root,onResult){
+ let current,question,pick=null,scored=false,phase='hidden',buttons=[]
+ const label=document.createElement('span')
+ label.className='sr';label.setAttribute('aria-live','polite')
+ root.append(label)
+ const windowEl=document.createElement('div')
+ windowEl.className='film-hitbox'
+ root.append(windowEl)
+ function fit(){
+   const w=Math.min(video.clientWidth,video.clientHeight*9/16)
+   const h=w*16/9
+   windowEl.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(video.offsetLeft+(video.clientWidth-w)/2)+'px;top:'+(video.offsetTop+(video.clientHeight-h)/2)+'px'
+ }
+ const observer=new ResizeObserver(fit)
+ observer.observe(video);observer.observe(root)
+ function reset(lesson){
+   current=lesson.id;question=lesson.quiz;pick=null;scored=false;phase='hidden'
+   root.dataset.phase=phase;label.textContent=''
+   windowEl.replaceChildren()
+   if(!question)return
+   buttons=question.choices.map((choice,j)=>{
+     const btn=document.createElement('button')
+     btn.type='button';btn.className='film-choice'
+     btn.tabIndex=-1
+     btn.setAttribute('aria-label','ABC'[j]+' · '+choice)
+     btn.setAttribute('aria-pressed','false')
+     btn.style.top=bounds[j]/12.8+'%'
+     btn.addEventListener('click',()=>select(j))
+     windowEl.append(btn)
+     return btn
+   })
+   fit()
+ }
+ function tick(){
+   if(!question)return
+   const elapsed=video.currentTime-question.start
+   const next=elapsed<0?'hidden':elapsed<question.reveal?'ask':'reveal'
+   if(next===phase)return
+   phase=next;root.dataset.phase=phase
+   if(phase==='hidden'){
+     if(!scored)pick=null
+     label.textContent=''
+   }
+   if(phase==='ask'){
+     fit();label.textContent=question.prompt+' '+question.choices.map((s,k)=>'ABC'[k]+' '+s).join('. ')
+   }
+   if(phase==='reveal'){
+     label.textContent='Richtig ist '+question.choices[question.correct]+'. '+question.solution
+     if(!scored&&pick!==null){
+       scored=true
+       onResult(current,pick===question.correct)
+     }
+   }
+   for(const [j,btn] of buttons.entries()){
+     btn.tabIndex=phase==='ask'&&!scored?0:-1
+     btn.setAttribute('aria-pressed',String(j===pick))
+     btn.classList.toggle('miss',phase==='reveal'&&pick===j&&pick!==question.correct)
+   }
+ }
+ function select(n){
+   tick()
+   if(!question||phase!=='ask'||scored||!buttons[n])return false
+   pick=n
+   for(const [j,b] of buttons.entries())b.setAttribute('aria-pressed',String(j===pick))
+   label.textContent='Deine Wahl ist '+ 'ABC'[pick]+'.'
+   return true
+ }
+ function hit(x,y){
+   if(phase!=='ask')return false
+   const n=buttons.findIndex(b=>{
+     const r=b.getBoundingClientRect()
+     return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom
+   })
+   return n>=0&&select(n)
+ }
+ for(const type of ['timeupdate','seeking','seeked','playing','ended'])video.addEventListener(type,tick)
+ return {reset,select,hit,tick}
+}

@@ -3,6 +3,15 @@ const assert=require('node:assert/strict')
 const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
+test('Every active clip includes a self-contained question, pause and explanation',()=>{
+ for(const l of lessons.filter(l=>!['mm','chem'].includes(l.unit))){
+   const q=l.quiz
+   assert.ok(q&&q.choices.length===3&&q.choices[q.correct]&&q.prompt&&q.note&&q.solution,l.id)
+   assert.equal(new Set(q.choices).size,3)
+   assert.ok(q.start>=l.scenes.at(-1).end&&q.reveal-q.askEnd>=3.7&&q.duration>q.reveal+3)
+   assert.ok(Math.abs(l.seconds-q.start-q.duration)<.01)
+ }
+})
 test('A complete daily pass has every lesson exactly once, with sane cycle transitions',()=>{
  for(const f of ['all','mathe',...Object.keys(units)]){
   const pool=lessons.filter(l=>matches(l,f))

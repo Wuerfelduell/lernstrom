@@ -20,24 +20,38 @@ async function render(lesson){
   const id=lesson.id, audio=audioFile(id)
   const video=path.join(output,'media',id+'.mp4'),poster=path.join(output,'posters',id+'.webp')
   if(fs.existsSync(video)&&!flags.includes('--replace')&&!flags.includes('--audio'))return
-  const secs=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',audio],{windowsHide:true}))
-  if (Math.abs(secs-lesson.seconds)>.12)throw new Error('Narration length mismatch for '+id+': '+secs)
+  const q=lesson.quiz,secs=lesson.seconds
+  const length=file=>Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',file],{windowsHide:true}))
+  if (Math.abs(length(audio)-(q?.start??secs))>.12)throw new Error('Narration length mismatch for '+id)
+  let audioInput=['-i',audio]
+  if(q){
+    const revised=path.join(source,'quiz-'+id+'-klar.wav')
+    const fixed=fs.existsSync(revised),take=fixed?revised:audioFile(q.track)
+    const start=fixed?0:q.offset
+    if(length(take)+.04<start+q.duration)throw Error('Incomplete quiz track for '+id)
+    const pre='aresample=48000,aformat=sample_fmts=fltp:channel_layouts=mono,asetpts=PTS-STARTPTS'
+    audioInput.push('-ss',String(start),'-t',String(q.duration),'-i',take,'-filter_complex',
+      '[1:a]'+pre+',apad,atrim=duration='+q.start+'[body];[2:a]'+pre+',apad,atrim=duration='+q.duration+'[tail];[body][tail]concat=n=2:v=0:a=1,'+audioOptions[1]+'[narration]')
+  }
+  const audioMap=['-map','0:v:0','-map',q?'[narration]':'1:a:0','-map_metadata','-1']
+  const options=q?audioOptions.slice(2):audioOptions
   const temp=video+'.tmp'
   console.time(id)
   if(flags.includes('--audio')){
-    execFileSync('ffmpeg',['-hide_banner','-v','error','-y','-i',video,'-i',audio,
-      '-map','0:v:0','-map','1:a:0','-map_metadata','-1','-c:v','copy','-movflags','+faststart',
-      ...audioOptions,'-t',String(secs),'-f','mp4',temp],{windowsHide:true})
+    if(Math.abs(length(video)-secs)>.12)throw Error('Run a full render for '+id)
+    execFileSync('ffmpeg',['-hide_banner','-v','error','-y','-i',video,...audioInput,
+      ...audioMap,'-c:v','copy','-movflags','+faststart',
+      ...options,'-t',String(secs),'-f','mp4',temp],{windowsHide:true})
     fs.renameSync(temp,video)
     console.timeEnd(id)
     return
   }
   const frame=makeFrame(lesson)
-  const encoder=spawn('ffmpeg',['-hide_banner','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r',String(fps),'-i','pipe:0','-i',audio,
-    '-map','0:v:0','-map','1:a:0','-map_metadata','-1',
+  const encoder=spawn('ffmpeg',['-hide_banner','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r',String(fps),'-i','pipe:0',...audioInput,
+    ...audioMap,
     '-c:v','libx264','-threads','4','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-profile:v','high','-level','3.1',
     '-g',String(fps*2),'-movflags','+faststart',
-    ...audioOptions,'-t',String(secs),'-f','mp4',temp],{windowsHide:true,stdio:['pipe','ignore','inherit']})
+    ...options,'-t',String(secs),'-f','mp4',temp],{windowsHide:true,stdio:['pipe','ignore','inherit']})
   const finished=once(encoder,'close')
   try{
     for(let n=0;n<Math.ceil(fps*secs);n++){

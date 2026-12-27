@@ -81,7 +81,7 @@ export class Stream{
 }
 export const cleanText=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('ß','ss').replaceAll('−','-')
 export const secondsText=t=>Math.floor((t||0)/60)+':'+String(Math.floor((t||0)%60)).padStart(2,'0')
-export const initial=()=>({version:1,saved:[],days:[],seen:{},answers:{},history:[],settings:{advance:true,speed:1,muted:true,filter:'all',loop:false}})
+export const initial=()=>({version:1,saved:[],days:[],seen:{},answers:{},film:{},history:[],settings:{advance:true,speed:1,muted:true,filter:'all',loop:false}})
 export const speeds=[.75,1,1.25,1.5,1.75,2]
 export function sanitize(src,lessons){
   if(!src||src.version!==1)throw Error('Ungültiges Format')
@@ -94,6 +94,8 @@ export function sanitize(src,lessons){
   s.history=[...new Set(arr(src.history).filter(k=>ids.has(k)))].slice(0,100)
   for(const id of ids){
     if(validDay(src.seen?.[id]))s.seen[id]=src.seen[id]
+   const film=src.film?.[id]
+   if(count(film?.total)>0)s.film[id]={total:film.total,right:Math.min(count(film.right),film.total),review:film.review===true}
     const ans=src.answers?.[id]
     if(ans&&count(ans.total)>0){
       const max=lessons.find(l=>l.id===id).questions.length
@@ -126,5 +128,10 @@ export function recordAnswer(state,id,ok,idx,day=dateKey(),variant=null){
   x.review=x.pending.length>0
   x.idx=idx
   state.answers[id]=x
+  activeDay(state,day)
+}
+export function recordFilm(state,id,ok,day=dateKey()){
+  const prev=state.film[id]||{total:0,right:0}
+  state.film[id]={total:prev.total+1,right:prev.right+Number(ok),review:!ok}
   activeDay(state,day)
 }

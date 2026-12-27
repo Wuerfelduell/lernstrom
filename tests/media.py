@@ -31,6 +31,14 @@ def audit(l):
     for s in l['scenes']:
         part=sound[round(s['start']*48000):round(s['end']*48000)]
         assert rms(part)>-36,(l['id'],s['start'])
+    q=l['quiz']
+    begin=q['start']
+    def audio(start,end):
+        return sound[round((begin+start)*48000):round((begin+end)*48000)]
+    assert abs(begin+q['duration']-l['seconds'])<.01
+    assert rms(audio(.1,q['askEnd']))>-36,(l['id'],'question')
+    assert rms(audio(q['reveal'],q['duration']))>-36,(l['id'],'explanation')
+    assert rms(audio(q['askEnd']+.6,q['reveal']-.6))<-36,(l['id'],'pause')
     raw=command('ffmpeg','-nostdin','-v','error','-xerror','-threads','3','-i',str(file),'-an','-vf','fps=2,scale=90:160','-pix_fmt','gray','-f','rawvideo','-')
     n=90*160
     frames=[raw[j:j+n] for j in range(0,len(raw),n)]

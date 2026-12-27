@@ -28,7 +28,7 @@ async function run(){
    await page.screenshot({path:'studio/out/decode-'+(process.env.ENGINE||'chrome')+'.png'})
    assert.ok(second.colors>35,'video pixels unavailable')
    assert.notEqual(first.checksum,second.checksum)
-   assert.ok(Math.abs(second.duration-42.7)<.1)
+   assert.ok(Math.abs(second.duration-require('../studio/catalog.cjs').lessons[0].seconds)<.1)
  }finally{await browser.close();s.close()}
 }
 run().catch(e=>{console.error(e);process.exit(1)})

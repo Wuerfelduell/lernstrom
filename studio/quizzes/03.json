@@ -1,0 +1,128 @@
+[
+  {
+    "id": "hebel",
+    "track": "quiz-03",
+    "offset": 0,
+    "prompt": "20 N senkrecht in 30 cm Abstand. Wie groß ist das Moment?",
+    "choices": [
+      "60 Nm",
+      "600 Nm",
+      "6 Nm"
+    ],
+    "correct": 2,
+    "note": "20 · 0,30 = 6 Nm",
+    "question": "Zwanzig Newton und dreißig Zentimeter Hebelarm. Wie groß ist der Betrag des Drehmoments?",
+    "solution": "Sechs Newtonmeter. Rechne die dreißig Zentimeter zuerst in Meter um. Zwanzig mal null Komma drei ergibt sechs.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "gitter",
+    "track": "quiz-03",
+    "offset": 17.3,
+    "prompt": "8 Ecken, ein Atom im Zentrum. Wie viele Atome zählen pro Würfel?",
+    "choices": [
+      "2",
+      "9",
+      "4"
+    ],
+    "correct": 0,
+    "note": "8 · ⅛ + 1 = 2",
+    "question": "Diesmal sitzt ein Atom genau in der Würfelmitte. Dazu kommen die acht Ecken. Wie viele Atome zählen?",
+    "solution": "Zwei. Alle Ecken zusammen zählen als ein Atom. Das in der Mitte gehört ganz zu diesem Würfel.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.5
+  },
+  {
+    "id": "binaer",
+    "track": "quiz-03",
+    "offset": 34.8,
+    "prompt": "Was ist (10,11)₂ als Dezimalzahl?",
+    "choices": [
+      "2,11",
+      "2,75",
+      "3,5"
+    ],
+    "correct": 1,
+    "note": "2 + ½ + ¼ = 2,75",
+    "question": "Jetzt bist du dran. Welche Dezimalzahl steckt hinter diesen vier Binärstellen?",
+    "solution": "Zwei Komma sieben fünf. Vorne steht die Zwei. Hinten kommen ein Halb und ein Viertel dazu.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 17.2
+  },
+  {
+    "id": "sinus",
+    "track": "quiz-03",
+    "offset": 52,
+    "prompt": "sin x = sin 25°. Wo ist die zweite Lösung in einer Runde?",
+    "choices": [
+      "155°",
+      "205°",
+      "335°"
+    ],
+    "correct": 0,
+    "note": "180° − 25° = 155°",
+    "question": "Dein erster Winkel beträgt fünfundzwanzig Grad. Welcher zweite Winkel hat denselben Sinus?",
+    "solution": "Hundertfünfundfünfzig Grad. Ziehe fünfundzwanzig von hundertachtzig ab. Die Höhe bleibt dabei gleich.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 16.6
+  },
+  {
+    "id": "logarithmus",
+    "track": "quiz-03",
+    "offset": 68.6,
+    "prompt": "Wann ist ln(x − 3) für reelle x definiert?",
+    "choices": [
+      "x ≥ 3",
+      "x > 0",
+      "x > 3"
+    ],
+    "correct": 2,
+    "note": "x − 3 > 0",
+    "question": "Wann darfst du den reellen Logarithmus von x minus drei bilden?",
+    "solution": "Nur wenn x größer als drei ist. Drei selbst würde eine Null im Logarithmus erzeugen.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.8
+  },
+  {
+    "id": "taylor",
+    "track": "quiz-03",
+    "offset": 85.4,
+    "prompt": "f″(0) = 10. Was steht vor x² im Taylorpolynom um null?",
+    "choices": [
+      "10",
+      "5",
+      "20"
+    ],
+    "correct": 1,
+    "note": "10 / 2! = 5",
+    "question": "Die zweite Ableitung an der Stelle null ist zehn. Welcher Faktor gehört vor das Quadrat?",
+    "solution": "Fünf. Für den quadratischen Term teilst du durch zwei Fakultät. Das ist zehn durch zwei.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.8
+  },
+  {
+    "id": "spat",
+    "track": "quiz-03",
+    "offset": 102.2,
+    "prompt": "Det liefert −36. Welches Volumen hat der Spat?",
+    "choices": [
+      "−36",
+      "6",
+      "36"
+    ],
+    "correct": 2,
+    "note": "Abs[−36] = 36",
+    "question": "Du bekommst für die Determinante minus sechsunddreißig. Welches Volumen gibst du an?",
+    "solution": "Sechsunddreißig. Das Minus verrät die Orientierung. Für das Volumen brauchst du nur den Betrag.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.6
+  }
+]
