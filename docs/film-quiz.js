@@ -1,8 +1,13 @@
 // The question, the timer and the explanation live in the MP4 itself.
 // This optional layer keeps the physical tap targets aligned with object-fit.
 const bounds=[402,541,680]
-export function filmQuiz(video,root,onResult){
+export function filmQuiz(video,root,onResult,prefs,resume){
  let current,question,pick=null,scored=false,phase='hidden',buttons=[]
+ let held=false,offered=false
+ function hold(flag){
+   held=flag
+   root.classList.toggle('thinking',flag)
+ }
  const label=document.createElement('span')
  label.className='sr';label.setAttribute('aria-live','polite')
  root.append(label)
@@ -18,6 +23,7 @@ export function filmQuiz(video,root,onResult){
  observer.observe(video);observer.observe(root)
  function reset(lesson){
    current=lesson.id;question=lesson.quiz;pick=null;scored=false;phase='hidden'
+   hold(false);offered=false
    root.dataset.phase=phase;label.textContent=''
    windowEl.replaceChildren()
    if(!question)return
@@ -38,6 +44,16 @@ export function filmQuiz(video,root,onResult){
    if(!question)return
    const elapsed=video.currentTime-question.start
    const next=elapsed<0?'hidden':elapsed<question.reveal?'ask':'reveal'
+   if(held&&(!video.paused||!prefs.think||next!=='ask'||elapsed<question.askEnd))hold(false)
+   // Let the question finish. A manual pause or seek must not start playback.
+   const stop=prefs.think&&!offered&&!scored&&pick===null&&next==='ask'&&
+     !video.paused&&!video.seeking&&elapsed>=question.askEnd+.22&&elapsed<question.reveal-.3
+   if(stop){
+     offered=true
+     hold(true)
+     video.pause()
+   }
+   if(stop||held)label.textContent='Denkpause. Wähle eine Antwort oder tippe zum Weiterspielen.'
    if(next===phase)return
    phase=next;root.dataset.phase=phase
    if(phase==='hidden'){
@@ -45,7 +61,7 @@ export function filmQuiz(video,root,onResult){
      label.textContent=''
    }
    if(phase==='ask'){
-     fit();label.textContent=question.prompt+' '+question.choices.map((s,k)=>'ABC'[k]+' '+s).join('. ')
+     fit();label.textContent=question.prompt+' '+question.choices.map((s,k)=>'ABC'[k]+' '+s).join('. ')+(held?' Denkpause.':'')
    }
    if(phase==='reveal'){
      label.textContent='Richtig ist '+question.choices[question.correct]+'. '+question.solution
@@ -66,6 +82,11 @@ export function filmQuiz(video,root,onResult){
    pick=n
    for(const [j,b] of buttons.entries())b.setAttribute('aria-pressed',String(j===pick))
    label.textContent='Deine Wahl ist '+ 'ABC'[pick]+'.'
+   if(held){
+     hold(false)
+     video.currentTime=Math.max(video.currentTime,question.start+question.reveal-.65)
+     resume()
+   }
    return true
  }
  function hit(x,y){

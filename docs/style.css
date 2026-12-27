@@ -56,6 +56,7 @@ main{display:flex;align-items:center;justify-content:center;gap:clamp(83px,9vw,1
 .glass{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:-3px!important}
 .film-quiz{position:absolute;inset:0;pointer-events:none}
 .film-hitbox{position:absolute;pointer-events:none}
+.film-quiz.thinking .film-hitbox::after{content:"Denkpause · Wähle A, B oder C";position:absolute;left:6.5%;top:64%;height:13%;width:87%;border-radius:1em;background:#0c1c2f;color:#89ffdf;display:grid;place-items:center;font-size:clamp(11px,min(3.75vw,1.9dvh),17px);font-weight:700;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px #98fbe445}
 .film-quiz[data-phase=hidden] .film-hitbox{visibility:hidden}
 .film-choice{position:absolute;left:7.7778%;width:84.4444%;height:8.984375%;min-height:0;padding:0;border-radius:4%/20%;pointer-events:none;box-shadow:none;background:transparent}
 .film-quiz[data-phase=ask] .film-choice[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px #f7faff;background:#cbe1ff17}

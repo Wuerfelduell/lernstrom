@@ -6,7 +6,7 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
  const video=$('film'),screen=$('screen'),wrapper=$('movie'),seek=$('seek'),glass=$('glass')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const prefs=state.settings
- const inFilm=filmQuiz(video,$('filmQuiz'),onFilmResult)
+ const inFilm=filmQuiz(video,$('filmQuiz'),onFilmResult,prefs,start)
  let active,seq=0,lastTime=0,watchedFor=0,marked=false,timer,lock=false,bufferTimer,ended=false,rememberPlaying=false,ducked=false
  let startCount=false,blocked=false,localURL=null
  const mainSound=()=>{
@@ -60,7 +60,7 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
  }
  async function start(){
    if(!active||!$('error').hidden||$('sheet').open||document.hidden)return
-   if(video.ended)video.currentTime=0
+   if(video.ended){inFilm.reset(active);video.currentTime=0}
    ended=false
    const ref=seq
    try{await video.play();blocked=false}
@@ -76,10 +76,16 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
  function toggle(){if(video.paused)start();else video.pause()}
  function sound(on,reset=false){
    const unmute=on??video.muted
-   if(reset&&unmute&&(video.muted||blocked)&&video.currentTime>1.3)video.currentTime=0
+   const thinking=$('filmQuiz').classList.contains('thinking')
+   const inQuiz=active?.quiz&&video.currentTime>=active.quiz.start
+   if(reset&&unmute&&(video.muted||blocked)&&video.currentTime>1.3&&!thinking){
+     // Keep a quiz jump and its selected answer when turning on speech.
+     if(inQuiz)seekTo(active.quiz.start+(video.currentTime>=active.quiz.start+active.quiz.reveal?active.quiz.reveal:0))
+     else seekTo(0)
+   }
    video.muted=!unmute;prefs.muted=video.muted;ducked=video.muted;blocked=false
    mainSound();save()
-   if(unmute&&video.paused)start()
+   if(unmute&&video.paused&&!thinking)start()
  }
  async function load(l,dir=0){
    const prior=active
@@ -127,7 +133,7 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
  })
  video.addEventListener('ended',()=>{
    ended=true;update()
-   if(prefs.loop){seekTo(0);start();return}
+   if(prefs.loop){inFilm.reset(active);seekTo(0);start();return}
    if(prefs.advance&&!$('sheet').open&&!document.hidden)move(1)
  })
  video.addEventListener('pause',()=>{hideLoader();update()})

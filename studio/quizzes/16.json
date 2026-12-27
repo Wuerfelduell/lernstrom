@@ -1,0 +1,92 @@
+[
+  {
+    "id": "symmetrie",
+    "track": "quiz-16",
+    "offset": 0,
+    "prompt": "Welche Funktion ist ungerade?",
+    "choices": [
+      "x² + 3",
+      "x³ + 3x",
+      "x³ + 3"
+    ],
+    "correct": 1,
+    "note": "Bei −x kippen beide Vorzeichen.",
+    "question": "Bei welcher dieser Funktionen dreht sich das Vorzeichen des gesamten Wertes um?",
+    "solution": "B ist richtig. Die dritte Potenz und der lineare Term wechseln beide ihr Vorzeichen.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.9
+  },
+  {
+    "id": "arcsin",
+    "track": "quiz-16",
+    "offset": 16.9,
+    "prompt": "Welchen Hauptwert hat arcsin(1) im Gradmaß?",
+    "choices": [
+      "0°",
+      "180°",
+      "90°"
+    ],
+    "correct": 2,
+    "note": "Die Höhe 1 liegt ganz oben im Kreis.",
+    "question": "Welchen Winkel bekommst du, wenn du den Arkussinus von eins im Gradmaß bestimmst?",
+    "solution": "C stimmt. Nur ganz oben auf dem Kreis ist die Höhe eins. Das sind neunzig Grad.",
+    "askEnd": 5.6,
+    "reveal": 9.4,
+    "duration": 16.2
+  },
+  {
+    "id": "halbwert",
+    "track": "quiz-16",
+    "offset": 33.1,
+    "prompt": "Wann werden aus 64 Einheiten genau 2?",
+    "choices": [
+      "15 min",
+      "12 min",
+      "18 min"
+    ],
+    "correct": 0,
+    "note": "Fünf Halbierungen dauern 15 Minuten.",
+    "question": "Alle drei Minuten eine Halbierung. Wann bleiben von vierundsechzig noch zwei Einheiten?",
+    "solution": "A ist richtig. Von vierundsechzig bis zwei sind es fünf Halbierungen zu je drei Minuten.",
+    "askEnd": 5.5,
+    "reveal": 9.3,
+    "duration": 16.2
+  },
+  {
+    "id": "potenz",
+    "track": "quiz-16",
+    "offset": 49.3,
+    "prompt": "Was ergibt (1 + i)⁴?",
+    "choices": [
+      "4i",
+      "4",
+      "−4"
+    ],
+    "correct": 2,
+    "note": "Viermal 45° ergibt 180°. Der Betrag ist 4.",
+    "question": "Was kommt heraus, wenn du eins plus i in die vierte Potenz erhebst?",
+    "solution": "C stimmt. Die Länge ist vier und der Winkel beträgt hundertachtzig Grad. Der Zeiger zeigt nach links.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.9
+  },
+  {
+    "id": "reihe",
+    "track": "quiz-16",
+    "offset": 66.2,
+    "prompt": "Welcher Befehl entfernt die Restordnung der Reihe?",
+    "choices": [
+      "Normal",
+      "Expand",
+      "Simplify"
+    ],
+    "correct": 0,
+    "note": "Normal gibt die endliche Summe zurück.",
+    "question": "Wie erhältst du aus der Reihe das zugehörige Polynom?",
+    "solution": "A stimmt. Normal entfernt die Angabe der Restordnung. Die berechneten Terme der Reihe bleiben erhalten.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.6
+  }
+]

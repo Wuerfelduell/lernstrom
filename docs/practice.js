@@ -154,6 +154,19 @@ export function exercise(lesson,date,n=0){
     case 'wende':return answers('Die zweite Ableitung lautet '+x+'(t − '+y+'). Wo wechselt die Krümmung?',y,-y,x+y,'Der lineare Faktor wechselt bei '+y+' von negativ zu positiv.')
     case 'spline':return answers('p(t) = '+x+'(3t² − 2t³) + '+y+'. Welche Höhe hat das rechte Ende bei t = 1?',x+y,y,x+y+1,'Für t = 1 ergibt die Klammer eins. Zur Anfangshöhe '+y+' kommt '+x+' hinzu.')
     case 'tanh':return answers('Welchem Wert nähert sich '+x+' Tanh[t] + '+y+' für t → ∞?',x+y,y-x,y,'Tanh[t] nähert sich eins. Übrig bleiben '+x+' · 1 + '+y+'.')
+    case 'paare':return answers('Wie viele geordnete Paare bilden '+x+' Größen und '+(y+1)+' Farben?',x*(y+1),x*(y+2),(x+1)*(y+1)+x,'Zu jeder Größe gehören alle '+(y+1)+' Farben. Multipliziere beide Anzahlen.')
+    case 'windschief':return answers('Das Skalarprodukt beträgt −'+(x*(y+1))+', die Normale hat Länge '+(y+1)+'. Wie groß ist der Abstand?',x,-x,x*(y+1),'Bilde den Betrag und teile '+(x*(y+1))+' durch '+(y+1)+'.')
+    case 'frei':return answers('Für x + 2y = '+(x+2*y)+' setzt du y = '+y+'. Welches x gehört dazu?',x,x+y,x+4*y,'Subtrahiere das Doppelte von '+y+' auf beiden Seiten. Der verbleibende Wert ist '+x+'.')
+    case 'folge':return answers('Ab welchem natürlichen n ≥ 1 gilt 1/n < 1/'+(x*y)+'?',x*y+1,x*y,x*y-1,'Der Index muss echt größer als '+(x*y)+' sein. Der nächste ganzzahlige Wert ist '+(x*y+1)+'.')
+    case 'vielfach':return answers('p(t) = (t − '+x+')^'+(y+1)+' · (t + 1). Wie oft zählt die Nullstelle '+x+'?',y+1,y,y+2,'Bei t = '+x+' ist der letzte Faktor '+(x+1)+'. Nur der erste Faktor liefert Nullstellen, seine Hochzahl ist '+(y+1)+'.')
+    case 'symmetrie':return answers('Wie verhält sich f(t) = '+x+'t³ − '+y+'t beim Ersetzen von t durch −t?','f(−t) = −f(t)','f(−t) = f(t)','f(−t) = 0 für alle t','In beiden Termen steht eine ungerade Potenz. Die Funktion ist punktsymmetrisch zum Ursprung.')
+    case 'arcsin':{
+      const k=choose([10,15,20,30,40,45,50,60,65,75,80])
+      return answers('Der Hauptwert ist '+k+'°. Welcher andere Winkel in [0°, 360°) hat denselben Sinus?',(180-k)+'°',(180+k)+'°',(360-k)+'°','Spiegle an der senkrechten Achse. 180° − '+k+'° ergibt '+(180-k)+'°.')
+    }
+    case 'halbwert':return answers('Die Halbwertszeit beträgt '+x+' Minuten. Wann sinkt der Wert von '+2**(y+1)+' auf 2?',(x*y)+' min',(x*(y+1))+' min',(x*(y+2))+' min','Bis zum Ziel braucht es '+y+' Halbierung'+(y===1?'':'en')+'. Pro Halbierung vergehen '+x+' Minuten.')
+    case 'potenz':return answers('Ein komplexer Zeiger mit Betrag '+x+' wird quadriert. Welchen Betrag hat das Ergebnis?',x*x,x,2*x*x,'Beim Quadrieren wird auch der Betrag quadriert. '+x+' · '+x+' = '+x*x+'.')
+    case 'reihe':return answers('Welche Ordnung hat der höchste enthaltene Term von Normal[Series[Exp[t], {t, 0, '+x+'}]]?',x,x+1,x-1,'Bei der Exponentialfunktion sind alle Koeffizienten ungleich null. Die Ordnung '+x+' ist noch enthalten.')
     default:return null
   }
 }

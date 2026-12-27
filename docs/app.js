@@ -391,7 +391,7 @@ async function boot(){
  }
  function settings(){
    const toggle=(k,label,desc)=>'<label class="toggle"><span><b>'+label+'</b><small>'+desc+'</small></span><input type="checkbox" data-setting="'+k+'" '+(state.settings[k]?'checked':'')+'></label>'
-   modal('settings','Einstellungen',toggle('advance','Automatisch weiter','Nach dem Ende startet der nächste Clip.')+toggle('loop','Clip wiederholen','Das gleiche Video läuft in einer Schleife.')+'<hr><h3>Deine Daten</h3><p>Merkliste, Verlauf und Quizstand bleiben in diesem Browser. Zum Gerätewechsel kannst du sie als Datei mitnehmen.</p><div class="row">'+btn('export',ic('down',17)+'Exportieren','ghost')+btn('import',ic('share',17)+'Importieren','ghost')+'<input hidden id="import" type="file" accept=".json,application/json"></div><div id="importStatus" role="status"></div><hr><h3>Offline lernen</h3><p>In „Gemerkt“ kannst du deine Videos für unterwegs speichern. Der Browser kann den Speicher bei Platzmangel freigeben.</p>'+btn('saved','Zur Merkliste '+ic('arrow',17),'link-btn')+'<hr><h3>Über Lernstrom</h3><p class="small">'+lessons.length+' selbst produzierte Videos mit synthetischer deutscher Stimme. Die Reihenfolge wechselt jeden Tag. Neue Filme erscheinen mit Inhaltsupdates. Die Mathematica-Beispiele setzen freie Variablen voraus.</p><div class="row">'+btn('refresh',ic('redo',16)+'Auf Updates prüfen','ghost')+'</div><p class="small muted" style="margin-top:12px">Tastatur: ↑ und ↓ blättern, Leertaste pausiert, M schaltet den Ton um, Q öffnet das Quiz und B setzt ein Lesezeichen.</p>')
+   modal('settings','Einstellungen',toggle('advance','Automatisch weiter','Nach dem Ende startet der nächste Clip.')+toggle('loop','Clip wiederholen','Das gleiche Video läuft in einer Schleife.')+toggle('think','Denkpause beim Quiz','Nach der Frage wartet das Video auf deine Wahl. Mit Play kannst du die Frage überspringen.')+'<hr><h3>Deine Daten</h3><p>Merkliste, Verlauf und Quizstand bleiben in diesem Browser. Zum Gerätewechsel kannst du sie als Datei mitnehmen.</p><div class="row">'+btn('export',ic('down',17)+'Exportieren','ghost')+btn('import',ic('share',17)+'Importieren','ghost')+'<input hidden id="import" type="file" accept=".json,application/json"></div><div id="importStatus" role="status"></div><hr><h3>Offline lernen</h3><p>In „Gemerkt“ kannst du deine Videos für unterwegs speichern. Der Browser kann den Speicher bei Platzmangel freigeben.</p>'+btn('saved','Zur Merkliste '+ic('arrow',17),'link-btn')+'<hr><h3>Über Lernstrom</h3><p class="small">'+lessons.length+' selbst produzierte Videos mit synthetischer deutscher Stimme. Die Reihenfolge wechselt jeden Tag. Neue Filme erscheinen mit Inhaltsupdates. Die Mathematica-Beispiele setzen freie Variablen voraus.</p><div class="row">'+btn('refresh',ic('redo',16)+'Auf Updates prüfen','ghost')+'</div><p class="small muted" style="margin-top:12px">Tastatur: ↑ und ↓ blättern, Leertaste pausiert, M schaltet den Ton um, Q öffnet das Quiz und B setzt ein Lesezeichen.</p>')
    $('import').addEventListener('change',readImport)
    const line=document.createElement('p')
    line.className='small'
@@ -552,9 +552,10 @@ async function boot(){
  sheet.addEventListener('click',e=>{if(e.target===sheet)close()})
  content.addEventListener('change',e=>{
    const k=e.target.dataset.setting
-   if(!['advance','loop'].includes(k))return
+   if(!['advance','loop','think'].includes(k))return
    state.settings[k]=e.target.checked
-   if(e.target.checked){
+   if(k==='think')player.inFilm.tick()
+   else if(e.target.checked){
      const other=k==='loop'?'advance':'loop'
      state.settings[other]=false;content.querySelector('[data-setting="'+other+'"]').checked=false
    }

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "symmetrie",
+    "unit": "m6",
+    "title": "Spiegeln oder um 180 Grad drehen?",
+    "heading": "Gerade und ungerade Funktionen",
+    "level": "Basis",
+    "idea": "Mit einem einzigen Austausch erkennst du, welche Symmetrie eine Funktion hat.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "x   →   −x",
+        "speech": "Klapp den rechten Teil nach links. Landet er genau auf dem restlichen Graphen?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.2,
+        "formula": "f(x) = x² + 1",
+        "speech": "Bei dieser Parabel funktioniert das. Eine negative Zahl hat ein positives Quadrat."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "f(−x) = f(x)",
+        "speech": "Beim Spiegeln an der senkrechten Achse bleibt der Wert gleich. Die Funktion ist gerade."
+      },
+      {
+        "start": 17.5,
+        "end": 22.8,
+        "formula": "g(x) = x³ − x",
+        "speech": "Wechsle zur dritten Potenz minus x. Hier wechseln beide Terme das Vorzeichen."
+      },
+      {
+        "start": 23.3,
+        "end": 28.5,
+        "formula": "g(−x) = −g(x)",
+        "speech": "Eine halbe Drehung um den Ursprung passt genau. Diese Funktion ist ungerade."
+      },
+      {
+        "start": 29,
+        "end": 34.3,
+        "formula": "h(x) = x² + x",
+        "speech": "Mischt man hier eine gerade und eine ungerade Potenz, passt keine der beiden Symmetrien."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "Expand[({x^2 + 1, x^3 - x, x^2 + x} /. x -> -x)]",
+    "answer": "{1 + x², x − x³, x² − x}",
+    "extra": "Prüfe zuerst, ob der Definitionsbereich zu jedem x auch −x enthält. Dann vergleiche f(−x) mit f(x) und −f(x). Die Nullfunktion auf den reellen Zahlen erfüllt sogar beide Bedingungen.",
+    "questions": [
+      {
+        "q": "Was gilt für f(x) = x⁴ − 3x²?",
+        "choices": [
+          "Gerade",
+          "Ungerade",
+          "Keine der beiden Eigenschaften"
+        ],
+        "why": "Beide Potenzen sind gerade. Der Faktor −3 ändert das nicht."
+      },
+      {
+        "q": "Welche Symmetrie hat eine ungerade Funktion?",
+        "choices": [
+          "Punktsymmetrie zum Ursprung",
+          "Achsensymmetrie zur x-Achse",
+          "Immer eine Spiegelachse bei x = 1"
+        ],
+        "why": "Der Punkt (x, y) geht bei einer halben Drehung in (−x, −y) über."
+      }
+    ]
+  },
+  {
+    "id": "arcsin",
+    "unit": "m7",
+    "title": "Warum liefert der Taschenrechner nur einen Winkel?",
+    "heading": "Arkussinus und Hauptwert",
+    "level": "Klausur",
+    "idea": "Der Sinus trifft denselben Wert an vielen Stellen. Seine Umkehrfunktion muss einen eindeutigen Winkel auswählen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "sin(α) = 1/2",
+        "speech": "Wo hat der Sinus den Wert ein Halb? Betrachte die Höhe im Einheitskreis."
+      },
+      {
+        "start": 6.4,
+        "end": 11.5,
+        "formula": "α = 30°    oder    150°",
+        "speech": "Die Waagrechte trifft den Kreis zweimal. Beide Punkte liegen auf derselben Höhe."
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "−90° ≤ arcsin(x) ≤ 90°",
+        "speech": "Der Arkussinus nutzt nur die rechte Kreishälfte. Dort ist der Winkel eindeutig."
+      },
+      {
+        "start": 17.8,
+        "end": 23.2,
+        "formula": "arcsin(1/2) = 30°",
+        "speech": "Daher meldet dein Rechner im Gradmodus dreißig Grad. Das ist der Hauptwert."
+      },
+      {
+        "start": 23.7,
+        "end": 29,
+        "formula": "180° − 30° = 150°",
+        "speech": "Für die zweite Lösung spiegelst du den Punkt an der senkrechten Achse."
+      },
+      {
+        "start": 29.5,
+        "end": 35.2,
+        "formula": "α = 30° + k·360°  oder  150° + k·360°",
+        "speech": "Jetzt darfst du in beiden Fällen beliebig viele ganze Umdrehungen addieren oder abziehen."
+      }
+    ],
+    "seconds": 36.1,
+    "code": "180 ArcSin[1/2]/Pi",
+    "answer": "30",
+    "extra": "Mathematica liefert den Winkel im Bogenmaß. Multiplizieren mit 180/π wandelt ihn in Grad um. Die beiden angegebenen Lösungsfamilien gelten für ganzzahliges k. An den Höhen 1 und −1 fallen die beiden Familien zusammen.",
+    "questions": [
+      {
+        "q": "Wie lautet arcsin(−1/2) in Grad?",
+        "choices": [
+          "−30°",
+          "210°",
+          "330°"
+        ],
+        "why": "Alle drei Winkel haben denselben Sinus. Nur −30° liegt im vorgeschriebenen Hauptintervall."
+      },
+      {
+        "q": "Welche Zahl darf nicht als reelles Argument in arcsin stehen?",
+        "choices": [
+          "1,2",
+          "−1",
+          "0,8"
+        ],
+        "why": "Der Sinus eines reellen Winkels kann nur Werte zwischen −1 und 1 annehmen."
+      }
+    ]
+  },
+  {
+    "id": "halbwert",
+    "unit": "m7",
+    "title": "Wie lange leuchtet der Punkt noch?",
+    "heading": "Halbwertszeit und Zerfall",
+    "level": "Basis",
+    "idea": "Ein Lichtpunkt verliert alle drei Minuten die Hälfte seiner Helligkeit. Schätze zuerst und prüfe dann mit der Exponentialfunktion.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "H(0) = 64",
+        "speech": "Ein Lichtpunkt startet bei vierundsechzig Einheiten. Alle drei Minuten halbiert sich seine Helligkeit."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "H(3) = 32    H(6) = 16",
+        "speech": "Nach drei Minuten bleiben zweiunddreißig Einheiten. Nach weiteren drei Minuten sind es sechzehn."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "H(9) = 8",
+        "speech": "Bei acht Einheiten hören wir auf zu messen. Wann ist diese Schwelle erreicht?"
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "64 · (1/2)³ = 8",
+        "speech": "Drei Halbierungen bringen uns von vierundsechzig auf acht. Das dauert neun Minuten."
+      },
+      {
+        "start": 23.5,
+        "end": 28.8,
+        "formula": "H(t) = 64 · (1/2)^(t/3)",
+        "speech": "Teilst du die Zeit durch drei, erhältst du die Anzahl der Halbierungen."
+      },
+      {
+        "start": 29.3,
+        "end": 34.8,
+        "formula": "H(t) > 0  für endliches t",
+        "speech": "Das Modell erreicht nie genau null. Die Helligkeit kann trotzdem beliebig klein werden."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "Reduce[64 (1/2)^(t/3) == 8, t, Reals]",
+    "answer": "t = 9",
+    "extra": "Um eine beliebige positive Schwelle S unter dem Startwert zu finden, teile zuerst durch 64. Logarithmieren liefert t = 3 · ln(S/64) / ln(1/2). Die beiden Logarithmen sind negativ, der Quotient ist positiv.",
+    "questions": [
+      {
+        "q": "Nach wie vielen Minuten bleiben 4 Einheiten?",
+        "choices": [
+          "12",
+          "9",
+          "16"
+        ],
+        "why": "64, 32, 16, 8, 4 sind vier Halbierungen. Jede braucht drei Minuten."
+      },
+      {
+        "q": "Welcher Faktor beschreibt zwei Halbwertszeiten?",
+        "choices": [
+          "1/4",
+          "1/2",
+          "0"
+        ],
+        "why": "Multipliziere die beiden Faktoren. Ein Halb mal ein Halb ergibt ein Viertel."
+      }
+    ]
+  },
+  {
+    "id": "potenz",
+    "unit": "m2",
+    "title": "Sechs Faktoren mit nur einer Drehung?",
+    "heading": "Komplexe Potenzen in Polarform",
+    "level": "Klausur",
+    "idea": "Bei der sechsten Potenz von 1 + i trennst du Betrag und Winkel. Das spart langes Ausmultiplizieren.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "z = 1 + i",
+        "speech": "Gehe eine Einheit nach rechts und eine nach oben. Du erreichst eins plus i."
+      },
+      {
+        "start": 6.2,
+        "end": 11.3,
+        "formula": "r = √2     φ = 45°",
+        "speech": "Die Länge ist die Quadratwurzel aus zwei. Der Winkel beträgt fünfundvierzig Grad."
+      },
+      {
+        "start": 11.8,
+        "end": 17.3,
+        "formula": "z⁶ = r⁶ · e^(i·6φ)",
+        "speech": "Beim Potenzieren potenzierst du den Betrag. Den Winkel multiplizierst du mit der Hochzahl."
+      },
+      {
+        "start": 17.8,
+        "end": 23.1,
+        "formula": "(√2)⁶ = 2³ = 8",
+        "speech": "Fasse jeweils zwei Wurzeln zusammen. So bekommst du dreimal den Faktor zwei, also acht."
+      },
+      {
+        "start": 23.6,
+        "end": 29.1,
+        "formula": "6 · 45° = 270°",
+        "speech": "Sechs Drehungen um fünfundvierzig Grad ergeben zusammen eine Dreivierteldrehung."
+      },
+      {
+        "start": 29.6,
+        "end": 34.8,
+        "formula": "(1 + i)⁶ = −8i",
+        "speech": "Der Pfeil zeigt genau nach unten. Das Ergebnis lautet minus acht i."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "(1 + I)^6",
+    "answer": "−8 I",
+    "extra": "Der Winkel im Exponenten der Eulerform ist im Bogenmaß einzusetzen. Hier ist φ = π/4 und 6φ = 3π/2. Zur Kontrolle kannst du zuerst quadrieren. Dann ergibt sich (2i)³ = −8i.",
+    "questions": [
+      {
+        "q": "Wie lang ist der Zeiger von (1 + i)⁴?",
+        "choices": [
+          "4",
+          "2",
+          "8"
+        ],
+        "why": "Der Betrag ist (√2)⁴ = 4."
+      },
+      {
+        "q": "Wohin zeigt der Zeiger von (1 + i)²?",
+        "choices": [
+          "Nach oben",
+          "Nach rechts",
+          "Nach unten"
+        ],
+        "why": "Der Winkel verdoppelt sich auf 90°. Der Zeiger endet bei 2i."
+      }
+    ]
+  },
+  {
+    "id": "reihe",
+    "unit": "cas",
+    "title": "Wie wird aus der Reihe ein Polynom?",
+    "heading": "Series und Normal",
+    "level": "Mathematica",
+    "idea": "Berechne eine Näherung für die Exponentialfunktion um null und verwende das Ergebnis anschließend als Polynom.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "Exp[x]",
+        "speech": "Diese Kurve wächst schnell. Nahe bei null reicht oft schon ein kurzes Polynom."
+      },
+      {
+        "start": 6.2,
+        "end": 11.6,
+        "formula": "Series[Exp[x], {x, 0, 3}]",
+        "speech": "Die Liste nennt zuerst die Variable, dann die Entwicklungsstelle und zuletzt die gewünschte Ordnung."
+      },
+      {
+        "start": 12.1,
+        "end": 17.4,
+        "formula": "1 + x + x²/2 + x³/6 + O(x⁴)",
+        "speech": "Der letzte Teil markiert die ausgelassenen höheren Ordnungen. Er gehört zum Reihenobjekt."
+      },
+      {
+        "start": 17.9,
+        "end": 23.3,
+        "formula": "Normal[Series[Exp[x], {x, 0, 3}]]",
+        "speech": "Der Befehl Normal gibt dir die endliche Summe als Polynom zurück."
+      },
+      {
+        "start": 23.8,
+        "end": 29.2,
+        "formula": "1 + x + x^2/2 + x^3/6",
+        "speech": "Nun kannst du Werte einsetzen oder beide Funktionen gemeinsam zeichnen."
+      },
+      {
+        "start": 29.7,
+        "end": 35.2,
+        "formula": "x = 0.5",
+        "speech": "Bei einem halben liegen beide Werte dicht beieinander. Weiter rechts wird der Unterschied sichtbar."
+      }
+    ],
+    "seconds": 36.1,
+    "code": "Normal[Series[Exp[x], {x, 0, 3}]]",
+    "answer": "1 + x + x²/2 + x³/6",
+    "extra": "Das Restglied kennzeichnet die Größenordnung des Fehlers in der Nähe von null. Normal entfernt diese Information. Bei x = 1/2 ergibt das Polynom 79/48, also ungefähr 1,64583. Die Exponentialfunktion liefert ungefähr 1,64872.",
+    "questions": [
+      {
+        "q": "Welche Eingabe liefert ein gewöhnliches Polynom?",
+        "choices": [
+          "Normal[Series[Exp[x], {x, 0, 2}]]",
+          "N[Exp[x]]",
+          "D[Exp[x], x]"
+        ],
+        "why": "Series entwickelt die Funktion bis zur zweiten Ordnung. Normal entfernt die Angabe der Restordnung."
+      },
+      {
+        "q": "Welche Stelle verwendet Series[Sin[x], {x, 1, 4}]?",
+        "choices": [
+          "1",
+          "4",
+          "0"
+        ],
+        "why": "Der mittlere Eintrag bestimmt die Entwicklungsstelle. Die Vier bezeichnet die Ordnung."
+      }
+    ]
+  }
+]

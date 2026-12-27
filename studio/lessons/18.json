@@ -1,0 +1,358 @@
+[
+  {
+    "id": "paare",
+    "unit": "m1",
+    "title": "Warum ergibt zwei mal drei sechs Paare?",
+    "heading": "Kartesisches Produkt",
+    "level": "Basis",
+    "idea": "In einem Raster steht jede Spalte für eine erste Komponente und jede Zeile für eine zweite.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "A = {1, 2}     B = {a, b, c}",
+        "speech": "Du kannst zwischen zwei Größen und drei Farben wählen. Welche Kombinationen gibt es?"
+      },
+      {
+        "start": 6,
+        "end": 11,
+        "formula": "A × B",
+        "speech": "Unten stehen die beiden Größen. Die drei Farben findest du links."
+      },
+      {
+        "start": 11.5,
+        "end": 16.7,
+        "formula": "(1, a)   (1, b)   (1, c)",
+        "speech": "Wir beginnen bei Größe eins. Dazu passen alle drei Farben."
+      },
+      {
+        "start": 17.2,
+        "end": 22.4,
+        "formula": "(2, a)   (2, b)   (2, c)",
+        "speech": "Dasselbe gilt für die zweite Größe. Jede Kombination ist ein geordnetes Paar."
+      },
+      {
+        "start": 22.9,
+        "end": 28.2,
+        "formula": "∣A × B∣ = 2 · 3 = 6",
+        "speech": "Zwei mal drei ergibt sechs Paare. Zusammen bilden sie das kartesische Produkt."
+      },
+      {
+        "start": 28.7,
+        "end": 34.1,
+        "formula": "(2, c) ≠ (c, 2)",
+        "speech": "Vertauschst du die Mengen, steht die Farbe vorne. Dann hast du andere Paare."
+      }
+    ],
+    "seconds": 35,
+    "code": "Tuples[{{1, 2}, {a, b, c}}]",
+    "answer": "{{1, a}, {1, b}, {1, c}, {2, a}, {2, b}, {2, c}}",
+    "extra": "In A × B kommt der erste Eintrag immer aus A, der zweite aus B. Für die Anzahl multiplizierst du die beiden Mächtigkeiten. Sind beide Mengen gleich, kann das Vertauschen der Mengen das Produkt unverändert lassen.",
+    "questions": [
+      {
+        "q": "Welches Paar gehört zu A × B für A = {0, 1}, B = {r, s}?",
+        "choices": [
+          "(1, s)",
+          "(r, 1)",
+          "(0, 1)"
+        ],
+        "why": "Die Zahl steht zuerst. An zweiter Stelle muss r oder s stehen."
+      },
+      {
+        "q": "Eine Menge enthält vier Elemente, die andere keines. Wie groß ist das Produkt?",
+        "choices": [
+          "0",
+          "4",
+          "1"
+        ],
+        "why": "Ohne einen zweiten Eintrag entsteht kein Paar."
+      }
+    ]
+  },
+  {
+    "id": "windschief",
+    "unit": "m4",
+    "title": "Zwei Geraden verfehlen sich im Raum",
+    "heading": "Abstand windschiefer Geraden",
+    "level": "Klausur",
+    "idea": "Das Kreuzprodukt zeigt in eine Richtung, die auf beiden Geraden senkrecht steht.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "g(s) = (s, 0, 0)",
+        "speech": "Die erste Gerade verläuft auf der x-Achse. Darüber liegt eine zweite, schräg im Raum."
+      },
+      {
+        "start": 6.3,
+        "end": 11.5,
+        "formula": "h(t) = (2, t, 4 + t)",
+        "speech": "Die zweite hat eine feste x-Koordinate. Wo kommen sich die Geraden am nächsten?"
+      },
+      {
+        "start": 12,
+        "end": 17.6,
+        "formula": "u × v = (0, −1, 1)",
+        "speech": "Kreuze die beiden Richtungen. Der neue Vektor steht auf beiden Geraden senkrecht."
+      },
+      {
+        "start": 18.1,
+        "end": 23.5,
+        "formula": "Q − P = (2, 0, 4)",
+        "speech": "Verbinde zunächst beliebige Punkte der Geraden. Hier nehmen wir den Ursprung und diesen Punkt."
+      },
+      {
+        "start": 24,
+        "end": 29.3,
+        "formula": "∣(Q − P) · n∣ = 4",
+        "speech": "Projiziere die Verbindung auf die gemeinsame Normale. Das Skalarprodukt ergibt vier."
+      },
+      {
+        "start": 29.8,
+        "end": 35.4,
+        "formula": "d = 4 / √2 = 2√2",
+        "speech": "Teile vier durch die Länge der Normalen. Das ergibt zwei mal die Quadratwurzel aus zwei."
+      },
+      {
+        "start": 35.9,
+        "end": 41.1,
+        "formula": "s = 2     t = −2",
+        "speech": "Setze diese Parameter ein. Die kürzeste Verbindung ist tatsächlich parallel zur Normalen."
+      }
+    ],
+    "seconds": 42,
+    "code": "With[{n = Cross[{1, 0, 0}, {0, 1, 1}]}, Abs[{2, 0, 4}.n]/Norm[n]]",
+    "answer": "2√2",
+    "extra": "Hier gilt g(2) = (2, 0, 0) und h(−2) = (2, −2, 2). Die Differenz ist 2n. Sie ist zu beiden Richtungen orthogonal. Bei parallelen Geraden verschwindet das Kreuzprodukt. Verwende dann den Abstand eines Punkts zur anderen Geraden.",
+    "questions": [
+      {
+        "q": "Warum durch die Länge der Normalen teilen?",
+        "choices": [
+          "Damit nur die Projektion auf die Einheitsnormale übrig bleibt",
+          "Damit sich die Richtung umkehrt",
+          "Damit sich beide Geraden schneiden"
+        ],
+        "why": "Ein Normalenvektor darf beliebig lang sein. Die Division entfernt genau diesen Einfluss."
+      },
+      {
+        "q": "Was bedeutet u × v = 0 bei zwei von null verschiedenen Richtungen?",
+        "choices": [
+          "Sie sind parallel oder antiparallel",
+          "Sie sind senkrecht",
+          "Sie sind windschief"
+        ],
+        "why": "Parallele und antiparallele Richtungsvektoren spannen keine Fläche auf."
+      }
+    ]
+  },
+  {
+    "id": "frei",
+    "unit": "m5",
+    "title": "Zwei Gleichungen, unendlich viele Punkte?",
+    "heading": "Freier Parameter im LGS",
+    "level": "Klausur",
+    "idea": "Eine Nullzeile kann bedeuten, dass eine Gleichung keine zusätzliche Bedingung liefert.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "x + 2y = 6",
+        "speech": "Wir suchen zwei reelle Zahlen. Die erste plus das Doppelte der zweiten ergibt sechs."
+      },
+      {
+        "start": 6.1,
+        "end": 11.4,
+        "formula": "2x + 4y = 12",
+        "speech": "Jetzt kommt eine zweite Gleichung dazu. Bestimmt sie wirklich eine eindeutige Lösung?"
+      },
+      {
+        "start": 11.9,
+        "end": 17.2,
+        "formula": "Z₂ ← Z₂ − 2Z₁",
+        "speech": "Zieh zweimal die erste Zeile von der zweiten ab. Alles wird null, auch rechts."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "y = t     x = 6 − 2t",
+        "speech": "Wähle die zweite Koordinate frei. Damit ist die erste Koordinate eindeutig festgelegt."
+      },
+      {
+        "start": 23.5,
+        "end": 28.7,
+        "formula": "(x, y) = (6, 0) + t (−2, 1)",
+        "speech": "Steigt der Parameter um eins, wandert der Punkt zwei nach links und eins hoch."
+      },
+      {
+        "start": 29.2,
+        "end": 34.6,
+        "formula": "t ∈ ℝ",
+        "speech": "Über den reellen Zahlen ist die ganze Gerade Lösung. Beide Gleichungen beschreiben dieselbe Gerade."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "RowReduce[{{1, 2, 6}, {2, 4, 12}}]",
+    "answer": "{{1, 2, 6}, {0, 0, 0}}",
+    "extra": "Eine Pivotspalte bei zwei Unbekannten lässt hier eine freie Variable. Für t = 0 ergibt sich (6, 0), für t = 2 der Punkt (2, 2). Nur bei einer zusätzlichen Einschränkung auf nichtnegative ganze Anzahlen wird die Menge endlich.",
+    "questions": [
+      {
+        "q": "Welche Werte entstehen bei t = −1?",
+        "choices": [
+          "(8, −1)",
+          "(4, −1)",
+          "(6, −1)"
+        ],
+        "why": "Es gilt x = 6 − 2 · (−1) = 8 und y = −1."
+      },
+      {
+        "q": "Was ergäbe die zweite Gleichung 2x + 4y = 13?",
+        "choices": [
+          "Keine Lösung",
+          "Genau eine Lösung",
+          "Alle Punkte der ersten Geraden"
+        ],
+        "why": "Nach der Zeilenoperation stünde dort 0 = 1. Das widerspricht der ersten Gleichung."
+      }
+    ]
+  },
+  {
+    "id": "folge",
+    "unit": "m6",
+    "title": "Kann eine Folge zickzack laufen und konvergieren?",
+    "heading": "Folge und Grenzwert",
+    "level": "Basis",
+    "idea": "Eine Folge darf die Seite wechseln, solange sie schließlich in jedem noch so schmalen Streifen um ihren Grenzwert bleibt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "aₙ = (−1)ⁿ / n     n ≥ 1",
+        "speech": "Mal negativ, mal positiv. Kann eine Folge so überhaupt einen Grenzwert haben?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.6,
+        "formula": "−1,  1/2,  −1/3,  1/4, …",
+        "speech": "Die ersten Punkte springen über die Nulllinie. Die Sprünge werden aber immer kleiner."
+      },
+      {
+        "start": 12.1,
+        "end": 17.2,
+        "formula": "∣aₙ∣ = 1 / n",
+        "speech": "Betrachte nur den Abstand zur Null. Das Vorzeichen spielt jetzt keine Rolle mehr."
+      },
+      {
+        "start": 17.7,
+        "end": 23.3,
+        "formula": "∣aₙ∣ < 0,1   ⇔   n > 10",
+        "speech": "Wann ist der Abstand kleiner als ein Zehntel? Beim zehnten Punkt herrscht noch Gleichheit."
+      },
+      {
+        "start": 23.8,
+        "end": 28.9,
+        "formula": "n ≥ 11",
+        "speech": "Vom elften Punkt an bleibt die ganze restliche Folge innerhalb des Streifens."
+      },
+      {
+        "start": 29.4,
+        "end": 35.2,
+        "formula": "n > 1 / ε   ⇒   ∣aₙ∣ < ε",
+        "speech": "Für jeden positiven Toleranzwert klappt dasselbe Argument. Damit ist der Grenzwert null."
+      }
+    ],
+    "seconds": 36.1,
+    "code": "DiscreteLimit[(-1)^n/n, n -> Infinity]",
+    "answer": "0",
+    "extra": "Zu jedem ε > 0 genügt eine natürliche Zahl N mit N > 1/ε. Für alle n ≥ N gilt dann ∣aₙ − 0∣ ≤ 1/N < ε. Auch wenn jedes Glied von null verschieden ist, darf der Grenzwert null sein.",
+    "questions": [
+      {
+        "q": "Ab welchem Index gilt erstmals 1/n < 0,01 für alle folgenden Glieder?",
+        "choices": [
+          "101",
+          "100",
+          "99"
+        ],
+        "why": "Bei n = 100 herrscht Gleichheit. Erst bei 101 gilt die strenge Ungleichung."
+      },
+      {
+        "q": "Was macht die Folge (−1)ⁿ ohne den Nenner?",
+        "choices": [
+          "Sie hat keinen Grenzwert",
+          "Sie konvergiert gegen 0",
+          "Sie konvergiert gegen 1"
+        ],
+        "why": "Zwei Teilfolgen bleiben bei verschiedenen Werten, nämlich 1 und −1."
+      }
+    ]
+  },
+  {
+    "id": "vielfach",
+    "unit": "m6",
+    "title": "Warum berührt der Graph hier nur die Achse?",
+    "heading": "Vielfachheit von Nullstellen",
+    "level": "Klausur",
+    "idea": "Am Exponenten eines Linearfaktors erkennst du, ob das Polynom am Schnittpunkt sein Vorzeichen wechselt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "p(x) = x³ − 3x² + 4",
+        "speech": "Dieser Graph schneidet links die Achse. Rechts tippt er sie nur kurz an."
+      },
+      {
+        "start": 5.9,
+        "end": 11.5,
+        "formula": "p(x) = (x + 1)(x − 2)²",
+        "speech": "Zerlege das Polynom in Faktoren. Eine Nullstelle ist minus eins, die andere ist zwei."
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "x = −1     einfach",
+        "speech": "Links wechselt der erste Faktor sein Vorzeichen. Das Quadrat bleibt dort positiv."
+      },
+      {
+        "start": 17.8,
+        "end": 22.9,
+        "formula": "x = 2     doppelt",
+        "speech": "Rechts wird der quadratische Faktor null. Auf beiden Seiten ist er positiv."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "p(1) = 2     p(3) = 4",
+        "speech": "Auch der erste Faktor bleibt hier positiv. Der Graph kehrt also wieder um."
+      },
+      {
+        "start": 29.2,
+        "end": 34.9,
+        "formula": "1 + 2 = 3",
+        "speech": "Zähle die doppelte Nullstelle zweimal. Damit sind alle drei Nullstellen mit Vielfachheit erfasst."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Factor[x^3 - 3 x^2 + 4]",
+    "answer": "(x − 2)² (x + 1)",
+    "extra": "Beim Faktor (x − a) hoch k wechselt das Vorzeichen genau dann, wenn k ungerade ist. Dabei muss der restliche Faktor an der Stelle a von null verschieden sein. Eine dreifache Nullstelle kann trotz waagrechter Tangente die Achse kreuzen.",
+    "questions": [
+      {
+        "q": "Wie verhält sich (x − 3)⁴ an der Stelle 3?",
+        "choices": [
+          "Berührung ohne Vorzeichenwechsel",
+          "Vorzeichenwechsel",
+          "Keine Nullstelle"
+        ],
+        "why": "Der Exponent vier ist gerade. Die Funktion ist links und rechts von drei positiv."
+      },
+      {
+        "q": "Welche Vielfachheit hat die Nullstelle 0 in x³(x + 2)?",
+        "choices": [
+          "3",
+          "1",
+          "4"
+        ],
+        "why": "Der Faktor x erscheint dreimal. Der übrige Faktor ist bei null gleich zwei."
+      }
+    ]
+  }
+]

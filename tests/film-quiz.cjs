@@ -15,7 +15,7 @@ async function run(){
    await page.goto(base+'#clip/drehung')
    const lib=await page.evaluate(async()=>await (await fetch('library.json')).json())
    assert.ok(lib.lessons.every(l=>l.quiz&&l.unit!=='mm'&&l.unit!=='chem'))
-   const q=lib.lessons[0].quiz
+   const q=lib.lessons.find(l=>l.id==='drehung').quiz
    const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lernstrom-v1')||'{}').film?.drehung)
    const ready=()=>page.waitForFunction(()=>document.querySelector('video').readyState>=2)
    const seek=async time=>{
@@ -72,8 +72,41 @@ async function run(){
    await page.locator('#play').click()
    await page.locator('#filmQuiz[data-phase="reveal"]').waitFor()
    assert.equal((await state()).right,2)
+   await page.locator('#nav [data-act="stats"]').click()
+   await page.locator('#sheet [data-act="settings"]').click()
+   const pref=page.locator('[data-setting="think"]')
+   assert.equal(await pref.isChecked(),false)
+   await pref.check()
+   assert.equal(await page.locator('[data-setting="advance"]').isChecked(),true)
+   await page.locator('#sheet [data-act="close"]').first().click()
+   await page.reload();await ready()
+   async function pauseAtQuestion(){
+     await ask();await seek(q.start+q.askEnd-.3)
+     await page.locator('#play').click()
+     await page.locator('#filmQuiz.thinking').waitFor()
+     const pause=await page.locator('#film').evaluate(v=>({at:v.currentTime,paused:v.paused}))
+     assert.ok(pause.paused&&pause.at>q.start+q.askEnd&&pause.at<q.start+q.reveal)
+   }
+   await pauseAtQuestion()
+   await page.screenshot({path:'studio/out/panel-thinking.png'})
+   await page.locator('#unlock').click()
+   assert.ok(await page.locator('#film').evaluate((v,t)=>!v.muted&&v.paused&&v.currentTime>t,q.start+q.askEnd))
+   assert.equal(await page.locator('#filmQuiz.thinking').count(),1)
+   await tap(q.correct)
+   await page.locator('#filmQuiz[data-phase="reveal"]').waitFor()
+   assert.deepEqual(await state(),{total:4,right:3,review:false})
+   // Skipping and choosing before the question ends should not block playback.
+   await pauseAtQuestion()
+   await page.locator('#play').click()
+   await page.locator('#filmQuiz[data-phase="reveal"]').waitFor()
+   assert.deepEqual(await state(),{total:4,right:3,review:false})
+   await ask();await seek(q.start+q.askEnd-.35);await tap(q.correct)
+   assert.equal(await page.locator('#film').evaluate(v=>v.paused),true)
+   await page.locator('#play').click()
+   await page.locator('#filmQuiz[data-phase="reveal"]').waitFor()
+   assert.deepEqual(await state(),{total:5,right:4,review:false})
    assert.deepEqual(failures,[])
-   console.log(lib.lessons.length,'lessons with quiz data. Sample passed tap targets, skip, reselection, correction, natural reveal, persistence and keyboard.')
+   console.log(lib.lessons.length,'lessons with quiz data. Sample passed tap targets, skip, reselection, correction, natural reveal, persistence, keyboard and optional thinking time.')
  }finally{await browser.close();s.close()}
 }
 run().catch(e=>{console.error(e);process.exit(1)})

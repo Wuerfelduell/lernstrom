@@ -26,7 +26,7 @@ test('Related videos and search alternate notation, with no links out of the sel
  assert.ok(ids('√2').includes('newton'))
  for(const l of active){
    const list=related(l,active,{},'2027-01-03')
-   assert.ok(list.length<=3&&!list.some(m=>m.id===l.id))
+   assert.ok(list.length>0&&list.length<=3&&!list.some(m=>m.id===l.id),l.id)
    assert.equal(new Set(list.map(m=>m.id)).size,list.length)
    assert.deepEqual(related(l,[l],{},'2027-01-04'),[])
  }
@@ -99,13 +99,15 @@ test('Dates handle leap days and daylight changes using local time',()=>{
 test('Invalid imports are ignored and the retry flag clears on a correct answer',()=>{
  const s=initial(),id=lessons[0].id
  s.saved=[id,id,'<script>'];s.days=['2024-02-31','invalid']
- s.settings.speed=1000;s.settings.filter='all";'
+ s.settings.speed=1000;s.settings.filter='all";';s.settings.think=true
  recordAnswer(s,id,false,0,'2026-12-26')
  assert.equal(s.answers[id].review,true)
  recordAnswer(s,id,true,0,'2026-12-27')
  const v=sanitize(s,lessons)
  assert.deepEqual(v.saved,[id]);assert.deepEqual(v.days,['2026-12-26','2026-12-27'])
  assert.equal(v.settings.speed,1);assert.equal(v.settings.filter,'all')
+ assert.equal(v.settings.think,true)
+ assert.equal(sanitize({version:1,settings:{think:'false'}},lessons).settings.think,false)
  assert.deepEqual(v.answers[id],{total:2,right:1,idx:0,review:false,pending:[]})
  recordAnswer(v,id,false,0)
  recordAnswer(v,id,true,1)

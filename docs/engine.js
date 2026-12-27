@@ -88,7 +88,7 @@ export class Stream{
 }
 export const cleanText=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('ß','ss').replaceAll('−','-')
 export const secondsText=t=>Math.floor((t||0)/60)+':'+String(Math.floor((t||0)%60)).padStart(2,'0')
-export const initial=()=>({version:1,saved:[],days:[],seen:{},answers:{},film:{},history:[],settings:{advance:true,speed:1,muted:true,filter:'all',loop:false}})
+export const initial=()=>({version:1,saved:[],days:[],seen:{},answers:{},film:{},history:[],settings:{advance:true,speed:1,muted:true,filter:'all',loop:false,think:false}})
 export const speeds=[.75,1,1.25,1.5,1.75,2]
 export function sanitize(src,lessons){
   if(!src||src.version!==1)throw Error('Ungültiges Format')
@@ -114,7 +114,7 @@ export function sanitize(src,lessons){
     }
   }
   const opts=src.settings||{}
-  for(const key of ['advance','muted','loop'])if(typeof opts[key]==='boolean')s.settings[key]=opts[key]
+ for(const key of ['advance','muted','loop','think'])if(typeof opts[key]==='boolean')s.settings[key]=opts[key]
   if(speeds.includes(opts.speed))s.settings.speed=opts.speed
   if(units.has(opts.filter))s.settings.filter=opts.filter
   if(s.settings.loop)s.settings.advance=false

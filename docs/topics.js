@@ -35,7 +35,17 @@ export const clusters=[
  ['Umkehrfunktion bijektiv injektiv Verkettung Hintereinanderausführung','umkehrung verkettung kette logarithmus'],
  ['Stückweise definierte Funktion Piecewise Fallunterscheidung Stetigkeit','fallform betrag umkehrung grenzwert'],
  ['Übergangsfunktion Polynom Randbedingungen knickfrei Steigung','spline interpolation tangente wende'],
- ['Grenzgeschwindigkeit Tangens hyperbolicus Luftwiderstand Kettenregel','tanh tempo kette exponent']
+ ['Grenzgeschwindigkeit Tangens hyperbolicus Luftwiderstand Kettenregel','tanh tempo kette exponent'],
+ ['Kartesisches Produkt Mengenlehre Mächtigkeit Tupel','paare mengen sitzplan'],
+ ['Richtungsvektor Normale windschiefe Geraden Abstände','windschief kreuz punktlinie projektion'],
+ ['LGS linear abhängig unendlich viele Lösungen Parameter Pivot Steigung','frei rang parameter gauss'],
+ ['Folgen Konvergenz Grenzwert epsilon','folge grenzwert sinlimit'],
+ ['Polynom Linearfaktor Faktorisieren Nullstellen mehrfache Berührung','vielfach wende polstelle interpolation'],
+ ['Achsensymmetrie Punktsymmetrie gerade ungerade Symmetrie','symmetrie wende umkehrung'],
+ ['Einheitskreis Hauptwert Arkussinus arcsin trigonometrische Gleichung Bogenmaß','arcsin sinus umkehrung periode'],
+ ['Drehung komplexe Zahl Formel von Moivre Euler Potenz','potenz polar wurzeln drehung'],
+ ['Wachstum Zerfall Halbwertszeit exponentiell','halbwert exponent logarithmus'],
+ ['Taylorpolynom Mathematica Reihenentwicklung Series Normal Restglied','reihe taylor summe']
 ].map(([label,ids])=>({label,ids:ids.split(' ')}))
 
 function words(l){

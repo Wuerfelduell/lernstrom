@@ -1,0 +1,92 @@
+[
+  {
+    "id": "paare",
+    "track": "quiz-15",
+    "offset": 0,
+    "prompt": "∣A∣ = 4 und ∣B∣ = 3. Wie groß ist A × B?",
+    "choices": [
+      "12 Paare",
+      "7 Paare",
+      "16 Paare"
+    ],
+    "correct": 0,
+    "note": "Vier mal drei ergibt zwölf Paare.",
+    "question": "Eine Menge hat vier Elemente, die andere drei. Wie viele Paare entstehen?",
+    "solution": "A stimmt. Zu jedem der vier ersten Einträge gibt es drei Möglichkeiten. Das macht zwölf.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 16.4
+  },
+  {
+    "id": "windschief",
+    "track": "quiz-15",
+    "offset": 16.4,
+    "prompt": "∣(Q − P) · n∣ = 12 und ∣n∣ = 3. Wie groß ist d?",
+    "choices": [
+      "36",
+      "9",
+      "4"
+    ],
+    "correct": 2,
+    "note": "Die Projektion ergibt 12 geteilt durch 3.",
+    "question": "Das Skalarprodukt beträgt zwölf. Die Normale hat Länge drei. Wie groß ist der Abstand?",
+    "solution": "C ist richtig. Teile zwölf durch drei, um auf eine Einheitsnormale umzurechnen. Das ergibt vier.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 16.7
+  },
+  {
+    "id": "frei",
+    "track": "quiz-15",
+    "offset": 33.1,
+    "prompt": "x + 2y = 6. Welcher Punkt liegt auf der Geraden?",
+    "choices": [
+      "(2, 1)",
+      "(2, 2)",
+      "(1, 2)"
+    ],
+    "correct": 1,
+    "note": "2 + 2 · 2 = 6. Die Gleichung stimmt.",
+    "question": "Welche dieser drei Kombinationen erfüllt die erste Gleichung und damit auch die zweite?",
+    "solution": "B stimmt. Zwei plus zweimal zwei ist sechs. Der Punkt gehört zur Lösungsgeraden.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 16.3
+  },
+  {
+    "id": "folge",
+    "track": "quiz-15",
+    "offset": 49.4,
+    "prompt": "Wann gilt zum ersten Mal 1/n < 1/5 für n ≥ 1?",
+    "choices": [
+      "n = 6",
+      "n = 5",
+      "n = 4"
+    ],
+    "correct": 0,
+    "note": "Ein Fünftel selbst ist noch zu groß.",
+    "question": "Ab welchem Index ist der Abstand zur Null wirklich kleiner als ein Fünftel?",
+    "solution": "A ist richtig. Der fünfte Punkt liegt noch auf der Grenze. Erst der sechste ist innerhalb des Streifens.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 17
+  },
+  {
+    "id": "vielfach",
+    "track": "quiz-15",
+    "offset": 66.4,
+    "prompt": "Was passiert bei x = 1 für (x − 1)³?",
+    "choices": [
+      "Nur Berührung",
+      "Keine Nullstelle",
+      "Vorzeichenwechsel"
+    ],
+    "correct": 2,
+    "note": "Die Vielfachheit drei ist ungerade.",
+    "question": "Jetzt steht am Faktor eine drei als Hochzahl. Was passiert an der Nullstelle?",
+    "solution": "C stimmt. Die Hochzahl ist ungerade. Trotz waagrechter Tangente wechselt die Funktion ihr Vorzeichen.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.1
+  }
+]
