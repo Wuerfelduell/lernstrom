@@ -55,7 +55,7 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
    }
    hideLoader()
    $('error').hidden=false
-   $('error').innerHTML='<h3>Video nicht verfügbar</h3><p>'+(offline()?(localURL?'Dieser Browser kann das gespeicherte Video gerade nicht abspielen.':'Dieser Clip ist noch nicht offline gespeichert.'):'Prüfe die Verbindung oder lade den Clip noch einmal.')+'</p><button class="primary" data-act="steps">Schritt für Schritt</button><button class="ghost" data-act="retry">Neu laden</button><button data-act="next" class="link-btn">Weiter '+icon('arrow',18)+'</button>'
+   $('error').innerHTML='<h3>Video nicht verfügbar</h3><p>'+(offline()?(localURL?'Dieser Browser kann das gespeicherte Video gerade nicht abspielen.':'Dieser Clip ist noch nicht offline gespeichert.'):'Prüfe die Verbindung oder lade den Clip noch einmal.')+'</p><button class="primary" data-act="steps">Schritt für Schritt</button><button class="ghost" data-act="cardquiz">Quiz zum Film</button><button class="ghost" data-act="retry">Neu laden</button><button data-act="next" class="link-btn">Weiter '+icon('arrow',18)+'</button>'
    update()
  }
  async function start(){

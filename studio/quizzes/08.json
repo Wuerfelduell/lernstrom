@@ -3,7 +3,7 @@
     "id": "schachtel",
     "track": "quiz-08",
     "offset": 0,
-    "prompt": "Du schneidest je 1 cm weg. Wie groß ist das Volumen beim 12-cm-Quadrat?",
+    "prompt": "12-cm-Quadrat, je Ecke 1 × 1 cm weg. Volumen nach dem Falten?",
     "choices": [
       "100 cm³",
       "121 cm³",

@@ -3,7 +3,7 @@
     "id": "dose",
     "track": "quiz-11",
     "offset": 0,
-    "prompt": "Das Volumen steigt auf 128π cm³. Welche Maße hat die optimale geschlossene Dose?",
+    "prompt": "Geschlossene Zylinderdose mit 128π cm³. Kleinste Oberfläche?",
     "choices": [
       "r = 8 cm, h = 2 cm",
       "r = 4 cm, h = 8 cm",

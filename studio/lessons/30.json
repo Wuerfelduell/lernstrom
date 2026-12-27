@@ -1,0 +1,352 @@
+[
+  {
+    "id": "fallzeit",
+    "unit": "cas",
+    "title": "Wann trifft die Kugel den Boden?",
+    "heading": "Fallzeit mit ArcCosh",
+    "level": "Klausur",
+    "idea": "Löse die Höhenformel exakt nach der Zeit auf. Wähle die Wurzel, die zum Modell passt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "h(t) = 80 − 8 ln(cosh t)",
+        "speech": "Eine Kugel fällt aus achtzig Höheneinheiten. Zu welchem Zeitpunkt trifft sie den Boden?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "h(t) = 0    t ≥ 0",
+        "speech": "Am Boden ist die Höhe null. Die Uhr läuft erst ab dem Loslassen."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "ln(cosh t) = 10",
+        "speech": "Bringe den Logarithmus auf die andere Seite. Teile dann beide Seiten durch acht."
+      },
+      {
+        "start": 17.4,
+        "end": 22.2,
+        "formula": "cosh t = e¹⁰",
+        "speech": "Die Exponentialfunktion hebt den natürlichen Logarithmus auf. Rechts steht jetzt e hoch zehn."
+      },
+      {
+        "start": 22.7,
+        "end": 28.2,
+        "formula": "t = arcosh(e¹⁰)",
+        "speech": "Die Kurve ist symmetrisch. Von den beiden Treffern nehmen wir den mit positiver Zeit."
+      },
+      {
+        "start": 28.7,
+        "end": 34,
+        "formula": "N[ArcCosh[Exp[10]], 6]",
+        "speech": "Erst jetzt runden wir. Die Kugel braucht rund zehn Komma sechs neun Zeiteinheiten."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "N[ArcCosh[Exp[10]], 6]",
+    "answer": "10,6931",
+    "extra": "Die Modellgrößen sind dimensionslos. cosh ist gerade. Für reelle Argumente größer als eins liefert ArcCosh den positiven Hauptwert. Die zweite Lösung wäre dessen negativer Wert. Mit N[Ausdruck, 6] erhältst du sechs signifikante Stellen.",
+    "questions": [
+      {
+        "q": "Wie lautet die Gleichung nach dem Exponenzieren?",
+        "choices": [
+          "cosh t = e¹⁰",
+          "cosh t = 10",
+          "cosh t = ln(10)"
+        ],
+        "why": "exp(ln z) = z für z > 0. Die rechte Seite wird ebenfalls exponenziert."
+      },
+      {
+        "q": "Welche Eingabe liefert den nichtnegativen Hauptwert?",
+        "choices": [
+          "ArcCosh[Exp[10]]",
+          "Cosh[Exp[10]]",
+          "ArcCos[Exp[10]]"
+        ],
+        "why": "ArcCosh kehrt den hyperbolischen Kosinus auf der nichtnegativen Halbgeraden um."
+      }
+    ]
+  },
+  {
+    "id": "tempowechsel",
+    "unit": "m8",
+    "title": "Halbes Tempo, halbe Beschleunigung?",
+    "heading": "Ableitung des Falltempos",
+    "level": "Transfer",
+    "idea": "Bestimme die Änderung des Tempos bei halber Grenzgeschwindigkeit. Dazu musst du die Zeit gar nicht ausrechnen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "v(t) = 8 tanh(t)",
+        "speech": "Unser Grenztempo ist acht. Wie schnell steigt das Tempo noch bei vier?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.2,
+        "formula": "a(t) = v′(t)",
+        "speech": "Wir zählen nach unten positiv. Die Ableitung des Tempos gibt uns die Beschleunigung."
+      },
+      {
+        "start": 11.7,
+        "end": 17.2,
+        "formula": "a(t) = 8 · (1 − tanh²(t))",
+        "speech": "Die Ableitung vom Tangens hyperbolicus ist eins minus sein Quadrat. Die Acht bleibt davor."
+      },
+      {
+        "start": 17.7,
+        "end": 22.8,
+        "formula": "v = 4  ⇒  tanh(t) = ½",
+        "speech": "Bei Tempo vier kennst du den Tangens hyperbolicus schon. Genau ein Halb."
+      },
+      {
+        "start": 23.3,
+        "end": 28.6,
+        "formula": "a = 8 · (1 − ¼) = 6",
+        "speech": "Quadriere zuerst den Bruch. Acht mal drei Viertel ergibt sechs."
+      },
+      {
+        "start": 29.1,
+        "end": 34.4,
+        "formula": "a(0) = 8    a / a(0) = ¾",
+        "speech": "Anfangs waren es acht. Beim halben Grenztempo bleiben drei Viertel der anfänglichen Beschleunigung."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "FullSimplify[D[8 Tanh[t], t] /. t -> ArcTanh[1/2]]",
+    "answer": "6",
+    "extra": "Für v(t) = 8 tanh(t) bei t ≥ 0 gilt a = 8 · (1 − (v/8)²). Du kannst das gegebene Tempo also direkt einsetzen. Das Modell nutzt dimensionslose Größen und eine nach unten gerichtete positive Achse.",
+    "questions": [
+      {
+        "q": "Wie groß ist die Beschleunigung zu Beginn?",
+        "choices": [
+          "8",
+          "0",
+          "4"
+        ],
+        "why": "tanh(0) verschwindet. Es bleibt 8 · (1 − 0)."
+      },
+      {
+        "q": "Welche Größe wird quadriert?",
+        "choices": [
+          "v/8",
+          "v",
+          "8/v"
+        ],
+        "why": "Aus der Tempoformel folgt tanh(t) = v/8. Nur dieser Anteil wird quadriert."
+      }
+    ]
+  },
+  {
+    "id": "randtest",
+    "unit": "cas",
+    "title": "Wer schlägt den Hochpunkt?",
+    "heading": "Randwerte mit Mathematica",
+    "level": "Klausur",
+    "idea": "Sammle alle Kandidaten auf einem geschlossenen Intervall und vergleiche die Funktionswerte. Mehrere Stellen dürfen denselben Wert liefern.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "f(t) = t³ − 3t   auf [−2, 3]",
+        "speech": "Die höchste Stelle einer Kurve suchen? Ein lokaler Hochpunkt kann dich in die Irre führen."
+      },
+      {
+        "start": 6.3,
+        "end": 11.5,
+        "formula": "f′(t) = 3t² − 3",
+        "speech": "Zuerst bilden wir mit dem großen D die Ableitung. Wo ist sie null?"
+      },
+      {
+        "start": 12,
+        "end": 16.9,
+        "formula": "Solve[3 t^2 - 3 == 0, t]",
+        "speech": "Solve liefert minus eins und eins. Beide liegen im Inneren des Intervalls."
+      },
+      {
+        "start": 17.4,
+        "end": 22.6,
+        "formula": "t ∈ {−2, −1, 1, 3}",
+        "speech": "Zur Liste kommen jetzt beide Ränder. Werte die Funktion an allen vier Stellen aus."
+      },
+      {
+        "start": 23.1,
+        "end": 28.3,
+        "formula": "Werte    −2  ·  2  ·  −2  ·  18",
+        "speech": "Am Hochpunkt links steht nur eine Zwei. Am rechten Rand erreichen wir achtzehn."
+      },
+      {
+        "start": 28.8,
+        "end": 34.2,
+        "formula": "max f = 18    bei t = 3",
+        "speech": "Damit gewinnt der Rand. Auch spannend ist der kleinste Wert. Er taucht zweimal auf."
+      }
+    ],
+    "seconds": 35.1,
+    "code": "With[{f = t^3 - 3 t}, {Solve[D[f, t] == 0 && -2 < t < 3, t, Reals], Table[f, {t, {-2, -1, 1, 3}}]}]",
+    "answer": "t = −1 oder t = 1 und die Werteliste {−2, 2, −2, 18}",
+    "extra": "Das Polynom ist überall differenzierbar. Vergleiche alle inneren Stellen mit f′(t) = 0 und die eingeschlossenen Endpunkte. Bei anderen Funktionen gehören auch innere Stellen dazu, an denen die Ableitung fehlt.",
+    "questions": [
+      {
+        "q": "Wo liegt der lokale Hochpunkt im Inneren?",
+        "choices": [
+          "t = −1",
+          "t = 1",
+          "t = 3"
+        ],
+        "why": "An der Stelle −1 wechselt die Ableitung von positiv zu negativ. Am rechten Rand liegt das globale Maximum."
+      },
+      {
+        "q": "Welche Mathematica-Funktion wertet eine Formel der Reihe nach für vorgegebene Stellen aus?",
+        "choices": [
+          "Table",
+          "D",
+          "Det"
+        ],
+        "why": "Table[f, {t, {a, b, c}}] erzeugt eine Liste mit den drei Funktionswerten."
+      }
+    ]
+  },
+  {
+    "id": "sarrus",
+    "unit": "m5",
+    "title": "Drei Diagonalen reichen nicht",
+    "heading": "Die Regel von Sarrus",
+    "level": "Basis",
+    "idea": "Verlängere eine Drei-mal-drei-Matrix um ihre ersten zwei Spalten. Bilde zwei Summen und achte auf ihre Reihenfolge.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "A ∈ ℝ³ˣ³",
+        "speech": "Welche Determinante hat diese Matrix? Das verrät uns die Regel von Sarrus."
+      },
+      {
+        "start": 6,
+        "end": 11,
+        "formula": "Spalte 1 und 2 kopieren",
+        "speech": "Schreibe die beiden ersten Spalten noch einmal nach rechts. Das hilft beim Ablesen."
+      },
+      {
+        "start": 11.5,
+        "end": 16.8,
+        "formula": "↘    1 + 8 + 0 = 9",
+        "speech": "Multipliziere jeweils drei Zahlen schräg nach rechts unten. Zusammen ergeben die Produkte neun."
+      },
+      {
+        "start": 17.3,
+        "end": 22.6,
+        "formula": "↗    0 + 0 + 6 = 6",
+        "speech": "Jetzt geht es nach rechts oben. Nur die letzte dieser drei Diagonalen liefert sechs."
+      },
+      {
+        "start": 23.1,
+        "end": 28.3,
+        "formula": "det A = 9 − 6 = 3",
+        "speech": "Ziehe die zweite Summe von der ersten ab. Die Determinante ist drei."
+      },
+      {
+        "start": 28.8,
+        "end": 34,
+        "formula": "det A ≠ 0   ⇒   A invertierbar",
+        "speech": "Damit ist die Matrix invertierbar. Die Diagonalregel funktioniert nur für drei mal drei."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "Det[{{1, 2, 0}, {3, 1, 2}, {2, 0, 1}}]",
+    "answer": "3",
+    "extra": "Abwärts erhältst du 1·1·1 + 2·2·2 + 0·3·0 = 9. Aufwärts sind es 2·1·0 + 0·2·1 + 1·3·2 = 6. Die Kopien dienen nur als Lesehilfe. Für größere Matrizen kannst du zum Beispiel Zeilenumformungen verwenden.",
+    "questions": [
+      {
+        "q": "Welche Spalten wiederholst du rechts?",
+        "choices": [
+          "Die ersten beiden",
+          "Die letzten beiden",
+          "Nur die mittlere"
+        ],
+        "why": "Die ersten zwei Spalten ergänzen die abgebrochenen Diagonalen in ihrer ursprünglichen Reihenfolge."
+      },
+      {
+        "q": "Was folgt aus det A = 0 für eine quadratische Matrix?",
+        "choices": [
+          "Sie ist singulär",
+          "Sie ist die Nullmatrix",
+          "Sie ist invertierbar"
+        ],
+        "why": "Mindestens eine lineare Abhängigkeit genügt. Die Einträge müssen dafür nicht alle null sein."
+      }
+    ]
+  },
+  {
+    "id": "vorzeichen",
+    "unit": "m6",
+    "title": "Wo ist der Bruch nicht negativ?",
+    "heading": "Vorzeichentabelle mit Lücke",
+    "level": "Klausur",
+    "idea": "Bestimme die Lösungsintervalle einer Bruchungleichung. Eine ausgeschlossene Stelle bleibt auch nach dem Kürzen gesperrt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "((x+2)(x−4)) / ((x−3)(x−4)) ≥ 0",
+        "speech": "Gesucht sind alle Stellen, an denen dieser Bruch positiv oder null ist."
+      },
+      {
+        "start": 6.4,
+        "end": 11.6,
+        "formula": "x ≠ 3    x ≠ 4",
+        "speech": "Beginne beim Nenner. Drei und vier sind verboten, weil du sonst durch null teilst."
+      },
+      {
+        "start": 12.1,
+        "end": 17.2,
+        "formula": "(x + 2) / (x − 3) ≥ 0",
+        "speech": "Kürze den gemeinsamen Faktor. Markiere zusätzlich die Nullstelle des Zählers bei minus zwei."
+      },
+      {
+        "start": 17.7,
+        "end": 23.1,
+        "formula": "x ≤ −2    oder    x > 3, x ≠ 4",
+        "speech": "Links von minus zwei sind beide Vorzeichen negativ. Rechts von drei sind beide positiv."
+      },
+      {
+        "start": 23.6,
+        "end": 28.6,
+        "formula": "x = −2    ⇒    Wert 0",
+        "speech": "Minus zwei gehört dazu, denn null ist erlaubt. Die Drei bleibt als Polstelle draußen."
+      },
+      {
+        "start": 29.1,
+        "end": 34.5,
+        "formula": "(−∞, −2] ∪ (3, 4) ∪ (4, ∞)",
+        "speech": "Die Lücke bei vier teilt das rechte Stück. Damit erhältst du insgesamt drei Intervalle."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "Reduce[(x + 2)/(x - 3) >= 0 && x != 3 && x != 4, x, Reals]",
+    "answer": "x ≤ −2 oder 3 < x < 4 oder x > 4",
+    "extra": "Das Multiplizieren einer Ungleichung mit dem Nenner verlangt eine Fallunterscheidung nach seinem Vorzeichen. Mit einer Vorzeichentabelle prüfst du stattdessen je einen Wert pro Teilintervall. Die ursprünglichen Ausschlüsse gelten weiter.",
+    "questions": [
+      {
+        "q": "Welche Stelle ist eine hebbare Lücke?",
+        "choices": [
+          "4",
+          "3",
+          "−2"
+        ],
+        "why": "Der vollständige Faktor x − 4 kürzt sich heraus. Der ursprüngliche Bruch bleibt bei vier undefiniert."
+      },
+      {
+        "q": "Welches Vorzeichen hat der Bruch bei null?",
+        "choices": [
+          "Negativ",
+          "Positiv",
+          "Der Wert ist null"
+        ],
+        "why": "Der gekürzte Bruch ergibt 2/(−3). Zähler und Nenner haben verschiedene Vorzeichen."
+      }
+    ]
+  }
+]

@@ -21,9 +21,9 @@ Die Reihenfolge hängt vom lokalen Datum ab. In einer vollständigen Runde ersch
 
 ## Unterwegs
 
-Unter „Gemerkt“ lassen sich Videos für unterwegs speichern. Vor dem Download zeigt die App die Datenmenge. Mit „Nur Downloads abspielen“ kannst du dich auch bei bestehender Verbindung auf die gespeicherten Filme beschränken. Entfernst du eine Markierung, entfernt die App auch die lokal gespeicherten Mediendateien dieses Videos.
+Unter „Gemerkt“ lassen sich Videos für unterwegs speichern. Vor dem Download zeigt die App die Datenmenge. Erscheint eine neue Fassung, kannst du mit „Downloads aktualisieren“ gezielt deine bisherigen Downloads erneuern. Weitere gemerkte Videos bleiben dabei online. Mit „Nur Downloads abspielen“ kannst du dich auch bei bestehender Verbindung auf die gespeicherten Filme beschränken. Entfernst du eine Markierung, entfernt die App auch die lokal gespeicherten Mediendateien dieses Videos.
 
-Der Offline-Speicher gehört zum jeweiligen Browser. Er kann bei Platzmangel freigegeben werden. Wenn der Browser die gespeicherte Videodatei nicht abspielen kann, öffne „Schritt für Schritt“. Die Bildkarten und die Erklärungen kannst du unabhängig von der Videowiedergabe lesen.
+Der Offline-Speicher gehört zum jeweiligen Browser. Er kann bei Platzmangel freigegeben werden. Wenn der Browser die gespeicherte Videodatei nicht abspielen kann, öffne „Schritt für Schritt“. Die Bildkarten und die Erklärungen kannst du unabhängig von der Videowiedergabe lesen. Am Ende erscheint die Frage aus dem Film. Du kannst direkt antworten. Lösung und Lernstand sind dieselben wie im Film.
 
 „Fortschritt“ → „Einstellungen“ → „Exportieren“ sichert den Lernstand inklusive Einstellungen und Merkliste als JSON-Datei. Der Import ersetzt nach Bestätigung den lokalen Lernstand. Videos müssen auf dem anderen Gerät erneut heruntergeladen werden. Die App verwendet keine eigenen Konten, keine Analyse-Skripte und keinen Server für den Lernstand. Der Abruf der Seite und der Medien erfolgt über GitHub Pages.
 
@@ -68,6 +68,8 @@ Die Medienprüfung braucht Python 3, FFmpeg und FFprobe. Sie prüft Container, G
 ## Zum Nachlesen
 
 Im Film zum Gegenstrom sind die beiden Wärmekapazitätsströme gleich. Diesen Sonderfall behandelt die [Hochschule Düsseldorf](https://zies.hs-duesseldorf.de/Lehre/Abschlussarbeiten/Documents/BA2014REICH_Waermeuebertrager.pdf#page=19). Zum Zusammenhang zwischen Zahnvorschub und Vorschubgeschwindigkeit siehe die [Siemens-Trainingsunterlagen](https://support.industry.siemens.com/cs/attachments/28823723/Einsteiger_Fraesen_Drehen_1003_de.pdf#page=17). Alle Zahlenbeispiele und Grafiken der beiden Filme sind für Lernstrom entstanden.
+
+Die Erklärungen zu Kornorientierung und Faserverbund stützen sich auf die Materialien der University of Cambridge zu [Polykristallen](https://www.doitpoms.ac.uk/tlplib/atomic-scale-structure/poly.php) und zur [Verbundmechanik](https://www.doitpoms.ac.uk/tlplib/fibre_composites/printall.php). Die Entlastungsgerade ist in Roylances [Stress-Strain Curves](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/01%3A_Tensile_Response_of_Materials/1.04%3A_Stress-Strain_Curves) beschrieben.
 
 ## Neue Filme
 

@@ -3,7 +3,7 @@
     "id": "waerme",
     "track": "quiz-23",
     "offset": 0,
-    "prompt": "Gleicher Block, nur 5 K wärmer. Wie viel Wärme nimmt er auf?",
+    "prompt": "2 kg, c = 500 J/(kg·K). Wie viel Wärme für 5 K mehr?",
     "choices": [
       "5 kJ",
       "15 kJ",

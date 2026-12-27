@@ -1,0 +1,92 @@
+[
+  {
+    "id": "fallzeit",
+    "track": "quiz-27",
+    "offset": 0,
+    "prompt": "Warum entfällt im Fallmodell die negative Zeit?",
+    "choices": [
+      "Sie ist komplex.",
+      "Die Uhr startet bei null.",
+      "cosh ist immer negativ."
+    ],
+    "correct": 1,
+    "note": "Nur Zeiten ab dem Start zählen.",
+    "question": "Warum fällt der negative Zeitpunkt bei dieser Aufgabe weg?",
+    "solution": "B stimmt. Die Uhr startet bei null. Negative Zeiten liegen vor dem Loslassen.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 17.1
+  },
+  {
+    "id": "tempowechsel",
+    "track": "quiz-27",
+    "offset": 17.1,
+    "prompt": "v(t) = 8 tanh(t). Wie groß ist a bei v = 6?",
+    "choices": [
+      "3,5",
+      "2",
+      "6"
+    ],
+    "correct": 0,
+    "note": "8 · (1 − 9/16) = 3,5",
+    "question": "Jetzt ist das Tempo sechs. Wie groß ist dann die Beschleunigung?",
+    "solution": "A stimmt. Sechs durch acht ergibt drei Viertel. Quadrieren und einsetzen liefert drei Komma fünf.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.9
+  },
+  {
+    "id": "randtest",
+    "track": "quiz-27",
+    "offset": 35,
+    "prompt": "Wo ist t³ − 3t auf [−2, 3] am kleinsten?",
+    "choices": [
+      "Nur bei t = 1",
+      "Nur bei t = −2",
+      "Bei t = −2 und t = 1"
+    ],
+    "correct": 2,
+    "note": "Beide liefern denselben Wert −2.",
+    "question": "An welchen Stellen ist der Funktionswert im gesamten Intervall am kleinsten?",
+    "solution": "C ist richtig. Der linke Rand und die Stelle eins liefern beide den Wert minus zwei.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.9
+  },
+  {
+    "id": "sarrus",
+    "track": "quiz-27",
+    "offset": 52.9,
+    "prompt": "det A = 3. Was folgt nach einem Zeilentausch?",
+    "choices": [
+      "det A = 0",
+      "det A = −3",
+      "det A = 3"
+    ],
+    "correct": 1,
+    "note": "Ein Tausch kehrt das Vorzeichen um.",
+    "question": "Wir tauschen jetzt genau zwei Zeilen. Wie ändert sich die Determinante?",
+    "solution": "B stimmt. Ein einziger Zeilentausch dreht das Vorzeichen um. Aus drei wird minus drei.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "vorzeichen",
+    "track": "quiz-27",
+    "offset": 70.2,
+    "prompt": "(x + 2)/(x − 3) ≥ 0 mit x ≠ 4. Was passt?",
+    "choices": [
+      "x = 0",
+      "x = 4",
+      "x = 5"
+    ],
+    "correct": 2,
+    "note": "Bei fünf ist der Bruch positiv.",
+    "question": "Welcher dieser Werte gehört tatsächlich zur Lösungsmenge der Ungleichung?",
+    "solution": "C ist richtig. Bei fünf ist der Bruch positiv. Vier bleibt trotz des Kürzens verboten.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 17.4
+  }
+]

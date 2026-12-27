@@ -3,6 +3,14 @@ import {cleanText,randomFrom,shuffle} from './engine.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Fallzeit Umkehrfunktion ArcCosh Tangens Hyperbolicus Beschleunigung Fallmodell','fallzeit tanh zeitpunkt tempowechsel beschleunigung'],
+ ['Kurvendiskussion globales Maximum Minimum Randwerte Intervall Mathematica Table Solve','randtest extrem intervall ableitung wende'],
+ ['Determinante Regel von Sarrus Matrix Diagonalen invertierbar','sarrus determinante spat inverse'],
+ ['Bruchungleichung rationale Funktion Definitionsbereich Vorzeichentabelle Lücke Nullstelle','vorzeichen polstelle ungleichung asymptote grenzwert'],
+ ['Masse und Volumen Werkstoffkunde Materialkennwerte Dichte','dichte verbund schwerpunkt'],
+ ['Metall Gefüge Kristall Orientierung Korngrenze Gitterfehler','koerner gitter defekt hebelregel'],
+ ['Zugversuch Entlastung elastische plastische Verformung bleibende Dehnung','bleibend dehnung elastisch spannung'],
+ ['Steifigkeit Mischungsregel Fasern Werkstoff Verbund Faserverbund E-Modul','verbund elastisch stab feder dehnung'],
  ['Vektoren Linearkombination Norm Länge Richtung Betrag','linearkombi kraefte projektion winkel'],
  ['Komplexe Division Argument Betrag Polarform Drehung Exponentialform','quotientpolar konjugiert drehung polar potenz'],
  ['Sinusschwingung Amplitude Phasenverschiebung Hochpunkt Tiefpunkt Periode','sinspitze sinus periode phase amplitude'],

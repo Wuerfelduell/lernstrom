@@ -39,7 +39,7 @@
     "id": "balken",
     "track": "quiz-18",
     "offset": 34,
-    "prompt": "Bei welcher Position ist das Biegemoment am größten?",
+    "prompt": "Balken auf zwei Endlagern, mittige Einzellast. Wo ist M maximal?",
     "choices": [
       "Linkes Lager",
       "Rechtes Lager",
@@ -57,7 +57,7 @@
     "id": "fachwerk",
     "track": "quiz-18",
     "offset": 51.1,
-    "prompt": "Jetzt greift eine senkrechte äußere Kraft am Knoten an. Was gilt für S₃?",
+    "prompt": "Zwei waagrechte Stäbe, S₃ schräg. Am Knoten Zug nach unten. S₃?",
     "choices": [
       "Bleibt immer null",
       "Muss Kraft übertragen",

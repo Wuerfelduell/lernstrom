@@ -1,0 +1,92 @@
+[
+  {
+    "id": "dichte",
+    "track": "quiz-26",
+    "offset": 0,
+    "prompt": "Gleiches Material. Was ergibt das halbe Volumen?",
+    "choices": [
+      "Doppelte Masse",
+      "Halbe Masse",
+      "Gleiche Masse"
+    ],
+    "correct": 1,
+    "note": "Bei gleicher Dichte gilt m = ρ · V.",
+    "question": "Du halbierst den Block aus gleichmäßigem Material. Welche Masse hat eine Hälfte?",
+    "solution": "B stimmt. Die Dichte bleibt gleich. Das halbe Volumen enthält also die halbe Masse.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.4
+  },
+  {
+    "id": "koerner",
+    "track": "quiz-26",
+    "offset": 17.4,
+    "prompt": "Was ändert sich an der Korngrenze im Metall?",
+    "choices": [
+      "Die Gitterorientierung",
+      "Die Probendicke",
+      "Die Masse der Probe"
+    ],
+    "correct": 0,
+    "note": "Die Punktreihen sind anders gedreht.",
+    "question": "Was ändert sich, wenn du von einem Korn in das benachbarte gehst?",
+    "solution": "A ist richtig. Die Reihen im Gitter zeigen in eine andere Richtung. Daran erkennst du die Grenze.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.4
+  },
+  {
+    "id": "bleibend",
+    "track": "quiz-26",
+    "offset": 34.8,
+    "prompt": "Nach Entlastung 102 mm statt anfangs 100 mm. Was bleibt?",
+    "choices": [
+      "102 %",
+      "0 %",
+      "2 %"
+    ],
+    "correct": 2,
+    "note": "2 mm geteilt durch 100 mm ergibt 2 %.",
+    "question": "Aus hundert Millimetern sind nach der Entlastung hundertzwei geworden. Welche Dehnung bleibt?",
+    "solution": "C stimmt. Zwei Millimeter sind dazugekommen. Bezogen auf hundert Millimeter sind das zwei Prozent.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17.6
+  },
+  {
+    "id": "verbund",
+    "track": "quiz-26",
+    "offset": 52.4,
+    "prompt": "Je 50 % mit 80 und 20 GPa. Welcher Längsmodul bei gleicher Dehnung?",
+    "choices": [
+      "100 GPa",
+      "50 GPa",
+      "30 GPa"
+    ],
+    "correct": 1,
+    "note": "40 plus 10 ergibt 50 Gigapascal.",
+    "question": "Beide Bestandteile haben gleiche Volumenanteile. Welcher Wert ergibt sich in Faserrichtung?",
+    "solution": "B ist richtig. Die Hälfte von achtzig plus die Hälfte von zwanzig ergibt fünfzig Gigapascal.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.4
+  },
+  {
+    "id": "stab",
+    "track": "quiz-26",
+    "offset": 69.8,
+    "prompt": "Bei gleichem E und A wird die Länge verdreifacht. Wie ändert sich k?",
+    "choices": [
+      "Auf ein Drittel",
+      "Auf das Dreifache",
+      "Bleibt gleich"
+    ],
+    "correct": 0,
+    "note": "Die Länge steht im Nenner.",
+    "question": "Nur die Länge des Stabs wird verdreifacht. Was passiert mit seiner axialen Steifigkeit?",
+    "solution": "A stimmt. Da die Länge im Nenner steht, sinkt die Steifigkeit auf ein Drittel.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17.5
+  }
+]

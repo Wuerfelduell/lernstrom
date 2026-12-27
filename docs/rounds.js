@@ -5,11 +5,11 @@ const groups={
   'Übungsblätter':[
     ['01 · Logik, Zahlen und Anordnungen','mengen demorgan dnf betrag binaer sitzplan pascal'],
     ['02 · Komplexe Zahlen und Vektoren','konjugiert quotientpolar drehung linearkombi winkel projektion kreuz kraefte'],
-    ['03 · Geometrie und Gleichungssysteme','gerade ebene punktlinie spiegel kreuz gauss determinante inverse linsolve regel'],
-    ['04 · Funktionen und Grenzwerte','umkehrung verkettung fallform grenzwert polstelle asymptote interpolation'],
+    ['03 · Geometrie und Gleichungssysteme','gerade ebene punktlinie spiegel kreuz gauss determinante sarrus inverse linsolve regel'],
+    ['04 · Funktionen und Grenzwerte','umkehrung verkettung fallform grenzwert vorzeichen polstelle asymptote interpolation'],
     ['05 · Schwingungen und Polarform','sinus amplitude periode wurzeln polar phase sinspitze halbwert lichtmix intervall'],
-    ['06 · Ableitungen und Kurven','tangente tangentenschnitt kette ableitung produktregel quotient extrem hopital wende'],
-    ['07 · Optima und Näherungen','silo balkenopt tanh zeitpunkt beschleunigung spline zaun schachtel erloes dose taylor reihe newton']
+    ['06 · Ableitungen und Kurven','tangente tangentenschnitt kette ableitung produktregel quotient extrem randtest hopital wende'],
+    ['07 · Optima und Näherungen','silo balkenopt tanh zeitpunkt fallzeit tempowechsel beschleunigung spline zaun schachtel erloes dose taylor reihe newton']
   ],
   'Mathe I':[
     ['01 · Mengen und Intervalle','mengen betrag'],
@@ -24,35 +24,36 @@ const groups={
     ['10 · Ebenen schneiden und spiegeln','ebene spiegel parallel schnitt'],
     ['11 · Matrizen und ihre Inversen','produkt transpose inverse'],
     ['12 · Lösbarkeit mit Gauß','gauss rang parameter frei schnitt linsolve regel'],
-    ['13 · Determinanten als Volumen','determinante spat kreuz'],
+    ['13 · Determinanten als Volumen','determinante sarrus spat kreuz'],
     ['14 · Funktionen verketten und umkehren','verkettung umkehrung symmetrie extrem'],
     ['15 · Folgen und Grenzwerte','folge grenzwert sinlimit'],
     ['16 · Polynome aus Bedingungen','vielfach interpolation spline'],
-    ['17 · Pole, Lücken und Asymptoten','polstelle asymptote grenzwert'],
+    ['17 · Pole, Lücken und Asymptoten','polstelle vorzeichen asymptote grenzwert'],
     ['18 · Sinus und Arkussinus','sinus arcsin periode'],
     ['19 · Logarithmen und Exponenten','logarithmus exponent halbwert'],
-    ['20 · Stetigkeit und Hyperbelfunktionen','tanh fallform grenzwert spline'],
+    ['20 · Stetigkeit und Hyperbelfunktionen','tanh fallzeit tempowechsel fallform grenzwert spline'],
     ['21 · Komplexe Potenzen und Wurzeln','polar potenz wurzeln drehung quotientpolar'],
     ['22 · Phase und Amplitude','amplitude phase periode sinspitze'],
     ['23 · Ableitungsregeln anwenden','tangente produktregel quotient kette ableitung'],
     ['24 · Ableiten und Nullstellen annähern','wende ableitung newton'],
     ['25 · Grenzwerte und Krümmung','hopital extrem wende kruemmung'],
-    ['26 · Kurven und Extremstellen','extrem wende erloes zaun balkenopt'],
+    ['26 · Kurven und Extremstellen','extrem randtest wende erloes zaun balkenopt'],
     ['27 · Volumen und Oberfläche optimieren','dose schachtel silo taylor'],
     ['28 · Taylor und Tangente','taylor reihe tangente'],
-    ['29 · Kinematik von Bahnkurven','tempo tanh zeitpunkt beschleunigung kruemmung'],
+    ['29 · Kinematik von Bahnkurven','tempo tanh zeitpunkt fallzeit tempowechsel beschleunigung kruemmung'],
     ['30 · Beide Prüfungen im Wechsel','parameter wurzeln parallel quotient dose funktion genau gleichheit pistelle ungleichung schnitt ableitung']
   ],
   'Mathematica':[
     ['Eingabe und Genauigkeit','funktion genau gleichheit pistelle summe'],
     ['Gleichungen und Lösungsregeln','regel gleichheit ungleichung lichtmix intervall'],
     ['Rechnen mit Matrizen','produkt transpose spat linsolve schnitt inverse'],
-    ['Funktionen und Ableitungen','ableitung tangentenschnitt interpolation reihe asymptote fallform zeitpunkt']
+    ['Funktionen und Ableitungen','ableitung tangentenschnitt interpolation reihe asymptote fallform zeitpunkt fallzeit randtest']
   ],
   'Technik':[
     ['Kräfte und Gleichgewicht','hebel moment kraefte freischnitt schwerpunkt reibung'],
-    ['Balken, Stäbe und Federn','balken fachwerk feder spannung dehnung elastisch'],
-    ['Werkstoffe und Phasen','gitter defekt hebelregel dehnung elastisch'],
+    ['Balken, Stäbe und Federn','balken fachwerk feder stab spannung dehnung elastisch'],
+    ['Werkstoffe und Gefüge','dichte gitter koerner defekt hebelregel'],
+    ['Zugversuch und Steifigkeit','bleibend dehnung elastisch verbund stab'],
     ['Konstruktion und Fertigung','massstab toleranz fraesen'],
     ['Antrieb und Förderung','welle zahnrad uebersetzung band rolle'],
     ['Energie und Druck','viertakt waerme gegenstrom druck']

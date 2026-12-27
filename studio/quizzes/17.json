@@ -21,7 +21,7 @@
     "id": "silo",
     "track": "quiz-17",
     "offset": 17.3,
-    "prompt": "Der Radius ist 6 und der Zylinder ist 6 hoch. Wie hoch ist das ganze Modell?",
+    "prompt": "Zylinderhöhe 6, Halbkugeldach mit Radius 6. Gesamthöhe?",
     "choices": [
       "12",
       "9",
@@ -39,7 +39,7 @@
     "id": "kruemmung",
     "track": "quiz-17",
     "offset": 34.2,
-    "prompt": "f′(0) = 0 und f″(0) = −4. Wie groß ist R?",
+    "prompt": "f′(0) = 0 und f″(0) = −4. Wie groß ist der Krümmungsradius?",
     "choices": [
       "−1/4",
       "4",

@@ -16,7 +16,7 @@ async function main(){
    }
    if((old||badRollout&&url.searchParams.has('release'))&&url.pathname.endsWith('/library.json')){
      res.setHeader('content-type','application/json')
-     const data={...require('../docs/library.json'),lessons:lessons.slice(0,-1),version:stale}
+     const data={...require('../docs/library.json'),lessons:lessons.slice(0,-1).map(l=>l.id===clip?{...l,rev:'old-cut'}:l),version:stale}
      res.end(JSON.stringify(data));return
    }
    if(old&&url.pathname.endsWith('/sw.js')){
@@ -68,6 +68,23 @@ async function main(){
    const newCatalog=await p.evaluate(async v=>await (await (await caches.open('lernstrom-shell-'+v)).match('./library.json')).json(),version)
    assert.equal(newCatalog.lessons.length,lessons.length)
    assert.equal(await p.evaluate(async()=>!!(await (await caches.open('lernstrom-saved-v1')).keys()).find(k=>k.url.includes('/media/drehung.mp4'))),true)
+   // A bookmark without any local movie must stay online-only when the
+   // user asks to update downloaded files, even across a shell update.
+   await p.goto(base+'#clip/gauss')
+   await p.waitForFunction(()=>document.querySelector('video').src.includes('gauss.mp4'))
+   await act('save')
+   await act('saved')
+   const urls=()=>p.evaluate(async()=>(await (await caches.open('lernstrom-saved-v1')).keys()).map(k=>k.url))
+   assert.ok((await urls()).some(url=>url.includes('v=old-cut')))
+   await p.locator('#downloads [data-act="updateFiles"]').waitFor()
+   assert.equal(await p.locator('#downloads [data-act="offline"]').count(),1)
+   await act('updateFiles')
+   await p.waitForFunction(()=>document.getElementById('cacheStatus').textContent.includes('offline verfügbar')&&!document.querySelector('#downloads [data-act="updateFiles"]'))
+   const keys=await urls()
+   assert.equal(keys.length,3)
+   assert.ok(!keys.some(k=>k.includes('gauss')||k.includes('old-cut')))
+   assert.ok(keys.some(k=>k.endsWith('/media/drehung.mp4?v='+lessons[0].rev)))
+   assert.deepEqual(await saved(),['gauss','drehung'])
    assert.deepEqual(errors,[])
    console.log('Offline cache versioning, incomplete deployment, reload, bookmarks, downloads and clip link passed.')
  }finally{await browser.close();s.close()}

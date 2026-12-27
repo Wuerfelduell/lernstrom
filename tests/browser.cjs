@@ -168,7 +168,25 @@ async function run(){
    if(offlineSteps){
      await page.waitForFunction(()=>!document.getElementById('error').hidden||document.querySelector('video').readyState>=2)
      if(await page.locator('#error').isHidden())await act('guide')
-     await cards();await act('close')
+     await cards()
+     const l=lessons[0]
+     for(let step=3;step<l.scenes.length;step++)await page.locator('#sheet [data-act="nextstep"]').click()
+     await page.locator('#sheet [data-act="cardquiz"]').click()
+     assert.equal(await page.locator('#sheet .question').textContent(),l.quiz.prompt)
+     assert.deepEqual(await page.locator('.option span:last-child').allTextContents(),l.quiz.choices)
+     const film=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lernstrom-v1')).film.drehung)
+     const n=(await film())?.total||0
+     await page.locator('.option').nth((l.quiz.correct+1)%3).click()
+     assert.equal((await film()).review,true)
+     assert.ok((await page.locator('#feedback').textContent()).includes(l.quiz.solution))
+     await act('close')
+     if(!await page.locator('#error').isHidden()){
+       await page.locator('#error [data-act="cardquiz"]').click()
+       await page.keyboard.press(String(l.quiz.correct+1))
+       assert.equal((await film()).total,n+2)
+       assert.equal((await film()).review,false)
+       await act('close')
+     }
    }else await page.waitForFunction(()=>document.querySelector('video').readyState>=2).catch(async e=>{
      console.log(await page.evaluate(async()=>{const v=document.querySelector('video')
        return [v?.readyState,v?.networkState,v?.error?.message,v?.src.split(':')[0],document.title,document.getElementById('pickSmall')?.textContent,document.getElementById('error')?.innerText,await caches.keys()]

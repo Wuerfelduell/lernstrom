@@ -1,0 +1,352 @@
+[
+  {
+    "id": "dichte",
+    "unit": "werk",
+    "title": "Sind beide Blöcke gleich schwer?",
+    "heading": "Dichte, Masse und Volumen",
+    "level": "Basis",
+    "idea": "Bestimme die Masse über die Dichte und gleiche dann die Massen durch eine Volumenänderung an.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "V₁ = V₂ = 100 cm³",
+        "speech": "Zwei gleich große Körper liegen auf einer Waage. Welcher hat die größere Masse?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "ρ = m / V",
+        "speech": "Die Dichte verrät dir, wie viel Masse in einer bestimmten Menge Raum steckt."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "m₁ = 3 · 100 g = 300 g",
+        "speech": "Im ersten Material wiegt jeder Kubikzentimeter drei Gramm. Der ganze Block wiegt dreihundert Gramm."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "m₂ = 6 · 100 g = 600 g",
+        "speech": "Beim zweiten Material sind es sechs Gramm pro Kubikzentimeter. Die Masse verdoppelt sich."
+      },
+      {
+        "start": 22.9,
+        "end": 28,
+        "formula": "V₂ = 300 / 6 = 50 cm³",
+        "speech": "Wie bekommst du jetzt gleich schwere Teile? Halbiere das Volumen des dichteren Blocks."
+      },
+      {
+        "start": 28.5,
+        "end": 33.5,
+        "formula": "3 · 100 = 6 · 50",
+        "speech": "Jetzt haben beide dreihundert Gramm. Die Dichte des zweiten Materials bleibt dabei gleich."
+      }
+    ],
+    "seconds": 34.4,
+    "code": "Ein Modellkörper hat eine Masse von 480 g und ein Volumen von 120 cm³. Welche Dichte besitzt er?",
+    "answer": "480 g geteilt durch 120 cm³ ergibt 4 g/cm³.",
+    "extra": "Die Zahlen sind Modellwerte. Bei homogenem Material und gleichen äußeren Bedingungen bleibt die Dichte beim Teilen eines Körpers erhalten. Die Masse ändert sich proportional zum Volumen.",
+    "questions": [
+      {
+        "q": "Ein Körper besitzt die Dichte 4 g/cm³. Welche Masse haben 20 cm³?",
+        "choices": [
+          "80 g",
+          "5 g",
+          "24 g"
+        ],
+        "why": "Multipliziere die Dichte mit dem Volumen. Die Kubikzentimeter kürzen sich heraus."
+      },
+      {
+        "q": "Bei gleicher Masse steigt die Dichte auf das Dreifache. Was passiert mit dem Volumen?",
+        "choices": [
+          "Es sinkt auf ein Drittel.",
+          "Es verdreifacht sich.",
+          "Es bleibt gleich."
+        ],
+        "why": "Stelle die Gleichung nach dem Volumen um. Es gilt V = m / ρ."
+      }
+    ]
+  },
+  {
+    "id": "koerner",
+    "unit": "werk",
+    "title": "Wo verläuft die Korngrenze?",
+    "heading": "Körner im Metallgefüge",
+    "level": "Basis",
+    "idea": "Erkenne im Modell eines polykristallinen Metalls, an welchen Grenzen sich die Orientierung des Kristallgitters ändert.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "1 Metall    3 Körner",
+        "speech": "Du siehst einen stark vergrößerten Schnitt durch ein Metall. Findest du drei verschiedene Bereiche?"
+      },
+      {
+        "start": 6,
+        "end": 11.1,
+        "formula": "Korn 1",
+        "speech": "Verfolge eine Reihe von Punkten. Im ersten Bereich laufen die Reihen waagrecht."
+      },
+      {
+        "start": 11.6,
+        "end": 16.8,
+        "formula": "Korn 2",
+        "speech": "Nebenan sind die Reihen schräg. Das Gitter ist gleich aufgebaut und anders ausgerichtet."
+      },
+      {
+        "start": 17.3,
+        "end": 22.5,
+        "formula": "Korn 3",
+        "speech": "Im dritten Bereich kippen die Reihen zur anderen Seite. Jede dieser Regionen ist ein Korn."
+      },
+      {
+        "start": 23,
+        "end": 28.2,
+        "formula": "3 Körner    3 Grenzlinien",
+        "speech": "Wo die Ausrichtung wechselt, verläuft eine Korngrenze. Im Schnitt siehst du sie als Linie."
+      },
+      {
+        "start": 28.7,
+        "end": 34,
+        "formula": "1 gemeinsamer Treffpunkt",
+        "speech": "Hier treffen sich drei Grenzen in einem Punkt. Alle drei Körner können aus demselben Material bestehen."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "In einer zweidimensionalen Skizze trennen zwei parallele Grenzlinien drei benachbarte Bereiche mit verschiedenen Gitterorientierungen. Wie viele Körner siehst du?",
+    "answer": "Drei Körner. Eine Dreifachstelle entsteht hier nicht, da sich die beiden Grenzen im Bild nicht treffen.",
+    "extra": "Eine Korngrenze ist im räumlichen Werkstoff eine Grenzfläche. Ein ebener Schnitt zeigt davon eine Linie. Das Punktmuster veranschaulicht die Orientierung und bildet die genaue Anordnung an der Grenze vereinfacht ab.",
+    "questions": [
+      {
+        "q": "Was unterscheidet die drei Körner im gezeigten Modell?",
+        "choices": [
+          "Orientierung des Gitters",
+          "Temperatur jedes Korns",
+          "Farbe des Metalls"
+        ],
+        "why": "Im Schema ist das gleiche Muster unterschiedlich gedreht. Die Farben helfen nur beim Lesen."
+      },
+      {
+        "q": "Was ist die Korngrenze im dreidimensionalen Werkstoff?",
+        "choices": [
+          "Eine Grenzfläche",
+          "Ein einzelner Gitterpunkt",
+          "Immer ein Loch"
+        ],
+        "why": "Die Grenzfläche trennt die unterschiedlich orientierten Körner."
+      }
+    ]
+  },
+  {
+    "id": "bleibend",
+    "unit": "werk",
+    "title": "Wie viel Dehnung bleibt zurück?",
+    "heading": "Elastische und plastische Dehnung",
+    "level": "Aufbau",
+    "idea": "Zerlege die Gesamtdehnung einer Probe am Entlastungspunkt in einen rückläufigen und einen bleibenden Anteil.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "L₀ = 100 mm",
+        "speech": "Diese Probe ist anfangs hundert Millimeter lang. Was bleibt nach dem Entlasten übrig?"
+      },
+      {
+        "start": 5.9,
+        "end": 11,
+        "formula": "L = 105 mm",
+        "speech": "Unter Zug wächst die Messlänge auf hundertfünf Millimeter. Das sind fünf Prozent Gesamtdehnung."
+      },
+      {
+        "start": 11.5,
+        "end": 16.7,
+        "formula": "σ → 0",
+        "speech": "Nun verschwindet die Belastung. Folge der geraden Linie bis zur waagrechten Achse."
+      },
+      {
+        "start": 17.2,
+        "end": 22.4,
+        "formula": "L = 103 mm",
+        "speech": "Die Probe ist danach noch drei Millimeter länger als zu Beginn. Dieser Teil bleibt."
+      },
+      {
+        "start": 22.9,
+        "end": 28.1,
+        "formula": "5 % − 3 % = 2 %",
+        "speech": "Zwei Millimeter sind zurückgegangen. Bezogen auf die Anfangslänge sind das zwei Prozent elastische Dehnung."
+      },
+      {
+        "start": 28.6,
+        "end": 33.8,
+        "formula": "5 % = 2 % + 3 %",
+        "speech": "Die gesamte Dehnung setzt sich aus dem elastischen und dem plastischen Anteil zusammen."
+      }
+    ],
+    "seconds": 34.7,
+    "code": "Eine 200 mm lange Probe hat unter Last 208 mm und nach Entlastung 202 mm. Wie groß ist die bleibende technische Dehnung?",
+    "answer": "Es bleiben 2 mm von ursprünglich 200 mm zusätzlich. Die plastische Dehnung beträgt 1 Prozent.",
+    "extra": "Die technische Dehnung bezieht sich auf die ursprüngliche Messlänge. Die Skizze verwendet ein idealisiertes Werkstoffmodell mit linearer elastischer Entlastung und additiven Dehnungsanteilen.",
+    "questions": [
+      {
+        "q": "Was zeigt der Schnittpunkt der Entlastungsgeraden mit der Dehnungsachse?",
+        "choices": [
+          "Bleibende Dehnung",
+          "Anfangslänge",
+          "Maximale Spannung"
+        ],
+        "why": "Am Schnittpunkt ist die Spannung null und die verbleibende Dehnung direkt ablesbar."
+      },
+      {
+        "q": "Bei 6 % Gesamtdehnung gehen 4 Prozentpunkte elastisch zurück. Welcher Anteil bleibt bezogen auf die Ausgangslänge?",
+        "choices": [
+          "2 %",
+          "4 %",
+          "10 %"
+        ],
+        "why": "Subtrahiere die zurückgegangene Dehnung von der Gesamtdehnung."
+      }
+    ]
+  },
+  {
+    "id": "verbund",
+    "unit": "werk",
+    "title": "Wie steif ist der Faserverbund?",
+    "heading": "Mischungsregel in Faserrichtung",
+    "level": "Klausur",
+    "idea": "Berechne den Elastizitätsmodul entlang gut verbundener, paralleler Endlosfasern im einfachen Modell gleicher Dehnung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "4 von 10 Anteilen",
+        "speech": "Vier der zehn gleich großen Streifen stellen Fasern dar. Der Rest ist die Matrix."
+      },
+      {
+        "start": 6,
+        "end": 11.1,
+        "formula": "40 % Fasern    60 % Matrix",
+        "speech": "Die Fasern laufen in Zugrichtung. In unserem Modell dehnen sich beide Bestandteile gleich stark."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "formula": "E₁ = 100 GPa    E₂ = 5 GPa",
+        "speech": "Die Fasern sind viel steifer. Ihr Elastizitätsmodul ist hier zwanzigmal so groß."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "0,4 · 100 = 40",
+        "speech": "Gewichte den ersten Wert mit dem Faseranteil. Das ergibt vierzig Gigapascal."
+      },
+      {
+        "start": 22.9,
+        "end": 28,
+        "formula": "0,6 · 5 = 3",
+        "speech": "Die Matrix trägt drei Gigapascal bei. Addiere jetzt beide Beiträge."
+      },
+      {
+        "start": 28.5,
+        "end": 33.7,
+        "formula": "E∥ = 40 + 3 = 43 GPa",
+        "speech": "Der Längsmodul beträgt dreiundvierzig Gigapascal. Das gilt hier nur entlang der Fasern."
+      }
+    ],
+    "seconds": 34.6,
+    "code": "Ein anderer Verbund enthält jeweils zur Hälfte Fasern und Matrix mit 90 und 10 GPa. Wie groß ist der Längsmodul im Modell?",
+    "answer": "0,5 · 90 + 0,5 · 10 = 50 GPa.",
+    "extra": "Die Mischungsregel gilt hier für die Belastung längs durchgehender, ausgerichteter Fasern mit idealer Haftung. Gewichte die beiden Elastizitätsmodule mit den Volumenanteilen. Diese addieren sich zu eins.",
+    "questions": [
+      {
+        "q": "Ein Verbund besitzt 30 Volumenprozent Fasern und besteht sonst nur aus Matrix. Wie groß ist ihr Anteil?",
+        "choices": [
+          "70 %",
+          "30 %",
+          "60 %"
+        ],
+        "why": "Die beiden Volumenanteile ergeben zusammen 100 Prozent."
+      },
+      {
+        "q": "Im Modell steigt der Anteil steiferer Fasern. Wie ändert sich der Längsmodul?",
+        "choices": [
+          "Er steigt.",
+          "Er sinkt.",
+          "Er bleibt gleich."
+        ],
+        "why": "Der höhere Modul erhält in der gewichteten Summe mehr Gewicht."
+      }
+    ]
+  },
+  {
+    "id": "stab",
+    "unit": "mech",
+    "title": "Warum gibt der lange Stab mehr nach?",
+    "heading": "Axiale Steifigkeit eines Stabs",
+    "level": "Transfer",
+    "idea": "Unterscheide den Elastizitätsmodul des Materials von der Steifigkeit eines Bauteils im linear elastischen Zugmodell.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "L und 2L",
+        "speech": "Gleiches Material, gleicher Querschnitt. Ein Stab ist doppelt so lang wie der andere."
+      },
+      {
+        "start": 6,
+        "end": 11,
+        "formula": "F₁ = F₂",
+        "speech": "Auf beide wirkt dieselbe Zugkraft. Damit herrscht in beiden auch dieselbe Normalspannung."
+      },
+      {
+        "start": 11.5,
+        "end": 16.7,
+        "formula": "ε₁ = ε₂",
+        "speech": "Bei gleichem Elastizitätsmodul folgt dieselbe Dehnung. Schau auf die Abstände der Markierungen."
+      },
+      {
+        "start": 17.2,
+        "end": 22.3,
+        "formula": "ΔL = ε · L",
+        "speech": "Der lange Stab hat doppelt so viele Abschnitte. Insgesamt verlängert er sich doppelt so weit."
+      },
+      {
+        "start": 22.8,
+        "end": 28.1,
+        "formula": "k = F / ΔL = E A / L",
+        "speech": "Die Steifigkeit verknüpft Kraft und Verlängerung. Die ursprüngliche Länge steht dabei im Nenner."
+      },
+      {
+        "start": 28.6,
+        "end": 33.9,
+        "formula": "k₂ = k₁ / 2",
+        "speech": "Der längere Stab hat nur die halbe Steifigkeit. Der Werkstoff hat sich dabei nicht verändert."
+      }
+    ],
+    "seconds": 34.8,
+    "code": "Ein Stab mit konstanter Querschnittsfläche wird im Modell auf ein Drittel seiner Ausgangslänge verkürzt. Wie ändert sich die axiale Steifigkeit?",
+    "answer": "Bei konstantem E und A ist die axiale Steifigkeit umgekehrt proportional zu L. Sie verdreifacht sich.",
+    "extra": "Für einen geraden, gleichmäßig axial beanspruchten Stab gilt im linear elastischen Bereich ε = F / (E A). Die Verlängerung ist ε mal Ausgangslänge. Im Bild ist sie zur Veranschaulichung vergrößert.",
+    "questions": [
+      {
+        "q": "Was verdoppelt bei konstantem Material und gleicher Länge die axiale Steifigkeit?",
+        "choices": [
+          "Doppelter Querschnitt",
+          "Doppelte Kraft",
+          "Halber Querschnitt"
+        ],
+        "why": "Die Querschnittsfläche A steht im Zähler der Steifigkeitsformel."
+      },
+      {
+        "q": "Ein Stab verlängert sich unter 12 N um 3 mm. Wie groß ist seine Federsteifigkeit?",
+        "choices": [
+          "4 N/mm",
+          "36 N/mm",
+          "0,25 N/mm"
+        ],
+        "why": "Die Steifigkeit ist Kraft geteilt durch Verlängerung."
+      }
+    ]
+  }
+]

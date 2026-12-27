@@ -221,6 +221,16 @@ export function exercise(lesson,date,n=0){
     case 'sinspitze':return answers('Was ist der kleinste Wert von '+x+' sin(2t) − '+y+'?',-x-y,x-y,-y,'Die Mittellinie liegt bei −'+y+'. Ziehe davon die Amplitude '+x+' ab.')
     case 'linsolve':return answers('Eine erweiterte Matrix hat die Zeilen (1, 1, '+x+') und (0, 0, '+y+'). Wie viele Lösungen gibt es?','Keine','Genau eine','Unendlich viele','Die zweite Zeile fordert 0 = '+y+'. Keine Wahl der Unbekannten erfüllt das.')
     case 'regel':return answers('Was ergibt (x + '+x+') /. {x -> '+y+'}?',x+y,y,x+y+1,'Ersetze x zuerst durch '+y+' und zähle dann '+x+' dazu.')
+    case 'dichte':return answers('Ein Körper mit Dichte '+x+' g/cm³ hat ein Volumen von '+10*y+' cm³. Welche Masse hat er?',10*x*y+' g',10*y+' g',10*x*y+10+' g','Multipliziere '+x+' mit '+10*y+'. Die Volumeneinheiten kürzen sich heraus.')
+    case 'koerner':return answers('Durch einen Schnitt verlaufen '+x+' parallele Korngrenzen von Rand zu Rand. Sie teilen das Rechteck in wie viele Streifen?',x+1,x,x+2,'Beginnend mit einem Bereich erzeugt jede neue, vollständig durchgehende Linie einen weiteren.')
+    case 'bleibend':return answers('Eine 100 mm lange Probe hat unter Last '+(100+x+y)+' mm und danach '+(100+y)+' mm. Welche bleibende Dehnung hat sie?',y+' %',x+y+' %',100+y+' %','Nach Entlastung bleiben '+y+' mm zusätzlich. Teile durch 100 mm und rechne in Prozent um.')
+    case 'verbund':return answers('Fasern und Matrix haben im Modell gleiche Volumenanteile. Ihre Module sind '+20*x+' und '+2*y+' GPa. Wie groß ist der Längsmodul?',10*x+y+' GPa',20*x+2*y+' GPa',10*x-y+' GPa','Nimm die Hälfte von beiden Werten und addiere die Beiträge. Du erhältst '+(10*x+y)+' GPa.')
+    case 'stab':return answers('Ein Stab verlängert sich unter einer Kraft von '+x*y+' N um '+y+' mm. Wie groß ist k?',x+' N/mm',(x+1)+' N/mm',(x*2)+' N/mm','Teile die Zugkraft durch die Verlängerung. Du erhältst '+x+' Newton pro Millimeter.')
+    case 'fallzeit':return answers('h(t) = '+(x*y)+' − '+x+' ln(cosh t). Welcher Wert von cosh t ergibt Höhe null?','exp('+y+')','exp('+(y+1)+')','exp(−'+y+')','Teile die Starthöhe durch '+x+'. Aus ln(cosh t) = '+y+' folgt cosh t = exp('+y+').')
+    case 'tempowechsel':return answers('v(t) = '+(4*x)+' tanh t. Wie groß ist v′ bei Tempo '+(2*x)+'?',3*x,2*x,4*x,'Das Tempo liegt bei der Hälfte des Grenzwerts. Daher ist v′ = '+(4*x)+' · (1 − 1/4) = '+(3*x)+'.')
+    case 'randtest':return answers('Welche Stelle liefert das größte f(t) = (t − '+x+')² im Intervall [0, '+(2*x+y)+']?',2*x+y,x,0,'Die Parabel öffnet sich nach oben. Der rechte Rand liegt '+(x+y)+' Einheiten vom Scheitel entfernt, links sind es nur '+x+'.')
+    case 'sarrus':return answers('Welche Determinante hat die Matrix mit Zeilen (1, '+x+', 0), (0, 1, '+y+'), (1, 0, 1)?',1+x*y,1-x*y,x*y,'Abwärts erhältst du 1 + '+x+' · '+y+'. Alle drei aufsteigenden Produkte enthalten mindestens eine Null.')
+    case 'vorzeichen':return answers('Wo ist (x + '+x+')/(x − '+y+') streng negativ?','−'+x+' < x < '+y,'x > '+y,'x < −'+x,'Zwischen der Nullstelle −'+x+' und der Polstelle '+y+' ist nur der Nenner negativ. Die Grenzen sind ausgeschlossen.')
     default:return null
   }
 }

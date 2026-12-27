@@ -21,7 +21,7 @@
     "id": "inverse",
     "track": "quiz-06",
     "offset": 16.4,
-    "prompt": "Wohin muss (5, 2) zurück, wenn zuvor x ↦ x + 2y galt?",
+    "prompt": "(x, y) ↦ (x + 2y, y). Welcher Punkt wird zu (5, 2)?",
     "choices": [
       "(1, 2)",
       "(3, 2)",

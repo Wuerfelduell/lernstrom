@@ -21,7 +21,7 @@
     "id": "windschief",
     "track": "quiz-15",
     "offset": 16.4,
-    "prompt": "∣(Q − P) · n∣ = 12 und ∣n∣ = 3. Wie groß ist d?",
+    "prompt": "Geradenabstand bei ∣(Q − P) · n∣ = 12 und ∣n∣ = 3?",
     "choices": [
       "36",
       "9",

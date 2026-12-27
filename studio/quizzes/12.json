@@ -3,7 +3,7 @@
     "id": "freischnitt",
     "track": "quiz-12",
     "offset": 0,
-    "prompt": "12 N greifen 3 m rechts von A an. B liegt bei 4 m. Wie groß ist By?",
+    "prompt": "Lager A bei 0, B bei 4 m. 12 N abwärts bei 3 m. Wie groß ist Bᵧ?",
     "choices": [
       "3 N",
       "4 N",
@@ -39,7 +39,7 @@
     "id": "schwerpunkt",
     "track": "quiz-12",
     "offset": 34.5,
-    "prompt": "Ein gleich großer Ausschnitt sitzt nun links. Wo liegt der Schwerpunkt?",
+    "prompt": "24 cm² bei x = 3 cm, davon 4 cm² bei x = 1 cm weg. Schwerpunkt?",
     "choices": [
       "x = 2,6 cm",
       "x = 3,4 cm",

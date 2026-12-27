@@ -293,7 +293,7 @@ async function boot(){
    step=Math.max(0,Math.min(len-1,index))
    const s=l.scenes[step]
    const actions='<div class="step-actions">'+btn('backstep',ic('left',16)+'Zurück','ghost',step===0?'disabled':'')+
-      (step===len-1?btn('quiz','Zum Quiz '+ic('quiz',16),'primary'):btn('nextstep','Weiter '+ic('right',16),'primary'))+'</div>'
+      (step===len-1?btn('cardquiz','Zum Quiz '+ic('quiz',16),'primary'):btn('nextstep','Weiter '+ic('right',16),'primary'))+'</div>'
    const slide='<div class="step-visual" aria-hidden="true"><img src="'+esc(cardsURL(l))+'" style="width:'+100*len+'%;transform:translateX('+(-100*step/len)+'%)" alt=""></div>'
    const position='<div class="pair">'+btn('guide',ic('book',15)+'Übersicht','link-btn')+'<span class="kicker">Schritt '+(step+1)+' / '+len+'</span></div>'
    const play=$('error').hidden?btn('cue',ic('play',15,true)+'Video ab '+secondsText(s.start),'link-btn','data-time="'+s.start+'"'):''
@@ -328,12 +328,12 @@ async function boot(){
    section=group
    const available=pool()
    const data=availableSets(group,available)
-   const daily=todaySet(available)
+   const day=dateKey(),daily=todaySet(available,day)
    const card=(s,quick=false)=>{
      const vids=s.ids.map(id=>byId.get(id))
      const seconds=vids.reduce((sum,l)=>sum+l.seconds,0)
      const seen=vids.filter(l=>state.seen[l.id]).length,allSaved=vids.every(l=>saved(l.id))
-     const tag='data-key="'+s.key+'"'
+     const tag='data-key="'+s.key+'"'+(quick?' data-day="'+day+'"':'')
      const stat=vids.length+(vids.length===1?' Video':' Videos')+' · '+secondsText(Math.round(seconds))+' min · '+seen+' gesehen'
      const menu=btn('playRound',ic('play',15,true)+'Videos','primary',tag)+btn('quizRound',ic('quiz',17)+'Quiz','ghost',tag)+
        btn('markRound',ic('save',17,allSaved),'ghost',tag+' aria-label="'+(allSaved?'Alle Videos gemerkt':'Alle Videos dieser Runde merken')+'"'+(allSaved?' disabled':''))
@@ -348,7 +348,7 @@ async function boot(){
    modal('rounds','Lernrunden',html,keep)
  }
  function openRound(key,action,el){
-   const cur=key==='today'?todaySet(pool()):availableSets(section,pool()).find(s=>s.key===key)
+   const cur=key==='today'?todaySet(pool(),el.dataset.day):availableSets(section,pool()).find(s=>s.key===key)
    if(!cur?.ids.length){notice('Diese Auswahl ist gerade nicht verfügbar.');return}
    if(action==='markRound'){
      const n=rememberGroup(cur.ids)
@@ -408,17 +408,36 @@ async function boot(){
      downloadOptions()
    }
  }
+ // An updated film has a new versioned URL. Offer to replace just the
+ // existing downloads, independently of bookmarked but unsaved movies.
+ async function downloadPlan(){
+   let keys=new Set()
+   try{keys=new Set((await (await caches.open(cacheKey)).keys()).map(k=>k.url))}catch{}
+   const paths=new Set([...keys].map(url=>url.split('?')[0]))
+   const missing=[],updates=[],complete=[]
+   const bytes=l=>[mediaURL(l),posterURL(l),cardsURL(l)].reduce((sum,url,j)=>
+     sum+(keys.has(url)?0:[l.bytes,l.posterBytes,l.cardBytes][j]),0)
+   for(const l of lessons){
+     if(!bytes(l)){complete.push(l);continue}
+     if(!saved(l.id))continue
+     missing.push(l)
+     if(paths.has(mediaURL(l).split('?')[0]))updates.push(l)
+   }
+   return {complete,missing,updates,bytes}
+ }
  async function downloadOptions(){
    const header=$('downloads')
    if(!header)return
-   const files=await available(true)
+   const {complete:files,missing,updates,bytes}=await downloadPlan()
    if(header!==$('downloads'))return
    const done=new Set(files.map(l=>l.id))
    const mb=bytes=>(bytes/1e6).toFixed(1).replace('.',',')+' MB'
-   const missing=state.saved.map(id=>byId.get(id)).filter(l=>l&&!done.has(l.id))
-   header.innerHTML=(missing.length&&!onlyLocal?btn('offline',ic('down',17)+'Offline speichern · '+mb(missing.reduce((s,l)=>s+storageBytes(l),0)),'ghost',offlineBusy?'disabled':''):'')+
+   const size=list=>mb(list.reduce((s,l)=>s+bytes(l),0))
+   const upgrade=updates.length&&!onlyLocal?btn('updateFiles',ic('redo',17)+'Downloads aktualisieren · '+size(updates),'ghost',offlineBusy?'disabled':''):''
+   header.innerHTML=upgrade+(missing.length>updates.length&&!onlyLocal?btn('offline',ic('down',17)+(updates.length?'Alle offline speichern':'Offline speichern')+' · '+size(missing),'ghost',offlineBusy?'disabled':''):'')+
      (files.length||onlyLocal?btn('localFeed',ic('feed',17)+(onlyLocal?'Alle Videos zeigen':'Nur Downloads abspielen'),'ghost',offlineBusy?'disabled':''):'')
    if(files.length&&!offlineBusy)$('cacheStatus').textContent=files.length+(files.length===1?' Video ist':' Videos sind')+' offline verfügbar · '+mb(files.reduce((s,l)=>s+storageBytes(l),0))
+   if(upgrade&&!offlineBusy)$('cacheStatus').textContent+=(files.length?' · ':'')+updates.length+(updates.length===1?' Download hat ein Update.':' Downloads haben ein Update.')
    if(offlineBusy)$('cacheStatus').textContent='Speicherung läuft …'
    for(const el of document.querySelectorAll('#list .lesson-row')){
      if(done.has(el.dataset.id)&&!el.querySelector('.download-label'))el.querySelector('small').insertAdjacentHTML('beforeend','<span class="download-label"> · Offline</span>')
@@ -426,7 +445,7 @@ async function boot(){
  }
  function playQuiz(){
    const l=now()
-   if(!l.quiz||!$('error').hidden){quiz();return}
+   if(!l.quiz||!$('error').hidden||!connected&&!playable.length){quiz(false,true);return}
    if(sheet.open)close(false)
    if(!player.video.duration){
      const clip=l.id
@@ -439,27 +458,32 @@ async function boot(){
    player.inFilm.tick()
    player.start()
  }
- function quiz(force=false){
+ function quiz(force=false,fromFilm=false){
    const l=now()
    const record=state.answers[l.id],total=record?.total||0
    let idx=record?.review&&!force?record.pending[0]:record?(record.idx+1)%(l.questions.length+1):0
    const variant=record?.variant||{day:dateKey(),n:total}
    let q=idx===l.questions.length?exercise(l,variant.day,variant.n):l.questions[idx]
    if(!q){idx=0;q=l.questions[idx]}
-   currentQuiz={q,idx,done:false,id:l.id,variant:idx===l.questions.length?variant:null}
-   order=shuffle([0,1,2],randomFrom(l.id+dateKey()+'/'+total))
-   const html='<div class="pair"><span class="kicker">'+esc(l.heading)+'</span><span class="dim-label">'+(record?.review&&!force?'Wiederholung':idx===l.questions.length?'Extra':'Kurzquiz')+'</span></div><div class="question">'+esc(q.q)+'</div><div class="answers">'+order.map((n,k)=>btn('answer','<span>'+'ABC'[k]+'</span><span>'+esc(q.choices[n])+'</span>','option','data-idx="'+k+'"')).join('')+'</div><div id="feedback" aria-live="polite"></div>'+btn('guide',ic('book',17)+'Erklärung lesen','link-btn')
-   modal('quiz','Teste dich',html)
+   const film=fromFilm&&l.quiz
+   if(film)q={q:film.prompt,choices:film.choices,why:film.solution}
+   currentQuiz={q,idx,done:false,id:l.id,variant:idx===l.questions.length?variant:null,film:!!film,correct:film?film.correct:0}
+   // The spoken answer refers to an A/B/C letter, so keep the movie's order.
+   order=film?[0,1,2]:shuffle([0,1,2],randomFrom(l.id+dateKey()+'/'+total))
+   const html='<div class="pair"><span class="kicker">'+esc(l.heading)+'</span><span class="dim-label">'+(film?'Filmquiz':record?.review&&!force?'Wiederholung':idx===l.questions.length?'Extra':'Kurzquiz')+'</span></div><div class="question">'+esc(q.q)+'</div><div class="answers">'+order.map((n,k)=>btn('answer','<span>'+'ABC'[k]+'</span><span>'+esc(q.choices[n])+'</span>','option','data-idx="'+k+'"')).join('')+'</div><div id="feedback" aria-live="polite"></div>'+btn('guide',ic('book',17)+'Erklärung lesen','link-btn')
+   modal('quiz',film?'Frage aus dem Video':'Teste dich',html)
  }
  function answer(k){
    if(mode!=='quiz'||currentQuiz.done||!Number.isInteger(k)||k<0||k>2)return
-   const ok=order[k]===0
+   if(currentQuiz.id!==now().id)return
+   const ok=order[k]===currentQuiz.correct
    currentQuiz.done=true
-   recordAnswer(state,now().id,ok,currentQuiz.idx,dateKey(),currentQuiz.variant);save();sideStats()
+   if(currentQuiz.film)onFilmResult(currentQuiz.id,ok)
+   else{recordAnswer(state,currentQuiz.id,ok,currentQuiz.idx,dateKey(),currentQuiz.variant);save();sideStats()}
    const all=content.querySelectorAll('.option')
    all.forEach((b,j)=>{
      b.disabled=true
-     if(order[j]===0){b.classList.add('right');b.firstElementChild.innerHTML=ic('check',18)}
+     if(order[j]===currentQuiz.correct){b.classList.add('right');b.firstElementChild.innerHTML=ic('check',18)}
      else if(j===k){b.classList.add('wrong');b.firstElementChild.innerHTML=ic('close',17)}
    })
    $('feedback').innerHTML='<div class="feedback '+(ok?'':'bad')+'"><strong>'+(ok?'Richtig!':'So kommst du zur Lösung')+'</strong><p>'+esc(currentQuiz.q.why)+'</p></div><div class="row">'+btn('morequiz','Weiterüben','ghost')+btn('advance','Nächstes Video '+ic('arrow',18),'primary')+'</div>'
@@ -502,13 +526,14 @@ async function boot(){
      $('importStatus').innerHTML='<div class="feedback"><p>Diese Datei enthält '+imported.saved.length+' gemerkte Videos und '+Object.keys(imported.seen).length+' gesehene Clips. Dein aktueller Stand wird ersetzt.</p>'+btn('confirmImport','Diesen Stand übernehmen','primary wide')+'</div>'
    }catch{imported=null;if($('importStatus'))$('importStatus').textContent='Diese Datei ist kein gültiger Lernstrom-Export.'}
  }
- async function offline(){
+ async function offline(updatesOnly=false){
    if(offlineBusy)return
    const status=$('cacheStatus'),progress=$('downloadProgress')
    if(!('caches' in window)||!navigator.serviceWorker?.controller){status.textContent='Öffne die App einmal online neu, damit der Offline-Speicher bereit ist.';return}
    offlineBusy=true;let done=0
    for(const el of document.querySelectorAll('#downloads button'))el.disabled=true
-   const list=state.saved.map(id=>byId.get(id)).filter(Boolean)
+   const plan=await downloadPlan()
+   const list=updatesOnly?plan.updates:plan.missing
    try{
      const cache=await caches.open(cacheKey)
      progress.hidden=false;progress.max=list.length;progress.value=0
@@ -612,6 +637,7 @@ async function boot(){
      case 'nextstep':steps(step+1);break
      case 'quiz':quiz();break
      case 'filmquiz':playQuiz();break
+     case 'cardquiz':quiz(false,true);break
      case 'morequiz':quiz(true);break
      case 'answer':answer(Number(idx));break
      case 'advance':close(false);move(1);break
@@ -637,6 +663,7 @@ async function boot(){
      case 'refresh':checkUpdates(true);break
      case 'applyUpdate':applyUpdate();break
      case 'offline':offline();break
+     case 'updateFiles':offline(true);break
      case 'localFeed':localFeed();break
    }
  }

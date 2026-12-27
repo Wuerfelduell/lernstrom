@@ -21,7 +21,7 @@
     "id": "projektion",
     "track": "quiz-02",
     "offset": 16.3,
-    "prompt": "F = (4, 3) N. Was wirkt nach links?",
+    "prompt": "F = (4, 3) N. Welche Komponente gilt in Richtung (−1, 0)?",
     "choices": [
       "−4 N",
       "4 N",
@@ -111,7 +111,7 @@
     "id": "pistelle",
     "track": "quiz-02",
     "offset": 100.9,
-    "prompt": "Welche Position in der Ziffernliste enthält die 8. Nachkommastelle von π?",
+    "prompt": "RealDigits[Pi, 10, 9]. Wo steht in der Liste die 8. Nachkommastelle?",
     "choices": [
       "8",
       "9",

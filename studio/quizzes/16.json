@@ -39,7 +39,7 @@
     "id": "halbwert",
     "track": "quiz-16",
     "offset": 33.1,
-    "prompt": "Wann werden aus 64 Einheiten genau 2?",
+    "prompt": "Alle 3 min halbiert sich die Menge. Wann werden aus 64 genau 2?",
     "choices": [
       "15 min",
       "12 min",
