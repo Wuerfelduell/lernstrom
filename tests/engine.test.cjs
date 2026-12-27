@@ -4,6 +4,14 @@ const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
 const {searchIndex,related}=require('../docs/topics.js')
+test('Exercise answers keep Mathematica decimal syntax and use German decimals for units',()=>{
+ for(let i=0;i<80;i++){
+   const exact=exercise({id:'genau'},'2027-01-03',i)
+   assert.match(exact.choices[1],/^1\.\/\d+$/)
+   const phase=exercise({id:'hebelregel'},'2027-01-03',i)
+   assert.ok(phase.choices.every(v=>/^\d+(,5)? %$/.test(v)))
+ }
+})
 test('Every animated clip has a unique renderer, including archived clips',()=>{
  const fs=require('node:fs'),path=require('node:path')
  const dir=path.join(__dirname,'../studio/art')

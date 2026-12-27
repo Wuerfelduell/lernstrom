@@ -1,0 +1,364 @@
+[
+  {
+    "id": "funktion",
+    "unit": "cas",
+    "title": "Warum bleibt mein Aufruf stehen?",
+    "heading": "Funktionen mit Muster definieren",
+    "level": "Basis",
+    "idea": "Mit einem Unterstrich wird aus einem einzelnen Symbol ein Platzhalter. So kann deine Funktion verschiedene Eingaben annehmen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "f[x] = x^2 + 1",
+        "speech": "Du gibst eine Funktion ein. Doch beim Einsetzen von drei erscheint kein Zahlenwert."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "f[3]   →   f[3]",
+        "speech": "Die Zuweisung gilt nur für das Symbol x. Die drei passt hier nicht."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "Clear[f]",
+        "speech": "Im Beispiel entfernen wir zuerst die alte Definition. Dann legen wir die Funktion neu an."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "f[x_] := x^2 + 1",
+        "speech": "Hinter dem x folgt ein Unterstrich. Dieses Muster steht für ein beliebiges Argument."
+      },
+      {
+        "start": 23.5,
+        "end": 28.8,
+        "formula": "f[3]   →   3^2 + 1",
+        "speech": "Die rechte Seite wird erst beim Aufruf ausgewertet. Jetzt steht dort die drei."
+      },
+      {
+        "start": 29.3,
+        "end": 34.7,
+        "formula": "{f[3], f[4]}   →   {10, 17}",
+        "speech": "Jetzt funktioniert es mit beiden Zahlen. Drei zum Quadrat plus eins ergibt zehn."
+      }
+    ],
+    "seconds": 35.6,
+    "code": "Module[{f}, f[x_] := x^2 + 1; {f[3], f[4]}]",
+    "answer": "{10, 17}",
+    "extra": "Das Muster x_ steht links in der Definition. Rechts benutzt du x ohne Unterstrich. Die verzögerte Definition mit := berechnet die rechte Seite beim Aufruf. Auch eine sofortige Definition mit Muster kann für ein einfaches Polynom funktionieren. Module hält f im Beispiel lokal.",
+    "questions": [
+      {
+        "q": "Welcher Ausdruck definiert g für beliebige einzelne Argumente?",
+        "choices": [
+          "g[t_] := 2 t",
+          "g[t] := 2 t",
+          "g[2] = 4"
+        ],
+        "why": "Nur t_ ist hier ein benanntes Muster für ein beliebiges einzelnes Argument."
+      },
+      {
+        "q": "Was liefert g[5], wenn g[z_] := z + 2 gilt?",
+        "choices": [
+          "7",
+          "10",
+          "g[5]"
+        ],
+        "why": "Beim Aufruf ersetzt die fünf den Platzhalter z. Es bleibt 5 + 2."
+      }
+    ]
+  },
+  {
+    "id": "genau",
+    "unit": "cas",
+    "title": "Warum ist ein Drittel kein gerundeter Wert?",
+    "heading": "Exakte und numerische Werte",
+    "level": "Basis",
+    "idea": "Rechne mit Brüchen und wende N erst auf das Ergebnis an. So entscheidest du bewusst, wann du eine Näherung möchtest.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "1/3",
+        "speech": "Ein Drittel lässt sich als Bruch exakt schreiben. Seine Dezimaldarstellung endet dagegen nie."
+      },
+      {
+        "start": 6.2,
+        "end": 11.3,
+        "formula": "1 / 3 + 1 / 6",
+        "speech": "Addiere ein Sechstel. Mit dem gemeinsamen Nenner sechs wird die Rechnung einfach."
+      },
+      {
+        "start": 11.8,
+        "end": 17,
+        "formula": "2/6 + 1/6   →   1/2",
+        "speech": "Drei von sechs gleich großen Teilen ergeben genau die Hälfte."
+      },
+      {
+        "start": 17.5,
+        "end": 22.9,
+        "formula": "N[1/3, 10]",
+        "speech": "Mit dem Befehl für eine Näherung verlangst du hier zehn signifikante Stellen."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "1. / 3",
+        "speech": "Der Punkt hinter der Eins erzeugt dagegen schon in der Eingabe eine Maschinenzahl."
+      },
+      {
+        "start": 29.2,
+        "end": 34.5,
+        "formula": "N[1/3 + 1/6, 10]",
+        "speech": "Für eine kontrollierte Näherung behalte die Brüche und runde erst am Ende."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "{1/3 + 1/6, N[1/3, 10], Precision[1./3]}",
+    "answer": "{1/2, 0.3333333333, MachinePrecision}",
+    "extra": "Zehn signifikante Stellen sind nicht allgemein zehn Nachkommastellen. Bei einer eingegebenen Maschinenzahl kann ein späterer Wunsch nach mehr Stellen die bereits verlorene Genauigkeit nicht zurückholen.",
+    "questions": [
+      {
+        "q": "Welche Eingabe verwendet nur exakte Zahlen?",
+        "choices": [
+          "1/7 + 2/7",
+          "1./7 + 2/7",
+          "0.5 + 1/7"
+        ],
+        "why": "Ganzzahlige Zähler und Nenner ergeben exakte rationale Zahlen."
+      },
+      {
+        "q": "Wann berechnet N[Pi, 12] die Näherung?",
+        "choices": [
+          "Beim Aufruf von N",
+          "Bereits durch die Eingabe Pi",
+          "Nie"
+        ],
+        "why": "Pi ist eine exakte symbolische Konstante. N fordert eine numerische Näherung an."
+      }
+    ]
+  },
+  {
+    "id": "lichtmix",
+    "unit": "cas",
+    "title": "Zwei Lichtpunkte, zwei unbekannte Startwerte",
+    "heading": "Zerfall als Gleichungssystem",
+    "level": "Klausur",
+    "idea": "Zwei überlagerte Signale halbieren sich unterschiedlich schnell. Aus zwei Messwerten lassen sich die Anfangswerte bestimmen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "a + b = 72",
+        "speech": "Zwei Lichtpunkte leuchten zusammen mit zweiundsiebzig Einheiten. Wie hell war jeder einzelne?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.5,
+        "formula": "T₁ = 2 min     T₂ = 4 min",
+        "speech": "Der erste halbiert seine Helligkeit alle zwei Minuten. Der zweite braucht dafür vier Minuten."
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "t = 4 min",
+        "speech": "Vier Minuten später messen wir zusammen sechsundzwanzig Einheiten. Wie viele Halbierungen sind vergangen?"
+      },
+      {
+        "start": 17.8,
+        "end": 23.2,
+        "formula": "a/4 + b/2 = 26",
+        "speech": "Vom ersten ist nur ein Viertel übrig. Vom zweiten bleibt die Hälfte."
+      },
+      {
+        "start": 23.7,
+        "end": 29.3,
+        "formula": "a + 2b = 104",
+        "speech": "Multipliziere die zweite Gleichung mit vier. Ziehe dann die ursprüngliche Summe ab."
+      },
+      {
+        "start": 29.8,
+        "end": 35.2,
+        "formula": "b = 32     a = 40",
+        "speech": "Für den zweiten Startwert bleiben zweiunddreißig. Damit muss der erste vierzig betragen."
+      },
+      {
+        "start": 35.7,
+        "end": 41.1,
+        "formula": "40/4 + 32/2 = 26",
+        "speech": "Die Probe liefert zehn plus sechzehn. Beide Messwerte passen zu den berechneten Startwerten."
+      }
+    ],
+    "seconds": 42,
+    "code": "Solve[{a + b == 72, a/4 + b/2 == 26}, {a, b}]",
+    "answer": "{{a → 40, b → 32}}",
+    "extra": "Für eine Zeit t in Minuten gilt H(t) = a · 2^(−t/2) + b · 2^(−t/4). Die Messwerte stammen aus zwei verschiedenen Zeitpunkten. Die Halbwertszeiten sind bekannt. Daher bleiben zwei lineare Gleichungen für a und b.",
+    "questions": [
+      {
+        "q": "Wie viel bleibt von 40 Einheiten nach drei Halbierungen?",
+        "choices": [
+          "5",
+          "10",
+          "20"
+        ],
+        "why": "Dreimal durch zwei teilen ergibt 40, 20, 10 und schließlich 5."
+      },
+      {
+        "q": "Was messen wir insgesamt nach acht Minuten?",
+        "choices": [
+          "10,5",
+          "13",
+          "18"
+        ],
+        "why": "Der erste Punkt liefert 40/16 = 2,5. Der zweite liefert 32/4 = 8. Zusammen ergibt das 10,5."
+      }
+    ]
+  },
+  {
+    "id": "tangentenschnitt",
+    "unit": "cas",
+    "title": "Wo treffen sich zwei Tangenten?",
+    "heading": "Tangenten als lineare Funktionen",
+    "level": "Klausur",
+    "idea": "Bilde zu zwei Stellen einer Parabel die Tangentengleichungen. Für ihren Schnittpunkt löst du eine lineare Gleichung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "f(x) = x²",
+        "speech": "Wir legen zwei Tangenten an dieselbe Parabel. Die Berührstellen sind eins und drei."
+      },
+      {
+        "start": 6.3,
+        "end": 11.6,
+        "formula": "f′(x) = 2x",
+        "speech": "Mit der Ableitung liest du die Steigungen ab. Links zwei und rechts sechs."
+      },
+      {
+        "start": 12.1,
+        "end": 17.5,
+        "formula": "T₁(x) = 1 + 2(x − 1)",
+        "speech": "Starte beim ersten Funktionswert und addiere die Steigung mal den Abstand zur Stelle eins."
+      },
+      {
+        "start": 18,
+        "end": 23.5,
+        "formula": "T₃(x) = 9 + 6(x − 3)",
+        "speech": "Rechts berührt die Gerade die Parabel auf Höhe neun. Ihre Steigung ist sechs."
+      },
+      {
+        "start": 24,
+        "end": 29.3,
+        "formula": "2x − 1 = 6x − 9",
+        "speech": "Am Schnittpunkt haben beide Geraden dieselbe Höhe. Setze ihre Ausdrücke gleich."
+      },
+      {
+        "start": 29.8,
+        "end": 35,
+        "formula": "8 = 4x    ⇒    x = 2",
+        "speech": "Sammle die Terme. Viermal x ergibt acht, also liegt der Schnitt bei zwei."
+      },
+      {
+        "start": 35.5,
+        "end": 40.9,
+        "formula": "S = (2, 3)",
+        "speech": "Einsetzen liefert die Höhe drei. Der Schnitt liegt eine Einheit unter der Parabel."
+      }
+    ],
+    "seconds": 41.8,
+    "code": "With[{g = Function[{p}, p^2 + 2 p (x - p)]}, Solve[{y == g[1], y == g[3]}, {x, y}]]",
+    "answer": "{{x → 2, y → 3}}",
+    "extra": "Die Tangente an der Stelle p hat die Form f(p) + f′(p)(x − p). Function erzeugt hier aus p den zugehörigen Ausdruck in x. Die Gleichungen in Solve liefern beide Koordinaten gleichzeitig.",
+    "questions": [
+      {
+        "q": "Wie lautet die Tangente an x² bei p = 2?",
+        "choices": [
+          "4x − 4",
+          "2x + 4",
+          "4x + 4"
+        ],
+        "why": "Die Höhe ist vier und die Steigung vier. Ausmultiplizieren von 4 + 4(x − 2) ergibt 4x − 4."
+      },
+      {
+        "q": "Wie groß ist die Differenz zwischen Parabel und Schnitt bei x = 2?",
+        "choices": [
+          "1",
+          "3",
+          "4"
+        ],
+        "why": "Die Parabel hat dort den Wert 4. Beide Geraden haben den Wert 3."
+      }
+    ]
+  },
+  {
+    "id": "intervall",
+    "unit": "cas",
+    "title": "Alle Nullstellen oder nur eine?",
+    "heading": "Nullstellen in einem Intervall",
+    "level": "Klausur",
+    "idea": "Verbinde eine trigonometrische Gleichung mit einer Intervallbedingung. Die Wahl der Randzeichen verändert die Lösungsmenge.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "Sin[2 x] == 0",
+        "speech": "Ein einzelner Treffer ist hier zu wenig. Wir suchen alle Nullstellen im vorgegebenen Intervall."
+      },
+      {
+        "start": 6.4,
+        "end": 11.8,
+        "formula": "0 ≤ x ≤ π",
+        "speech": "Die Grenzen sind null und Pi. Beide Randpunkte gehören diesmal zum Suchbereich."
+      },
+      {
+        "start": 12.3,
+        "end": 17.6,
+        "formula": "2x = kπ    k ∈ ℤ",
+        "speech": "Der Sinus verschwindet bei jedem ganzzahligen Vielfachen von Pi. Sein Argument lautet zweimal x."
+      },
+      {
+        "start": 18.1,
+        "end": 23.6,
+        "formula": "x = kπ/2",
+        "speech": "Teile durch zwei. Von einer Nullstelle zur nächsten ist es jeweils ein halbes Pi."
+      },
+      {
+        "start": 24.1,
+        "end": 29.6,
+        "formula": "Reduce[ … , x, Reals]",
+        "speech": "Verknüpfe Gleichung und Intervall mit einem logischen Und. Reduce liefert die zulässigen Fälle."
+      },
+      {
+        "start": 30.1,
+        "end": 35.6,
+        "formula": "x ∈ {0, π/2, π}",
+        "speech": "Es sind drei Lösungen. Bei offenen Grenzen bliebe nur die mittlere übrig."
+      }
+    ],
+    "seconds": 36.5,
+    "code": "Reduce[Sin[2 x] == 0 && 0 <= x <= Pi, x, Reals]",
+    "answer": "x = 0 oder x = π/2 oder x = π",
+    "extra": "Die beiden kaufmännischen Und-Zeichen verbinden Gleichung und Bereich. Bei trigonometrischen Gleichungen können ohne Einschränkung unendlich viele Lösungen entstehen. Ein einzelner numerischer Suchlauf mit Startwert liefert dir keine vollständige Liste.",
+    "questions": [
+      {
+        "q": "Wie viele Nullstellen hat sin(2x) in [0, π)?",
+        "choices": [
+          "2",
+          "3",
+          "1"
+        ],
+        "why": "Null ist enthalten, Pi ist ausgeschlossen. Damit bleiben 0 und π/2."
+      },
+      {
+        "q": "Welches Zeichenpaar verknüpft zwei notwendige Bedingungen in Mathematica?",
+        "choices": [
+          "&&",
+          "==",
+          "!="
+        ],
+        "why": "Das logische Und verlangt, dass beide Aussagen gleichzeitig wahr sind."
+      }
+    ]
+  }
+]

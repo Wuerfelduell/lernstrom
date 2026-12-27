@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mittelwert",
+    "track": "quiz-22",
+    "offset": 0,
+    "prompt": "Welche Zahl ist der Median von 2, 4, 6, 8, 40?",
+    "choices": [
+      "12",
+      "8",
+      "6"
+    ],
+    "correct": 2,
+    "note": "Die 6 steht an dritter Stelle.",
+    "question": "Die Werte sind bereits sortiert. Wie groß ist hier der Median?",
+    "solution": "C stimmt. Bei fünf Zahlen ist die dritte der mittlere Eintrag. Hier steht dort die Sechs.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.4
+  },
+  {
+    "id": "binomial",
+    "track": "quiz-22",
+    "offset": 16.4,
+    "prompt": "Drei faire Münzwürfe. Wie oft ist Kopf garantiert?",
+    "choices": [
+      "Mindestens einmal",
+      "Genau einmal",
+      "Es ist kein Kopf garantiert"
+    ],
+    "correct": 2,
+    "note": "Auch die Folge ZZZ ist möglich.",
+    "question": "Bei drei unabhängigen Würfen einer fairen Münze, ist mindestens ein Kopf sicher?",
+    "solution": "C stimmt. Dreimal Zahl ist ein mögliches Ergebnis. Ein Kopf ist deshalb keineswegs garantiert.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.2
+  },
+  {
+    "id": "bedingt",
+    "track": "quiz-22",
+    "offset": 33.6,
+    "prompt": "10 Karten sind blau. 3 davon haben einen Stern. P(Stern ∣ blau)?",
+    "choices": [
+      "3/10",
+      "7/10",
+      "3/7"
+    ],
+    "correct": 0,
+    "note": "Die zehn blauen Karten sind die Bezugsgruppe.",
+    "question": "Drei von zehn blauen Karten haben einen Stern. Welche Wahrscheinlichkeit ergibt sich?",
+    "solution": "A ist richtig. Die Bedingung lässt zehn Karten übrig. Drei davon passen, also drei Zehntel.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 16.8
+  },
+  {
+    "id": "streuung",
+    "track": "quiz-22",
+    "offset": 50.4,
+    "prompt": "Dreifache Abstände vom Mittelwert. Die Varianz wird …",
+    "choices": [
+      "dreimal so groß",
+      "neunmal so groß",
+      "gleich groß"
+    ],
+    "correct": 1,
+    "note": "Die Abstände werden quadriert.",
+    "question": "Verdreifache alle Abstände vom Mittelwert. Was passiert dann mit der Varianz?",
+    "solution": "B stimmt. Durch das Quadrieren wird aus dem Faktor drei der Faktor neun.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 16.8
+  },
+  {
+    "id": "ecke",
+    "track": "quiz-22",
+    "offset": 67.2,
+    "prompt": "x + y ≤ 5, x ≤ 4, y ≤ 3. Welche Ecke ist zulässig?",
+    "choices": [
+      "(4, 2)",
+      "(2, 3)",
+      "(3, 3)"
+    ],
+    "correct": 1,
+    "note": "Nur 2 + 3 überschreitet die Grenze nicht.",
+    "question": "Welcher dieser drei Punkte erfüllt alle eingeblendeten Bedingungen gleichzeitig?",
+    "solution": "B stimmt. Zwei plus drei ist fünf. Bei den beiden anderen Punkten beträgt die Summe sechs.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.7
+  }
+]

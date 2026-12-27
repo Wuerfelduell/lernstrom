@@ -1,0 +1,352 @@
+[
+  {
+    "id": "integral",
+    "unit": "plus",
+    "title": "Wie weit ging es wirklich vorwärts?",
+    "heading": "Bestimmtes Integral und Weg",
+    "level": "Basis",
+    "idea": "Das Integral der vorzeichenbehafteten Geschwindigkeit gibt die Ortsänderung an. Für den gesamten Weg zählt jeder Abschnitt positiv.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "v = 3 m/s",
+        "speech": "Eine Figur läuft drei Sekunden nach rechts. Pro Sekunde schafft sie drei Meter."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "Δx₁ = 3 · 3 = 9 m",
+        "speech": "Im Geschwindigkeitsdiagramm ist die Fläche des Rechtecks neun. So weit ist die Figur gekommen."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "v = −2 m/s",
+        "speech": "Jetzt kehrt sie um. Zwei Sekunden geht es mit zwei Metern pro Sekunde zurück."
+      },
+      {
+        "start": 17.7,
+        "end": 23.1,
+        "formula": "Δx₂ = −2 · 2 = −4 m",
+        "speech": "Das zweite Rechteck liegt unter der Zeitachse. Es zählt bei der Ortsänderung negativ."
+      },
+      {
+        "start": 23.6,
+        "end": 28.9,
+        "formula": "∫ v(t) dt = 9 − 4 = 5 m",
+        "speech": "Die Figur steht fünf Meter rechts vom Start. Das ist die gesamte Ortsänderung."
+      },
+      {
+        "start": 29.4,
+        "end": 34.8,
+        "formula": "∫ ∣v(t)∣ dt = 9 + 4 = 13 m",
+        "speech": "Für die zurückgelegte Strecke addierst du beide Längen. Der ganze Weg beträgt dreizehn Meter."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "With[{v = Piecewise[{{3, t < 3}}, -2]}, Integrate[{v, Abs[v]}, {t, 0, 5}]]",
+    "answer": "{5, 13}",
+    "extra": "Beide Integrale laufen von null bis fünf Sekunden. Für den gesamten Weg nimmst du den Betrag der Geschwindigkeit vor der Integration. Der Betrag der Ortsänderung wäre hier nur fünf Meter.",
+    "questions": [
+      {
+        "q": "Ein Punkt bewegt sich 8 m nach rechts und 8 m zurück. Wie groß ist das Integral der Geschwindigkeit?",
+        "choices": [
+          "0 m",
+          "8 m",
+          "16 m"
+        ],
+        "why": "Am Schluss ist die Position wieder gleich. Die beiden Beiträge heben sich auf."
+      },
+      {
+        "q": "Was ist die Einheit der Fläche im Diagramm von Geschwindigkeit in m/s gegen Zeit in s?",
+        "choices": [
+          "m",
+          "m/s²",
+          "s/m"
+        ],
+        "why": "Multipliziere Meter pro Sekunde mit Sekunden. Die Zeiteinheiten kürzen sich."
+      }
+    ]
+  },
+  {
+    "id": "stamm",
+    "unit": "plus",
+    "title": "Wieso steht am Schluss ein C?",
+    "heading": "Stammfunktion und Anfangswert",
+    "level": "Basis",
+    "idea": "Viele Funktionen haben dieselbe Ableitung. Mit einem bekannten Punkt findest du die passende Konstante.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "f(x) = 2x",
+        "speech": "Welche Funktion hat die Ableitung zweimal x? Gibt es nur eine Lösung?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.6,
+        "formula": "F₁(x) = x²",
+        "speech": "Versuch es mit x zum Quadrat. Die Ableitung ergibt tatsächlich zweimal x."
+      },
+      {
+        "start": 12.1,
+        "end": 17.4,
+        "formula": "F₂(x) = x² + 3",
+        "speech": "Verschiebe die Parabel drei Einheiten nach oben. Die Steigung ändert sich an keiner Stelle."
+      },
+      {
+        "start": 17.9,
+        "end": 23.3,
+        "formula": "F(x) = x² + C",
+        "speech": "Konstante Summanden verschwinden beim Ableiten. Das große C steht für eine beliebige Zahl."
+      },
+      {
+        "start": 23.8,
+        "end": 29.1,
+        "formula": "F(2) = 7",
+        "speech": "Jetzt kommt eine Information dazu. Die gesuchte Parabel geht durch den Punkt zwei, sieben."
+      },
+      {
+        "start": 29.6,
+        "end": 34.9,
+        "formula": "4 + C = 7   ⇒   C = 3",
+        "speech": "Setze zwei ein. Vier plus die Konstante ergibt sieben. Also ist die Konstante drei."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "With[{f = Integrate[2 x, x] + c}, Solve[(f /. x -> 2) == 7, c]]",
+    "answer": "{{c → 3}}",
+    "extra": "Auf einem Intervall unterscheiden sich zwei Stammfunktionen derselben Funktion nur durch eine Konstante. Mathematica gibt beim unbestimmten Integral eine Stammfunktion an. Für einen Anfangswert kannst du c selbst ergänzen.",
+    "questions": [
+      {
+        "q": "Eine Stammfunktion von 3x² ist …",
+        "choices": [
+          "x³ + 5",
+          "6x",
+          "x² + 3"
+        ],
+        "why": "Die Ableitung von x³ ist 3x². Die Fünf verschwindet beim Ableiten."
+      },
+      {
+        "q": "F(x) = x² + C und F(0) = −4. Welchen Wert hat C?",
+        "choices": [
+          "−4",
+          "4",
+          "0"
+        ],
+        "why": "Beim Einsetzen von null fällt das Quadrat weg. Der Funktionswert ist direkt die Konstante."
+      }
+    ]
+  },
+  {
+    "id": "substitution",
+    "unit": "plus",
+    "title": "Wo ist die innere Ableitung versteckt?",
+    "heading": "Substitution im Integral",
+    "level": "Klausur",
+    "idea": "Suche eine innere Funktion, deren Ableitung bereits als Faktor im Integral vorkommt. Tausche auch die Integrationsgrenzen aus.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "∫₀¹ 2x · cos(x²) dx",
+        "speech": "Im Kosinus steckt ein Quadrat. Davor steht genau die Ableitung dieses Quadrats."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "u = x²    du = 2x dx",
+        "speech": "Setze u gleich x zum Quadrat. Ersetze den Faktor davor samt Differential."
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "x = 0 → u = 0     x = 1 → u = 1",
+        "speech": "Wandle beide Grenzen um. In diesem Beispiel bleiben ihre Zahlenwerte zufällig gleich."
+      },
+      {
+        "start": 17.8,
+        "end": 23.1,
+        "formula": "∫₀¹ cos(u) du",
+        "speech": "Jetzt steht nur noch der Kosinus im Integral. Seine Stammfunktion ist der Sinus."
+      },
+      {
+        "start": 23.6,
+        "end": 29,
+        "formula": "sin(1) − sin(0)",
+        "speech": "Setze erst die obere und dann die untere Grenze ein. Wir rechnen im Bogenmaß."
+      },
+      {
+        "start": 29.5,
+        "end": 34.9,
+        "formula": "sin(1) ≈ 0,84147",
+        "speech": "Der untere Beitrag ist null. Übrig bleibt der Sinus von eins."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Integrate[2 x Cos[x^2], {x, 0, 1}]",
+    "answer": "Sin[1]",
+    "extra": "Zur Probe leitest du sin(x²) ab. Die Kettenregel liefert cos(x²) · 2x. Bei Grenzen von 0 bis 2 müsstest du nach der Substitution von 0 bis 4 integrieren.",
+    "questions": [
+      {
+        "q": "Was wird aus der oberen Grenze x = 3 bei u = x²?",
+        "choices": [
+          "9",
+          "3",
+          "6"
+        ],
+        "why": "Setze die Grenze in u = x² ein. Drei zum Quadrat ist neun."
+      },
+      {
+        "q": "Welche Ableitung gehört zu u = x³?",
+        "choices": [
+          "3x²",
+          "x²/3",
+          "3x"
+        ],
+        "why": "Die Potenzregel zieht die Drei nach vorne und verringert die Hochzahl um eins."
+      }
+    ]
+  },
+  {
+    "id": "dgl",
+    "unit": "plus",
+    "title": "Kann die Steigung ihren eigenen Wert bestimmen?",
+    "heading": "Differenzialgleichung mit Startwert",
+    "level": "Klausur",
+    "idea": "Bei exponentiellem Wachstum ist die Änderungsrate proportional zum aktuellen Wert. Der Anfangswert wählt aus allen Lösungen eine aus.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "y′ = 2y",
+        "speech": "Gesucht ist eine Kurve, deren Steigung immer das Doppelte ihrer aktuellen Höhe beträgt."
+      },
+      {
+        "start": 6.1,
+        "end": 11.4,
+        "formula": "y = e^(2t)",
+        "speech": "Teste diese Exponentialfunktion. Die Kettenregel liefert beim Ableiten genau den Faktor zwei."
+      },
+      {
+        "start": 11.9,
+        "end": 17.1,
+        "formula": "y = C · e^(2t)",
+        "speech": "Auch ein konstanter Vorfaktor ist erlaubt. Die Steigung bleibt das Doppelte der Höhe."
+      },
+      {
+        "start": 17.6,
+        "end": 22.9,
+        "formula": "y(0) = 3",
+        "speech": "Welche Kurve beginnt bei drei? Setze die Zeit null in die allgemeine Lösung ein."
+      },
+      {
+        "start": 23.4,
+        "end": 28.8,
+        "formula": "3 = C · e⁰   ⇒   C = 3",
+        "speech": "Die Exponentialfunktion hat bei null den Wert eins. Die Konstante ist also drei."
+      },
+      {
+        "start": 29.3,
+        "end": 34.6,
+        "formula": "y(t) = 3e^(2t)    y′(0) = 6",
+        "speech": "Die Anfangssteigung beträgt sechs. Das passt zur Vorgabe, denn zweimal drei ergibt sechs."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "With[{f = 3 Exp[2 t]}, {Simplify[D[f, t] == 2 f], f /. t -> 0}]",
+    "answer": "{True, 3}  ·  Gleichung erfüllt, Startwert 3",
+    "extra": "Setze die Lösung direkt ein. Ihre Ableitung ist 6e^(2t) und damit zweimal der Funktionswert. Die Anfangsbedingung schließt alle anderen Werte der Konstanten aus.",
+    "questions": [
+      {
+        "q": "Welche Anfangssteigung gehört zu y′ = 2y und y(0) = 5?",
+        "choices": [
+          "10",
+          "5",
+          "25"
+        ],
+        "why": "Setze den Startwert in die rechte Seite ein. Zweimal fünf ist zehn."
+      },
+      {
+        "q": "Welche Funktion erfüllt y′ = 2y ebenfalls?",
+        "choices": [
+          "y = 0",
+          "y = 1",
+          "y = t²"
+        ],
+        "why": "Bei der Nullfunktion sind die Ableitung und das Doppelte des Wertes immer null."
+      }
+    ]
+  },
+  {
+    "id": "gradient",
+    "unit": "plus",
+    "title": "In welche Richtung geht es am steilsten hinauf?",
+    "heading": "Partielle Ableitungen und Gradient",
+    "level": "Klausur",
+    "idea": "An der Höhenfläche eines Paraboloids zeigt der Gradient in der Grundebene die Richtung der stärksten lokalen Zunahme.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "f(x, y) = x² + 2y²",
+        "speech": "Du siehst die Höhenlinien einer Schüssel von oben. Wo steigt die Fläche am stärksten?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.4,
+        "formula": "∂f/∂x = 2x",
+        "speech": "Gehe zuerst nach rechts. Beim Ableiten nach x bleibt y eine Konstante."
+      },
+      {
+        "start": 11.9,
+        "end": 17.2,
+        "formula": "∂f/∂y = 4y",
+        "speech": "Wechsle die Richtung. Nun bleibt x fest. Die zweite Komponente lautet viermal y."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "∇f = (2x, 4y)",
+        "speech": "Fasse beide Steigungen zusammen. Den resultierenden Pfeil nennen wir den Gradienten."
+      },
+      {
+        "start": 23.5,
+        "end": 28.9,
+        "formula": "∇f(2, 1) = (4, 4)",
+        "speech": "Am markierten Punkt sind beide Komponenten vier. Der Pfeil zeigt schräg nach rechts oben."
+      },
+      {
+        "start": 29.4,
+        "end": 35,
+        "formula": "u = (1, 1) / √2",
+        "speech": "Teile durch die Länge. Der Einheitsvektor zeigt in Richtung des steilsten Anstiegs."
+      }
+    ],
+    "seconds": 35.9,
+    "code": "Grad[x^2 + 2 y^2, {x, y}] /. {x -> 2, y -> 1}",
+    "answer": "{4, 4}",
+    "extra": "An der gezeigten Stelle steht der Gradient senkrecht zur Höhenlinie. Seine Länge ist 4√2. Die maximale Richtungsableitung unter allen Einheitsrichtungen ist genau dieser Wert.",
+    "questions": [
+      {
+        "q": "Wie lautet der Gradient an (1, 0)?",
+        "choices": [
+          "(2, 0)",
+          "(1, 0)",
+          "(0, 4)"
+        ],
+        "why": "Setze x = 1 und y = 0 in die beiden partiellen Ableitungen ein."
+      },
+      {
+        "q": "Welcher Vektor steht senkrecht auf (4, 4)?",
+        "choices": [
+          "(1, −1)",
+          "(1, 1)",
+          "(0, 1)"
+        ],
+        "why": "Das Skalarprodukt mit (1, −1) ist vier minus vier und damit null."
+      }
+    ]
+  }
+]

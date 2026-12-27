@@ -1,5 +1,5 @@
 import {randomFrom} from './engine.js'
-const fmt=x=>String(x).replaceAll('-','−').replaceAll('.',',')
+const fmt=x=>String(x).replaceAll('-','−').replace(/(\d)\.(?=\d)/g,'$1,')
 const answers=(q,yes,no,other,why)=>({q,choices:[yes,no,other].map(fmt),why})
 export function exercise(lesson,date,n=0){
   const rng=randomFrom([lesson.id,date,n].join(':'))
@@ -185,6 +185,21 @@ export function exercise(lesson,date,n=0){
     case 'elastisch':return answers('Wie groß ist E bei '+(10*x)+' MPa und ε = 0,001 im linear elastischen Bereich?',10*x+' GPa',x+' GPa',100*x+' GPa','Teile durch 0,001 und wandle Megapascal in Gigapascal um. Das ergibt '+(10*x)+' GPa.')
     case 'massstab':return answers('Auf einem maßhaltigen Ausdruck ist ein Teil '+(10*y)+' mm lang. Wie lang ist es tatsächlich bei Maßstab 1 zu '+x+'?',10*x*y+' mm',10*y+' mm',10*y/x%1===0?10*y/x+' mm':20*x*y+' mm','Multipliziere die Papierlänge mit '+x+'. Die Zeichnung ist verkleinert.')
     case 'welle':return answers('Die Welle dreht sich '+60*x+' Mal pro Minute. Wie groß ist ω?',(2*x)+'π rad/s',x+'π rad/s',(120*x)+'π rad/s','Bei '+x+' Umdrehungen pro Sekunde ist ω = 2π · '+x+' rad/s.')
+    case 'funktion':return answers('Mit g[z_] := '+x+' z + '+y+' gilt g[2] = …',2*x+y,x+y,2*(x+y),'Ersetze z durch 2. Die Eingabe ergibt '+x+' · 2 + '+y+' = '+(2*x+y)+'.')
+    case 'genau':return answers('Wie lässt sich 1/'+(x+2)+' exakt als rationaler Wert eingeben?', '1/'+(x+2),'1./'+(x+2),'N[1/'+(x+2)+']','Verwende einen Quotienten aus zwei ganzen Zahlen. Die anderen Ausdrücke liefern Näherungen.')
+    case 'lichtmix':return answers('Nach zwei Halbierungen liefert ein Signal noch '+x+' Einheiten. Wie hell war es am Anfang?',4*x,2*x,8*x,'Um die Halbierungen rückgängig zu machen, verdopple den Wert zweimal.')
+    case 'tangentenschnitt':return answers('Wo schneiden sich die Tangenten an f(t) = t² bei t = '+x+' und t = '+(x+2*y)+'? Gesucht ist nur t.',x+y,x,x+2*y,'Die Tangenten an die Normalparabel schneiden sich bei der mittleren Abszisse der beiden Berührpunkte. Das ergibt '+(x+y)+'.')
+    case 'intervall':return answers('Wie viele Nullstellen hat sin(' + x + 't) im abgeschlossenen Intervall [0, π]?',x+1,x,x-1,'Die Nullstellen sind kπ/'+x+' für k = 0 bis '+x+' einschließlich. Zähle die Null mit.')
+    case 'integral':return answers('Eine Figur läuft '+(x+y)+' m nach rechts und '+y+' m zurück. Welche Ortsänderung bleibt?',x+' m',x+2*y+' m',x+y+' m','Ziehe die Bewegung nach links von der Bewegung nach rechts ab. Die gesamte Strecke wäre dagegen '+(x+2*y)+' m.')
+    case 'stamm':return answers('F(t) = t² + C und F('+x+') = '+(x*x+y)+'. Bestimme C.',y,x*x+y,2*x*x+y,'Setze '+x+' ein und ziehe das Quadrat '+x*x+' vom vorgegebenen Wert ab.')
+    case 'substitution':return answers('Substitution u = t² + '+y+'. Was wird aus der oberen Grenze t = '+x+'?',x*x+y,x*x,x*x-y,'Setze '+x+' in den gesamten Ausdruck für u ein. Die neue Grenze lautet '+(x*x+y)+'.')
+    case 'dgl':return answers('y′ = '+x+'y und y(0) = '+y+'. Welche Steigung hat die Lösung an der Stelle 0?',x*y,y,x*y+x,'Setze den Funktionswert in die rechte Seite ein. Die Anfangssteigung beträgt '+x+' · '+y+'.')
+    case 'gradient':return answers('f(x, y) = x² + 2y². Bestimme ∂f/∂y an ('+x+', '+y+').',4*y,2*y,4*y+x,'Bei festem x ist die partielle Ableitung nach y gleich 4y. Setze '+y+' ein.')
+    case 'mittelwert':return answers('Wie groß ist der Median von '+[x-1,x,x+2,x+7,x+12].join(', ')+'?',x+2,x,x+7,'Bei fünf sortierten Werten ist die dritte Zahl der Median.')
+    case 'binomial':return answers('Bei '+x+' unabhängigen fairen Münzwürfen gibt es wie viele mögliche Reihenfolgen?',2**x,2**(x-1),2**(x+1),'Jeder Wurf verdoppelt die Zahl der Folgen. Zwei hoch '+x+' ergibt '+2**x+'.')
+    case 'bedingt':return answers('Auf '+(x+y)+' grünen Karten sind '+x+' Sterne, höchstens einer pro Karte. Wie groß ist P(Stern ∣ grün) bei einer zufälligen Ziehung?',x+'/'+(x+y),x+'/'+(x+y+1),(x+y)+'/'+x,'Teile die '+x+' Treffer durch die Anzahl aller '+(x+y)+' grünen Karten.')
+    case 'streuung':return answers('Alle Abweichungen einer Gruppe mit positiver Varianz werden mit '+x+' multipliziert. Welchen Faktor erhält die Varianz?',x*x,x,1,'Abweichungen werden quadriert. Der Faktor ist deshalb '+x+'² = '+x*x+'.')
+    case 'ecke':return answers('Die Zielfunktion ist 3u + 2v. Welchen Wert hat sie bei ('+x+', '+y+')?',3*x+2*y,3*x+y,2*x+y,'Setze beide Koordinaten ein und addiere '+3*x+' und '+2*y+'.')
     default:return null
   }
 }

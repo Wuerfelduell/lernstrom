@@ -1,0 +1,358 @@
+[
+  {
+    "id": "mittelwert",
+    "unit": "plus",
+    "title": "Welcher Durchschnitt passt zu diesen Zahlen?",
+    "heading": "Mittelwert und Median",
+    "level": "Basis",
+    "idea": "Ein einziger deutlich größerer Wert verschiebt den Mittelwert. Bei fünf sortierten Beobachtungen ist der Median der mittlere Eintrag.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "2, 3, 4, 5, 6",
+        "speech": "Diese fünf Wartezeiten haben zunächst denselben Mittelwert und Median. Beide liegen bei vier Minuten."
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "2, 3, 4, 5, 26",
+        "speech": "Die letzte Person wartet jetzt zwanzig Minuten länger. Was macht das mit dem Durchschnitt?"
+      },
+      {
+        "start": 11.8,
+        "end": 17.2,
+        "formula": "2 + 3 + 4 + 5 + 26 = 40",
+        "speech": "Addiere alle fünf Zeiten. Zusammen sind das jetzt vierzig Minuten."
+      },
+      {
+        "start": 17.7,
+        "end": 22.8,
+        "formula": "Mittelwert = 40 / 5 = 8",
+        "speech": "Gleichmäßig verteilt wären das acht Minuten pro Person. Der Mittelwert hat sich verdoppelt."
+      },
+      {
+        "start": 23.3,
+        "end": 28.6,
+        "formula": "Median = 4",
+        "speech": "Für den Median sortierst du die Zeiten. In der Mitte steht weiterhin die Vier."
+      },
+      {
+        "start": 29.1,
+        "end": 34.4,
+        "formula": "8 min     oder     4 min?",
+        "speech": "Der Mittelwert berücksichtigt die gesamte Wartezeit. Der Median beschreibt die Mitte der sortierten Liste."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "With[{d = {2, 3, 4, 5, 26}}, {Mean[d], Median[d]}]",
+    "answer": "{8, 4}",
+    "extra": "Beide Kennzahlen beantworten unterschiedliche Fragen. Wenn du wissen willst, wie viel Wartezeit insgesamt angefallen ist, hilft der Mittelwert zusammen mit der Anzahl. Der Median ist robuster gegenüber einzelnen Ausreißern.",
+    "questions": [
+      {
+        "q": "Wie lautet der Median von 1, 2, 3, 4, 90?",
+        "choices": [
+          "3",
+          "20",
+          "90"
+        ],
+        "why": "Die fünf Zahlen sind bereits sortiert. An der dritten Position steht die Drei."
+      },
+      {
+        "q": "Wie lautet der Median der Zahlen 1, 4, 8, 20?",
+        "choices": [
+          "6",
+          "4",
+          "8"
+        ],
+        "why": "Bei einer geraden Anzahl nimmst du hier das arithmetische Mittel der beiden mittleren Werte. Vier plus acht geteilt durch zwei ergibt sechs."
+      }
+    ]
+  },
+  {
+    "id": "binomial",
+    "unit": "plus",
+    "title": "Wie oft fallen genau zwei Köpfe?",
+    "heading": "Binomialverteilung",
+    "level": "Basis",
+    "idea": "Drei unabhängige Würfe mit einer fairen Münze geben acht gleich wahrscheinliche Reihenfolgen. Zähle die passenden Pfade.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "n = 3     p = 1/2",
+        "speech": "Eine faire Münze fliegt dreimal. Wie wahrscheinlich sind genau zweimal Kopf?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "2³ = 8",
+        "speech": "Jeder Wurf hat zwei Möglichkeiten. Daraus entstehen acht gleich wahrscheinliche Folgen."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "KKZ     KZK     ZKK",
+        "speech": "Für zwei Köpfe brauchen wir einmal Zahl. Dafür gibt es drei mögliche Positionen."
+      },
+      {
+        "start": 17.5,
+        "end": 22.6,
+        "formula": "P(KKZ) = (1/2)³ = 1/8",
+        "speech": "Jede einzelne Reihenfolge hat die Wahrscheinlichkeit ein Achtel. Die Würfe sind unabhängig."
+      },
+      {
+        "start": 23.1,
+        "end": 28.4,
+        "formula": "P(X = 2) = 3 · 1/8 = 3/8",
+        "speech": "Addiere die drei passenden Fälle. Das ergibt drei Achtel oder siebenunddreißig Komma fünf Prozent."
+      },
+      {
+        "start": 28.9,
+        "end": 34.4,
+        "formula": "P(X ≥ 2) = 4/8 = 1/2",
+        "speech": "Bei mindestens zwei Köpfen zählt zusätzlich dreimal Kopf. Dann ist es genau die Hälfte."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "PDF[BinomialDistribution[3, 1/2], 2]",
+    "answer": "3/8",
+    "extra": "Für genau k Erfolge in n unabhängigen Versuchen mit gleicher Erfolgswahrscheinlichkeit p gilt P(X = k) = Binomial(n,k) · p^k · (1 − p)^(n−k). Das K steht in der Animation für Kopf, das Z für Zahl.",
+    "questions": [
+      {
+        "q": "Wie viele der acht Folgen enthalten genau einen Kopf?",
+        "choices": [
+          "3",
+          "1",
+          "4"
+        ],
+        "why": "Der einzelne Kopf kann vorne, in der Mitte oder hinten stehen."
+      },
+      {
+        "q": "Wie groß ist die Chance auf mindestens einen Kopf bei drei unabhängigen fairen Würfen?",
+        "choices": [
+          "7/8",
+          "3/8",
+          "1/2"
+        ],
+        "why": "Nur die Folge ZZZ enthält gar keinen Kopf. Ziehe ihre Wahrscheinlichkeit ein Achtel von eins ab."
+      }
+    ]
+  },
+  {
+    "id": "bedingt",
+    "unit": "plus",
+    "title": "Was verändert die Zusatzinformation?",
+    "heading": "Bedingte Wahrscheinlichkeit",
+    "level": "Klausur",
+    "idea": "Schränke zuerst die Grundmenge ein. Zähle anschließend nur innerhalb dieser Gruppe, wie viele Fälle die zweite Eigenschaft erfüllen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "12 Karten",
+        "speech": "Wir mischen zwölf Karten. Sechs tragen einen Stern und vier dieser Sternkarten sind blau."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "P(Stern) = 6/12",
+        "speech": "Ziehe eine Karte. Die Wahrscheinlichkeit für einen Stern beträgt genau ein Halb."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "8 blaue Karten",
+        "speech": "Jetzt erfährst du, dass die Karte blau ist. Nur noch acht Karten kommen infrage."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "P(Stern ∣ blau) = 4/8",
+        "speech": "Vier der acht blauen Karten tragen einen Stern. Die Chance bleibt bei einem Halb."
+      },
+      {
+        "start": 23.5,
+        "end": 28.7,
+        "formula": "P(blau ∣ Stern) = 4/6",
+        "speech": "Umgekehrt sind von sechs Sternkarten vier blau. Jetzt teilst du also durch sechs."
+      },
+      {
+        "start": 29.2,
+        "end": 34.7,
+        "formula": "4/8 ≠ 4/6",
+        "speech": "Der gemeinsame Teil ist derselbe. Die Bedingung bestimmt, durch welche Anzahl du teilst."
+      }
+    ],
+    "seconds": 35.6,
+    "code": "With[{s = 6, b = 8, gemeinsam = 4}, {gemeinsam/b, gemeinsam/s}]",
+    "answer": "{1/2, 2/3}",
+    "extra": "Bei einer Bedingung mit positiver Wahrscheinlichkeit ist P(A ∣ B) = P(A ∩ B)/P(B). Hier sind die Merkmale sogar unabhängig. Dann ist P(Stern ∣ blau) = P(Stern) und P(blau ∣ Stern) = P(blau). Die beiden bedingten Werte müssen trotzdem nicht gleich sein.",
+    "questions": [
+      {
+        "q": "Wie viele Karten sind weder blau noch mit Stern markiert?",
+        "choices": [
+          "2",
+          "4",
+          "6"
+        ],
+        "why": "Acht Karten sind blau. Zwei weitere sind nicht blau und tragen einen Stern. Von zwölf bleiben zwei."
+      },
+      {
+        "q": "Welcher Nenner gehört zu P(blau ∣ Stern)?",
+        "choices": [
+          "6",
+          "8",
+          "12"
+        ],
+        "why": "Die bekannte Bedingung lautet Stern. Die Grundmenge besteht daher aus den sechs Sternkarten."
+      }
+    ]
+  },
+  {
+    "id": "streuung",
+    "unit": "plus",
+    "title": "Gleicher Mittelwert, gleiche Streuung?",
+    "heading": "Varianz und Standardabweichung",
+    "level": "Basis",
+    "idea": "Vergleiche zwei vollständige Dreiergruppen. Für die beschreibende Varianz teilen wir hier durch die Anzahl der Werte.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "A = {4, 5, 6}     B = {2, 5, 8}",
+        "speech": "Beide Gruppen haben im Mittel fünf. Wie weit liegen ihre Punkte auseinander?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "A − 5 = {−1, 0, 1}",
+        "speech": "Ziehe in der ersten Gruppe jeweils fünf ab. Die Abweichungen liegen nahe bei null."
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "B − 5 = {−3, 0, 3}",
+        "speech": "In der zweiten Gruppe sind die äußeren Abstände dreimal so groß."
+      },
+      {
+        "start": 17.8,
+        "end": 23,
+        "formula": "Var(A) = (1 + 0 + 1)/3 = 2/3",
+        "speech": "Bilde den Mittelwert der quadrierten Abweichungen. In der ersten Gruppe sind das zwei Drittel."
+      },
+      {
+        "start": 23.5,
+        "end": 28.8,
+        "formula": "Var(B) = (9 + 0 + 9)/3 = 6",
+        "speech": "Bei der zweiten Gruppe kommt sechs heraus. Ihre Varianz ist neunmal so groß."
+      },
+      {
+        "start": 29.3,
+        "end": 34.8,
+        "formula": "σ(B) = 3 · σ(A)",
+        "speech": "Für die Standardabweichung ziehst du die Wurzel. Damit bleibt der Faktor drei."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "Map[Function[d, Mean[(d - Mean[d])^2]], {{4, 5, 6}, {2, 5, 8}}]",
+    "answer": "{2/3, 6}",
+    "extra": "Wir betrachten die Gruppen als vollständig und dividieren durch n. Für die korrigierte Stichprobenvarianz würdest du durch n − 1 teilen. Der Mathematica-Befehl Variance für eine Zahlenliste verwendet diese Korrektur. Im Beispiel wird deshalb die Definition direkt berechnet.",
+    "questions": [
+      {
+        "q": "Was passiert mit der Varianz, wenn du überall 10 addierst?",
+        "choices": [
+          "Sie bleibt gleich",
+          "Sie steigt um 10",
+          "Sie wird hundertmal so groß"
+        ],
+        "why": "Der Mittelwert steigt ebenfalls um zehn. Alle Abweichungen vom Mittelwert bleiben gleich."
+      },
+      {
+        "q": "Alle Abweichungen werden verdoppelt. Was passiert mit der Varianz?",
+        "choices": [
+          "Sie vervierfacht sich",
+          "Sie verdoppelt sich",
+          "Sie bleibt gleich"
+        ],
+        "why": "Abweichungen gehen quadratisch in die Varianz ein. Der Faktor zwei wird zu vier."
+      }
+    ]
+  },
+  {
+    "id": "ecke",
+    "unit": "plus",
+    "title": "An welcher Ecke liegt das Optimum?",
+    "heading": "Lineare Optimierung im Koordinatensystem",
+    "level": "Klausur",
+    "idea": "Ein lineares Ziel soll auf einem begrenzten Vieleck maximal werden. Bestimme die zulässigen Ecken und vergleiche die Zielwerte.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "Z = 3x + 2y",
+        "speech": "Drei Punkte pro Stück links und zwei pro Stück rechts. Was ist maximal möglich?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "0 ≤ x ≤ 4     0 ≤ y ≤ 3",
+        "speech": "Die Einzelgrenzen ergeben ein Rechteck. Rechts endet es bei vier und oben bei drei."
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "x + y ≤ 5",
+        "speech": "Die Summe darf höchstens fünf betragen. Dadurch fällt die rechte obere Ecke weg."
+      },
+      {
+        "start": 17.8,
+        "end": 23.2,
+        "formula": "(2, 3)     (4, 1)",
+        "speech": "Die schräge Linie schneidet oben bei zwei und rechts bei eins."
+      },
+      {
+        "start": 23.7,
+        "end": 29.1,
+        "formula": "Z(2, 3) = 12     Z(4, 1) = 14",
+        "speech": "Teste beide Schnittpunkte. Links bekommst du zwölf Punkte und rechts vierzehn."
+      },
+      {
+        "start": 29.6,
+        "end": 35.1,
+        "formula": "Z(0, 0) = 0    Z(4, 0) = 12    Z(0, 3) = 6",
+        "speech": "Prüfe auch die drei übrigen Ecken. Keine davon liefert einen höheren Wert."
+      },
+      {
+        "start": 35.6,
+        "end": 41,
+        "formula": "Maximum 14 bei (4, 1)",
+        "speech": "Vier Einheiten von x und eine von y bringen zusammen vierzehn Punkte."
+      }
+    ],
+    "seconds": 41.9,
+    "code": "Maximize[{3 x + 2 y, 0 <= x <= 4 && 0 <= y <= 3 && x + y <= 5}, {x, y}]",
+    "answer": "{14, {x → 4, y → 1}}",
+    "extra": "Bei einem nichtleeren beschränkten zulässigen Polygon erreicht eine lineare Zielfunktion das Maximum in mindestens einer Ecke. Ist eine ganze Kante optimal, sind auch beide zugehörigen Ecken optimal. Hier ist (4, 1) die einzige optimale Ecke.",
+    "questions": [
+      {
+        "q": "Warum ist (4, 3) nicht zulässig?",
+        "choices": [
+          "Die Summe ist größer als fünf",
+          "x ist größer als vier",
+          "y ist negativ"
+        ],
+        "why": "Die Einzelgrenzen werden eingehalten, aber 4 + 3 = 7 verletzt die Summengrenze."
+      },
+      {
+        "q": "Was ergibt Z = 3x + 2y an der Ecke (2, 3)?",
+        "choices": [
+          "12",
+          "13",
+          "14"
+        ],
+        "why": "Dreimal zwei plus zweimal drei ergibt zwölf."
+      }
+    ]
+  }
+]

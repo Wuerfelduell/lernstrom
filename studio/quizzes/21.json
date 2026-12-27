@@ -1,0 +1,92 @@
+[
+  {
+    "id": "integral",
+    "track": "quiz-21",
+    "offset": 0,
+    "prompt": "6 m nach rechts, dann 4 m nach links. Wie lang ist der gesamte Weg?",
+    "choices": [
+      "2 m",
+      "10 m",
+      "−2 m"
+    ],
+    "correct": 1,
+    "note": "Der Weg zählt beide Abschnitte positiv.",
+    "question": "Sechs Meter nach rechts, dann vier nach links. Wie lang ist der gesamte Weg?",
+    "solution": "B stimmt. Für die Strecke addieren wir beide Längen. Sechs plus vier ergibt zehn Meter.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17
+  },
+  {
+    "id": "stamm",
+    "track": "quiz-21",
+    "offset": 17,
+    "prompt": "F(x) = x² + C und F(1) = 6. Was ist C?",
+    "choices": [
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 0,
+    "note": "Einsetzen ergibt 1 + C = 6.",
+    "question": "Unsere Parabel soll bei eins den Wert sechs haben. Welche Konstante passt?",
+    "solution": "A stimmt. Eins zum Quadrat ist eins. Addiere fünf, dann stimmt der gewünschte Wert.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 16.9
+  },
+  {
+    "id": "substitution",
+    "track": "quiz-21",
+    "offset": 33.9,
+    "prompt": "u = x². Was wird aus der oberen Grenze x = 2?",
+    "choices": [
+      "1",
+      "2",
+      "4"
+    ],
+    "correct": 2,
+    "note": "Die neue Grenze ist 2² = 4.",
+    "question": "Die obere Grenze ist jetzt zwei. Welche Grenze gehört zur neuen Variablen?",
+    "solution": "C ist richtig. Die obere Grenze wird ebenfalls quadriert. Zwei zum Quadrat ergibt vier.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.3
+  },
+  {
+    "id": "dgl",
+    "track": "quiz-21",
+    "offset": 50.2,
+    "prompt": "y′ = 2y und y(0) = 4. Welche Anfangssteigung gilt?",
+    "choices": [
+      "4",
+      "8",
+      "16"
+    ],
+    "correct": 1,
+    "note": "Zweimal der Anfangswert ergibt acht.",
+    "question": "Der Anfangswert ist jetzt vier. Welche Steigung folgt direkt aus der Gleichung?",
+    "solution": "B stimmt. Setze vier für die Höhe ein. Das Doppelte davon ist acht.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 16.6
+  },
+  {
+    "id": "gradient",
+    "track": "quiz-21",
+    "offset": 66.8,
+    "prompt": "Markiert ist P = (1, 2). Was ergibt ∇f = (2x, 4y) dort?",
+    "choices": [
+      "(2, 8)",
+      "(4, 4)",
+      "(1, 2)"
+    ],
+    "correct": 0,
+    "note": "Setze die Koordinaten einzeln ein.",
+    "question": "Welche Zahlen erhältst du für die erste und die zweite Komponente am markierten Punkt?",
+    "solution": "A stimmt. Zweimal eins ergibt zwei. Viermal zwei ergibt acht. So bekommst du beide Komponenten.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.9
+  }
+]

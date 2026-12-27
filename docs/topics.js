@@ -58,7 +58,18 @@ export const clusters=[
  ['Vektorsumme Kräfteparallelogramm Betrag Vektoraddition','kraefte winkel projektion'],
  ['Phasenanteil Hebelregel Zustandsdiagramm Werkstoffkunde Gefüge','hebelregel gitter defekt'],
  ['Werkstoffprüfung Zugversuch Elastizitätsmodul Spannung Dehnung','elastisch dehnung spannung feder'],
- ['Drehzahl Wellenleistung Motor Getriebe Winkelgeschwindigkeit','welle zahnrad viertakt moment']
+ ['Drehzahl Wellenleistung Motor Getriebe Winkelgeschwindigkeit','welle zahnrad viertakt moment'],
+ ['Mathematica Muster Pattern Zuweisung Gleichheitszeichen Funktionsdefinition','funktion gleichheit fallform'],
+ ['Numerische Näherung Genauigkeit Brüche MachinePrecision','genau pistelle reihe newton'],
+ ['Halbwertszeit Mischung von Signalen Solve Gleichungssystem','lichtmix halbwert gauss exponent'],
+ ['Tangente Steigung Ableitung Schnittpunkt zweier Geraden','tangentenschnitt tangente ableitung schnitt'],
+ ['Sinus Nullstellen Reduce Intervall Lösen im Bereich','intervall ungleichung arcsin sinus'],
+ ['Integration Stammfunktion bestimmtes Integral Fläche Integrationsgrenzen','stamm integral substitution kette'],
+ ['Anfangswert Differenzialgleichung Differentialgleichung DGL Wachstum','dgl stamm exponent halbwert'],
+ ['partielle Ableitung mehrdimensionale Funktion Vektoranalysis Steigung','gradient tangente projektion winkel'],
+ ['Statistik Streuung arithmetisches Mittel Median Ausreißer Standardabweichung','mittelwert streuung toleranz'],
+ ['Wahrscheinlichkeit Kombinatorik Stochastik Bernoulli Zufallsversuch','binomial bedingt pascal sitzplan'],
+ ['Operations Research lineares Programm grafische Optimierung zulässiger Bereich','ecke ungleichung extrem schnitt']
 ].map(([label,ids])=>({label,ids:ids.split(' ')}))
 
 function words(l){

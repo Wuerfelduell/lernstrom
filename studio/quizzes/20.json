@@ -1,0 +1,92 @@
+[
+  {
+    "id": "funktion",
+    "track": "quiz-20",
+    "offset": 0,
+    "prompt": "g[t_] := 2 t + 1. Was liefert g[4]?",
+    "choices": [
+      "8",
+      "g[4]",
+      "9"
+    ],
+    "correct": 2,
+    "note": "Die Vier ersetzt t. Zweimal vier plus eins.",
+    "question": "Die Funktion verdoppelt die Eingabe und addiert eins. Was liefert sie für vier?",
+    "solution": "C stimmt. Die Vier passt zum Muster und wird eingesetzt. Zweimal vier plus eins ergibt neun.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.3
+  },
+  {
+    "id": "genau",
+    "track": "quiz-20",
+    "offset": 16.3,
+    "prompt": "Welche Eingabe bleibt exakt?",
+    "choices": [
+      "1/3",
+      "1./3",
+      "N[1/3]"
+    ],
+    "correct": 0,
+    "note": "Nur der Bruch enthält keine Näherung.",
+    "question": "Welche dieser Eingaben hält ein Drittel als exakten Bruch fest?",
+    "solution": "A ist richtig. Die anderen beiden Eingaben führen schon bei der Auswertung zu einer Näherung.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.4
+  },
+  {
+    "id": "lichtmix",
+    "track": "quiz-20",
+    "offset": 32.7,
+    "prompt": "Start 32, Halbwertszeit 4 min. Was bleibt nach 8 min?",
+    "choices": [
+      "4",
+      "8",
+      "16"
+    ],
+    "correct": 1,
+    "note": "Nach zwei Halbierungen bleibt ein Viertel.",
+    "question": "Der zweite Lichtpunkt startet bei zweiunddreißig. Wie viel bleibt nach acht Minuten?",
+    "solution": "B stimmt. In acht Minuten halbiert sich die Helligkeit zweimal. Aus zweiunddreißig werden acht.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.1
+  },
+  {
+    "id": "tangentenschnitt",
+    "track": "quiz-20",
+    "offset": 49.8,
+    "prompt": "Welche Steigung hat die Tangente an f(x) = x² bei x = 4?",
+    "choices": [
+      "8",
+      "4",
+      "16"
+    ],
+    "correct": 0,
+    "note": "f′(x) = 2x. Setze x = 4 ein.",
+    "question": "Welche Steigung besitzt die Tangente an diese Parabel bei der Stelle vier?",
+    "solution": "A ist richtig. Die Ableitung ist zweimal x. Setze vier ein, dann erhältst du acht.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 16.5
+  },
+  {
+    "id": "intervall",
+    "track": "quiz-20",
+    "offset": 66.3,
+    "prompt": "Wie viele Nullstellen hat sin(2x) im offenen Intervall (0, π)?",
+    "choices": [
+      "3",
+      "2",
+      "1"
+    ],
+    "correct": 2,
+    "note": "Nur π/2 liegt echt zwischen 0 und π.",
+    "question": "Wie viele Lösungen gibt es, wenn beide Grenzen ausgeschlossen sind?",
+    "solution": "C stimmt. Null und Pi fallen weg. Damit bleibt nur eine einzige Lösung übrig.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.5
+  }
+]
