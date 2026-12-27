@@ -200,6 +200,27 @@ export function exercise(lesson,date,n=0){
     case 'bedingt':return answers('Auf '+(x+y)+' grünen Karten sind '+x+' Sterne, höchstens einer pro Karte. Wie groß ist P(Stern ∣ grün) bei einer zufälligen Ziehung?',x+'/'+(x+y),x+'/'+(x+y+1),(x+y)+'/'+x,'Teile die '+x+' Treffer durch die Anzahl aller '+(x+y)+' grünen Karten.')
     case 'streuung':return answers('Alle Abweichungen einer Gruppe mit positiver Varianz werden mit '+x+' multipliziert. Welchen Faktor erhält die Varianz?',x*x,x,1,'Abweichungen werden quadriert. Der Faktor ist deshalb '+x+'² = '+x*x+'.')
     case 'ecke':return answers('Die Zielfunktion ist 3u + 2v. Welchen Wert hat sie bei ('+x+', '+y+')?',3*x+2*y,3*x+y,2*x+y,'Setze beide Koordinaten ein und addiere '+3*x+' und '+2*y+'.')
+    case 'waerme':return answers('Ein Körper mit '+x+' kg und c = 500 J/(kg · K) wird um '+2*y+' K wärmer. Wie groß ist Q bei konstantem c ohne Phasenwechsel?',x*y+' kJ',2*x*y+' kJ',1000*x*y+' kJ','Multipliziere '+x+' · 500 · '+2*y+' und teile die Joule durch 1000. Das ergibt '+(x*y)+' Kilojoule.')
+    case 'gegenstrom':{
+      const k=x+10*y
+      return answers('Am selben Ende eines Wärmetauschers sind es '+(60+k)+' °C und 60 °C. Welche Temperaturdifferenz liegt dort vor?',k+' K',(120+k)+' K',(60+k)+' K','Ziehe 60 vom größeren Wert ab. Die Differenz ist '+k+' Kelvin.')
+    }
+    case 'uebersetzung':return answers('Ein Getriebe halbiert die Drehzahl, dann drittelt es sie. Am Eingang zählst du '+6*x*y+' Runden. Wie viele sind es am Ausgang?',x*y,2*x*y,3*x*y,'Teile zuerst durch zwei und danach durch drei. Bei Gesamtübersetzung 6 bleiben '+x*y+' Runden.')
+    case 'fraesen':return answers('Im Modell gibt es vier wirksame Zähne und 0,0'+x+' mm Vorschub pro Zahn. Wie viel ist das pro Runde?',x/25+' mm',x/100+' mm',x/10+' mm','Vier mal '+x+' Hundertstel sind '+4*x+' Hundertstel Millimeter pro Umdrehung.')
+    case 'band':{
+      const t=choose([2,3,4,5,6,10,12,15,20,30])
+      return answers('Im laufenden Betrieb passiert alle '+t+' Sekunden ein Paket die Markierung. Wie viele sind es pro Minute?',60/t,60*t,120/t,'Teile 60 Sekunden durch die Zeit pro Paket. Es sind '+60/t+' Pakete pro Minute.')
+    }
+    case 'partiell':return answers('Für die partielle Integration wählst du u = '+x+'t. Wie lautet u′?',x,x+'t',2*x,'Die Ableitung eines linearen Terms ist sein Steigungsfaktor. Hier bleibt '+x+' übrig.')
+    case 'trapez':return answers('Randhöhen '+x+' und '+(x+2*y)+', Breite 2. Wie groß ist die Trapezfläche?',2*(x+y),x+y,4*(x+y),'Die mittlere Höhe beträgt '+(x+y)+'. Multipliziere sie mit der Breite zwei.')
+    case 'feld':return answers('Bestimme div F für F(x, y) = ('+x+'x, −'+y+'y).',x-y,x+y,x,'Die Ableitung der ersten Komponente nach x ist '+x+'. Die Ableitung der zweiten nach y ist −'+y+'. Addiere beide.')
+    case 'doppelintegral':return answers('Die obere Kante eines Dreiecks liegt auf u + v = '+(x+y)+'. Wo endet der vertikale Streifen bei u = '+x+'?',y,x+y,2*x+y,'Stelle nach v um. An der eingesetzten Stelle bleibt '+(x+y)+' − '+x+' = '+y+'.')
+    case 'plan':return answers('Drei Wege führen zum Ziel. Ein direkter Weg dauert '+(x+y+2)+' Minuten, die beiden anderen dauern '+x+' + '+y+' und '+(x+2)+' + '+(y+1)+' Minuten. Wie kurz ist der schnellste Weg?',(x+y)+' min',(x+y+2)+' min',(x+y+3)+' min','Addiere zuerst die Wegezeiten getrennt. Das Minimum ist '+(x+y)+' Minuten.')
+    case 'linearkombi':return answers('Der Vektor b ist ('+x+', '+y+'). Wie lautet −2b?', '('+(-2*x)+', '+(-2*y)+')','('+2*x+', '+2*y+')','('+(-2*x)+', '+2*y+')','Multipliziere beide Komponenten mit minus zwei. Die Richtung kehrt sich um.')
+    case 'quotientpolar':return answers('In der Polarform hat der Zähler den Winkel '+10*(x+y)+'° und der Nenner '+10*y+'°. Wohin zeigt der Quotient?',10*x+'°',(-10*x)+'°',10*(x+2*y)+'°','Subtrahiere die Winkel. Das ergibt '+10*x+' Grad.')
+    case 'sinspitze':return answers('Was ist der kleinste Wert von '+x+' sin(2t) − '+y+'?',-x-y,x-y,-y,'Die Mittellinie liegt bei −'+y+'. Ziehe davon die Amplitude '+x+' ab.')
+    case 'linsolve':return answers('Eine erweiterte Matrix hat die Zeilen (1, 1, '+x+') und (0, 0, '+y+'). Wie viele Lösungen gibt es?','Keine','Genau eine','Unendlich viele','Die zweite Zeile fordert 0 = '+y+'. Keine Wahl der Unbekannten erfüllt das.')
+    case 'regel':return answers('Was ergibt (x + '+x+') /. {x -> '+y+'}?',x+y,y,x+y+1,'Ersetze x zuerst durch '+y+' und zähle dann '+x+' dazu.')
     default:return null
   }
 }

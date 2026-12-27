@@ -1,4 +1,4 @@
-const VERSION='lernstrom-shell-a35f1585d787f9bd'
+const VERSION='lernstrom-shell-af52f06a4de015c7'
 const revision=VERSION.split('-').pop()
 const FAVORITES='lernstrom-saved-v1'
 const SCOPE=self.registration.scope

@@ -1,0 +1,376 @@
+[
+  {
+    "id": "partiell",
+    "unit": "plus",
+    "title": "Welcher Faktor soll verschwinden?",
+    "heading": "Partielle Integration",
+    "level": "Klausur",
+    "idea": "Verwandle das Produkt aus t und einer Exponentialfunktion in zwei einfachere Teile und prüfe das Ergebnis durch Ableiten.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "∫ t · eᵗ dt",
+        "speech": "Wie integrierst du dieses Produkt? Der Trick steckt in der Produktregel für die Ableitung."
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "∫ u v′ dt = u v − ∫ u′ v dt",
+        "speech": "Stellst du die Produktregel nach einem der beiden Integrale um, erhältst du diese Formel."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "u = t    →    u′ = 1",
+        "speech": "Wähle den linearen Faktor zum Ableiten. Aus ihm wird einfach eine Eins."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "v′ = eᵗ    →    v = eᵗ",
+        "speech": "Der andere Faktor bleibt beim Integrieren erhalten. Das macht die Rechnung kurz."
+      },
+      {
+        "start": 22.9,
+        "end": 28.6,
+        "formula": "t eᵗ − ∫ eᵗ dt",
+        "speech": "Schreibe zuerst das Produkt auf. Im zweiten Integral fehlt jetzt der lineare Faktor."
+      },
+      {
+        "start": 29.1,
+        "end": 34.1,
+        "formula": "(t − 1) eᵗ + C",
+        "speech": "Ziehe die Exponentialfunktion ab und klammere sie aus. Vergiss die Integrationskonstante nicht."
+      },
+      {
+        "start": 34.6,
+        "end": 39.7,
+        "formula": "eᵗ + (t − 1)eᵗ = t eᵗ",
+        "speech": "Zur Probe leitest du das Ergebnis ab. Zwei Terme heben sich auf."
+      }
+    ],
+    "seconds": 40.6,
+    "code": "FullSimplify[D[(t - 1) Exp[t] + c, t] == t Exp[t]]",
+    "answer": "True",
+    "extra": "Aus (uv)′ = u′v + uv′ folgt nach Integration die Regel im Film. Eine gute Wahl für u vereinfacht den Integranden beim Ableiten. Bei einem Polynom sinkt dabei der Grad.",
+    "questions": [
+      {
+        "q": "Wie lautet eine Stammfunktion von 2t · eᵗ?",
+        "choices": [
+          "2(t − 1)eᵗ",
+          "2(t + 1)eᵗ",
+          "2t eᵗ"
+        ],
+        "why": "Der konstante Faktor 2 bleibt beim Integrieren erhalten."
+      },
+      {
+        "q": "Welchen Wert hat das Integral von t · eᵗ von 0 bis 1?",
+        "choices": [
+          "1",
+          "0",
+          "e"
+        ],
+        "why": "Setze die Grenzen in (t − 1)eᵗ ein. Es ergibt sich 0 − (−1)."
+      }
+    ]
+  },
+  {
+    "id": "trapez",
+    "unit": "plus",
+    "title": "Warum ist die Schätzung zu groß?",
+    "heading": "Zusammengesetzte Trapezregel",
+    "level": "Aufbau",
+    "idea": "Vergleiche die echte Fläche einer Parabel mit der Fläche unter einer und unter zwei Sehnen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "f(t) = t²     0 ≤ t ≤ 2",
+        "speech": "Wir wollen die Fläche unter dieser Parabel schätzen. Zuerst kennen wir nur die Randwerte."
+      },
+      {
+        "start": 5.7,
+        "end": 10.9,
+        "formula": "f(0) = 0    f(2) = 4",
+        "speech": "Verbinde die beiden Punkte durch eine Gerade. Darunter liegt hier ein Dreieck."
+      },
+      {
+        "start": 11.4,
+        "end": 16.4,
+        "formula": "T₁ = 2 · (0 + 4) / 2 = 4",
+        "speech": "Die mittlere Höhe ist zwei. Multipliziert mit der Breite zwei ergibt das vier."
+      },
+      {
+        "start": 16.9,
+        "end": 22.1,
+        "formula": "f(1) = 1",
+        "speech": "Nimm nun die Mitte dazu. Aus einer schrägen Kante werden zwei kürzere Kanten."
+      },
+      {
+        "start": 22.6,
+        "end": 27.8,
+        "formula": "T₂ = 0,5 + 2,5 = 3",
+        "speech": "Die Teilflächen sind ein Halb und zweieinhalb. Zusammen ergibt das drei."
+      },
+      {
+        "start": 28.3,
+        "end": 33.5,
+        "formula": "∫₀² t² dt = 8/3",
+        "speech": "Die echte Fläche ist acht Drittel. Beide Schätzungen liegen darüber. Siehst du den Spalt?"
+      },
+      {
+        "start": 34,
+        "end": 39,
+        "formula": "T₄ = 2,75",
+        "speech": "Die Parabel ist nach oben gekrümmt. Mehr Teilstücke verkleinern hier den Abstand zur Kurve."
+      }
+    ],
+    "seconds": 39.9,
+    "code": "{Table[With[{h = 2/n}, h Sum[((k h)^2 + ((k + 1) h)^2)/2, {k, 0, n - 1}]], {n, {1, 2, 4}}], Integrate[t^2, {t, 0, 2}]}",
+    "answer": "{{4, 3, 11/4}, 8/3}",
+    "extra": "Ein Teilintervall der Breite h liefert h mal den Durchschnitt der beiden Randhöhen. Ein innerer Stützpunkt ist jeweils rechter Rand eines Teilstücks und linker Rand des nächsten. Bei einer Geraden ist die Trapezregel exakt.",
+    "questions": [
+      {
+        "q": "Ein Trapez hat die Randhöhen 3 und 7 bei Breite 2. Wie groß ist seine Fläche?",
+        "choices": [
+          "10",
+          "20",
+          "5"
+        ],
+        "why": "Die mittlere Höhe 5 wird mit der Breite 2 multipliziert."
+      },
+      {
+        "q": "Was gilt für eine auf dem ganzen Intervall lineare Funktion?",
+        "choices": [
+          "Die Trapezregel ist exakt.",
+          "Sie überschätzt stets.",
+          "Sie unterschätzt stets."
+        ],
+        "why": "Die Verbindungsgerade fällt mit dem Funktionsgraphen zusammen."
+      }
+    ]
+  },
+  {
+    "id": "feld",
+    "unit": "plus",
+    "title": "Woher kommen die Pfeile?",
+    "heading": "Divergenz eines Vektorfelds",
+    "level": "Aufbau",
+    "idea": "Vergleiche ein ebenes Quellfeld und eine reine Drehung. Die Divergenz misst den lokalen Nettofluss je Fläche.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "F(x, y) = (x, y)",
+        "speech": "Diese Pfeile zeigen vom Zentrum weg. Stell dir ein kleines Quadrat im Feld vor."
+      },
+      {
+        "start": 6.3,
+        "end": 11.4,
+        "formula": "div F = ∂F₁/∂x + ∂F₂/∂y",
+        "speech": "Wie viel fließt insgesamt heraus? Addiere die beiden Ableitungen in den jeweils passenden Richtungen."
+      },
+      {
+        "start": 11.9,
+        "end": 17,
+        "formula": "∂x/∂x = 1",
+        "speech": "Horizontal nimmt die erste Komponente pro Schritt um eins zu. Das liefert eine Eins."
+      },
+      {
+        "start": 17.5,
+        "end": 22.5,
+        "formula": "∂y/∂y = 1",
+        "speech": "Vertikal passiert mit der zweiten Komponente genau dasselbe. Noch eine Eins kommt dazu."
+      },
+      {
+        "start": 23,
+        "end": 28.1,
+        "formula": "div F = 1 + 1 = 2",
+        "speech": "Zusammen ergibt das zwei. Dieses Feld hat überall eine positive Divergenz."
+      },
+      {
+        "start": 28.6,
+        "end": 34,
+        "formula": "G(x, y) = (−y, x)",
+        "speech": "Drehe jetzt jeden Pfeil um neunzig Grad. Die Bewegung läuft auf Kreisen."
+      },
+      {
+        "start": 34.5,
+        "end": 39.4,
+        "formula": "div G = 0 + 0 = 0",
+        "speech": "In den passenden Richtungen bleiben die Komponenten konstant. Die Divergenz ist jetzt null."
+      }
+    ],
+    "seconds": 40.3,
+    "code": "{Div[{x, y}, {x, y}], Div[{-y, x}, {x, y}]}",
+    "answer": "{2, 0}",
+    "extra": "Die Divergenz ist ein Skalar. Im gedrehten Feld hängt die erste Komponente nur von y und die zweite nur von x ab. Beide benötigten partiellen Ableitungen verschwinden, obwohl abseits des Ursprungs Bewegung sichtbar ist.",
+    "questions": [
+      {
+        "q": "Welche Divergenz hat F = (2x, 3y)?",
+        "choices": [
+          "5",
+          "6",
+          "1"
+        ],
+        "why": "Addiere die Ableitung 2 der ersten und die Ableitung 3 der zweiten Komponente."
+      },
+      {
+        "q": "Welche Divergenz hat F = (y, x)?",
+        "choices": [
+          "0",
+          "2",
+          "x + y"
+        ],
+        "why": "Die erste Komponente hängt nicht von x ab, die zweite nicht von y."
+      }
+    ]
+  },
+  {
+    "id": "doppelintegral",
+    "unit": "plus",
+    "title": "Wo endet der schmale Streifen?",
+    "heading": "Doppelintegral über ein Dreieck",
+    "level": "Klausur",
+    "idea": "Lies die veränderliche obere Grenze aus einem Dreieck ab und integriere zuerst in vertikaler Richtung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "D mit (0, 0), (3, 0), (0, 3)",
+        "speech": "Dieses Dreieck hat zwei Seiten auf den Achsen. Seine Fläche berechnen wir mit einem Doppelintegral."
+      },
+      {
+        "start": 5.9,
+        "end": 11,
+        "formula": "x + y = 3",
+        "speech": "Die schräge Linie verbindet zwei Punkte. Auf beiden Achsen schneidet sie bei drei."
+      },
+      {
+        "start": 11.5,
+        "end": 16.7,
+        "formula": "0 ≤ x ≤ 3",
+        "speech": "Folge dem Streifen quer durch das Dreieck. Welche Breite überstreicht er dabei?"
+      },
+      {
+        "start": 17.2,
+        "end": 22.3,
+        "formula": "0 ≤ y ≤ 3 − x",
+        "speech": "Unten beginnt er bei null. Seine obere Grenze hängt davon ab, wo er steht."
+      },
+      {
+        "start": 22.8,
+        "end": 28,
+        "formula": "∫₀³ ∫₀³⁻ˣ 1 dy dx",
+        "speech": "Integriere innen die Eins über die Höhe. Übrig bleibt die Länge des Streifens."
+      },
+      {
+        "start": 28.5,
+        "end": 33.6,
+        "formula": "∫₀³ (3 − x) dx = 9/2",
+        "speech": "Integriere diese Länge von null bis drei. Das ergibt neun Halbe."
+      },
+      {
+        "start": 34.1,
+        "end": 39.1,
+        "formula": "3 · 3 / 2 = 4,5",
+        "speech": "Die einfache Dreiecksformel bestätigt das Ergebnis. Grundseite mal Höhe geteilt durch zwei."
+      }
+    ],
+    "seconds": 40,
+    "code": "Integrate[1, {x, 0, 3}, {y, 0, 3 - x}]",
+    "answer": "9/2",
+    "extra": "Die äußere Integration erfasst den gesamten Bereich auf der x-Achse. Für ein festes x läuft die innere Integration von der unteren bis zur oberen Kante. Mit konstanten Grenzen von 0 bis 3 in beiden Richtungen würdest du ein Quadrat erfassen.",
+    "questions": [
+      {
+        "q": "Welche obere Grenze gilt an der Stelle x = 2?",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "why": "Setze 2 in 3 − x ein. Der Streifen ist hier eine Einheit hoch."
+      },
+      {
+        "q": "Welche äußeren Grenzen kannst du bei vertauschter Reihenfolge für y wählen?",
+        "choices": [
+          "0 bis 3",
+          "0 bis 3 − x",
+          "0 bis 9"
+        ],
+        "why": "Das Dreieck erstreckt sich auch in y-Richtung insgesamt von 0 bis 3."
+      }
+    ]
+  },
+  {
+    "id": "plan",
+    "unit": "plus",
+    "title": "Ist die direkte Strecke die kürzeste?",
+    "heading": "Kürzester Weg im Graphen",
+    "level": "Transfer",
+    "idea": "Verfolge die vorläufigen Distanzen eines kleinen Netzes mit nichtnegativen Kanten und entdecke einen günstigeren Umweg.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "S → Z    11 min",
+        "speech": "Vom Start direkt zum Ziel sind es elf Minuten. Geht es über zwei Zwischenstationen schneller?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.2,
+        "formula": "S → A    3     S → B    8",
+        "speech": "Beschrifte zunächst alle direkten Nachbarn mit ihrer Reisezeit. Drei Minuten sind aktuell am wenigsten."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "S → A → B    3 + 2 = 5",
+        "speech": "Gehe von dort zwei Minuten weiter. So erreichst du die zweite Station schon nach fünf Minuten."
+      },
+      {
+        "start": 17.4,
+        "end": 22.5,
+        "formula": "S → A → Z    3 + 7 = 10",
+        "speech": "Über die erste Station erreichen wir auch das Ziel in zehn Minuten. Eine Minute gespart."
+      },
+      {
+        "start": 23,
+        "end": 28.2,
+        "formula": "S → A → B → Z    5 + 4 = 9",
+        "speech": "Die zweite Station kostet bisher fünf Minuten. Vier weitere bringen dich in neun Minuten ans Ziel."
+      },
+      {
+        "start": 28.7,
+        "end": 34,
+        "formula": "9 < 10 < 11",
+        "speech": "Der günstigste Weg hat hier drei Kanten. Entscheidend ist die Summe ihrer Zeiten."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "Min[11, 3 + 7, 8 + 4, 3 + 2 + 4]",
+    "answer": "9",
+    "extra": "Alle Pfeile sind gerichtet. Bei Dijkstra wählst du jeweils den unbesuchten Knoten mit der kleinsten bekannten Distanz und prüfst die ausgehenden Kanten. Hier stehen alle Gewichte für nichtnegative Minuten. Die vier möglichen Wege lassen sich auch direkt vergleichen.",
+    "questions": [
+      {
+        "q": "Wie lange dauert der Weg von S über B direkt nach Z ohne A?",
+        "choices": [
+          "12 min",
+          "9 min",
+          "8 min"
+        ],
+        "why": "Die direkten Kanten S nach B und B nach Z kosten acht und vier Minuten."
+      },
+      {
+        "q": "Welche Station wird nach dem Start zuerst fest ausgewählt?",
+        "choices": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "why": "Unter den vorläufigen Distanzen 3, 8 und 11 ist 3 die kleinste."
+      }
+    ]
+  }
+]

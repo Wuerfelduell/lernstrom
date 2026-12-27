@@ -1,0 +1,92 @@
+[
+  {
+    "id": "partiell",
+    "track": "quiz-24",
+    "offset": 0,
+    "prompt": "∫ t² · eᵗ dt mit u = t². Was ist u′?",
+    "choices": [
+      "t",
+      "2t",
+      "t³ / 3"
+    ],
+    "correct": 1,
+    "note": "Die Potenzregel liefert 2t.",
+    "question": "Diesmal ist der erste Faktor ein Quadrat. Was ergibt sich beim Ableiten?",
+    "solution": "B stimmt. Der Exponent zwei wandert nach vorn. Übrig bleibt zweimal die Variable.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.1
+  },
+  {
+    "id": "trapez",
+    "track": "quiz-24",
+    "offset": 17.1,
+    "prompt": "Breite 2, Randhöhen 1 und 5. Welche Fläche hat das Trapez?",
+    "choices": [
+      "6",
+      "12",
+      "3"
+    ],
+    "correct": 0,
+    "note": "Mittlere Höhe 3 mal Breite 2.",
+    "question": "Ein Trapez ist zwei Einheiten breit. Seine Randhöhen sind eins und fünf. Wie groß ist die Fläche?",
+    "solution": "A ist richtig. Die Höhen haben den Mittelwert drei. Dreimal zwei ergibt sechs.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17.5
+  },
+  {
+    "id": "feld",
+    "track": "quiz-24",
+    "offset": 34.6,
+    "prompt": "F = (3x, −2y). Was ist div F?",
+    "choices": [
+      "5",
+      "−6",
+      "1"
+    ],
+    "correct": 2,
+    "note": "Die Ableitungen sind 3 und −2.",
+    "question": "Die zweite Komponente hat ein Minuszeichen. Welche Divergenz hat dieses Feld?",
+    "solution": "C stimmt. Die erste Komponente liefert drei, die zweite minus zwei. Zusammen ergibt das eins.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.5
+  },
+  {
+    "id": "doppelintegral",
+    "track": "quiz-24",
+    "offset": 52.1,
+    "prompt": "x + y ≤ 3, x und y ≥ 0. Wie hoch ist der Streifen bei x = 1?",
+    "choices": [
+      "3",
+      "2",
+      "1"
+    ],
+    "correct": 1,
+    "note": "Die obere Grenze ist 3 − 1.",
+    "question": "Der Streifen steht eine Einheit rechts vom Ursprung. Wie hoch ist er dort?",
+    "solution": "B ist richtig. Ziehe von drei die Eins ab. Von null bis zwei sind es zwei Einheiten.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.1
+  },
+  {
+    "id": "plan",
+    "track": "quiz-24",
+    "offset": 69.2,
+    "prompt": "Direkt 12 min, über A 4 + 9, über B 6 + 5. Welcher Weg ist am kürzesten?",
+    "choices": [
+      "Über A",
+      "Direkt",
+      "Über B"
+    ],
+    "correct": 2,
+    "note": "11 Minuten sind kürzer als 12 oder 13.",
+    "question": "Hier gibt es drei Wege. Auf welchem kommst du am schnellsten ans Ziel?",
+    "solution": "C ist richtig. Sechs plus fünf sind elf Minuten. Die anderen Wege dauern zwölf und dreizehn Minuten.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.4
+  }
+]

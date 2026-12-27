@@ -3,6 +3,19 @@ import {cleanText,randomFrom,shuffle} from './engine.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Vektoren Linearkombination Norm Länge Richtung Betrag','linearkombi kraefte projektion winkel'],
+ ['Komplexe Division Argument Betrag Polarform Drehung Exponentialform','quotientpolar konjugiert drehung polar potenz'],
+ ['Sinusschwingung Amplitude Phasenverschiebung Hochpunkt Tiefpunkt Periode','sinspitze sinus periode phase amplitude'],
+ ['Mathematica Solve ReplaceAll Ersetzungsregel Schrägstrich Punkt Liste','regel gleichheit ungleichung funktion linsolve'],
+ ['Produktregel Stammfunktion partielle Integration Exponentialfunktion','partiell produktregel stamm substitution'],
+ ['Numerische Integration Trapezregel Näherung bestimmtes Integral','trapez integral stamm taylor'],
+ ['Vektorfeld Divergenz Vektoranalysis partielle Ableitung','feld gradient projektion'],
+ ['Integralrechnung Fläche Dreieck Doppelintegral Integrationsgrenzen','doppelintegral integral stamm trapez'],
+ ['Graphentheorie Operations Research kürzester Pfad Dijkstra Optimierung Wege','plan ecke'],
+ ['Wärmelehre Thermodynamik Wärmetauscher Wärmekapazität Temperaturdifferenz Kelvin','waerme gegenstrom viertakt'],
+ ['Getriebe Drehzahl Zwischenwelle Antrieb Zähnezahl Übersetzung','uebersetzung zahnrad welle'],
+ ['Fördertechnik Durchsatz Geschwindigkeit Takt Kartons Transport','band rolle tempo'],
+ ['Werkzeug Vorschubgeschwindigkeit Fräsen Zähnezahl Fertigung Drehzahl','fraesen toleranz welle zahnrad'],
  ['Lineare Gleichungssysteme LGS Zeilenumformung Gauß Gauss Matrix Rang Lösbarkeit','gauss rang parameter linsolve schnitt'],
  ['Matrizen Vektoren linear unabhängig singulär Determinante Invertierbarkeit','parameter determinante inverse produkt transpose spat'],
  ['Ebenengleichung Raumgeometrie Normalvektor Lotfuß parallel Schnittpunkt Abstand','gerade ebene spiegel parallel punktlinie schnitt'],

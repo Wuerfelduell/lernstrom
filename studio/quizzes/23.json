@@ -1,0 +1,92 @@
+[
+  {
+    "id": "waerme",
+    "track": "quiz-23",
+    "offset": 0,
+    "prompt": "Gleicher Block, nur 5 K wärmer. Wie viel Wärme nimmt er auf?",
+    "choices": [
+      "5 kJ",
+      "15 kJ",
+      "45 kJ"
+    ],
+    "correct": 0,
+    "note": "Pro Kelvin braucht der Block 1 kJ.",
+    "question": "Derselbe Block wird nur fünf Kelvin wärmer. Wie viel Wärme nimmt er auf?",
+    "solution": "A stimmt. Ein Kelvin kostet hier ein Kilojoule. Fünf Kelvin erfordern also fünf Kilojoule.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 17.2
+  },
+  {
+    "id": "gegenstrom",
+    "track": "quiz-23",
+    "offset": 17.2,
+    "prompt": "Links sind es 90 °C und 60 °C. Wie groß ist der Abstand?",
+    "choices": [
+      "150 K",
+      "15 K",
+      "30 K"
+    ],
+    "correct": 2,
+    "note": "90 minus 60 ergibt 30.",
+    "question": "An der linken Seite siehst du zwei Temperaturen. Wie groß ist ihre Differenz?",
+    "solution": "C ist richtig. Die Differenz ist dreißig Kelvin. Vergleiche immer die Werte am selben Ende.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.1
+  },
+  {
+    "id": "uebersetzung",
+    "track": "quiz-23",
+    "offset": 34.3,
+    "prompt": "Erst halbieren, dann dritteln. Was bleibt von 60 Runden?",
+    "choices": [
+      "30 Runden",
+      "10 Runden",
+      "12 Runden"
+    ],
+    "correct": 1,
+    "note": "60 geteilt durch 2 und dann durch 3.",
+    "question": "Sechzig Runden am Eingang. Wie viele bleiben nach beiden Stufen am Ausgang übrig?",
+    "solution": "B stimmt. Die erste Stufe macht aus sechzig Runden dreißig. Die zweite macht daraus zehn.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "fraesen",
+    "track": "quiz-23",
+    "offset": 51.6,
+    "prompt": "Vier Zähne, je 0,02 mm. Wie viel Vorschub pro Runde?",
+    "choices": [
+      "0,08 mm",
+      "0,02 mm",
+      "0,005 mm"
+    ],
+    "correct": 0,
+    "note": "Vier mal zwei Hundertstel sind acht Hundertstel.",
+    "question": "Null Komma null zwei Millimeter pro Zahn. Wie viel ergeben vier Zähne zusammen?",
+    "solution": "A ist richtig. Die vier Zähne ergeben zusammen null Komma null acht Millimeter pro Umdrehung.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.2
+  },
+  {
+    "id": "band",
+    "track": "quiz-23",
+    "offset": 68.8,
+    "prompt": "Alle 3 Sekunden kommt ein Karton. Wie viele pro Minute?",
+    "choices": [
+      "180",
+      "30",
+      "20"
+    ],
+    "correct": 2,
+    "note": "60 Sekunden geteilt durch 3 Sekunden.",
+    "question": "Alle drei Sekunden kommt ein Karton vorbei. Wie viele sind das pro Minute?",
+    "solution": "C stimmt. In sechzig Sekunden passen zwanzig Abstände von je drei Sekunden. Das sind zwanzig Kartons.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.4
+  }
+]

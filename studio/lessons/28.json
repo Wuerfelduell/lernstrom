@@ -1,0 +1,352 @@
+[
+  {
+    "id": "linearkombi",
+    "unit": "m3",
+    "title": "Was bedeutet das Minus am Pfeil?",
+    "heading": "Linearkombination von Vektoren",
+    "level": "Klausur",
+    "idea": "Baue den Pfeil 2a − 3b in der Ebene auf und berechne zum Schluss seine Länge.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "a = (2, 1)     b = (1, 2)",
+        "speech": "Beide Pfeile sind gleich lang. Sie zeigen aber in verschiedene Richtungen."
+      },
+      {
+        "start": 6,
+        "end": 11.1,
+        "formula": "2a = (4, 2)",
+        "speech": "Verdopple den ersten Pfeil. Gehe vier Schritte nach rechts und zwei nach oben."
+      },
+      {
+        "start": 11.6,
+        "end": 16.7,
+        "formula": "−3b = (−3, −6)",
+        "speech": "Das Minus kehrt den zweiten Pfeil um. Die Drei verdreifacht seine Länge."
+      },
+      {
+        "start": 17.2,
+        "end": 22.4,
+        "formula": "2a − 3b = (4, 2) + (−3, −6)",
+        "speech": "Hänge ihn an die Spitze. Gehe drei nach links und sechs nach unten."
+      },
+      {
+        "start": 22.9,
+        "end": 27.9,
+        "formula": "(4 − 3, 2 − 6) = (1, −4)",
+        "speech": "Vom Start zum Ziel bleibt ein Schritt nach rechts und vier nach unten."
+      },
+      {
+        "start": 28.4,
+        "end": 33.4,
+        "formula": "∣2a − 3b∣ = √(1² + 4²) = √17",
+        "speech": "Die Länge folgt aus dem Satz des Pythagoras. Du erhältst die Wurzel aus siebzehn."
+      }
+    ],
+    "seconds": 34.3,
+    "code": "With[{v = 2 {2, 1} - 3 {1, 2}}, {v, Norm[v]}]",
+    "answer": "{{1, −4}, √17}",
+    "extra": "Ein negativer Faktor kehrt die Richtung eines Vektors um. Die Länge wird mit dem Betrag des Faktors multipliziert. Die Länge der Summe ergibt sich aus dem resultierenden Vektor.",
+    "questions": [
+      {
+        "q": "Für a = (2, 1) und b = (1, 2) ist a − b gleich …",
+        "choices": [
+          "(1, −1)",
+          "(3, 3)",
+          "(−1, 1)"
+        ],
+        "why": "Rechne in der ersten Komponente 2 − 1, in der zweiten 1 − 2."
+      },
+      {
+        "q": "Wie lang ist der Vektor (−3, 4)?",
+        "choices": [
+          "5",
+          "7",
+          "1"
+        ],
+        "why": "Die Wurzel aus 9 + 16 ergibt 5."
+      }
+    ]
+  },
+  {
+    "id": "quotientpolar",
+    "unit": "m2",
+    "title": "Wohin dreht sich der Quotient?",
+    "heading": "Division in Polarform",
+    "level": "Klausur",
+    "idea": "Teile zwei komplexe Zahlen mit bekannten Beträgen und Winkeln und überprüfe den Quotienten durch Multiplikation.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "z₁ = 6 ∠ 120°    z₂ = 2 ∠ 30°",
+        "speech": "Wir teilen zwei komplexe Zahlen. Wo liegt das Ergebnis in der Zahlenebene?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.1,
+        "formula": "∣z₁ / z₂∣ = 6 / 2 = 3",
+        "speech": "Zuerst teilst du die Längen. Sechs geteilt durch zwei ergibt drei."
+      },
+      {
+        "start": 11.6,
+        "end": 16.7,
+        "formula": "120° − 30° = 90°",
+        "speech": "Dann ziehst du den Winkel des Nenners ab. Du drehst also dreißig Grad im Uhrzeigersinn."
+      },
+      {
+        "start": 17.2,
+        "end": 22.2,
+        "formula": "90° = π / 2",
+        "speech": "Der neue Pfeil steht jetzt senkrecht nach oben. Er liegt direkt auf der imaginären Achse."
+      },
+      {
+        "start": 22.7,
+        "end": 27.7,
+        "formula": "z₁ / z₂ = 3i",
+        "speech": "Sein Realteil ist null. Die Länge beträgt drei. Das Ergebnis ist dreimal die imaginäre Einheit."
+      },
+      {
+        "start": 28.2,
+        "end": 33.4,
+        "formula": "3i · z₂ = z₁",
+        "speech": "Zur Probe multiplizierst du zurück. Die Länge verdoppelt sich und der Winkel wächst wieder um dreißig Grad."
+      }
+    ],
+    "seconds": 34.3,
+    "code": "ComplexExpand[(6 Exp[I 120 Degree])/(2 Exp[I 30 Degree])]",
+    "answer": "3 I",
+    "extra": "In Polarform dividierst du die Beträge und subtrahierst die Argumente. Der Nenner muss ungleich null sein. Winkel, die sich um ein ganzzahliges Vielfaches von 360° unterscheiden, beschreiben dieselbe Richtung.",
+    "questions": [
+      {
+        "q": "Welchen Betrag hat ein Quotient mit Beträgen 12 im Zähler und 4 im Nenner?",
+        "choices": [
+          "3",
+          "8",
+          "48"
+        ],
+        "why": "Dividiere die Beträge. Zwölf durch vier ist drei."
+      },
+      {
+        "q": "Im Zähler stehen 20°, im Nenner 80°. Welche Richtung hat der Quotient?",
+        "choices": [
+          "−60°",
+          "60°",
+          "100°"
+        ],
+        "why": "Subtrahiere den Winkel des Nenners. Gleichwertig wären 300°."
+      }
+    ]
+  },
+  {
+    "id": "sinspitze",
+    "unit": "m7",
+    "title": "Wie hoch steigt die verschobene Welle?",
+    "heading": "Extrema einer Sinusschwingung",
+    "level": "Klausur",
+    "idea": "Lies aus Amplitude, Mittellinie und Frequenz zuerst die extremen Werte und dann ihre Stellen ab.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "f(t) = 2 sin(2t) − 1",
+        "speech": "Die Zwei steht hier zweimal. Welche von beiden bestimmt, wie hoch diese Welle steigt?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.2,
+        "formula": "−1 ≤ sin(2t) ≤ 1",
+        "speech": "Der Sinus selbst liegt immer zwischen minus eins und eins. Die innere Zwei verändert das Tempo."
+      },
+      {
+        "start": 11.7,
+        "end": 16.8,
+        "formula": "−2 ≤ 2 sin(2t) ≤ 2",
+        "speech": "Die äußere Zwei verdoppelt die Ausschläge. Die Amplitude beträgt jetzt zwei."
+      },
+      {
+        "start": 17.3,
+        "end": 22.5,
+        "formula": "−3 ≤ f(t) ≤ 1",
+        "speech": "Verschiebe die Welle um eins nach unten. Der höchste Wert ist eins, der tiefste minus drei."
+      },
+      {
+        "start": 23,
+        "end": 28.2,
+        "formula": "2t = π/2    →    t = π/4",
+        "speech": "Wo liegt der erste Gipfel nach null? Halbiere den Winkel, bei dem der Sinus eins wird."
+      },
+      {
+        "start": 28.7,
+        "end": 34,
+        "formula": "2t = 3π/2    →    t = 3π/4",
+        "speech": "Der erste Tiefpunkt folgt eine halbe Periode später. Die ganze Periode hat die Länge Pi."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "With[{f = 2 Sin[2 t] - 1}, {f /. t -> Pi/4, f /. t -> 3 Pi/4}]",
+    "answer": "{1, −3}",
+    "extra": "Für diese Sinusfunktion ist die Periode π. Du erhältst alle Hochstellen durch π/4 + kπ und alle Tiefstellen durch 3π/4 + kπ mit ganzzahligem k. Unterscheide die Stelle t vom Funktionswert f(t).",
+    "questions": [
+      {
+        "q": "Welchen Maximalwert erreicht 3 sin(4t) + 2?",
+        "choices": [
+          "5",
+          "6",
+          "12"
+        ],
+        "why": "Addiere die positive Amplitude 3 zur Mittellinie 2."
+      },
+      {
+        "q": "Wie lang ist die Periode von sin(4t)?",
+        "choices": [
+          "π/2",
+          "4π",
+          "2π"
+        ],
+        "why": "Teile die Standardperiode 2π durch vier."
+      }
+    ]
+  },
+  {
+    "id": "linsolve",
+    "unit": "cas",
+    "title": "Bedeutet diese Nullzeile einen Fehler?",
+    "heading": "RowReduce mit rechter Seite",
+    "level": "Klausur",
+    "idea": "Nutze die erweiterte Matrix und unterscheide eine überflüssige Zeile von einem Widerspruch.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "x + y = 4     2x + 2y = 8",
+        "speech": "Sieh dir diese zwei Gleichungen an. Die zweite ist das Doppelte der ersten."
+      },
+      {
+        "start": 6.3,
+        "end": 11.4,
+        "formula": "{{1, 1, 4}, {2, 2, 8}}",
+        "speech": "Schreibe jede Gleichung als eine Zeile. Die rechte Seite kommt ganz nach hinten."
+      },
+      {
+        "start": 11.9,
+        "end": 17,
+        "formula": "RowReduce[m]",
+        "speech": "Dieser Befehl vereinfacht die Matrix. Achte besonders auf die letzte Zeile."
+      },
+      {
+        "start": 17.5,
+        "end": 22.7,
+        "formula": "0x + 0y = 0",
+        "speech": "Null gleich null ist immer wahr. Die zweite Zeile stellt keine zusätzliche Bedingung."
+      },
+      {
+        "start": 23.2,
+        "end": 28.4,
+        "formula": "y = t     x = 4 − t",
+        "speech": "Die zweite Variable kannst du frei wählen. Zu jedem Wert gehört eine passende erste Variable."
+      },
+      {
+        "start": 28.9,
+        "end": 34.1,
+        "formula": "2x + 2y = 9    →    0 = 1",
+        "speech": "Ändere rechts die Acht in eine Neun. Jetzt entsteht ein Widerspruch und es gibt keine Lösung."
+      }
+    ],
+    "seconds": 35,
+    "code": "Table[RowReduce[{{1, 1, 4}, {2, 2, b}}], {b, {8, 9}}]",
+    "answer": "{{{1, 1, 4}, {0, 0, 0}}, {{1, 1, 0}, {0, 0, 1}}}",
+    "extra": "Die Trennlinie in der Animation markiert die rechte Seite. Du tippst sie nicht mit ein. Im zweiten Beispiel eliminiert RowReduce auch die Vier über der letzten Eins. Entscheidend für den Widerspruch ist die Zeile (0, 0, 1).",
+    "questions": [
+      {
+        "q": "Was bedeutet die Zeile (0, 0, 1) in einer erweiterten Matrix mit zwei Unbekannten?",
+        "choices": [
+          "Keine Lösung",
+          "Genau eine Lösung",
+          "Zwei Lösungen"
+        ],
+        "why": "Sie fordert 0 = 1. Diese Aussage kann kein Zahlenpaar erfüllen."
+      },
+      {
+        "q": "Welche Eingabe beschreibt die Zeilen (1, 2, 3) und (4, 5, 6)?",
+        "choices": [
+          "{{1,2,3},{4,5,6}}",
+          "{1,2,3,4,5,6}",
+          "{{1,4},{2,5},{3,6}}"
+        ],
+        "why": "Eine Matrix ist eine Liste von Zeilenlisten."
+      }
+    ]
+  },
+  {
+    "id": "regel",
+    "unit": "cas",
+    "title": "Warum liefert Solve geschweifte Klammern?",
+    "heading": "Lösungsregeln weiterverwenden",
+    "level": "Aufbau",
+    "idea": "Setze die Lösungsregeln einer quadratischen Gleichung in einen zweiten Ausdruck ein und lies die Ergebnisliste.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "Solve[x^2 == 9, x]",
+        "speech": "Welche Zahl ergibt beim Quadrieren neun? Dafür gibt es gleich zwei Möglichkeiten."
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "{{x → −3}, {x → 3}}",
+        "speech": "Zurück kommt eine Liste mit zwei Möglichkeiten. Der Pfeil bedeutet jeweils, dass du etwas ersetzen kannst."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "sol = Solve[x^2 == 9, x]",
+        "speech": "Gib der Liste einen Namen. Zum Speichern genügt ein einzelnes Gleichheitszeichen."
+      },
+      {
+        "start": 17.4,
+        "end": 22.5,
+        "formula": "(2 x + 1) /. sol",
+        "speech": "Mit Schrägstrich und Punkt wendest du die Regeln auf einen neuen Ausdruck an."
+      },
+      {
+        "start": 23,
+        "end": 28.2,
+        "formula": "2 · (−3) + 1 = −5",
+        "speech": "Setze zuerst minus drei ein. Zweimal minus drei plus eins ergibt minus fünf."
+      },
+      {
+        "start": 28.7,
+        "end": 33.8,
+        "formula": "{−5, 7}",
+        "speech": "Für die positive Lösung erhältst du sieben. Die Liste enthält jetzt beide Funktionswerte."
+      }
+    ],
+    "seconds": 34.7,
+    "code": "With[{sol = Solve[x^2 == 9, x]}, (2 x + 1) /. sol]",
+    "answer": "{−5, 7}",
+    "extra": "Der Operator /. steht für ReplaceAll. Bei einer Liste von Regellisten wertet Mathematica den Ausdruck für jede der Möglichkeiten aus. Die Variable x selbst bleibt ohne globale Zuweisung. Verwende für das Beispiel ein freies Symbol x.",
+    "questions": [
+      {
+        "q": "Was ergibt x /. {x -> 4}?",
+        "choices": [
+          "4",
+          "{4}",
+          "x"
+        ],
+        "why": "Hier gibt es eine einzelne Regelliste. Das Resultat ist deshalb die Zahl selbst."
+      },
+      {
+        "q": "Was ergibt (x + 2) /. {{x -> 1}, {x -> 5}}?",
+        "choices": [
+          "{3, 7}",
+          "{1, 5}",
+          "7"
+        ],
+        "why": "Jede Regelliste liefert ein eigenes Ergebnis. Addiere zu beiden eingesetzten Zahlen zwei."
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "linearkombi",
+    "track": "quiz-25",
+    "offset": 0,
+    "prompt": "b = (1, 2). Welcher Pfeil ist −2b?",
+    "choices": [
+      "(−2, 4)",
+      "(−2, −4)",
+      "(2, 4)"
+    ],
+    "correct": 1,
+    "note": "Beide Komponenten mit −2 multiplizieren.",
+    "question": "Welcher Vektor entsteht, wenn du diesen Pfeil mit minus zwei multiplizierst?",
+    "solution": "B stimmt. Beide Vorzeichen wechseln und beide Beträge verdoppeln sich. Du erhältst minus zwei und minus vier.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  },
+  {
+    "id": "quotientpolar",
+    "track": "quiz-25",
+    "offset": 17.3,
+    "prompt": "Zähler 100°, Nenner 40°. Welchen Winkel hat der Quotient?",
+    "choices": [
+      "60°",
+      "140°",
+      "−60°"
+    ],
+    "correct": 0,
+    "note": "100 Grad minus 40 Grad ergibt 60 Grad.",
+    "question": "Die erste Zahl hat hundert Grad, die zweite vierzig. Wohin zeigt das Ergebnis der Division?",
+    "solution": "A ist richtig. Wir rechnen hundert Grad minus vierzig Grad. Das ergibt sechzig Grad.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.4
+  },
+  {
+    "id": "sinspitze",
+    "track": "quiz-25",
+    "offset": 34.7,
+    "prompt": "f(t) = 4 sin(3t) − 2. Wie tief fällt die Kurve?",
+    "choices": [
+      "−4",
+      "−2",
+      "−6"
+    ],
+    "correct": 2,
+    "note": "Die Mittellinie liegt bei −2. Gehe 4 nach unten.",
+    "question": "Welche Zahl ist der kleinste Funktionswert dieser verschobenen Sinuskurve?",
+    "solution": "C stimmt. Die Mittellinie liegt bei minus zwei. Vier Einheiten tiefer kommst du auf minus sechs.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.5
+  },
+  {
+    "id": "linsolve",
+    "track": "quiz-25",
+    "offset": 52.2,
+    "prompt": "Letzte Zeile 0x + 0y = 5. Wie viele Lösungen gibt es?",
+    "choices": [
+      "Keine",
+      "Eine",
+      "Unendlich viele"
+    ],
+    "correct": 0,
+    "note": "Null kann niemals fünf sein.",
+    "question": "Diese Zeile steht am Ende deiner Rechnung. Wie viele Lösungen kann das System haben?",
+    "solution": "A ist richtig. Egal welche Werte du einsetzt, null ist niemals gleich fünf.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.4
+  },
+  {
+    "id": "regel",
+    "track": "quiz-25",
+    "offset": 69.6,
+    "prompt": "(x + 1) /. {{x -> 2}, {x -> 7}} ergibt …",
+    "choices": [
+      "{2, 7}",
+      "{3, 8}",
+      "{4, 9}"
+    ],
+    "correct": 1,
+    "note": "Ersetze x in jeder Variante und addiere 1.",
+    "question": "Du hast zwei mögliche Werte und addierst jeweils eins. Welche Liste entsteht?",
+    "solution": "B stimmt. Aus der Zwei wird eine Drei und aus der Sieben eine Acht.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.9
+  }
+]

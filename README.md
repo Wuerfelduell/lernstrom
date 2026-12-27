@@ -54,12 +54,17 @@ node tests/art.cjs
 npm run check
 node tests/film-quiz.cjs
 node tests/quiz-feed.cjs
+node tests/selection.cjs
 node tests/updates.cjs
 node tests/all-films.cjs
 python tests/media.py
 ```
 
 Die Medienprüfung braucht Python 3, FFmpeg und FFprobe. Sie prüft Container, Größe, Bildwechsel, Tonpegel, Stimmen in den einzelnen Abschnitten und die Denkpause. Auch die Synchronität zwischen Frage, Antwort und Bild sollte beim Erstellen jedes Films kontrolliert werden. Nach dem Veröffentlichen vergleicht `python tests/published.py --fresh --head` die Website mit dem letzten lokalen Commit. Dabei werden nur kleine Ausschnitte der Medien geladen.
+
+## Zum Nachlesen
+
+Im Film zum Gegenstrom sind die beiden Wärmekapazitätsströme gleich. Diesen Sonderfall behandelt die [Hochschule Düsseldorf](https://zies.hs-duesseldorf.de/Lehre/Abschlussarbeiten/Documents/BA2014REICH_Waermeuebertrager.pdf#page=19). Zum Zusammenhang zwischen Zahnvorschub und Vorschubgeschwindigkeit siehe die [Siemens-Trainingsunterlagen](https://support.industry.siemens.com/cs/attachments/28823723/Einsteiger_Fraesen_Drehen_1003_de.pdf#page=17). Alle Zahlenbeispiele und Grafiken der beiden Filme sind für Lernstrom entstanden.
 
 ## Neue Filme
 
