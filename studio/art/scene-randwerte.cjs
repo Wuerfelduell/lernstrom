@@ -111,12 +111,12 @@ function randtest({i,u,a,b,d,white,ink,sub,line,text,mark,plot,grid,box,arrow,la
 function sarrus({i,u,a,b,d,white,sub,ink,c,grid,box,line,pathLine,text,math,arrow,layer}){
   grid()
   const vals=[[1,2,0],[3,1,2],[2,0,1]],w=i===0?0:i===1?ramp(u,0,.4):1
-  let X=j=>236-124*w+122*j,Y=k=>395+k*110
+  const X=j=>236-124*w+122*j,Y=k=>395+k*110,copy=i===0?0:i===1?ramp(u,.39,.61):1
   const up=i===3
   const q=(i===2||i===3)?sat(u*1.48):0
   if(i===1||i>1)line(X(2)+61,332,X(2)+61,678,sub+'7f',2,[7,8])
   for(let j=0;j<5;j++)for(let k=0;k<3;k++){
-    layer(j<3?1:w,()=>box(X(j)-39,Y(k)-39,78,78,17,j>2?a+'17':ink,white+'44',2))
+    layer(j<3?1:copy,()=>box(X(j)-39,Y(k)-39,78,78,17,j>2?a+'17':ink,white+'44',2))
   }
   if(i===2||i===3)for(let k=0;k<3;k++){
     let p=sat(3*q-k),col=up?d:b
@@ -126,7 +126,7 @@ function sarrus({i,u,a,b,d,white,sub,ink,c,grid,box,line,pathLine,text,math,arro
       arrow(x,y,x+dx*p,y+dy*p,col,4,19)
     }
   }
-  for(let j=0;j<5;j++)for(let k=0;k<3;k++)layer(j<3?1:w,()=>{
+  for(let j=0;j<5;j++)for(let k=0;k<3;k++)layer(j<3?1:copy,()=>{
     const x=X(j),y=Y(k)
     box(x-21,y-27,42,54,10,ink)
     math(vals[k][j%3],x,y+3,45,j>2?a:white)

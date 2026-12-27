@@ -4,6 +4,23 @@ const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
 const {searchIndex,related}=require('../docs/topics.js')
+test('Task numbers are stable, cover all seven practice sheets and filter offline',()=>{
+ const {sections,worksheets,availableSets}=require('../docs/rounds.js')
+ const active=lessons.filter(l=>l.quiz)
+ const ids=new Set(active.map(l=>l.id))
+ assert.deepEqual(worksheets.map(s=>s.length),[8,11,11,11,11,10,9])
+ const all=availableSets(sections[0],active)
+ assert.equal(new Set(worksheets.flat().map(t=>t.key)).size,71)
+ for(const [i,tasks] of worksheets.entries())for(const [j,t] of tasks.entries()){
+   assert.equal(t.number,j+1);assert.equal(t.sheet,i+1)
+   assert.ok(t.title&&t.ids.length>=2&&t.ids.every(id=>ids.has(id)&&all[i].ids.includes(id)))
+   assert.equal(new Set(t.ids).size,t.ids.length)
+   assert.deepEqual(all[i].tasks[j],t)
+ }
+ const offline=availableSets(sections[0],active.filter(l=>l.id==='jordan')).flatMap(s=>s.tasks)
+ assert.ok(offline.some(t=>t.sheet===3&&t.number===11))
+ assert.ok(offline.every(t=>t.ids.length===1&&t.ids[0]==='jordan'))
+})
 test('Study rounds cover the full active catalogue, respect downloads and refresh daily',()=>{
  const {sets,sections,availableSets,todaySet}=require('../docs/rounds.js')
  const active=lessons.filter(l=>l.quiz)

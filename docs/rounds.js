@@ -1,30 +1,31 @@
 import {dateKey, matches, shuffle, randomFrom} from './engine.js'
+import {sheetTasks} from './worksheets.js'
 
 // Public titles and ids only. Each round is a small, free-running feed.
 const groups={
   'Übungsblätter':[
-    ['01 · Logik, Zahlen und Anordnungen','mengen demorgan dnf betrag binaer sitzplan pascal'],
-    ['02 · Komplexe Zahlen und Vektoren','konjugiert quotientpolar drehung linearkombi skalar winkel projektion kreuz kraefte'],
-    ['03 · Geometrie und Gleichungssysteme','gerade ebene punktlinie spiegel kreuz gauss determinante sarrus inverse jordan linsolve regel'],
+    ['01 · Logik, Zahlen und Anordnungen','mengen demorgan dnf betrag binaer sitzplan pascal summe produktzeichen umstellen ungleichung vorzeichen drehung konjugiert potenz'],
+    ['02 · Komplexe Zahlen und Vektoren','konjugiert quotientpolar drehung linearkombi skalar winkel projektion kreuz kraefte kompass paare mengen demorgan dnf tempo ebene schatten'],
+    ['03 · Geometrie und Gleichungssysteme','gerade ebene punktlinie spiegel kreuz gauss determinante sarrus inverse jordan linsolve regel schatten kofaktor windschief projektion produkt transpose parameter rang frei'],
     ['04 · Funktionen und Grenzwerte','umkehrung zielmenge verkettung fallform grenzwert vorzeichen polstelle asymptote interpolation'],
     ['05 · Schwingungen und Polarform','sinus amplitude periode wellenbild wurzeln polar phase sinspitze halbwert lichtmix intervall'],
     ['06 · Ableitungen und Kurven','tangente tangentenschnitt kette ableitung produktregel quotient extrem randtest fixpunkt hopital wende'],
     ['07 · Optima und Näherungen','silo balkenopt tanh zeitpunkt fallzeit tempowechsel beschleunigung spline zaun schachtel erloes dose taylor reihe newton']
   ],
   'Mathe I':[
-    ['01 · Mengen und Intervalle','mengen betrag'],
+    ['01 · Mengen und Intervalle','mengen betrag umstellen'],
     ['02 · Aussagen und Paare','paare demorgan mengen'],
     ['03 · Wahrheitstabellen und Zahlen','dnf demorgan binaer'],
-    ['04 · Zählen und vergleichen','betrag ungleichung pascal sitzplan binaer pistelle'],
+    ['04 · Zählen und vergleichen','betrag ungleichung pascal sitzplan binaer pistelle produktzeichen summe'],
     ['05 · Komplexe Zahlenebene','konjugiert quotientpolar drehung polar'],
-    ['06 · Vektoren zusammensetzen','linearkombi winkel projektion kreuz'],
+    ['06 · Vektoren zusammensetzen','kompass linearkombi winkel projektion kreuz'],
     ['07 · Projektion per Skalarprodukt','winkel projektion skalar'],
     ['08 · Kreuzprodukt und Drehmoment','kreuz moment spat'],
     ['09 · Geraden im Raum','gerade punktlinie windschief'],
-    ['10 · Ebenen schneiden und spiegeln','ebene spiegel parallel schnitt'],
+    ['10 · Ebenen schneiden und spiegeln','ebene spiegel parallel schnitt schatten'],
     ['11 · Matrizen und ihre Inversen','produkt transpose inverse jordan'],
     ['12 · Lösbarkeit mit Gauß','gauss rang parameter frei schnitt linsolve regel'],
-    ['13 · Determinanten als Volumen','determinante sarrus spat kreuz'],
+    ['13 · Determinanten als Volumen','determinante sarrus kofaktor spat kreuz'],
     ['14 · Funktionen verketten und umkehren','verkettung umkehrung zielmenge symmetrie extrem'],
     ['15 · Folgen und Grenzwerte','folge grenzwert sinlimit'],
     ['16 · Polynome aus Bedingungen','vielfach interpolation spline'],
@@ -44,7 +45,7 @@ const groups={
     ['30 · Beide Prüfungen im Wechsel','parameter wurzeln parallel quotient dose funktion genau gleichheit pistelle ungleichung schnitt ableitung']
   ],
   'Mathematica':[
-    ['Eingabe und Genauigkeit','funktion genau gleichheit pistelle summe'],
+    ['Eingabe und Genauigkeit','funktion genau gleichheit pistelle summe produktzeichen'],
     ['Gleichungen und Lösungsregeln','regel gleichheit ungleichung lichtmix intervall fixpunkt'],
     ['Rechnen mit Matrizen','skalar produkt transpose spat linsolve schnitt inverse jordan'],
     ['Funktionen und Ableitungen','ableitung tangentenschnitt interpolation reihe asymptote fallform zeitpunkt fallzeit randtest']
@@ -66,12 +67,21 @@ const groups={
   ]
 }
 export const sections=Object.keys(groups)
+export const worksheets=sheetTasks.map((sheet,i)=>sheet.map(([title,ids],j)=>({
+  key:'task-'+i+'-'+j,number:j+1,sheet:i+1,title,ids:ids.split(' ')
+})))
 export const sets=sections.flatMap((section,j)=>groups[section].map(([title,list],i)=>({
-  key:j+'-'+i,section,title,ids:list.split(' ')
+  key:j+'-'+i,section,title,
+  ids:[...new Set(list.split(' ').concat(j===0?worksheets[i].flatMap(t=>t.ids):[]))],
+  tasks:j===0?worksheets[i]:[]
 })))
 export function availableSets(section,pool){
   const valid=new Set(pool.map(l=>l.id))
-  return sets.filter(s=>s.section===section).map(s=>({...s,ids:s.ids.filter(id=>valid.has(id))})).filter(s=>s.ids.length)
+  const narrow=s=>({...s,ids:s.ids.filter(id=>valid.has(id))})
+  const present=s=>s.ids.length
+  return sets.filter(s=>s.section===section).map(s=>({
+    ...narrow(s),tasks:s.tasks.map(narrow).filter(present)
+  })).filter(present)
 }
 export function todaySet(pool,day=dateKey()){
   const rng=randomFrom('daily-exam/'+day)

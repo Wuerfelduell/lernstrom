@@ -57,6 +57,9 @@ dialog::backdrop{background:#03060bbb;backdrop-filter:blur(8px);-webkit-backdrop
 .study-round summary::-webkit-details-marker{display:none}
 .study-round summary svg{flex-shrink:0}
 .study-round[open] summary svg{transform:rotate(180deg)}
+.task-pick svg{transform:rotate(-90deg)}
+.task-title + p.small{margin-bottom:16px}
+.lesson-row b{hyphens:auto}
 .study-round summary:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
 .study-round summary b{display:block;font-size:16px;line-height:1.32}
 .study-round summary small{display:block;font-size:13px;color:var(--soft);margin-top:5px}
@@ -68,6 +71,13 @@ dialog::backdrop{background:#03060bbb;backdrop-filter:blur(8px);-webkit-backdrop
 .round-menu{display:grid;grid-template-columns:1fr 1fr 45px;gap:8px}
 .round-menu button{padding-inline:6px;min-width:0}
 .round-menu button:disabled{color:var(--mint);opacity:1}
+.task-list{margin:20px 0 15px}
+.task-list h3{margin:10px 0 8px;font-size:15px}
+.task-title{font-size:21px;line-height:1.26;margin:14px 0 10px}
+.task-pick{background:none;display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;align-items:center;width:100%;text-align:left;color:var(--soft);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;min-height:50px}
+.task-pick span{border-radius:9px;font-size:13px;font-weight:700;color:var(--mint);background:#61efd011;text-align:center;padding:6px 0}
+.task-pick b{font-size:14px;line-height:1.4;color:#edf4ff;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.task-pick:hover,.task-pick:focus-visible{background:#93adcf0e}
 @media(max-width:370px){
   .find-group .search svg,.find-group button svg{display:none}
   .round-menu{gap:6px}

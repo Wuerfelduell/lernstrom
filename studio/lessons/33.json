@@ -1,0 +1,352 @@
+[
+  {
+    "id": "produktzeichen",
+    "unit": "cas",
+    "title": "Vier Brüche, zwei Zahlen übrig",
+    "heading": "Produktzeichen in Mathematica",
+    "level": "Basis",
+    "idea": "Übersetze ein Produkt mit Laufindex in Mathematica. Erkenne, wie sich aufeinanderfolgende Faktoren kürzen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "2/1 · 3/2 · 4/3 · 5/4",
+        "speech": "Vier Brüche und kein Taschenrechner. Welche Zahlen überleben das Kürzen?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "Faktor k    (k + 1) / k",
+        "speech": "Der Nenner zählt von eins bis vier. Im Zähler steht jedes Mal eins mehr."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "k = 1, 2, 3, 4",
+        "speech": "Das große Pi bedeutet Produkt. Jeder einzelne Index liefert einen Faktor."
+      },
+      {
+        "start": 17.5,
+        "end": 22.8,
+        "formula": "Product[(k+1)/k, {k, 1, 4}]",
+        "speech": "Mathematica nutzt dafür Product. In den geschweiften Klammern stehen Index, Start und Ende."
+      },
+      {
+        "start": 23.3,
+        "end": 28.4,
+        "formula": "2, 3 und 4 kürzen sich",
+        "speech": "Die Zwei oben kürzt sich mit der nächsten Zwei. Ebenso drei und vier."
+      },
+      {
+        "start": 28.9,
+        "end": 34.1,
+        "formula": "5 / 1 = 5",
+        "speech": "Der erste Nenner ist eins. Ganz oben bleibt die Fünf. Das ist unser Ergebnis."
+      }
+    ],
+    "seconds": 35,
+    "code": "Product[(k + 1)/k, {k, 1, 4}]",
+    "answer": "5",
+    "extra": "Die obere Grenze zählt mit. Für eine ganze Zahl n ≥ 1 ergibt das Produkt von (k + 1)/k über k von 1 bis n genau n + 1. Das Kürzen bezieht sich auf Faktoren des gesamten Produkts.",
+    "questions": [
+      {
+        "q": "Wie viele Faktoren entstehen von k = 2 bis k = 6?",
+        "choices": [
+          "5",
+          "4",
+          "6"
+        ],
+        "why": "Zähle beide Grenzen mit. Die Liste ist 2, 3, 4, 5, 6."
+      },
+      {
+        "q": "Was liefert Product[k, {k, 1, 4}]?",
+        "choices": [
+          "24",
+          "10",
+          "4"
+        ],
+        "why": "Multipliziere eins, zwei, drei und vier. Die Summe wäre zehn."
+      }
+    ]
+  },
+  {
+    "id": "umstellen",
+    "unit": "m1",
+    "title": "Die gesuchte Größe steht zweimal da",
+    "heading": "Bruchformel umstellen",
+    "level": "Basis",
+    "idea": "Beseitige den Nenner und sammle alle Terme mit der gesuchten Größe auf einer Seite. Merke dir, wann das Teilen erlaubt ist.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "y = 6x / (1 + x)",
+        "speech": "Du sollst nach x auflösen. Das x steht oben und unten im selben Bruch."
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "x ≠ −1",
+        "speech": "Prüfe zuerst den Nenner. Minus eins darfst du in diese Formel niemals einsetzen."
+      },
+      {
+        "start": 11.8,
+        "end": 17,
+        "formula": "y + xy = 6x",
+        "speech": "Multipliziere mit dem ganzen Nenner. Links entsteht beim Ausmultiplizieren ein zusätzlicher Term."
+      },
+      {
+        "start": 17.5,
+        "end": 22.6,
+        "formula": "y = 6x − xy = x(6 − y)",
+        "speech": "Bringe alle Terme mit x nach rechts. Jetzt kannst du x ausklammern."
+      },
+      {
+        "start": 23.1,
+        "end": 28.2,
+        "formula": "x = y / (6 − y)    y ≠ 6",
+        "speech": "Teile durch die Klammer. Für den Wert sechs wäre das unmöglich."
+      },
+      {
+        "start": 28.7,
+        "end": 34,
+        "formula": "y = 4    ⇒    x = 4 / 2 = 2",
+        "speech": "Zur Probe setzen wir für y vier ein. Das ergibt zwei für x und passt."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "Solve[y == 6 x/(1 + x), x]",
+    "answer": "x → y/(6 − y) für y ≠ 6",
+    "extra": "Bei y = 6 würde nach dem Beseitigen des Nenners die falsche Aussage 6 = 0 übrig bleiben. Es existiert dann kein endliches x. Für y = 4 prüfst du mit 6 · 2/(1 + 2) = 4.",
+    "questions": [
+      {
+        "q": "Welcher x-Wert ist in der Ausgangsformel ausgeschlossen?",
+        "choices": [
+          "−1",
+          "6",
+          "1"
+        ],
+        "why": "Nur x = −1 macht den ursprünglichen Nenner null."
+      },
+      {
+        "q": "Was ist der nächste Schritt nach y = 6x − xy?",
+        "choices": [
+          "x ausklammern",
+          "Durch x teilen",
+          "Die beiden x kürzen"
+        ],
+        "why": "Beide Summanden rechts enthalten x als Faktor. Das Ausklammern verliert auch den zulässigen Fall x = 0 nicht."
+      }
+    ]
+  },
+  {
+    "id": "kompass",
+    "unit": "m3",
+    "title": "Wie weit ist es zurück zum Start?",
+    "heading": "Vektorweg mit Himmelsrichtungen",
+    "level": "Transfer",
+    "idea": "Verwandle diagonale Wegstücke in Ost- und Nordanteile. Unterscheide die gesamte Weglänge vom Abstand zum Start.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "Osten → x    Norden → y",
+        "speech": "Nordost, dann Nordwest, dann Norden. Wie weit sind wir jetzt vom Start entfernt?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "8√2 km   ⇒   (8, 8) km",
+        "speech": "Die erste Strecke ist eine Quadratdiagonale. Acht Kilometer nach Osten und acht nach Norden."
+      },
+      {
+        "start": 11.8,
+        "end": 17,
+        "formula": "3√2 km   ⇒   (−3, 3) km",
+        "speech": "Bei Nordwesten zeigt der erste Anteil nach links. Deshalb steht dort minus drei."
+      },
+      {
+        "start": 17.5,
+        "end": 22.6,
+        "formula": "(8, 8) + (−3, 3) = (5, 11)",
+        "speech": "Addiere getrennt nach Richtung. Fünf Kilometer östlich und elf Kilometer nördlich vom Start."
+      },
+      {
+        "start": 23.1,
+        "end": 28.2,
+        "formula": "(5, 11) + (0, 1) = (5, 12)",
+        "speech": "Zum Schluss noch einen Kilometer nach Norden. Die erste Koordinate bleibt dabei gleich."
+      },
+      {
+        "start": 28.7,
+        "end": 34.2,
+        "formula": "√(5² + 12²) = 13 km",
+        "speech": "Für den direkten Abstand nehmen wir die Länge des Gesamtvektors. Das sind dreizehn Kilometer."
+      }
+    ],
+    "seconds": 35.1,
+    "code": "With[{d = 8 {1, 1} + 3 {-1, 1} + {0, 1}}, {d, Norm[d]}]",
+    "answer": "{{5, 12}, 13}",
+    "extra": "Nordost und Nordwest liegen hier jeweils genau zwischen zwei Hauptrichtungen. Deshalb sind beide Anteile betragsgleich. Die zurückgelegte Strecke ist 11√2 + 1 km. Der direkte Abstand beträgt 13 km.",
+    "questions": [
+      {
+        "q": "Welcher Vektor führt von (5, 12) zum Ursprung zurück?",
+        "choices": [
+          "(−5, −12)",
+          "(5, −12)",
+          "(−12, −5)"
+        ],
+        "why": "Vertausche die Vorzeichen beider Komponenten. Der Rückweg hebt die gesamte Verschiebung auf."
+      },
+      {
+        "q": "Welche Länge hat eine Diagonale mit Anteilen (−3, 3)?",
+        "choices": [
+          "3√2",
+          "6",
+          "0"
+        ],
+        "why": "Die Länge beträgt √(9 + 9). Das Minus verschwindet beim Quadrieren."
+      }
+    ]
+  },
+  {
+    "id": "schatten",
+    "unit": "m4",
+    "title": "Wo endet der Schatten?",
+    "heading": "Lichtstrahl und Bodenebene",
+    "level": "Klausur",
+    "idea": "Schneide den Strahl durch die Spitze eines senkrechten Stabs mit der Bodenebene. Miss den Schatten vom Fußpunkt aus.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "P = (2, 1, 6)    F = (2, 1, 0)",
+        "speech": "Der Stab steht senkrecht auf dem Boden. Wir suchen die Spitze seines Schattens."
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "r(t) = P + t · (2, −1, −3)",
+        "speech": "Der Lichtstrahl startet oben. Pro Schritt geht es drei Einheiten nach unten."
+      },
+      {
+        "start": 11.8,
+        "end": 17.1,
+        "formula": "z = 6 − 3t = 0",
+        "speech": "Am Boden ist die letzte Koordinate null. Die Rechnung liefert zwei Schritte."
+      },
+      {
+        "start": 17.6,
+        "end": 22.8,
+        "formula": "S = (6, −1, 0)",
+        "speech": "Setze zwei in alle Koordinaten ein. Damit kennst du den Endpunkt des Schattens."
+      },
+      {
+        "start": 23.3,
+        "end": 28.5,
+        "formula": "S − F = (4, −2, 0)",
+        "speech": "Miss vom Fuß des Stabs aus. Dafür ziehst du seinen Ortsvektor vom Endpunkt ab."
+      },
+      {
+        "start": 29,
+        "end": 34.3,
+        "formula": "L = √(16 + 4) = 2√5",
+        "speech": "Die Schattenlänge ist die Wurzel aus zwanzig. Vereinfacht ergibt das zweimal Wurzel fünf."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "With[{p = {2, 1, 6}, v = {2, -1, -3}, f = {2, 1, 0}}, {p + 2 v, Norm[p + 2 v - f]}]",
+    "answer": "{{6, −1, 0}, 2√5}",
+    "extra": "Da die Strahlrichtung vorgegeben ist, brauchst du t ≥ 0. Der Parameter t ist hier kein Abstand. Der Richtungsvektor hat nicht die Länge eins. Der Schatten verläuft vom Fußpunkt F bis zum Schnittpunkt S.",
+    "questions": [
+      {
+        "q": "Was bedeutet ein negatives t für den gerichteten Lichtstrahl?",
+        "choices": [
+          "Der Punkt liegt hinter dem Start",
+          "Der Stab steht schief",
+          "Der Punkt liegt sicher im Boden"
+        ],
+        "why": "Ein Strahl enthält nur die Punkte in seiner festgelegten Richtung ab t = 0."
+      },
+      {
+        "q": "Warum genügt die Differenz der ersten beiden Koordinaten für die Schattenlänge?",
+        "choices": [
+          "Beide Bodenpunkte haben z = 0",
+          "Die Höhe des Stabs ist eins",
+          "Der Strahl ist normiert"
+        ],
+        "why": "Die Differenz der Höhen ist null. Der dritte Summand unter der Wurzel verschwindet."
+      }
+    ]
+  },
+  {
+    "id": "kofaktor",
+    "unit": "m5",
+    "title": "Zwei Nullen sparen dir Arbeit",
+    "heading": "Entwicklung nach einer Zeile",
+    "level": "Klausur",
+    "idea": "Nutze die Laplace-Entwicklung für eine Matrix mit vielen Nullen. Kontrolliere das Vorzeichen über die Position des gewählten Eintrags.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "Zeile 1 = (0, 2, 0)",
+        "speech": "Diese Determinante braucht nur eine kleine Rechnung. Siehst du die beiden Nullen?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "a₁₂ = 2",
+        "speech": "Entwickle nach der ersten Zeile. Nur die Zwei in Spalte zwei zählt."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "Vorzeichen bei (1, 2)   −",
+        "speech": "Das Vorzeichenmuster beginnt links oben mit Plus. Einen Platz weiter steht deshalb ein Minus."
+      },
+      {
+        "start": 17.5,
+        "end": 22.8,
+        "formula": "Zeile 1 und Spalte 2 streichen",
+        "speech": "Streiche die Zeile und die Spalte der Zwei. Vier Zahlen bleiben übrig."
+      },
+      {
+        "start": 23.3,
+        "end": 28.6,
+        "formula": "1 · 4 − 3 · 2 = −2",
+        "speech": "Berechne die kleine Determinante. Vier minus sechs ergibt minus zwei."
+      },
+      {
+        "start": 29.1,
+        "end": 34.3,
+        "formula": "det A = −2 · (−2) = 4",
+        "speech": "Jetzt kommt das Vorzeichen ins Spiel. Minus zwei mal minus zwei ergibt vier."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "Det[{{0, 2, 0}, {1, 1, 3}, {2, 0, 4}}]",
+    "answer": "4",
+    "extra": "Der Kofaktor Cᵢⱼ ist die Unterdeterminante nach Streichen von Zeile i und Spalte j, multipliziert mit (−1) hoch (i + j). In der Entwicklung kommt als weiterer Faktor der Matrixeintrag selbst dazu.",
+    "questions": [
+      {
+        "q": "Welches Vorzeichen hat die Position in Zeile 2 und Spalte 2?",
+        "choices": [
+          "Plus",
+          "Minus",
+          "Immer null"
+        ],
+        "why": "Die Summe 2 + 2 ist gerade. Deshalb ist der Vorzeichenfaktor positiv."
+      },
+      {
+        "q": "Welche Zeile spart bei der Entwicklung meist die meiste Arbeit?",
+        "choices": [
+          "Die mit den meisten Nullen",
+          "Immer die letzte",
+          "Die mit den größten Zahlen"
+        ],
+        "why": "Jede Null lässt einen kompletten Summanden verschwinden. Dasselbe gilt auch für eine Spalte."
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "produktzeichen",
+    "track": "quiz-30",
+    "offset": 0,
+    "prompt": "Was ergibt Product[(k+1)/k, {k, 1, 7}]?",
+    "choices": [
+      "7",
+      "28",
+      "8"
+    ],
+    "correct": 2,
+    "note": "Nach dem Kürzen bleibt 8/1.",
+    "question": "Das Produkt läuft diesmal von eins bis sieben. Was bleibt nach dem Kürzen?",
+    "solution": "C stimmt. Nur der letzte Zähler und der erste Nenner bleiben stehen. Acht durch eins ergibt acht.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.2
+  },
+  {
+    "id": "umstellen",
+    "track": "quiz-30",
+    "offset": 17.2,
+    "prompt": "y = 6x/(1 + x). Welches x liefert y = 3?",
+    "choices": [
+      "1",
+      "3",
+      "½"
+    ],
+    "correct": 0,
+    "note": "3 / (6 − 3) = 1",
+    "question": "Der Funktionswert soll drei sein. Welche Zahl musst du für x einsetzen?",
+    "solution": "A ist richtig. Teile drei durch sechs minus drei. Das ergibt eins.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.2
+  },
+  {
+    "id": "kompass",
+    "track": "quiz-30",
+    "offset": 34.4,
+    "prompt": "4 km nach Westen, 3 km nach Norden. Abstand zum Start?",
+    "choices": [
+      "7 km",
+      "5 km",
+      "1 km"
+    ],
+    "correct": 1,
+    "note": "√(4² + 3²) = 5",
+    "question": "Vier Kilometer nach Westen und drei nach Norden. Wie weit ist der Start entfernt?",
+    "solution": "B stimmt. Die Summe der Quadrate ist fünfundzwanzig. Die Wurzel ergibt fünf Kilometer.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.2
+  },
+  {
+    "id": "schatten",
+    "track": "quiz-30",
+    "offset": 51.6,
+    "prompt": "Ein Lichtstrahl hat z(t) = 8 − 2t. Wann trifft er z = 0?",
+    "choices": [
+      "t = 2",
+      "t = 8",
+      "t = 4"
+    ],
+    "correct": 2,
+    "note": "8 − 2 · 4 = 0",
+    "question": "Die Höhe beginnt bei acht und sinkt pro Schritt um zwei. Wann ist sie null?",
+    "solution": "C ist richtig. Vier Schritte nach unten reichen. Acht minus zweimal vier ergibt null.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.2
+  },
+  {
+    "id": "kofaktor",
+    "track": "quiz-30",
+    "offset": 68.8,
+    "prompt": "Laplace, Zeile 3 und Spalte 2. Welcher Vorzeichenfaktor?",
+    "choices": [
+      "Plus",
+      "Minus",
+      "Immer null"
+    ],
+    "correct": 1,
+    "note": "(−1) hoch 5 ist −1.",
+    "question": "Wir sind in Zeile drei und Spalte zwei. Welcher Vorzeichenfaktor gehört dazu?",
+    "solution": "B ist richtig. Die Summe ist fünf. Deshalb steht vor der kleinen Determinante ein Minus.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.3
+  }
+]

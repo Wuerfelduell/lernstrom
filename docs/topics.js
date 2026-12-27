@@ -3,6 +3,11 @@ import {cleanText,randomFrom,shuffle} from './engine.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Produktzeichen Laufindex multiplizieren kürzen Teleskopprodukt Product','produktzeichen summe pascal produkt'],
+ ['Formeln umformen umstellen Bruchgleichung nach einer Variable auflösen','umstellen gleichheit logarithmus exponent'],
+ ['Himmelsrichtung Osten Norden Strecke Punkt Weg Betrag Vektor','kompass linearkombi tempo projektion'],
+ ['Strahl Licht Gerade Ebene Schattenwurf Schattenlänge Schnittpunkt Boden','schatten gerade ebene punktlinie spiegel'],
+ ['Kofaktor Kofaktoren Laplace Unterdeterminanten Minor Determinante','kofaktor sarrus determinante jordan inverse'],
  ['Vektorrechnung Dot Times Cross Stern Skalarprodukt Kreuzprodukt Vektorprodukt Mathematica','skalar kreuz projektion winkel spat'],
  ['Gauß Jordan Eliminationsverfahren Matrix Inverse Einheitsmatrix RowReduce','jordan inverse gauss determinante linsolve'],
  ['Umkehrbarkeit Injektiv Surjektiv Bijektiv Bildmenge Wertemenge Zielmenge Monotonie','zielmenge umkehrung verkettung exponent'],

@@ -103,7 +103,7 @@ async function boot(){
    if(stream.current!==current.id||!$('error').hidden&&connected)showClip()
    else{$('prev').disabled=true;updateFilters();notes()}
    if(mode==='topics'||mode==='saved')browse(mode)
-   if(mode==='rounds')rounds(section,true)
+   if(mode==='rounds'||mode==='task')rounds(section,true)
    if(event)notice(connected?(onlyLocal?'Weiter mit Downloads':'Wieder online'):offlineText())
  }
  async function localFeed(){
@@ -337,9 +337,12 @@ async function boot(){
      const stat=vids.length+(vids.length===1?' Video':' Videos')+' · '+secondsText(Math.round(seconds))+' min · '+seen+' gesehen'
      const menu=btn('playRound',ic('play',15,true)+'Videos','primary',tag)+btn('quizRound',ic('quiz',17)+'Quiz','ghost',tag)+
        btn('markRound',ic('save',17,allSaved),'ghost',tag+' aria-label="'+(allSaved?'Alle Videos gemerkt':'Alle Videos dieser Runde merken')+'"'+(allSaved?' disabled':''))
+     const tasks=s.tasks?.length?'<div class="task-list"><h3>Einzelne Aufgabe wählen</h3>'+s.tasks.map(task=>
+       btn('task','<span>'+String(task.number).padStart(2,'0')+'</span><b>'+esc(task.title)+'</b>'+ic('next',16),'task-pick','data-key="'+task.key+'"')
+     ).join('')+'</div>':''
      return '<details class="study-round'+(quick?' daily':'')+'"'+(quick?' open':'')+'><summary><span><b>'+esc(s.title)+'</b><small>'+stat+'</small></span>'+ic('next',16)+'</summary>'+
        (quick?'<p class="small">Jeden Tag eine neue Auswahl für Mathe I und Mathematica.</p>':'')+
-       '<div class="round-menu">'+menu+'</div>'+(quick?'<p class="daily-titles">'+vids.map(l=>esc(l.heading)).join(' · ')+'</p>':'<ul>'+vids.map(l=>'<li>'+esc(l.heading)+'</li>').join('')+'</ul>')+'</details>'
+       '<div class="round-menu">'+menu+'</div>'+(quick?'<p class="daily-titles">'+vids.map(l=>esc(l.heading)).join(' · ')+'</p>':tasks||'<ul>'+vids.map(l=>'<li>'+esc(l.heading)+'</li>').join('')+'</ul>')+'</details>'
    }
    const chips=sections.map(k=>btn('section',esc(k),'chip','data-key="'+esc(k)+'" aria-pressed="'+(k===section)+'"')).join('')
    const html=btn('topics',ic('left',16)+'Alle Themen','link-btn')+
@@ -347,8 +350,35 @@ async function boot(){
      (data.length?data.map(s=>card(s)).join(''):'<p>In diesem Bereich ist gerade kein Video verfügbar.</p>')
    modal('rounds','Lernrunden',html,keep)
  }
+ function selectRound(key,el){
+   if(key==='today')return todaySet(pool(),el.dataset.day)
+   const options=availableSets(section,pool())
+   return options.find(s=>s.key===key)||options.flatMap(s=>s.tasks).find(s=>s.key===key)
+ }
+ let roundScroll=0
+ function taskPage(key){
+   const item=selectRound(key)
+   if(!item?.sheet){notice('Diese Aufgabe ist gerade nicht verfügbar.');return}
+   roundScroll=content.scrollTop
+   const videos=item.ids.map(id=>byId.get(id)),tag='data-key="'+key+'"',allSaved=item.ids.every(saved)
+   const label='Blatt '+item.sheet+' · Aufgabe '+item.number
+   const back=btn('taskBack',ic('left',16)+'Zum Übungsblatt','link-btn',tag)
+   const actions=btn('playRound',ic('play',15,true)+'Videos','primary',tag)+btn('quizRound',ic('quiz',17)+'Quiz','ghost',tag)+
+     btn('markRound',ic('save',17,allSaved),'ghost',tag+' aria-label="'+(allSaved?'Alle Videos gemerkt':'Videos zur Aufgabe merken')+'"'+(allSaved?' disabled':''))
+   modal('task',label,back+'<h3 class="task-title">'+esc(item.title)+'</h3><p class="small">Hier übst du die Methode an eigenen Beispielen.</p><div class="round-menu">'+actions+'</div>'+videos.map(row).join(''))
+ }
+ function taskBack(key){
+   rounds(section)
+   const control=content.querySelector('[data-act="task"][data-key="'+key+'"]')
+   if(control){
+     control.closest('details').open=true
+     content.scrollTop=roundScroll
+     control.focus({preventScroll:true})
+     control.scrollIntoView({block:'nearest'})
+   }
+ }
  function openRound(key,action,el){
-   const cur=key==='today'?todaySet(pool(),el.dataset.day):availableSets(section,pool()).find(s=>s.key===key)
+   const cur=selectRound(key,el)
    if(!cur?.ids.length){notice('Diese Auswahl ist gerade nicht verfügbar.');return}
    if(action==='markRound'){
      const n=rememberGroup(cur.ids)
@@ -359,7 +389,7 @@ async function boot(){
    const list=cur.ids.map(id=>byId.get(id))
    close(false)
    quizFirst=action==='quizRound'
-   collection={label:cur.title,ids:new Set(cur.ids),linked:true}
+   collection={label:cur.sheet?'Blatt '+cur.sheet+' · Aufgabe '+cur.number:cur.title,ids:new Set(cur.ids),linked:true}
    stream=new Stream(list,'all',dateKey(),null,0,now().id)
    showClip(1)
    notice(cur.title+' · '+(quizFirst?'Quiz':'Videos'))
@@ -615,6 +645,8 @@ async function boot(){
      case 'selection':startSelection();break
      case 'rounds':rounds();break
      case 'section':rounds(key,true);break
+     case 'task':taskPage(key);break
+     case 'taskBack':taskBack(key);break
      case 'playRound':case 'quizRound':case 'markRound':openRound(key,act,el);break
      case 'shareSelection':if(collection)copy(location.origin+location.pathname+mixLink(stream.list.map(l=>l.id),now().id));break
      case 'questionStream':toggleQuestionStream();break

@@ -241,6 +241,11 @@ export function exercise(lesson,date,n=0){
     case 'zielmenge':return answers('Welche Bildmenge hat '+x+' + exp(−t) für reelles t?','('+x+', ∞)','['+x+', ∞)','(0, ∞)','Der positive Exponentialterm kann jeden Wert größer als null annehmen. Die Verschiebung um '+x+' hebt auch die untere Grenze um '+x+' an. Sie bleibt offen.')
     case 'wellenbild':return answers('Das Maximum einer Schwingung liegt bei '+(x+y)+', das Minimum bei '+(y-x)+'. Wie groß ist die Amplitude?',x,2*x,3*x,'Die Spannweite beträgt '+(2*x)+'. Die Amplitude ist halb so groß.')
     case 'fixpunkt':return answers('Die stetige Funktion g mit g(0) = '+x+' und g(1) = −'+y+' fällt streng. Wie viele Nullstellen hat sie in [0, 1]?',1,0,2,'Der Vorzeichenwechsel sichert mindestens eine Nullstelle. Eine streng fallende Funktion kann denselben Wert nicht zweimal treffen.')
+    case 'produktzeichen':return answers('Was liefert Product[(k + 1)/k, {k, 1, '+x+'}]?',x+1,x,2*x,'Zwischen erstem Nenner und letztem Zähler fällt jeder Wert durch Kürzen weg. Es bleibt '+(x+1)+'/1.')
+    case 'umstellen':return answers('Welches x liefert y = '+x+' in y = '+(x+1)+'x/(1 + x)?',x,x+1,-x,'Multipliziere mit 1 + x und fasse zusammen. Rechts bleibt genau ein x stehen.')
+    case 'kompass':return answers('Du gehst '+(x*3)+' km nach Westen und '+(x*4)+' km nach Norden. Wie weit ist der Start entfernt?',(x*5)+' km',(x*7)+' km',x+' km','Bilde die Wurzel aus der Summe der beiden Quadrate. Die Strecken bilden ein skaliertes 3-4-5-Dreieck.')
+    case 'schatten':return answers('Ein Strahl trifft den Boden bei z = 0. Es gilt z(t) = '+(x*y)+' − '+x+'t. Wie groß ist t?',y,y+1,-y,'Setze die Höhe null und teile '+(x*y)+' durch '+x+'. Die positive Zeit liegt auf dem Strahl.')
+    case 'kofaktor':return answers('Erste Zeile (0, '+x+', 0). Die Unterdeterminante zum mittleren Eintrag ist '+y+'. Was ergibt det A?',-x*y,x*y,0,'Die mittlere Position in Zeile eins hat den Vorzeichenfaktor −1. Daher ergibt sich −'+x+' · '+y+'.')
     default:return null
   }
 }
