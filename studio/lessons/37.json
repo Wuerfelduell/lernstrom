@@ -1,0 +1,352 @@
+[
+  {
+    "id": "profil",
+    "unit": "mech",
+    "title": "Wo liegt der Schwerpunkt des T-Profils?",
+    "heading": "Flächenschwerpunkt",
+    "level": "Klausur",
+    "idea": "Teile den Querschnitt in zwei Rechtecke ohne Überlappung. Miss alle Höhen von derselben Kante aus.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "Flansch 6 × 2    Steg 2 × 6",
+        "speech": "Schau auf das große T. Der waagrechte Teil heißt Flansch, der senkrechte Steg."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "A₁ = A₂ = 12 cm²",
+        "speech": "Beide Teile haben je zwölf Quadratzentimeter Fläche. Der Steg endet unter dem Flansch."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "y₁ = 3 cm",
+        "speech": "Miss vom unteren Rand aus. Der Mittelpunkt des Stegs liegt drei Zentimeter darüber."
+      },
+      {
+        "start": 17.7,
+        "end": 23.2,
+        "formula": "y₂ = 6 cm + 1 cm = 7 cm",
+        "speech": "Für den oberen Mittelpunkt brauchst du die ganze Steghöhe und einen weiteren Zentimeter."
+      },
+      {
+        "start": 23.7,
+        "end": 29.3,
+        "formula": "ȳ = (A₁y₁ + A₂y₂)/(A₁ + A₂)",
+        "speech": "Multipliziere jede Höhe mit ihrer Fläche. Teile die Summe durch die gesamte Fläche."
+      },
+      {
+        "start": 29.8,
+        "end": 35.4,
+        "formula": "ȳ = (3 + 7)/2 = 5 cm",
+        "speech": "Weil beide Flächen gleich sind, genügt hier der Mittelwert. Fünf Zentimeter über der Unterkante."
+      }
+    ],
+    "seconds": 36.3,
+    "code": "Zwei Teilflächen von 10 cm² und 20 cm² haben Schwerpunkthöhen von 2 cm und 8 cm. Wo liegt der Gesamtschwerpunkt?",
+    "answer": "Die gewichtete Höhe ist (10 · 2 + 20 · 8)/30 = 6 cm.",
+    "extra": "Bei einem T-Profil mit mittigem Steg liegt der Schwerpunkt auf der senkrechten Symmetrieachse. Der waagrechte Flansch erstreckt sich hier von 6 bis 8 cm Höhe. Die Fläche in der Mitte zählt zum Flansch und wird nicht noch einmal zum Steg gerechnet.",
+    "questions": [
+      {
+        "q": "Warum liegt der Schwerpunkt des oberen Rechtecks bei 7 cm Höhe?",
+        "choices": [
+          "6 cm Steg plus 1 cm halbe Dicke",
+          "Das Profil ist 7 cm hoch",
+          "Das Profil ist 14 cm hoch"
+        ],
+        "why": "Du misst beide Schwerpunkte von der Unterkante des Stegs aus."
+      },
+      {
+        "q": "Was passiert, wenn nur die Breite des zentrierten Flansches zunimmt?",
+        "choices": [
+          "Der Schwerpunkt wandert nach oben",
+          "Die Höhe bleibt bei 5 cm",
+          "Der Schwerpunkt sinkt"
+        ],
+        "why": "Die Teilfläche mit dem höheren Schwerpunkt bekommt mehr Gewicht."
+      }
+    ]
+  },
+  {
+    "id": "steiner",
+    "unit": "mech",
+    "title": "Was ändert die verschobene Achse?",
+    "heading": "Satz von Steiner",
+    "level": "Klausur",
+    "idea": "Verschiebe die waagrechte Schwerpunktachse eines Rechtecks parallel an den unteren Rand. Zum Flächenträgheitsmoment kommt die Fläche mal Abstandsquadrat hinzu.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "b = 6 cm    h = 4 cm",
+        "speech": "Unser Rechteck ist sechs Zentimeter breit und vier Zentimeter hoch. Die Achse verläuft waagrecht."
+      },
+      {
+        "start": 6.4,
+        "end": 11.7,
+        "formula": "Iₛ = b · h³ / 12",
+        "speech": "Durch den Schwerpunkt gilt Breite mal Höhe hoch drei, geteilt durch zwölf."
+      },
+      {
+        "start": 12.2,
+        "end": 17.5,
+        "formula": "Iₛ = 6 · 4³ / 12 = 32 cm⁴",
+        "speech": "Das ergibt zweiunddreißig Zentimeter hoch vier. Jetzt wandert die Achse nach unten."
+      },
+      {
+        "start": 18,
+        "end": 23.2,
+        "formula": "A = 24 cm²    d = 2 cm",
+        "speech": "Der senkrechte Abstand zur alten Achse beträgt zwei Zentimeter. Die Fläche bleibt gleich."
+      },
+      {
+        "start": 23.7,
+        "end": 29.4,
+        "formula": "I = Iₛ + A · d²",
+        "speech": "Nach dem Satz von Steiner addierst du die Fläche mal das Quadrat des Abstands."
+      },
+      {
+        "start": 29.9,
+        "end": 35.5,
+        "formula": "I = 32 + 24 · 2² = 128 cm⁴",
+        "speech": "Durch die Unterkante erhältst du so hundertachtundzwanzig Zentimeter hoch vier. Das ist der vierfache Wert."
+      }
+    ],
+    "seconds": 36.4,
+    "code": "Eine Fläche von 10 cm² hat um ihre Schwerpunktachse ein Flächenträgheitsmoment von 15 cm⁴. Berechne es um eine parallele Achse in 3 cm Abstand.",
+    "answer": "15 cm⁴ + 10 cm² · (3 cm)² = 105 cm⁴.",
+    "extra": "Ausgangspunkt ist die Schwerpunktachse. Für eine dazu parallele Achse ist der zusätzliche Term A · d² immer nichtnegativ. Ein Wechsel zu einer schrägen Achse verlangt andere Beziehungen. Das Flächenträgheitsmoment hat die Einheit Länge hoch vier.",
+    "questions": [
+      {
+        "q": "Wie verändert sich nur der Zusatzterm bei doppeltem Achsabstand?",
+        "choices": [
+          "Er wird viermal so groß",
+          "Er verdoppelt sich",
+          "Er bleibt gleich"
+        ],
+        "why": "Der Abstand steht im Quadrat."
+      },
+      {
+        "q": "Für welchen Abstand verschwindet der Zusatzterm bei positiver Fläche?",
+        "choices": [
+          "d = 0",
+          "d = 1 cm",
+          "d = h/2"
+        ],
+        "why": "Da A positiv ist, kann nur der Faktor d² null werden."
+      }
+    ]
+  },
+  {
+    "id": "biegung",
+    "unit": "mech",
+    "title": "Wo wird der gebogene Balken länger?",
+    "heading": "Biegespannung und neutrale Faser",
+    "level": "Basis",
+    "idea": "Bei reiner Biegung eines homogenen, linear elastischen Balkens wirken auf gegenüberliegenden Seiten Zug und Druck. Die Spannung wächst im Betrag linear mit dem Abstand zur neutralen Achse.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "Reine Biegung    M konstant",
+        "speech": "Biege einen geraden Balken gedanklich zu einem flachen Bogen. Die Mitte hängt durch."
+      },
+      {
+        "start": 6.2,
+        "end": 11.4,
+        "formula": "Oben Druck    unten Zug",
+        "speech": "Die obere Faser wird kürzer. Die untere wird länger. Dazwischen liegt eine besondere Schicht."
+      },
+      {
+        "start": 11.9,
+        "end": 17.4,
+        "formula": "y = 0    σ = 0",
+        "speech": "Die neutrale Faser bleibt gleich lang. Hier ist die Biegespannung null."
+      },
+      {
+        "start": 17.9,
+        "end": 23.4,
+        "formula": "σ = −M · y / I",
+        "speech": "Die Spannung wechselt ihr Vorzeichen, sobald du über die neutrale Achse gehst."
+      },
+      {
+        "start": 23.9,
+        "end": 29.5,
+        "formula": "∣σ∣ ∝ ∣y∣",
+        "speech": "Geh von der Mitte aus doppelt so weit nach außen. Der Spannungsbetrag verdoppelt sich."
+      },
+      {
+        "start": 30,
+        "end": 35.1,
+        "formula": "∣σ∣ am Rand am größten",
+        "speech": "Die größten Beträge findest du beim Rechteck ganz oben und ganz unten."
+      }
+    ],
+    "seconds": 36,
+    "code": "In einem rechteckigen Querschnitt beträgt die Zugspannung am unteren Rand 18 MPa. Wie groß ist sie auf halbem Weg vom Rand zur neutralen Achse?",
+    "answer": "Bei reiner linear elastischer Biegung sind es 9 MPa.",
+    "extra": "Vorausgesetzt sind ein homogener, gerader Balken, kleine Verformungen und reine Biegung um eine Hauptachse ohne zusätzliche Normalkraft. y zählt von der neutralen Achse nach oben. Der Querschnitt ist hier symmetrisch. Ein umgekehrtes Moment vertauscht die Zug- und Druckseite.",
+    "questions": [
+      {
+        "q": "Was geschieht mit der neutralen Faser bei reiner Biegung?",
+        "choices": [
+          "Ihre Länge bleibt gleich",
+          "Sie trägt den größten Zug",
+          "Sie wird immer kürzer"
+        ],
+        "why": "Sie gehört zur spannungsfreien Schicht des gezeigten Biegemodells."
+      },
+      {
+        "q": "Das Biegemoment wechselt sein Vorzeichen. Was gilt dann?",
+        "choices": [
+          "Zug und Druck wechseln die Seiten",
+          "Beide Seiten stehen unter Zug",
+          "Die Spannungen sind überall null"
+        ],
+        "why": "Das Moment geht mit seinem Vorzeichen in die Gleichung ein."
+      }
+    ]
+  },
+  {
+    "id": "torsion",
+    "unit": "mech",
+    "title": "Wo ist die Schubspannung am größten?",
+    "heading": "Torsion einer runden Vollwelle",
+    "level": "Klausur",
+    "idea": "Bei elastischer Torsion eines runden Vollstabs steigt der Betrag der Schubspannung von der Mitte zum Rand linear an.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "Runder Vollstab    Drehmoment T",
+        "speech": "Ein runder Stab wird verdreht. Wie verteilt sich die Schubspannung über den Querschnitt?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.2,
+        "formula": "Radius R = 10 mm",
+        "speech": "Blick direkt auf die Kreisfläche. Ihr äußerer Radius beträgt zehn Millimeter."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "τ(r) = T · r / J",
+        "speech": "Bei elastischer Torsion wächst der Betrag der Schubspannung proportional zum Abstand von der Mitte."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "τ(0) = 0",
+        "speech": "In der Mitte ist der Abstand null. Genau dort verschwindet die Schubspannung."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "τ(R) = 12 MPa",
+        "speech": "Am Rand gilt der Wert zwölf Megapascal. Jeder Pfeil folgt dort einer Tangente."
+      },
+      {
+        "start": 29.1,
+        "end": 34.9,
+        "formula": "τ(5 mm) = ½ · 12 MPa = 6 MPa",
+        "speech": "Bei fünf Millimetern Abstand erreichst du die Hälfte des Randwerts. Also sechs Megapascal."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Der Rand eines runden Vollstabs hat den Radius 15 mm. Bei elastischer Torsion ist die Schubspannung dort 18 MPa. Wie groß ist sie bei r = 5 mm?",
+    "answer": "Der Abstand beträgt ein Drittel des Radius. Damit ergibt sich 6 MPa.",
+    "extra": "Das Modell gilt für einen geraden, homogenen, kreisrunden Vollstab unter reiner Torsion im linear elastischen Bereich. J bezeichnet hier das polare Flächenträgheitsmoment. An der Oberfläche ist r = R. Für einen nicht kreisförmigen Querschnitt kannst du diese Verteilung nicht einfach übernehmen.",
+    "questions": [
+      {
+        "q": "Wie verläuft die Schubspannung über dem Radius im gezeigten Modell?",
+        "choices": [
+          "Linear ansteigend",
+          "Überall konstant",
+          "Quadratisch abnehmend"
+        ],
+        "why": "T und J bleiben im betrachteten Querschnitt gleich. Der veränderliche Faktor ist der Radius."
+      },
+      {
+        "q": "An welchem Ort ist der Spannungsbetrag am größten?",
+        "choices": [
+          "Am Außenrand",
+          "Im Mittelpunkt",
+          "Am halben Radius"
+        ],
+        "why": "Am Rand ist der Abstand zur Achse am größten."
+      }
+    ]
+  },
+  {
+    "id": "spaltfeder",
+    "unit": "mech",
+    "title": "Wann hilft die zweite Feder mit?",
+    "heading": "Federn mit Anfangsspalt",
+    "level": "Klausur",
+    "idea": "Eine zweite Feder greift erst nach zwei Millimetern Weg. Ihre Verkürzung ist dann um den ursprünglichen Spalt kleiner als der Gesamtweg.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "k₁ = 3 N/mm    k₂ = 5 N/mm",
+        "speech": "Zwei Federn stehen unter einer Platte. Zur rechten Feder fehlen anfangs zwei Millimeter."
+      },
+      {
+        "start": 6.4,
+        "end": 11.5,
+        "formula": "0 ≤ x ≤ 2    F = 3x",
+        "speech": "Zuerst wirkt nur die linke Feder. Jeder Millimeter Weg kostet drei Newton."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "x = 2 mm    F = 6 N",
+        "speech": "Nach zwei Millimetern berührt die Platte die rechte Feder. Noch ist diese unbelastet."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "x > 2    F = 3x + 5(x − 2)",
+        "speech": "Drücke weiter. Für die rechte Feder musst du vom gesamten Weg den Spalt abziehen."
+      },
+      {
+        "start": 23.5,
+        "end": 29.1,
+        "formula": "x = 4 mm    F₁ = 12 N    F₂ = 10 N",
+        "speech": "Bei vier Millimetern Weg liefert die erste Feder zwölf und die zweite zehn Newton."
+      },
+      {
+        "start": 29.6,
+        "end": 35.4,
+        "formula": "F = 22 N    ΔF/Δx = 8 N/mm",
+        "speech": "Zusammen sind das zweiundzwanzig Newton. Ab jetzt fordert jeder weitere Millimeter acht Newton mehr."
+      }
+    ],
+    "seconds": 36.3,
+    "code": "Die erste Feder hat 2 N/mm, die zweite 4 N/mm. Der Anfangsspalt beträgt 3 mm. Wie groß ist die Kraft bei 5 mm Weg?",
+    "answer": "Die erste Feder liefert 10 N, die zweite 8 N. Insgesamt sind es 18 N.",
+    "extra": "Im Modell bleiben beide Federn linear und die Platte wird parallel geführt. Der Weg x wird in Millimetern eingesetzt, F ergibt sich in Newton. Für x ≥ 2 gilt F = 8x − 10. Die Kraft selbst bleibt am Kontakt stetig, aber die Steigung springt von 3 auf 8 N/mm.",
+    "questions": [
+      {
+        "q": "Welche Verkürzung hat die rechte Feder bei 3 mm Weg und 2 mm Spalt?",
+        "choices": [
+          "1 mm",
+          "2 mm",
+          "3 mm"
+        ],
+        "why": "Die ersten zwei Millimeter schließen den Spalt."
+      },
+      {
+        "q": "Welche Größe springt in der idealisierten Kraft-Weg-Kurve beim Kontakt?",
+        "choices": [
+          "Die Steigung",
+          "Die Kraft",
+          "Der Weg"
+        ],
+        "why": "Der Beitrag der zweiten Feder beginnt bei null und wächst danach linear."
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "disziplin",
+    "track": "quiz-33",
+    "offset": 0,
+    "prompt": "Nur x(t) ist bekannt. Wo bestimmst du daraus v(t)?",
+    "choices": [
+      "Statik",
+      "Kinematik",
+      "Kinetik"
+    ],
+    "correct": 1,
+    "note": "Kinematik beschreibt die Bewegung.",
+    "question": "Du kennst den Ort als Funktion der Zeit und suchst die Geschwindigkeit. Welches Gebiet passt?",
+    "solution": "B stimmt. Du beschreibst die Bewegung durch Ableiten. Dafür brauchst du weder Masse noch Kraft.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.7
+  },
+  {
+    "id": "umlenken",
+    "track": "quiz-33",
+    "offset": 17.7,
+    "prompt": "Zwei Seilkräfte zu je 10 N im rechten Winkel. Betrag der Summe?",
+    "choices": [
+      "20 N",
+      "0 N",
+      "10√2 N"
+    ],
+    "correct": 2,
+    "note": "√(10² + 10²) N = 10√2 N",
+    "question": "Zwei Kräfte mit je zehn Newton stehen senkrecht aufeinander. Wie groß ist ihre Summe?",
+    "solution": "C ist richtig. Der Betrag der Kraft ergibt sich mit Pythagoras. Zehnmal Wurzel zwei Newton.",
+    "askEnd": 6.5,
+    "reveal": 10.3,
+    "duration": 17.9
+  },
+  {
+    "id": "paar",
+    "track": "quiz-33",
+    "offset": 35.6,
+    "prompt": "Kräftepaar mit je 10 N. Abstand 40 cm. Betrag des Moments?",
+    "choices": [
+      "4 N·m",
+      "8 N·m",
+      "400 N·m"
+    ],
+    "correct": 0,
+    "note": "10 N · 0,40 m = 4 N·m",
+    "question": "Wie groß ist das Moment bei zehn Newton pro Kraft und vierzig Zentimetern Abstand?",
+    "solution": "A stimmt. Rechne vierzig Zentimeter in Meter um. Zehn mal null Komma vier ergibt vier.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.9
+  },
+  {
+    "id": "lager",
+    "track": "quiz-33",
+    "offset": 53.5,
+    "prompt": "Ideale Rollen auf ebenem Boden. Welche Bewegung ist frei?",
+    "choices": [
+      "Vertikal nach unten",
+      "Nur im Kreis",
+      "Seitliche Verschiebung"
+    ],
+    "correct": 2,
+    "note": "Waagrecht fehlt die Abstützung.",
+    "question": "Alle Lagerkräfte zeigen senkrecht nach oben. Welche Verschiebung bleibt bei idealen Rollen möglich?",
+    "solution": "C stimmt. In waagrechter Richtung wirkt keine Lagerkraft. Der Balken kann seitlich ausweichen.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.8
+  },
+  {
+    "id": "gelenk",
+    "track": "quiz-33",
+    "offset": 71.3,
+    "prompt": "Gelenkkraft auf A ist (6, −2) N. Was wirkt auf B?",
+    "choices": [
+      "(−6, −2) N",
+      "(−6, 2) N",
+      "(6, 2) N"
+    ],
+    "correct": 1,
+    "note": "Beide Vorzeichen wechseln.",
+    "question": "Die Kraft auf A ist gegeben. Welcher Vektor beschreibt die Gegenkraft auf B?",
+    "solution": "B ist richtig. Aus sechs wird minus sechs und aus minus zwei wird plus zwei.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 18
+  }
+]

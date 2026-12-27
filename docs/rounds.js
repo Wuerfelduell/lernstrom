@@ -50,9 +50,22 @@ const groups={
     ['Rechnen mit Matrizen','skalar produkt transpose spat linsolve schnitt inverse jordan'],
     ['Funktionen und Ableitungen','cosh ableitung tangentenschnitt interpolation randwelle reihe asymptote fallform zeitpunkt fallzeit randtest']
   ],
+  'Mechanik':[
+    ["01 · Statik oder Bewegung","disziplin wegzeit freischnitt beschleunigung"],
+    ["02 · Kräfte einzeichnen","freischnitt gelenk lager rolle"],
+    ["03 · Vektoren und Momente","kraefte paar moment winkel kreuz"],
+    ["04 · Gleichgewicht und Seilkräfte","umlenken rampe hebel freischnitt kraefte"],
+    ["05 · Schwerpunkt bestimmen","profil schwerpunkt moment"],
+    ["06 · Reibung und Grenzfall","reibung rampe freischnitt"],
+    ["07 · Lager und Beweglichkeit","lager freischnitt gelenk"],
+    ["08 · Teilsysteme abtrennen","gelenk hebel paar fachwerk"],
+    ["09 · Kräfte und Momente im Balken","streckenlast balken moment lager"],
+    ["10 · Spannungen und Verformung","spaltfeder feder federreihe spannung dehnung stab elastisch profil steiner biegung torsion"]
+  ],
   'Technik':[
-    ['Kräfte und Gleichgewicht','hebel moment kraefte freischnitt schwerpunkt reibung rampe'],
-    ['Balken, Stäbe und Federn','balken streckenlast fachwerk feder federreihe stab spannung dehnung elastisch'],
+    ['Kräfte und Gleichgewicht','disziplin hebel moment paar kraefte umlenken freischnitt gelenk schwerpunkt reibung rampe'],
+    ['Balken, Stäbe und Federn','lager balken streckenlast fachwerk feder federreihe spaltfeder stab spannung dehnung elastisch'],
+    ['Schwerpunkt und Biegung','schwerpunkt profil steiner biegung balken torsion'],
     ['Werkstoffe und Gefüge','dichte gitter koerner defekt hebelregel'],
     ['Zugversuch und Steifigkeit','bleibend dehnung elastisch verbund stab'],
     ['Konstruktion und Fertigung','massstab toleranz fraesen'],

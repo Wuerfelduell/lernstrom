@@ -1,0 +1,352 @@
+[
+  {
+    "id": "disziplin",
+    "unit": "mech",
+    "title": "Welche Art von Mechanik brauchst du?",
+    "heading": "Statik, Kinematik und Kinetik",
+    "level": "Basis",
+    "idea": "Derselbe Wagen liefert drei verschiedene Aufgaben. Entscheidend ist, ob du Gleichgewicht, Bewegung oder die Ursache der Beschleunigung untersuchst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "Ein Wagen, drei Fragen",
+        "speech": "Schau dir den Wagen an. Welche Art von Mechanik brauchst du hier?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "Statik    ΣF = 0    ΣM = 0",
+        "speech": "Am Anfang ruht der Wagen. Die Statik erklärt das Gleichgewicht der Kräfte und Momente."
+      },
+      {
+        "start": 11.7,
+        "end": 17.2,
+        "formula": "Kinematik    x(t) = t²",
+        "speech": "Jetzt rollt er los. Du kennst den Ort zu jeder Zeit und suchst die Geschwindigkeit."
+      },
+      {
+        "start": 17.7,
+        "end": 22.9,
+        "formula": "v(t) = 2t    a(t) = 2",
+        "speech": "In der Kinematik bestimmst du die Beschleunigung durch zweimaliges Ableiten des Ortes."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "Kinetik    ΣFₓ = m · aₓ",
+        "speech": "Welche Kraft erzeugt die Beschleunigung? Diesen Zusammenhang mit der Masse behandelt die Kinetik."
+      },
+      {
+        "start": 29.2,
+        "end": 34.9,
+        "formula": "3 kg · 2 m/s² = 6 N",
+        "speech": "Bei drei Kilogramm Masse beträgt die resultierende Kraft in Fahrtrichtung sechs Newton."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Ein Körper bewegt sich geradlinig. Seine Position ist als Funktion der Zeit gegeben. In welchem Fachgebiet bestimmst du daraus den Zeitpunkt seiner Umkehr?",
+    "answer": "In der Kinematik. Suche den Vorzeichenwechsel der Geschwindigkeit.",
+    "extra": "Der Wagen wird hier als Körper mit reiner Verschiebung betrachtet. Für x in Metern und t in Sekunden folgt aus x(t) = t² eine konstante Beschleunigung von 2 m/s². Erst zur Berechnung der resultierenden Kraft brauchst du die Masse. Das Gleichgewicht des ruhenden Wagens ist eine andere Situation.",
+    "questions": [
+      {
+        "q": "Welche Frage gehört zur Statik?",
+        "choices": [
+          "Wie groß ist die Stützkraft in Ruhe?",
+          "Wie weit fährt er in 3 s?",
+          "Wie schnell fährt er gerade?"
+        ],
+        "why": "Die Stützkräfte im Ruhezustand bestimmst du mit Kräfte- und Momentengleichgewicht."
+      },
+      {
+        "q": "Ein Wagen beschleunigt gleich stark wie vorher, hat aber die doppelte Masse. Welche resultierende Kraft braucht er?",
+        "choices": [
+          "Die doppelte",
+          "Dieselbe",
+          "Die halbe"
+        ],
+        "why": "Die resultierende Kraft ist bei gleicher Beschleunigung proportional zur Masse."
+      }
+    ]
+  },
+  {
+    "id": "umlenken",
+    "unit": "mech",
+    "title": "Wie stark zieht das Seil an der Rolle?",
+    "heading": "Lagerkraft einer Umlenkrolle",
+    "level": "Klausur",
+    "idea": "Zeichne beide Seilkräfte in ihren jeweiligen Richtungen an die Rolle. Die Lagerkraft gleicht ihre Vektorsumme aus.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "Seilkraft S = 50 N",
+        "speech": "Zwei Seilabschnitte ziehen an einer idealen Rolle. Wie viel muss das Lager ausgleichen?"
+      },
+      {
+        "start": 6,
+        "end": 11.3,
+        "formula": "S₁ = S₂ = 50 N",
+        "speech": "Das Seil ist masselos und die Rolle reibungsfrei. Beide Seiten ziehen gleich stark."
+      },
+      {
+        "start": 11.8,
+        "end": 16.9,
+        "formula": "F₁ = (−50, 0) N",
+        "speech": "Vom linken Abschnitt aus wirkt der Zug waagrecht nach links auf die Rolle."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "F₂ = (0, −50) N",
+        "speech": "Der zweite Abschnitt zieht senkrecht nach unten. Die Kräfte stehen im rechten Winkel zueinander."
+      },
+      {
+        "start": 23.4,
+        "end": 28.9,
+        "formula": "R = (−50, −50) N",
+        "speech": "Verschiebe die Pfeile zur Vektoraddition hintereinander. Die Diagonale zeigt nach links unten."
+      },
+      {
+        "start": 29.4,
+        "end": 35,
+        "formula": "∣R∣ = 50√2 N ≈ 70,7 N",
+        "speech": "Der gemeinsame Zug beträgt rund einundsiebzig Newton. Das Lager drückt genau entgegengesetzt."
+      }
+    ],
+    "seconds": 35.9,
+    "code": "Eine gewichtslos gedachte Rolle wird von einem Seil im rechten Winkel umschlungen. Jede Seite zieht mit 30 N. Wie groß ist die Gegenkraft des Lagers?",
+    "answer": "30√2 N, also etwa 42,4 N.",
+    "extra": "Im statischen Modell ist das Eigengewicht vernachlässigt. Die Seilkräfte greifen tangential an und erzeugen um die Rollenmitte zwei gleich große, entgegengesetzte Momente. Für ihre Summe kannst du ein Vektordreieck zeichnen. Die Lagerkraft auf die Rolle ist −R.",
+    "questions": [
+      {
+        "q": "Wie zeigt die Lagerkraft auf die Rolle, wenn das Seil nach links und unten zieht?",
+        "choices": [
+          "Nach rechts oben",
+          "Nach links unten",
+          "Nur nach oben"
+        ],
+        "why": "Die beiden Komponenten müssen jeweils die entgegengesetzte Richtung haben."
+      },
+      {
+        "q": "Beide Seilabschnitte ziehen parallel mit je 50 N nach unten. Wie groß ist ihr gemeinsamer Zug?",
+        "choices": [
+          "100 N",
+          "50√2 N",
+          "0 N"
+        ],
+        "why": "Gleichgerichtete Kräfte addieren sich direkt."
+      }
+    ]
+  },
+  {
+    "id": "paar",
+    "unit": "mech",
+    "title": "Wie dreht sich etwas bei Kraftsumme null?",
+    "heading": "Kräftepaar und Moment",
+    "level": "Klausur",
+    "idea": "Zwei entgegengesetzte Kräfte heben ihre Verschiebungswirkung auf. Der senkrechte Abstand ihrer Wirkungslinien entscheidet über das verbleibende Moment.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "F₁ = 20 N ↑    F₂ = 20 N ↓",
+        "speech": "Links drückst du nach oben, rechts nach unten. Beide Kräfte sind gleich groß."
+      },
+      {
+        "start": 6.3,
+        "end": 11.1,
+        "formula": "ΣF = 0",
+        "speech": "Die Summe der Kräfte ist null. Trotzdem können diese Kräfte die Platte drehen."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "formula": "d = 30 cm = 0,30 m",
+        "speech": "Miss den kürzesten Abstand der beiden Wirkungslinien. Hier sind es dreißig Zentimeter."
+      },
+      {
+        "start": 17.4,
+        "end": 22.7,
+        "formula": "M = −20 N · 0,30 m",
+        "speech": "Rechne einmal Kraft mal Abstand. Im Uhrzeigersinn zählen wir das Moment negativ."
+      },
+      {
+        "start": 23.2,
+        "end": 28.5,
+        "formula": "M = −6 N·m",
+        "speech": "Verschiebe jetzt den Bezugspunkt in die Mitte. Jede Kraft hat den halben Hebelarm."
+      },
+      {
+        "start": 29,
+        "end": 34.5,
+        "formula": "−3 N·m − 3 N·m = −6 N·m",
+        "speech": "Beide drehen in dieselbe Richtung. Zusammen ergeben sie wieder minus sechs Newtonmeter."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "Zwei entgegengesetzte parallele Kräfte von je 15 N bilden ein Kräftepaar. Ihre Wirkungslinien liegen 20 cm auseinander. Welchen Betrag hat das Moment?",
+    "answer": "15 N · 0,20 m = 3 N·m.",
+    "extra": "Für ein reines Kräftepaar ist der Momentenwert unabhängig vom Bezugspunkt. Wählst du einen Punkt auf einer der Wirkungslinien, trägt nur die jeweils andere Kraft bei. Der volle Abstand gehört dann genau einmal in die Rechnung.",
+    "questions": [
+      {
+        "q": "Was passiert bei zwei gleich großen, entgegengesetzten Kräften auf derselben Wirkungslinie?",
+        "choices": [
+          "Auch das Moment ist null",
+          "Das Moment verdoppelt sich",
+          "Eine Restkraft bleibt"
+        ],
+        "why": "Der senkrechte Abstand der Wirkungslinien beträgt null."
+      },
+      {
+        "q": "Wie ändert sich das Paarmoment bei doppeltem Abstand und halber Einzelkraft?",
+        "choices": [
+          "Es bleibt gleich",
+          "Es verdoppelt sich",
+          "Es halbiert sich"
+        ],
+        "why": "Im Produkt F · d heben sich die Änderungen gegenseitig auf."
+      }
+    ]
+  },
+  {
+    "id": "lager",
+    "unit": "mech",
+    "title": "Genügen drei Lagerkräfte für einen Balken?",
+    "heading": "Statische Bestimmtheit",
+    "level": "Klausur",
+    "idea": "Prüfe zuerst die möglichen Bewegungen. Die Zahl der unbekannten Reaktionen allein entscheidet noch nicht über die Stabilität.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "Ebene    3 Freiheitsgrade",
+        "speech": "Ein starrer Balken kann seitlich wandern, sich heben und drehen. Drei Bewegungen sind möglich."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "Festlager A    Aₓ und Aᵧ",
+        "speech": "Das Festlager links hält den Punkt in beiden Richtungen. Die Drehung bleibt möglich."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "Loslager B    Bᵧ",
+        "speech": "Das Loslager rechts stützt senkrecht. Sein Abstand zum Festlager verhindert die Drehung."
+      },
+      {
+        "start": 17.7,
+        "end": 23.2,
+        "formula": "ΣFₓ = 0    ΣFᵧ = 0    ΣM = 0",
+        "speech": "Drei unbekannte Kräfte treffen auf drei unabhängige Gleichungen. Diese Anordnung ist statisch bestimmt."
+      },
+      {
+        "start": 23.7,
+        "end": 29.2,
+        "formula": "Drei parallele Reaktionen",
+        "speech": "Ersetze das Festlager durch zwei Rollen. Wieder zählst du drei Reaktionen, diesmal alle senkrecht."
+      },
+      {
+        "start": 29.7,
+        "end": 35,
+        "formula": "Keine waagrechte Abstützung",
+        "speech": "Jetzt kann der Balken seitlich ausweichen. Prüfe immer die Richtungen der Lagerkräfte."
+      }
+    ],
+    "seconds": 35.9,
+    "code": "Ein einzelner starrer Balken wird in der Ebene nur über zwei Rollen auf waagrechten Bahnen abgestützt. Welche Verschiebung bleibt möglich?",
+    "answer": "Eine gemeinsame waagrechte Verschiebung.",
+    "extra": "Für einen ebenen starren Körper gibt es drei skalare Gleichgewichtsbedingungen. Im gezeigten Modell führt A zwei Kraftkomponenten und B eine senkrechte Kraft ein. Liegen alle Reaktionen parallel, fehlt die Abstützung quer zu ihnen. Wir betrachten ideale Lager und lassen ein Abheben außer Betracht.",
+    "questions": [
+      {
+        "q": "Wie viele unabhängige Reaktionsgrößen hat eine ideale feste Einspannung in der Ebene?",
+        "choices": [
+          "3",
+          "2",
+          "1"
+        ],
+        "why": "Sie verhindert beide Verschiebungen und die Drehung. Es entstehen zwei Kraftkomponenten und ein Moment."
+      },
+      {
+        "q": "Was passiert bei drei rein senkrechten Rollenreaktionen und einer waagrechten Einzelkraft?",
+        "choices": [
+          "Kein Gleichgewicht möglich",
+          "Die mittlere Rolle nimmt alles auf",
+          "Es entsteht nur ein Moment"
+        ],
+        "why": "Keine der Lagerkräfte besitzt eine waagrechte Komponente."
+      }
+    ]
+  },
+  {
+    "id": "gelenk",
+    "unit": "mech",
+    "title": "Wo bleibt die Kraft im Gelenk?",
+    "heading": "Zwei Körper freischneiden",
+    "level": "Basis",
+    "idea": "Trenne ein System am Gelenk. Zeichne die gegenseitigen Kräfte auf den beiden Teilen mit gleichem Betrag und entgegengesetztem Sinn.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "Zwei Glieder    ein Gelenk",
+        "speech": "Zwei Stäbe, ein Gelenk. Welche Kräfte siehst du nach dem Trennen?"
+      },
+      {
+        "start": 6,
+        "end": 11.2,
+        "formula": "Gesamtsystem    innere Kräfte",
+        "speech": "Beide Stäbe bilden ein System. Das Gelenk liegt innerhalb deiner Systemgrenze."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "Gelenk auftrennen",
+        "speech": "Trenne die Verbindung. Zeichne jetzt für jeden Stab ein eigenes Bild mit seinen Kräften."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "F auf A = (30, 40) N",
+        "speech": "Nimm an, am linken Teil wirkt das Gelenk nach rechts und nach oben."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "F auf B = (−30, −40) N",
+        "speech": "Am rechten Teil kehren sich beide Pfeile um. Der Betrag bleibt gleich."
+      },
+      {
+        "start": 29.1,
+        "end": 34.4,
+        "formula": "∣F∣ = √(30² + 40²) N = 50 N",
+        "speech": "Auf jedes Teil wirken fünfzig Newton. Beim Zusammensetzen heben sich die inneren Kräfte auf."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "Das Gelenk übt auf Teil A die Kraft (−8, 6) N aus. Wie lautet die Kraft auf Teil B?",
+    "answer": "Die Gegenkraft ist (8, −6) N. Beide Kräfte haben den Betrag 10 N.",
+    "extra": "Im ebenen Modell überträgt das ideale, frei drehbare Gelenk zwei Kraftkomponenten und kein Biegemoment. Wirkung und Gegenwirkung greifen an verschiedenen Körpern am selben Gelenkpunkt an. Beim Aufstellen der Bilanz für nur einen Körper bleibt seine Gelenkkraft stehen.",
+    "questions": [
+      {
+        "q": "Ein ideales, frei drehbares Gelenk in der Ebene überträgt welches Moment um die Gelenkachse?",
+        "choices": [
+          "Kein Moment",
+          "Immer 1 N·m",
+          "Das doppelte Kraftmoment"
+        ],
+        "why": "Die Teile können sich dort frei gegeneinander verdrehen."
+      },
+      {
+        "q": "Die Kraft auf A ist (−3, 4) N. Welche Kraft wirkt auf B?",
+        "choices": [
+          "(3, −4) N",
+          "(3, 4) N",
+          "(−3, −4) N"
+        ],
+        "why": "Multipliziere beide Komponenten mit −1."
+      }
+    ]
+  }
+]

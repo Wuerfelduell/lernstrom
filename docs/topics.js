@@ -4,6 +4,16 @@ import {sheetMatch,worksheets} from './rounds.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Flächenschwerpunkt T-Profil Rechteck Teilflächen Symmetrie','profil schwerpunkt steiner streckenlast'],
+ ['Parallelachsen Flächenträgheitsmoment Schwerpunktachse Satz von Steiner','steiner profil biegung schwerpunkt'],
+ ['Biegespannung Biegung Neutrale Faser Biegemoment Druck Zug Querschnitt','biegung spannung balken steiner balkenopt'],
+ ['Torsion elastisch Vollwelle Schubspannung polares Flächenträgheitsmoment Drehmoment','torsion welle moment spannung'],
+ ['Federkraft Anfangsspalt Kraft-Weg-Diagramm Druckfeder zwei Federn','spaltfeder feder federreihe fallform'],
+ ['Technische Mechanik Grundlagen Kinematik Kinetik Statik Kraft Beschleunigung','disziplin wegzeit kraefte beschleunigung freischnitt'],
+ ['Seilspannung ideal Umlenkrolle Lagerkraft Seilkraft Vektoraddition','umlenken kraefte rolle freischnitt'],
+ ['Kräftepaar Hebelarm Moment Drehsinn Gleichgewicht','paar moment hebel kreuz'],
+ ['Statik statische Bestimmtheit Einspannung Lager Loslager Festlager Freiheitsgrade','lager freischnitt balken streckenlast'],
+ ['Gelenkkraft Gegenkraft Freikörperbild Freischneiden Systemgrenze','gelenk freischnitt fachwerk kraefte'],
  ['Weg-Zeit-Diagramm Kinematik Ort Bewegung Knick Geschwindigkeit als Steigung','wegzeit tempo beschleunigung tangente fallform'],
  ['Kosten Abzweig Leitung Stamm Verzweigung Wurzel Optimierung Minimum','ast spiegelweg extrem kette randtest'],
  ['Kanal Querschnitt Optimierung Winkel Maximum Dreieck Sinus Kosinus','kanal balkenopt extrem produktregel randtest'],

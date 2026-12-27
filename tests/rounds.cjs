@@ -63,7 +63,7 @@ async function run(){
    const narrow=async()=>assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#content, #content .round-menu, #content summary')].filter(el=>el.offsetWidth&&el.scrollWidth>el.clientWidth+1).map(el=>el.innerText)),[])
    const card=p.locator('.study-round:not(.daily)')
    for(const [j,g] of sections.entries()){
-     await p.setViewportSize({width:[320,375,412,360,844][j],height:j===4?390:770})
+     await p.setViewportSize({width:[320,375,412,360,844,390,360][j]||375,height:j===4?390:770})
      await p.locator('[data-act="section"][data-key="'+g+'"]').click()
      assert.equal(await card.count(),sets.filter(s=>s.section===g).length)
      await card.first().locator('summary').click()
