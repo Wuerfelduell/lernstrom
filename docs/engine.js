@@ -34,6 +34,21 @@ export function matches(lesson,filter){
   const manual=/^m[1-9]$/.test(lesson.unit)
   return filter==='all'||lesson.unit===filter||(filter==='mathe'&&manual)||(filter==='pruefung'&&(manual||lesson.unit==='cas'))
 }
+// A playlist link contains only public film IDs, never a search, title or progress.
+export function mixLink(ids,first=''){
+  const list=[...new Set(ids)]
+  if(list.length===1)return '#clip/'+list[0]
+  return '#mix/'+list.join(',')+(list.includes(first)?'/'+first:'')
+}
+export function readMix(hash,known){
+  if(hash.length>4096||!hash.startsWith('#mix/'))return null
+  const [values,current,...rest]=hash.slice(5).split('/')
+  const names=values.split(',')
+  if(rest.length||names.some(s=>!/^[a-z0-9-]+$/.test(s))||current&&!names.includes(current))return null
+  const ids=new Set(names.filter(s=>known.has(s)))
+  if(!ids.size)return null
+  return {ids,first:ids.has(current)?current:null,incomplete:ids.size!==new Set(names).size}
+}
 // Spread less frequent subjects throughout the queue, while avoiding a run
 // of the same maths unit when others are still available.
 function mix(pool){

@@ -4,6 +4,17 @@ const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
 const {searchIndex,related}=require('../docs/topics.js')
+test('Playlist links contain only public IDs and survive missing items or stale bookmarks',()=>{
+ const {mixLink,readMix}=require('../docs/engine.js')
+ const ids=new Set(['gauss','rang','produkt'])
+ assert.equal(mixLink(['gauss','gauss']),'#clip/gauss')
+ assert.equal(mixLink(['gauss','rang'],'fremd'),'#mix/gauss,rang')
+ assert.deepEqual(readMix(mixLink(ids,'rang'),ids),{ids,first:'rang',incomplete:false})
+ assert.deepEqual(readMix('#mix/gauss,alt,gauss/alt',ids),{ids:new Set(['gauss']),first:null,incomplete:true})
+ for(const raw of ['../rang','gauss,%20','gauss,unbekannt/produkt','gauss,,rang','fremd','gauss/gauss/gauss','gauss,q=a','gauss,'+'r'.repeat(4096)]){
+   assert.equal(readMix('#mix/'+raw,ids),null,raw)
+ }
+})
 test('Exercise answers keep Mathematica decimal syntax and use German decimals for units',()=>{
  for(let i=0;i<80;i++){
    const exact=exercise({id:'genau'},'2027-01-03',i)

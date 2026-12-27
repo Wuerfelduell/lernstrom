@@ -1,6 +1,6 @@
 import {icon as ic} from './icons.js'
 import {makePlayer} from './player.js'
-import {dateKey, secondsText, Stream, streak, sanitize, initial, shuffle, activeDay, recordAnswer, recordFilm, matches, randomFrom} from './engine.js'
+import {dateKey, secondsText, Stream, streak, sanitize, initial, shuffle, activeDay, recordAnswer, recordFilm, matches, randomFrom, readMix, mixLink} from './engine.js'
 import {exercise} from './practice.js'
 import {searchIndex,related} from './topics.js'
 const $=id=>document.getElementById(id)
@@ -61,8 +61,17 @@ async function boot(){
  let filter=state.settings.filter
  if(first&&!matches(first,filter))filter='all'
  if(!hasVideo(filter))filter='all'
- let stream=new Stream(pool(),filter,dateKey(),first?.id)
  let collection=null,listed=[],recentFirst=false,unseen=false,quizFirst=false
+ function fromLink(){
+   const mix=readMix(location.hash,byId)
+   if(!mix)return null
+   const list=pool().filter(l=>mix.ids.has(l.id))
+   if(!list.length)return null
+   collection={label:'Auswahl · '+list.length,ids:mix.ids,linked:true}
+   if(mix.incomplete||list.length<mix.ids.size)notice('Einige Videos sind gerade nicht verfügbar.')
+   return new Stream(list,'all',dateKey(),mix.first)
+ }
+ let stream=fromLink()||new Stream(pool(),filter,dateKey(),first?.id)
  function collectionName(){
    return collection?.label||filters[stream.filter]
  }
@@ -208,11 +217,13 @@ async function boot(){
    $('guide').innerHTML=ic('book',18)+(isMath(l)?'Rechenweg':'Erklärung')
    setQuizButton()
    updateSave();updateFilters();notes();sideStats()
-   history.replaceState(null,'',location.pathname+location.search+'#clip/'+l.id)
+   const fragment=collection?.linked?mixLink(collection.ids,l.id):'#clip/'+l.id
+   history.replaceState(null,'',location.pathname+location.search+fragment)
    player.load(l,dir)
  }
  function move(n){
    if(sheet.open)return
+   if(stream.date!==dateKey())checkDay()
    if(n<0&&!stream.prev){notice('Hier beginnt dein Feed. Wische nach oben.');return}
    stream.go(n);showClip(Math.sign(n))
  }
@@ -301,7 +312,7 @@ async function boot(){
    return '<div class="chips">'+keys.filter(hasVideo).map(k=>btn(action,esc(filters[k]),'chip','data-key="'+k+'" aria-pressed="'+(k===selected)+'"')).join('')+'</div>'
  }
  function filterMenu(){
-   const selection=(upgrade?btn('applyUpdate',ic('down',16)+esc($('update').textContent),'primary wide'):'')+quizToggle()+(collection?'<p class="small">'+esc(collection.label)+' · '+stream.list.length+(stream.list.length===1?' Video':' Videos')+'</p>':'')
+   const selection=(upgrade?btn('applyUpdate',ic('down',16)+esc($('update').textContent),'primary wide'):'')+quizToggle()+(collection?'<p class="small">'+esc(collection.linked?'Deine Auswahl':collection.label)+' · '+stream.list.length+(stream.list.length===1?' Video':' Videos')+'</p>'+btn('shareSelection',ic('link',16)+'Link zur Auswahl kopieren','ghost wide'):'')
    if(onlyLocal&&connected){
      modal('filter','Nur Downloads',selection+btn('localFeed',ic('left',18)+'Alle Videos zeigen','primary wide')+chips(primaryFilters,'choose',collection?'':stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
      return
@@ -524,6 +535,7 @@ async function boot(){
      case 'choose':choose(key);break
      case 'shuffle':choose(stream.filter,true);break
      case 'selection':startSelection();break
+     case 'shareSelection':if(collection)copy(location.origin+location.pathname+mixLink(stream.list.map(l=>l.id),now().id));break
      case 'questionStream':toggleQuestionStream();break
      case 'unseen':unseen=!unseen;refreshList();break
      case 'recent':recentFirst=!recentFirst;refreshList();break
@@ -604,7 +616,19 @@ async function boot(){
    const action=map[e.key]||map[e.key.toLowerCase()]
    if(action){e.preventDefault();actions(action)}
  })
- window.addEventListener('hashchange',()=>jump(linkId()))
+ window.addEventListener('hashchange',()=>{
+   if(location.hash.startsWith('#mix/')){
+     const next=fromLink()
+     if(!next){notice('Diese Auswahl ist gerade nicht verfügbar.');return}
+     if(sheet.open)close(false)
+     stream=next;showClip(1)
+   }else if(byId.has(linkId())&&pool().includes(byId.get(linkId()))){
+     if(collection?.linked){
+       if(sheet.open)close(false)
+       collection=null;stream=new Stream(pool(),'all',dateKey(),linkId());showClip(1)
+     }else jump(linkId())
+   }
+ })
  let upgrade=null,checking=false,lastCheck=0
  function applyUpdate(){
    if(!upgrade||!navigator.onLine){notice('Zum Aktualisieren brauchst du Internet.');return}
@@ -648,7 +672,9 @@ async function boot(){
  window.addEventListener('pageshow',checkDay)
  window.addEventListener('online',connectionChanged)
  window.addEventListener('offline',connectionChanged)
+ const unavailable=location.hash.startsWith('#mix/')&&!collection
  setup();showClip()
+ if(unavailable)notice('Diese Auswahl ist gerade nicht verfügbar. Du siehst deinen Feed.')
  if(connected)checkUpdates()
  if(!connected)notice(offlineText())
  if(warn)notice('Der Speicher deines Browsers ist eingeschränkt.')
