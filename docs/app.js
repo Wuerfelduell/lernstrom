@@ -14,14 +14,19 @@ function notice(msg){
   toastTimer=setTimeout(()=>{el.hidden=true},2500)
 }
 async function boot(){
- const lib=await fetch('./library.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Katalog');return r.json()})
+ const catalog=await fetch('./library.json',{cache:'no-cache'})
+ if(!catalog.ok)throw Error('Katalog')
+ let connected=navigator.onLine&&!catalog.headers.has('X-Lernstrom-Offline')
+ const lib=await catalog.json()
  const {lessons,units,palettes}=lib
  const byId=new Map(lessons.map(l=>[l.id,l]))
  const mediaURL=l=>new URL('./media/'+l.id+'.mp4?v='+l.rev,location.href).href
  const posterURL=l=>new URL('./posters/'+l.id+'.webp?v='+l.rev,location.href).href
+ const cardsURL=l=>new URL('./cards/'+l.id+'.webp?v='+l.cardRev,location.href).href
+ const storageBytes=l=>l.bytes+(l.cardBytes||0)+(l.posterBytes||0)
  const cacheKey='lernstrom-saved-v1'
  async function available(){
-   if(navigator.onLine||!('caches' in window))return lessons
+   if(connected||!('caches' in window))return lessons
    try{
      const keys=new Set((await (await caches.open(cacheKey)).keys()).map(k=>k.url))
      return lessons.filter(l=>keys.has(mediaURL(l)))
@@ -37,7 +42,7 @@ async function boot(){
  let state=initial(),warn=false
  try{const x=localStorage.getItem(storeName);if(x)state=sanitize(JSON.parse(x),lessons)}catch{warn=true}
  const sheet=$('sheet'),content=$('content')
- let mode='',tab='method',listFilter='all',search='',currentQuiz,order,lastFocused,offlineBusy=false,imported=null
+ let mode='',tab='method',listFilter='all',search='',currentQuiz,order,lastFocused,offlineBusy=false,imported=null,step=0
  const linkId=()=>location.hash.replace(/^#(?:clip\/)?/,'')
  const first=byId.get(linkId())
  let filter=state.settings.filter
@@ -48,15 +53,16 @@ async function boot(){
  const saved=id=>state.saved.includes(id)
  const totals=()=>Object.values(state.answers).reduce((s,a)=>({right:s.right+a.right,total:s.total+a.total}),{right:0,total:0})
  const countWrong=()=>Object.values(state.answers).filter(a=>a.review).length
- async function connectionChanged(){
+ async function connectionChanged(event){
+   if(event)connected=navigator.onLine
    const next=await available()
    playable=next
    const current=now(),filter=hasVideo(stream.filter)?stream.filter:'all'
    stream=new Stream(pool(),filter,dateKey(),current.id)
-   if(stream.current!==current.id||!$('error').hidden&&navigator.onLine)showClip()
+   if(stream.current!==current.id||!$('error').hidden&&connected)showClip()
    else{$('prev').disabled=true;updateFilters();notes()}
    if(mode==='topics'||mode==='saved')browse(mode)
-   notice(navigator.onLine?'Wieder online':offlineText())
+   notice(connected?'Wieder online':offlineText())
  }
  function offlineText(){
    return playable.length?'Offline · '+playable.length+(playable.length===1?' Video verfügbar':' Videos verfügbar'):'Offline · Erklärungen und Quiz bleiben verfügbar.'
@@ -71,7 +77,16 @@ async function boot(){
  function onStart(id){
    state.history=[id,...state.history.filter(k=>k!==id)].slice(0,100);save()
  }
- const player=makePlayer({state,save,move,watched,onStart,notice})
+ async function cachedMovie(l){
+   if(!('caches' in window))return null
+   try{
+     const r=await (await caches.open(cacheKey)).match(mediaURL(l))
+     if(!r)return null
+     const file=await r.blob()
+     return file.size===l.bytes?file:null
+   }catch{return null}
+ }
+ const player=makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline:()=>!connected})
  function sideStats(){
    const days=streak(state.days),cnt=Object.keys(state.seen).length
    $('stats').innerHTML='<span class="stat-icon">'+ic('spark',22)+'</span><span><b>'+days+(days===1?' Lerntag':' Lerntage')+'</b><small>'+cnt+' von '+lessons.length+' gesehen</small></span>'
@@ -85,8 +100,8 @@ async function boot(){
    $('quiz').innerHTML=ic('quiz',18)+'Quiz'
  }
  function updateFilters(){
-   $('pickSmall').innerHTML='<span>'+(navigator.onLine?'':'Offline · ')+esc(filters[stream.filter])+'</span>'+ic('next',15)
-   $('quick').innerHTML='<div class="kicker">'+(navigator.onLine?'Im Feed':'Offline')+'</div>'+primaryFilters.filter(hasVideo).map(k=>{
+   $('pickSmall').innerHTML='<span>'+(connected?'':'Offline · ')+esc(filters[stream.filter])+'</span>'+ic('next',15)
+   $('quick').innerHTML='<div class="kicker">'+(connected?'Im Feed':'Offline')+'</div>'+primaryFilters.filter(hasVideo).map(k=>{
      const tone=k==='all'?'#86f2d3':k==='mathe'?'#c5a5ff':palettes[units[k][2]][0]
      const selected=k===stream.filter||k==='mathe'&&/^m[1-9]$/.test(stream.filter)
      return btn('choose','<span class="point" style="--dot:'+tone+'"></span>'+esc(filters[k]),'','data-key="'+k+'" aria-pressed="'+selected+'"')
@@ -168,7 +183,29 @@ async function boot(){
  }
  function guide(keep=false){
    const l=now()
-   modal('guide',l.heading,'<p>'+esc(l.idea)+'</p>'+switcher(l)+'<hr><div class="pair"><h3>Im Video</h3>'+btn('quiz',ic('quiz',16)+'Quiz','link-btn')+'</div>'+l.scenes.map(s=>btn('cue','<span>'+secondsText(s.start)+'</span><span><b>'+esc(s.formula)+'</b>'+esc(s.speech)+'</span>','cue','data-time="'+s.start+'"')).join('')+btn('quiz','Zum Quiz '+ic('arrow',19),'primary wide'),keep)
+   modal('guide',l.heading,'<p>'+esc(l.idea)+'</p>'+btn('steps',ic('feed',18)+'Schritt für Schritt','ghost wide')+switcher(l)+'<hr><div class="pair"><h3>Im Video</h3>'+btn('quiz',ic('quiz',16)+'Quiz','link-btn')+'</div>'+l.scenes.map(s=>btn('cue','<span>'+secondsText(s.start)+'</span><span><b>'+esc(s.formula)+'</b>'+esc(s.speech)+'</span>','cue','data-time="'+s.start+'"')).join('')+btn('quiz','Zum Quiz '+ic('arrow',19),'primary wide'),keep)
+ }
+ function steps(index=0){
+   const l=now(),len=l.scenes.length
+   step=Math.max(0,Math.min(len-1,index))
+   const s=l.scenes[step]
+   const actions='<div class="step-actions">'+btn('backstep',ic('left',16)+'Zurück','ghost',step===0?'disabled':'')+
+      (step===len-1?btn('quiz','Zum Quiz '+ic('quiz',16),'primary'):btn('nextstep','Weiter '+ic('right',16),'primary'))+'</div>'
+   const slide='<div class="step-visual" aria-hidden="true"><img src="'+esc(cardsURL(l))+'" style="width:'+100*len+'%;transform:translateX('+(-100*step/len)+'%)" alt=""></div>'
+   const position='<div class="pair">'+btn('guide',ic('book',15)+'Übersicht','link-btn')+'<span class="kicker">Schritt '+(step+1)+' / '+len+'</span></div>'
+   const play=$('error').hidden?btn('cue',ic('play',15,true)+'Video ab '+secondsText(s.start),'link-btn','data-time="'+s.start+'"'):''
+   modal('steps',l.heading,position+slide+'<div class="step-detail" aria-live="polite"><strong>'+esc(s.formula)+'</strong><p>'+esc(s.speech)+'</p></div>'+actions+play)
+   const img=content.querySelector('.step-visual img')
+   const hideMissing=()=>{img.parentElement.hidden=true}
+   img.addEventListener('error',hideMissing)
+   if(img.complete&&!img.naturalWidth)hideMissing()
+   let start
+   const pane=img.parentElement
+   pane.addEventListener('touchstart',ev=>{start=ev.touches[0].clientX},{passive:true})
+   pane.addEventListener('touchend',ev=>{
+     const dx=ev.changedTouches[0].clientX-start
+     if(Math.abs(dx)>48)steps(step-Math.sign(dx))
+   },{passive:true})
  }
 
 
@@ -199,12 +236,12 @@ async function boot(){
    if(mode==='saved')rows=state.saved.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='repeat')rows=lessons.filter(l=>state.answers[l.id]?.review)
-   if(!navigator.onLine&&playable.length)rows=rows.filter(l=>playable.includes(l))
+   if(!connected&&playable.length)rows=rows.filter(l=>playable.includes(l))
    const suffix=mode==='topics'&&rows.length&&!search?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):''
    $('listHead').innerHTML='<span class="dim-label">'+rows.length+(rows.length===1?' Video':' Videos')+'</span>'+suffix
    const empty=mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
    $('list').innerHTML=rows.length?rows.map(row).join(''):'<div class="empty">'+ic(mode==='saved'?'save':'search',32)+'<h3>'+empty[0]+'</h3><p>'+empty[1]+'</p>'+btn('home','Zum Feed','ghost')+'</div>'
-   if(mode==='saved'&&rows.length&&navigator.onLine)$('list').insertAdjacentHTML('beforebegin','<div class="row">'+btn('offline',ic('down',17)+'Offline speichern · '+(rows.reduce((s,l)=>s+l.bytes,0)/1e6).toFixed(1).replace('.',',')+' MB','ghost')+'</div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
+   if(mode==='saved'&&rows.length&&connected)$('list').insertAdjacentHTML('beforebegin','<div class="row">'+btn('offline',ic('down',17)+'Offline speichern · '+(rows.reduce((s,l)=>s+storageBytes(l),0)/1e6).toFixed(1).replace('.',',')+' MB','ghost')+'</div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
  }
  function quiz(force=false){
    const l=now()
@@ -276,13 +313,14 @@ async function boot(){
      progress.hidden=false;progress.max=list.length;progress.value=0
      for(const l of list){
        status.textContent='Speichere '+(done+1)+' von '+list.length+' …'
-       for(const url of [posterURL(l),mediaURL(l)]){
+       for(const url of [posterURL(l),cardsURL(l),mediaURL(l)]){
          if(!await cache.match(url)){
            // A preceding <video> request can leave a partial response in the HTTP cache.
            const r=await fetch(url,{cache:'no-store'})
            if(r.status!==200&&r.status!==206)throw Error('offline')
            const bytes=await r.arrayBuffer(),isMovie=url===mediaURL(l)
-           if(!bytes.byteLength||isMovie&&bytes.byteLength!==l.bytes)throw Error('incomplete')
+           const expected=isMovie?l.bytes:url===cardsURL(l)?l.cardBytes:l.posterBytes
+           if(!bytes.byteLength||bytes.byteLength!==expected)throw Error('incomplete')
            if(r.status===206&&r.headers.get('Content-Range')!=='bytes 0-'+(bytes.byteLength-1)+'/'+bytes.byteLength)throw Error('range')
            await cache.put(url,new Response(bytes,{headers:{
              'Content-Length':String(bytes.byteLength),'Content-Type':isMovie?'video/mp4':'image/webp','Accept-Ranges':'bytes'
@@ -312,7 +350,7 @@ async function boot(){
    const l=now()
    if(saved(l.id)){
      state.saved=state.saved.filter(id=>id!==l.id)
-     if('caches' in window)caches.open(cacheKey).then(c=>Promise.all([c.delete(mediaURL(l)),c.delete(posterURL(l))])).then(()=>{if(!navigator.onLine)connectionChanged()}).catch(()=>{})
+     if('caches' in window)caches.open(cacheKey).then(c=>Promise.all([c.delete(mediaURL(l)),c.delete(posterURL(l)),c.delete(cardsURL(l))])).then(()=>{if(!connected)connectionChanged()}).catch(()=>{})
      notice('Aus der Merkliste entfernt')
    }else{state.saved.unshift(l.id);notice('Video gemerkt')}
    save();updateSave();notes()
@@ -330,6 +368,9 @@ async function boot(){
      case 'open':jump(id);break
      case 'close':close();break
      case 'guide':guide();break
+     case 'steps':steps();break
+     case 'backstep':steps(step-1);break
+     case 'nextstep':steps(step+1);break
      case 'quiz':quiz();break
      case 'morequiz':quiz(true);break
      case 'answer':answer(Number(idx));break
@@ -380,6 +421,7 @@ async function boot(){
  window.addEventListener('keydown',e=>{
    if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return
    if(sheet.open){
+     if(mode==='steps'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();steps(step+(e.key==='ArrowRight'?1:-1))}
      if(mode==='quiz'&&['1','2','3'].includes(e.key))answer(Number(e.key)-1)
      return
    }
@@ -402,7 +444,7 @@ async function boot(){
  window.addEventListener('online',connectionChanged)
  window.addEventListener('offline',connectionChanged)
  setup();showClip()
- if(!navigator.onLine)notice(offlineText())
+ if(!connected)notice(offlineText())
  if(warn)notice('Der Speicher deines Browsers ist eingeschränkt.')
  if('serviceWorker' in navigator&&window.isSecureContext){
    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{

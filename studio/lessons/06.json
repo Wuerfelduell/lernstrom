@@ -1,0 +1,364 @@
+[
+  {
+    "id": "binaer",
+    "unit": "m1",
+    "title": "Was kommt nach dem Binärkomma?",
+    "heading": "Binärzahlen mit Nachkommastellen",
+    "level": "Prüfung",
+    "idea": "Lies 101,101 zur Basis zwei mit den Stellenwerten links und rechts des Kommas.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.7,
+        "formula": "(101,101)₂",
+        "speech": "Vorne und hinten steht dieselbe Folge. Ist das beide Male fünf?"
+      },
+      {
+        "start": 5.2,
+        "end": 10.3,
+        "formula": "4     2     1   ,   ½     ¼     ⅛",
+        "speech": "Starte direkt links vom Komma mit eins. Nach links verdoppelst du jeden Stellenwert."
+      },
+      {
+        "start": 10.8,
+        "end": 15.8,
+        "formula": "1 · 4 + 0 · 2 + 1 · 1 = 5",
+        "speech": "Die Einsen wählen aus, was zählt. Vier und eins ergeben tatsächlich fünf."
+      },
+      {
+        "start": 16.3,
+        "end": 21.8,
+        "formula": "1 → ½ → ¼ → ⅛",
+        "speech": "Hinter dem Komma halbierst du stattdessen. Ein Halb, ein Viertel, ein Achtel."
+      },
+      {
+        "start": 22.3,
+        "end": 27.4,
+        "formula": "½ + ⅛ = 0,625",
+        "speech": "Das Viertel fällt weg. Ein Halb plus ein Achtel ergibt fünf Achtel."
+      },
+      {
+        "start": 27.9,
+        "end": 32.4,
+        "formula": "(101,101)₂ = 5,625",
+        "speech": "Die ganze Zahl ist also fünf Komma sechs zwei fünf."
+      }
+    ],
+    "seconds": 33.3,
+    "code": "FromDigits[{{1, 0, 1, 1, 0, 1}, 3}, 2]",
+    "answer": "45/8 = 5,625",
+    "extra": "Die letzte Stelle vor dem Komma hat den Wert 2⁰. Dahinter folgen 2⁻¹, 2⁻² und 2⁻³. In FromDigits gibt die 3 an, wie viele Ziffern hier vor dem Komma stehen. Die abschließende 2 wählt die Basis.",
+    "questions": [
+      {
+        "q": "Welchen Dezimalwert hat (0,01)₂?",
+        "choices": [
+          "0,25",
+          "0,1",
+          "0,5"
+        ],
+        "why": "Die erste Nachkommastelle ist null. Nur die zweite Stelle mit Wert ¼ zählt."
+      },
+      {
+        "q": "Wie lautet (11,1)₂ in Dezimalschreibweise?",
+        "choices": [
+          "3,5",
+          "11,1",
+          "3,1"
+        ],
+        "why": "Addiere 2, 1 und ½."
+      }
+    ]
+  },
+  {
+    "id": "sinus",
+    "unit": "m6",
+    "title": "Wo steckt der zweite Winkel?",
+    "heading": "Sinusgleichung am Einheitskreis",
+    "level": "Prüfung",
+    "idea": "Finde für sin x = ½ beide Winkel einer vollen Drehung und alle Wiederholungen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.6,
+        "formula": "sin x = ½",
+        "speech": "Dein Rechner zeigt dreißig Grad. Warum fehlt da eine Lösung?"
+      },
+      {
+        "start": 5.1,
+        "end": 9.9,
+        "formula": "y = ½",
+        "speech": "Beim Einheitskreis liest du den Sinus als Höhe ab. Markiere die halbe Höhe."
+      },
+      {
+        "start": 10.4,
+        "end": 15.3,
+        "formula": "x₁ = 30°",
+        "speech": "Die waagrechte Linie schneidet den Kreis rechts bei dreißig Grad."
+      },
+      {
+        "start": 15.8,
+        "end": 21.1,
+        "formula": "x₂ = 180° − 30°",
+        "speech": "Spiegle diesen Punkt an der senkrechten Achse. Die Höhe bleibt gleich."
+      },
+      {
+        "start": 21.6,
+        "end": 26.7,
+        "formula": "x₂ = 150°",
+        "speech": "Links landest du bei hundertfünfzig Grad. Das ist die zweite Lösung in einer Runde."
+      },
+      {
+        "start": 27.2,
+        "end": 33.3,
+        "formula": "x = 30° + 360°k   oder   150° + 360°k",
+        "speech": "Für alle Lösungen addierst du zu beiden Winkeln beliebig viele ganze Umdrehungen, auch rückwärts."
+      }
+    ],
+    "seconds": 34.2,
+    "code": "Reduce[Sin[x] == 1/2 && 0 <= x < 2 Pi, x, Reals]",
+    "answer": "x = π/6 oder x = 5π/6",
+    "extra": "Der Hauptwert von arcsin liegt zwischen −90° und 90°. Im Intervall von 0° bis unter 360° kommt hier der Spiegelwinkel hinzu. Für die allgemeine Lösung ist k eine ganze Zahl. Mathematica verwendet ohne Zusatz Bogenmaß.",
+    "questions": [
+      {
+        "q": "Welche zweite Lösung gehört bei sin x = sin 40° zu 40° im ersten Umlauf?",
+        "choices": [
+          "140°",
+          "220°",
+          "320°"
+        ],
+        "why": "Der Spiegelwinkel ist 180° − 40°."
+      },
+      {
+        "q": "Welcher Winkel im Bogenmaß entspricht 150°?",
+        "choices": [
+          "5π/6",
+          "π/6",
+          "3π/2"
+        ],
+        "why": "Multipliziere 150 mit π/180 und kürze."
+      }
+    ]
+  },
+  {
+    "id": "logarithmus",
+    "unit": "m7",
+    "title": "Welche Lösung fliegt raus?",
+    "heading": "Logarithmus und Definitionsbereich",
+    "level": "Prüfung",
+    "idea": "Löse eine Gleichung mit zwei Logarithmen und prüfe die Argumente vor dem Zusammenfassen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "ln x + ln(x − 1) = ln 6",
+        "speech": "Diese Gleichung liefert zwei Kandidaten. Einer davon war von Anfang an verboten."
+      },
+      {
+        "start": 6.1,
+        "end": 11.6,
+        "formula": "x > 0    und    x − 1 > 0",
+        "speech": "Jeder reelle Logarithmus braucht ein positives Argument. Hier muss die Zahl größer als eins sein."
+      },
+      {
+        "start": 12.1,
+        "end": 17.2,
+        "formula": "ln[x(x − 1)] = ln 6",
+        "speech": "Jetzt darfst du die Summe in den Logarithmus eines Produkts verwandeln."
+      },
+      {
+        "start": 17.7,
+        "end": 22.9,
+        "formula": "x² − x − 6 = 0",
+        "speech": "Setze die Argumente gleich, multipliziere aus und bring die Sechs nach links."
+      },
+      {
+        "start": 23.4,
+        "end": 28.9,
+        "formula": "(x − 3)(x + 2) = 0",
+        "speech": "Das lässt sich zerlegen. Die beiden Kandidaten heißen drei und minus zwei."
+      },
+      {
+        "start": 29.4,
+        "end": 35.1,
+        "formula": "x = 3",
+        "speech": "Minus zwei scheidet aus. Setze drei ein. Beide Argumente sind positiv und ihr Produkt ist sechs."
+      }
+    ],
+    "seconds": 36,
+    "code": "Reduce[Log[x] + Log[x - 1] == Log[6] && x > 1, x, Reals]",
+    "answer": "x = 3",
+    "extra": "Die Bedingung x > 1 muss erhalten bleiben. Das Produkt x(x − 1) wäre bei x = −2 ebenfalls positiv, aber die beiden ursprünglichen Logarithmen wären dort über den reellen Zahlen undefiniert.",
+    "questions": [
+      {
+        "q": "Für welche reellen x sind ln(x + 2) und ln(x − 4) beide definiert?",
+        "choices": [
+          "x > 4",
+          "x > −2",
+          "x ≥ 4"
+        ],
+        "why": "Der strengere der beiden unteren Grenzwerte ist 4. Null ist als Argument ausgeschlossen."
+      },
+      {
+        "q": "Wie lässt sich ln a + ln b für positive a und b zusammenfassen?",
+        "choices": [
+          "ln(ab)",
+          "ln(a + b)",
+          "ln(a/b)"
+        ],
+        "why": "Beim Produkt werden die Logarithmen addiert. Ein Quotient würde eine Differenz ergeben."
+      }
+    ]
+  },
+  {
+    "id": "taylor",
+    "unit": "m8",
+    "title": "Wie gut trifft die Parabel eˣ?",
+    "heading": "Taylorpolynom zweiten Grades",
+    "level": "Aufbau",
+    "idea": "Baue die Exponentialfunktion bei null aus Wert, Steigung und zweiter Ableitung nach.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "f(x) = eˣ     x₀ = 0",
+        "speech": "Wie gut kannst du eine Exponentialkurve mit einer Parabel nachbauen? Starte bei null."
+      },
+      {
+        "start": 5.6,
+        "end": 10.8,
+        "formula": "f(0) = 1",
+        "speech": "Die Kurve geht dort durch die Höhe eins. Zeichne zuerst eine waagrechte Linie."
+      },
+      {
+        "start": 11.3,
+        "end": 16.9,
+        "formula": "f′(0) = 1   ⇒   1 + x",
+        "speech": "Auch die erste Ableitung ist dort eins. Gib deiner Geraden genau diese Steigung."
+      },
+      {
+        "start": 17.4,
+        "end": 22.7,
+        "formula": "f″(0) = 1",
+        "speech": "Es fehlt die Krümmung. Die zweite Ableitung der Exponentialfunktion hat hier ebenfalls den Wert eins."
+      },
+      {
+        "start": 23.2,
+        "end": 28.9,
+        "formula": "T₂(x) = 1 + x + x²/2",
+        "speech": "Zweimal abgeleitet wird ein Quadrat zur Zwei. Darum teilen wir den quadratischen Term durch zwei."
+      },
+      {
+        "start": 29.4,
+        "end": 34.8,
+        "formula": "T₂(0,2) = 1,22     exp(0,2) ≈ 1,2214",
+        "speech": "Bei null Komma zwei ergibt die Parabel eins Komma zwei zwei. Der Unterschied ist winzig."
+      },
+      {
+        "start": 35.3,
+        "end": 40.9,
+        "formula": "T₂(2) = 5     e² ≈ 7,39",
+        "speech": "Weiter rechts wächst der Fehler. Bei zwei liegen die Kurven über zwei Einheiten auseinander."
+      }
+    ],
+    "seconds": 41.8,
+    "code": "Normal[Series[Exp[x], {x, 0, 2}]]",
+    "answer": "1 + x + x²/2",
+    "extra": "Eine quadratische Näherung um x₀ nutzt f(x₀), f′(x₀) und f″(x₀)/2 als Koeffizienten für 1, x − x₀ und (x − x₀)². Normal entfernt den Restterm der Reihenentwicklung. Für eˣ am Ursprung sind alle Ableitungswerte eins.",
+    "questions": [
+      {
+        "q": "Wenn f″(0) = 8 gilt, welcher Koeffizient steht vor x² im Taylorpolynom um null?",
+        "choices": [
+          "4",
+          "8",
+          "16"
+        ],
+        "why": "Teile die zweite Ableitung durch 2! = 2."
+      },
+      {
+        "q": "Was liefert die lineare Taylor-Näherung für eˣ um null?",
+        "choices": [
+          "1 + x",
+          "x²/2",
+          "1 − x"
+        ],
+        "why": "Sowohl der Wert als auch die erste Ableitung sind bei null gleich eins."
+      }
+    ]
+  },
+  {
+    "id": "spat",
+    "unit": "cas",
+    "title": "Kann Volumen negativ sein?",
+    "heading": "Spatvolumen mit Det und Abs",
+    "level": "Prüfung",
+    "idea": "Schreibe eine Funktion für das Volumen eines schiefen Körpers aus drei Kantenvektoren.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "a = {2,0,0}    b = {0,3,0}",
+        "speech": "Zwei Kanten bilden ein Rechteck. Zwei mal drei ergibt sechs Flächeneinheiten."
+      },
+      {
+        "start": 5.9,
+        "end": 10.9,
+        "formula": "c = {1,1,4}",
+        "speech": "Die dritte Kante verläuft schräg nach oben. Für die Höhe zählen vier senkrechte Einheiten."
+      },
+      {
+        "start": 11.4,
+        "end": 16.6,
+        "formula": "Det[{a,b,c}]",
+        "speech": "In Mathematica schreibst du die drei Vektoren als Zeilen untereinander und bildest die Determinante."
+      },
+      {
+        "start": 17.1,
+        "end": 21.9,
+        "formula": "Det[{b,a,c}] = -24",
+        "speech": "Vertausche die ersten zwei Zeilen. Jetzt zeigt das Ergebnis plötzlich minus vierundzwanzig."
+      },
+      {
+        "start": 22.4,
+        "end": 27.4,
+        "formula": "Abs[Det[{a,b,c}]]",
+        "speech": "Der Körper ist derselbe. Nur die Orientierung hat gewechselt. Nimm deshalb den Betrag."
+      },
+      {
+        "start": 27.9,
+        "end": 33.4,
+        "formula": "vol[u_,v_,w_] := Abs[Det[{u,v,w}]]",
+        "speech": "Mit drei Mustern und einer verzögerten Zuweisung kannst du daraus eine eigene Funktion machen."
+      },
+      {
+        "start": 33.9,
+        "end": 39.4,
+        "formula": "vol[b,a,c]   →   24",
+        "speech": "Ruf sie in beiden Reihenfolgen auf. Beide Male bekommst du vierundzwanzig Volumeneinheiten."
+      }
+    ],
+    "seconds": 40.3,
+    "code": "vol[u_, v_, w_] := Abs[Det[{u, v, w}]]\\nvol[{0, 3, 0}, {2, 0, 0}, {1, 1, 4}]",
+    "answer": "24",
+    "extra": "Die Determinante entspricht dem orientierten Spatprodukt. Für das geometrische Volumen brauchst du den Betrag. Ein Unterstrich macht aus einem Namen ein Muster für ein Argument. Mit := wird die rechte Seite erst beim Aufruf ausgewertet.",
+    "questions": [
+      {
+        "q": "Was passiert mit der Determinante, wenn du zwei Zeilen vertauschst?",
+        "choices": [
+          "Sie wechselt das Vorzeichen.",
+          "Sie wird doppelt so groß.",
+          "Sie wird immer null."
+        ],
+        "why": "Der Betrag bleibt gleich, die Orientierung kehrt sich um."
+      },
+      {
+        "q": "Welches Volumen entsteht bei drei linear abhängigen Kantenvektoren?",
+        "choices": [
+          "0",
+          "1",
+          "Das Produkt ihrer Längen"
+        ],
+        "why": "Die drei Kanten spannen keinen dreidimensionalen Körper auf. Die Determinante ist null."
+      }
+    ]
+  }
+]

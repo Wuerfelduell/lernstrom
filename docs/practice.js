@@ -41,6 +41,17 @@ export function exercise(lesson,date,n=0){
       const [q,a,b,c,why]=choose([['Eine eigene hochwertige Maschine','Stärke','Chance','Risiko','intern und günstig'],['Zu wenige eigene Lieferfahrzeuge','Schwäche','Risiko','Stärke','intern und ungünstig'],['Wachsende Nachfrage im Markt','Chance','Stärke','Schwäche','extern und günstig'],['Ein neuer Preiskampf unter Mitbewerbern','Risiko','Schwäche','Chance','extern und ungünstig'],['Ein eigenes, erfahrenes Verkaufsteam','Stärke','Schwäche','Chance','intern und günstig']])
       return answers(q+'. In welches SWOT-Feld passt das?',a,b,c,'Die Beobachtung ist '+why+'.')
     }
+    case 'binaer':{
+      const k=int(1,7)
+      return answers('Wie groß ist die Binärzahl (0,'+k.toString(2).padStart(3,'0')+')₂ dezimal?',k/8,k/4,k/16,'Die drei Nachkommastellen stehen für 4, 2 und 1 Achtel. Zusammen sind es '+k+' Achtel.')
+    }
+    case 'sinus':{
+      const deg=5*int(1,17)
+      return answers('Welcher zweite Winkel im ersten Umlauf hat denselben Sinus wie '+deg+'°?',(180-deg)+'°',(180+deg)+'°',(360-deg)+'°','Gleiche Höhe auf dem Einheitskreis. Ziehe '+deg+'° von 180° ab.')
+    }
+    case 'logarithmus':return answers('Was ist die strengste Bedingung für ln(x − '+x+') + ln(x + '+y+') über den reellen Zahlen?','x > '+x,'x ≥ '+x,'x > −'+y,'Beide Argumente müssen positiv sein. Die größere Untergrenze ist '+x+'.')
+    case 'taylor':return answers('Für f″(0) = '+(x*2)+' gilt beim Taylorpolynom um null welcher Faktor vor x²?',x,x*2,4*x,'Teile '+(x*2)+' durch die Fakultät von zwei. Das ergibt '+x+'.')
+    case 'spat':return answers('Spat mit rechteckiger Grundfläche '+x+' × '+y+' und senkrechter Höhe 3. Welches Volumen?',3*x*y,x*y,6*x*y,'Grundfläche mal senkrechte Höhe ergibt '+x*y+' · 3 = '+3*x*y+'.')
     default:return null
   }
 }

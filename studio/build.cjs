@@ -22,7 +22,9 @@ async function build(){
   const video=read(file)
   if(video.length<50000)throw Error('Incomplete file '+l.id)
   const rev=createHash('sha256').update(video).update(read('posters/'+l.id+'.webp')).digest('hex').slice(0,12)
-  items.push({...l,bytes:video.length,rev,code:l.code.replaceAll('\\n','\n')})
+  const cards=read('cards/'+l.id+'.webp')
+  const cardRev=createHash('sha256').update(cards).digest('hex').slice(0,12)
+  items.push({...l,bytes:video.length,rev,cardRev,cardBytes:cards.length,posterBytes:read('posters/'+l.id+'.webp').length,code:l.code.replaceAll('\\n','\n')})
  }
  if(!items.length||new Set(items.map(l=>l.id)).size!==items.length)throw Error('Invalid catalog')
  const active=Object.fromEntries(Object.entries(units).filter(([k])=>items.some(l=>l.unit===k)))

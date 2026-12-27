@@ -35,6 +35,13 @@ dialog::backdrop{background:#03060bbb;backdrop-filter:blur(8px);-webkit-backdrop
 .cue{width:100%;text-align:left;gap:14px;align-items:flex-start;justify-content:flex-start;color:#c2cfe3;border-bottom:1px solid var(--line);padding:16px 0;font-weight:500;line-height:1.5;font-size:14px}
 .cue>span:first-child{color:var(--accent);font:500 13px/1.7 var(--mono);flex-shrink:0}
 .cue b{display:block;color:white;font:500 15px/1.5 var(--mono);margin-bottom:5px;overflow-wrap:anywhere}
+.step-visual{margin:4px auto 15px;max-width:min(100%,40dvh);aspect-ratio:8/7;border-radius:17px;overflow:hidden;background:var(--panel);touch-action:pan-y}
+.step-visual img{display:block;height:100%;max-width:none;object-fit:fill;user-select:none;pointer-events:none}
+.step-detail strong{font:500 clamp(17px,4.5vw,22px)/1.4 var(--mono);text-align:center;display:block;color:var(--accent);overflow-wrap:anywhere;margin:10px 0}
+.step-detail p{min-height:4.7em}
+.step-actions{display:flex;gap:12px;justify-content:space-between;margin-top:12px}
+.step-actions button{flex:1}
+.step-actions button:disabled{opacity:.42}
 .primary.wide,.ghost.wide{width:100%;margin-top:18px}
 .question{font-size:clamp(20px,4.2vw,26px);font-weight:650;line-height:1.28;margin:14px 0 20px;overflow-wrap:anywhere}
 .answers{display:grid;gap:10px;margin:17px 0}

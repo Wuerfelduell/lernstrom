@@ -1,12 +1,12 @@
 import {icon} from './icons.js'
 import {secondsText, speeds} from './engine.js'
 const $=id=>document.getElementById(id)
-export function makePlayer({state,save,move,watched,onStart,notice}){
+export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline}){
  const video=$('film'),screen=$('screen'),wrapper=$('movie'),seek=$('seek'),glass=$('glass')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const prefs=state.settings
  let active,seq=0,lastTime=0,watchedFor=0,marked=false,timer,lock=false,bufferTimer,ended=false,rememberPlaying=false,ducked=false
- let startCount=false,blocked=false
+ let startCount=false,blocked=false,localURL=null
  const mainSound=()=>{
    for (const id of ['sound','soundSmall']){
      $(id).innerHTML=icon(video.muted?'muted':'sound',id==='sound'?19:22)
@@ -40,11 +40,20 @@ export function makePlayer({state,save,move,watched,onStart,notice}){
    bufferTimer=setTimeout(()=>{if(!video.paused&&video.readyState<3&&$('error').hidden){$('loading').hidden=false;update()}},580)
  }
  function hideLoader(){clearTimeout(bufferTimer);$('loading').hidden=true}
- function showError(){
+ async function showError(){
    if(video.networkState===0||video.error?.code===1)return
+   if(!localURL&&active){
+     const ref=seq,file=await cachedMovie(active)
+     if(ref!==seq)return
+     if(file){
+       localURL=URL.createObjectURL(file)
+       video.src=localURL;video.load();start()
+       return
+     }
+   }
    hideLoader()
    $('error').hidden=false
-   $('error').innerHTML='<h3>Video nicht verfügbar</h3><p>'+(navigator.onLine?'Prüfe die Verbindung oder lade den Clip noch einmal.':'Dieser Clip ist noch nicht offline gespeichert.')+'</p><button class="primary" data-act="retry">Neu laden</button><button class="ghost" data-act="guide">Erklärung lesen</button><button data-act="next" class="link-btn">Weiter '+icon('arrow',18)+'</button>'
+   $('error').innerHTML='<h3>Video nicht verfügbar</h3><p>'+(offline()?(localURL?'Dieser Browser kann das gespeicherte Video gerade nicht abspielen.':'Dieser Clip ist noch nicht offline gespeichert.'):'Prüfe die Verbindung oder lade den Clip noch einmal.')+'</p><button class="primary" data-act="steps">Schritt für Schritt</button><button class="ghost" data-act="retry">Neu laden</button><button data-act="next" class="link-btn">Weiter '+icon('arrow',18)+'</button>'
    update()
  }
  async function start(){
@@ -70,7 +79,7 @@ export function makePlayer({state,save,move,watched,onStart,notice}){
    mainSound();save()
    if(unmute&&video.paused)start()
  }
- function load(l,dir=0){
+ async function load(l,dir=0){
    const prior=active
    if(prior&&dir&&!reduce.matches&&prior.id!==l.id){
      const still=$('still')
@@ -83,7 +92,12 @@ export function makePlayer({state,save,move,watched,onStart,notice}){
    $('error').hidden=true;hideLoader();showLoader()
    video.setAttribute('aria-label',l.title)
    video.poster='./posters/'+l.id+'.webp?v='+l.rev
-   video.src='./media/'+l.id+'.mp4?v='+l.rev
+   const ref=seq
+   const file=offline()?await cachedMovie(l):null
+   if(ref!==seq)return
+   if(localURL)URL.revokeObjectURL(localURL)
+   localURL=file?URL.createObjectURL(file):null
+   video.src=localURL||'./media/'+l.id+'.mp4?v='+l.rev
    video.muted=prefs.muted;video.defaultPlaybackRate=prefs.speed;video.playbackRate=prefs.speed
    video.load();paint();update();start()
  }

@@ -29,7 +29,7 @@ self.addEventListener('fetch',ev=>{
  const req=ev.request
  if(req.method!=='GET'||!req.url.startsWith(SCOPE))return
  const rel=req.url.slice(SCOPE.length)
- if(rel.startsWith('media/')||rel.startsWith('posters/')){
+ if(rel.startsWith('media/')||rel.startsWith('posters/')||rel.startsWith('cards/')){
    ev.respondWith((async()=>{
      const hit=await (await caches.open(FAVORITES)).match(req.url)
      if(!hit)return fetch(req)
@@ -41,10 +41,15 @@ self.addEventListener('fetch',ev=>{
  if(!core.includes(url))return
  ev.respondWith((async()=>{
    const cache=await caches.open(VERSION)
+   async function fallback(){
+     const hit=await cache.match(url)
+     if(!hit||!url.endsWith('/library.json'))return hit
+     return new Response(hit.body,{headers:{'Content-Type':'application/json','X-Lernstrom-Offline':'yes'}})
+   }
    try{
      const r=await fetch(req)
      if(r.ok)return r
-     return (await cache.match(url))||r
-   }catch{return (await cache.match(url))||Response.error()}
+     return (await fallback())||r
+   }catch{return (await fallback())||Response.error()}
  })())
 })

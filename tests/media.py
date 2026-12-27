@@ -11,6 +11,9 @@ def audit(l):
     data=file.read_bytes()
     assert len(data)==l['bytes'] and data.index(b'moov')<data.index(b'mdat')
     assert hashlib.sha256(data+(base/'posters'/(l['id']+'.webp')).read_bytes()).hexdigest()[:12]==l['rev']
+    cards=(base/'cards'/(l['id']+'.webp')).read_bytes()
+    assert len(cards)==l['cardBytes'] and hashlib.sha256(cards).hexdigest()[:12]==l['cardRev']
+    assert len((base/'posters'/(l['id']+'.webp')).read_bytes())==l['posterBytes']
     ss=json.loads(command('ffprobe','-v','error','-show_streams','-of','json',str(file)))['streams']
     assert len(ss)==2
     v,a=ss

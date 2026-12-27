@@ -38,11 +38,24 @@ async function run(){
    await act('save')
    await act('guide')
    assert.equal(await page.locator('video').evaluate(e=>e.paused),true)
+   async function cards(){
+     await click('#sheet [data-act="steps"],#error [data-act="steps"]')
+     await page.locator('.step-visual img').evaluate(img=>img.decode())
+     assert.equal(await page.locator('.step-visual img').evaluate(img=>img.naturalHeight),560)
+     await click('[data-act="nextstep"]')
+     assert.equal(await page.locator('.step-detail strong').textContent(),lessons[0].scenes[1].formula)
+     await page.keyboard.press('ArrowRight')
+     assert.equal(await page.locator('.step-detail strong').textContent(),lessons[0].scenes[2].formula)
+     assert.equal(await page.locator('#content').evaluate(d=>d.scrollWidth>d.clientWidth+1),false)
+   }
+   await cards()
+   await page.screenshot({path:'studio/out/panel-steps.png'})
+   await click('#sheet [data-act="guide"]')
    await click('#sheet [data-key="code"]')
    assert.match(await page.locator('#sheet .code').textContent(),/3 I/)
    await page.locator('#sheet .cue').nth(3).click()
    await ready()
-   assert.ok((await page.locator('video').evaluate(e=>e.currentTime))>=17)
+   await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>=17})
    await act('quiz')
    const right=lessons.find(x=>x.id==='drehung').questions[0].choices[0]
    const opts=await page.locator('.option span:last-child').allTextContents()
@@ -104,24 +117,45 @@ async function run(){
      return [r.status,(await r.arrayBuffer()).byteLength]
    })
    assert.deepEqual(partial,[206,244])
-   await ctx.setOffline(true)
+   const stopLocal=process.env.DISCONNECT_SERVER==='1'&&!process.env.APP_URL
+   const port=s.address().port
+   if(stopLocal){
+     const end=new Promise(r=>s.close(r));s.closeAllConnections();await end
+   }else await ctx.setOffline(true)
    await page.reload({waitUntil:'domcontentloaded'})
-   await page.waitForFunction(()=>document.querySelector('video').readyState>=2)
+   const offlineSteps=process.env.CARD_FALLBACK==='1'
+   if(offlineSteps){
+     await page.waitForFunction(()=>!document.getElementById('error').hidden||document.querySelector('video').readyState>=2)
+     if(await page.locator('#error').isHidden())await act('guide')
+     await cards();await act('close')
+   }else await page.waitForFunction(()=>document.querySelector('video').readyState>=2).catch(async e=>{
+     console.log(await page.evaluate(async()=>{const v=document.querySelector('video')
+       return [v?.readyState,v?.networkState,v?.error?.message,v?.src.split(':')[0],document.title,document.getElementById('pickSmall')?.textContent,document.getElementById('error')?.innerText,await caches.keys()]
+     }),failures)
+     throw e
+   })
    assert.equal(await page.locator('#save').getAttribute('aria-pressed'),'true')
-   await page.locator('video').evaluate(v=>{v.currentTime=21})
-   await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>=21})
+   if(!offlineSteps){
+     await page.locator('video').evaluate(v=>{v.currentTime=21})
+     await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>=21})
+     await act('guide');await cards();await act('close')
+   }
    // Opening the site from a bookmark or an unavailable link must select
    // a locally stored lesson, regardless of today's order or last filter.
    await page.goto(base+'?offline-test=1#clip/gauss',{waitUntil:'domcontentloaded'})
-   await page.waitForFunction(()=>document.querySelector('video').readyState>=2)
+   if(!offlineSteps)await page.waitForFunction(()=>document.querySelector('video').readyState>=2)
+   else await page.waitForFunction(()=>document.getElementById('pickSmall').textContent.includes('Offline'))
    assert.equal(new URL(page.url()).hash,'#clip/drehung')
    await act('topics')
    assert.equal(await page.locator('#sheet .lesson-row').count(),1)
    await act('close')
-   await ctx.setOffline(false)
+   if(stopLocal){
+     await new Promise(r=>s.listen(port,'127.0.0.1',r))
+     await page.reload()
+   }else await ctx.setOffline(false)
    await page.waitForFunction(()=>!document.getElementById('pickSmall').textContent.includes('Offline'))
    await page.reload();await ready()
-   console.log('Mobile playback, seeking, controls, shareable URLs, both swipe directions, search, topic feed, autoplay, quiz, retry, export/import and offline range requests passed')
+   console.log('Mobile playback, seeking, cards, controls, deep links, swipes, search, autoplay, quiz, retry, import/export and range requests passed. Offline check:',offlineSteps?'step cards':'video, seeking and step cards')
    await page.setViewportSize({width:1440,height:900})
    await click('#notes [data-key="code"]')
    await page.locator('#notes .code').waitFor()
