@@ -1,9 +1,9 @@
-const VERSION='lernstrom-shell-af52f06a4de015c7'
+const VERSION='lernstrom-shell-32cdab041d447fc8'
 const revision=VERSION.split('-').pop()
 const FAVORITES='lernstrom-saved-v1'
 const SCOPE=self.registration.scope
-const URLS=["app.js","engine.js","film-quiz.js","icon-192.png","icon-512.png","icons.js","index.html","manifest.webmanifest","mark.svg","panels.css","phone.css","player.js","practice.js","style.css","topics.js","library.json"]
-const core=URLS.concat(['','fonts/manrope.woff2','fonts/space-grotesk.woff2','fonts/ibm-plex-mono.woff2']).map(s=>new URL(s,SCOPE).href)
+const URLS=["app.js","engine.js","film-quiz.js","fonts/ibm-plex-mono.woff2","fonts/manrope-500.woff2","fonts/manrope-600.woff2","fonts/manrope-700.woff2","fonts/manrope-800.woff2","fonts/space-grotesk-700.woff2","icon-192.png","icon-512.png","icons.js","index.html","manifest.webmanifest","mark.svg","panels.css","phone.css","player.js","practice.js","rounds.js","style.css","topics.js","library.json"]
+const core=URLS.concat(['']).map(s=>new URL(s,SCOPE).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const shell=await caches.open(VERSION)
   // Use fresh, release-specific requests for installation. A partial rollout

@@ -9,6 +9,7 @@ Ein freier Feed mit kurzen, selbst erstellten Lernfilmen im Hochformat. Jeder ak
 - Wische im Video hoch oder runter. Auf dem Desktop funktionieren auch Mausrad und Pfeiltasten. Ein Tipp auf das Bild pausiert die Wiedergabe. Bei Bedarf startest du mit „Mit Ton abspielen“ von vorn.
 - Über den Fachfilter erreichst du „Beide Prüfungen“. Dort wechseln sich Mathe I für die Handrechnung und Mathematica ab. Es gibt keinen festen Prüfungstermin. Andere Fächer laufen im allgemeinen Feed und in ihren eigenen Filtern.
 - Unter „Themen“ findest du Titel, Formeln und Befehle. Wähle „Ungesehen“, „Neueste zuerst“ oder starte einen eigenen Feed aus den Treffern einer Suche. Das geht auch für deine Merkliste und deine offenen Fehler.
+- In „Themen“ → „Lernrunden“ findest du sieben Übungsblätter, 30 Mathe-I-Einheiten und weitere Runden für Mathematica, Technik und Mathe plus. „Heute üben“ kombiniert täglich drei Aufgaben für die Handrechnung und zwei für Mathematica. Die Runden lassen sich als Videos oder als Quiz starten. Über das Lesezeichen merkst du die ganze Runde auf einmal. Wenn du nur Downloads abspielst, beschränkt sich die Auswahl auf die verfügbaren Videos.
 - Öffne im eigenen Feed den Fachfilter und wähle „Link zur Auswahl kopieren“. Auf einem zweiten Gerät startet damit dieselbe Auswahl beim aktuellen Video. Im Link stehen nur die öffentlichen Video-IDs. Ein Beispiel ist [Gauß, Rang und Matrixprodukte](https://wuerfelduell.github.io/lernstrom/#mix/gauss,rang,produkt). Wähle „Alle Fächer“, um die Auswahl zu verlassen.
 - „Quiz“ springt zur Frage im laufenden Video. Tippe auf A, B oder C. Bis zur Auflösung kannst du wechseln. Bei der Auflösung zählt die letzte Wahl. Das Video erklärt die richtige Antwort auch dann, wenn du keine gewählt hast. Überspringen zählt nicht als Fehler.
 - Für mehr Zeit schaltest du unter „Fortschritt“ → „Einstellungen“ die „Denkpause beim Quiz“ ein. Die Wiedergabe wartet dann nach der Frage auf deine Wahl. Drücke Play, um ohne Antwort weiterzusehen.
@@ -53,8 +54,10 @@ npm test
 node tests/art.cjs
 npm run check
 node tests/film-quiz.cjs
+node tests/pause.cjs
 node tests/quiz-feed.cjs
 node tests/selection.cjs
+node tests/rounds.cjs
 node tests/updates.cjs
 node tests/all-films.cjs
 python tests/media.py

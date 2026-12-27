@@ -3,7 +3,7 @@ const revision=VERSION.split('-').pop()
 const FAVORITES='lernstrom-saved-v1'
 const SCOPE=self.registration.scope
 const URLS=/*FILES*/[]
-const core=URLS.concat(['','fonts/manrope.woff2','fonts/space-grotesk.woff2','fonts/ibm-plex-mono.woff2']).map(s=>new URL(s,SCOPE).href)
+const core=URLS.concat(['']).map(s=>new URL(s,SCOPE).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const shell=await caches.open(VERSION)
   // Use fresh, release-specific requests for installation. A partial rollout

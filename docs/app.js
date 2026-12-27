@@ -3,6 +3,7 @@ import {makePlayer} from './player.js'
 import {dateKey, secondsText, Stream, streak, sanitize, initial, shuffle, activeDay, recordAnswer, recordFilm, matches, randomFrom, readMix, mixLink} from './engine.js'
 import {exercise} from './practice.js'
 import {searchIndex,related} from './topics.js'
+import {sections,sets,todaySet,availableSets} from './rounds.js'
 const $=id=>document.getElementById(id)
 const storeName='lernstrom-v1'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -61,13 +62,14 @@ async function boot(){
  let filter=state.settings.filter
  if(first&&!matches(first,filter))filter='all'
  if(!hasVideo(filter))filter='all'
- let collection=null,listed=[],recentFirst=false,unseen=false,quizFirst=false
+ let collection=null,listed=[],recentFirst=false,unseen=false,quizFirst=false,section=sections[0]
  function fromLink(){
    const mix=readMix(location.hash,byId)
    if(!mix)return null
    const list=pool().filter(l=>mix.ids.has(l.id))
    if(!list.length)return null
-   collection={label:'Auswahl · '+list.length,ids:mix.ids,linked:true}
+   const group=sets.find(s=>s.ids.length===mix.ids.size&&s.ids.every(id=>mix.ids.has(id)))
+   collection={label:group?.title||'Auswahl · '+list.length,ids:mix.ids,linked:true}
    if(mix.incomplete||list.length<mix.ids.size)notice('Einige Videos sind gerade nicht verfügbar.')
    return new Stream(list,'all',dateKey(),mix.first)
  }
@@ -101,6 +103,7 @@ async function boot(){
    if(stream.current!==current.id||!$('error').hidden&&connected)showClip()
    else{$('prev').disabled=true;updateFilters();notes()}
    if(mode==='topics'||mode==='saved')browse(mode)
+   if(mode==='rounds')rounds(section,true)
    if(event)notice(connected?(onlyLocal?'Weiter mit Downloads':'Wieder online'):offlineText())
  }
  async function localFeed(){
@@ -279,7 +282,8 @@ async function boot(){
  function guide(keep=false){
    const l=now()
    const cue=s=>btn('cue','<span>'+secondsText(s.start)+'</span><span><b>'+esc(s.formula)+'</b>'+esc(s.speech)+'</span>','cue','data-time="'+s.start+'"')
-   const tail=l.quiz?btn('filmquiz',ic('quiz',18)+'Quiz im Video · '+secondsText(l.quiz.start),'ghost wide')+'<details class="solution"><summary>Auflösung nachlesen</summary><h3>'+esc(l.quiz.prompt)+'</h3><p>'+esc(l.quiz.solution)+'</p></details>':''
+   const answers=l.quiz?.choices.map((choice,j)=>'<li'+(l.quiz.correct===j?' class="correct"':'')+'>'+esc(choice)+(l.quiz.correct===j?' '+ic('check',16):'')+'</li>').join('')
+   const tail=l.quiz?btn('filmquiz',ic('quiz',18)+'Quiz im Video · '+secondsText(l.quiz.start),'ghost wide')+'<details class="solution"><summary>Auflösung nachlesen</summary><h3>'+esc(l.quiz.prompt)+'</h3><ol type="A">'+answers+'</ol><p>'+esc(l.quiz.solution)+'</p></details>':''
    const more=related(l,pool(),state.seen,dateKey())
    const links=more.length?'<hr><h3>Passende Videos</h3>'+more.map(row).join(''):''
    modal('guide',l.heading,'<p>'+esc(l.idea)+'</p>'+btn('steps',ic('feed',18)+'Schritt für Schritt','ghost wide')+switcher(l)+'<hr><div class="pair"><h3>Im Video</h3>'+btn('quiz',ic('quiz',16)+'Extra-Quiz','link-btn')+'</div>'+l.scenes.map(cue).join('')+tail+btn('quiz','Weiterüben '+ic('arrow',19),'primary wide')+links,keep)
@@ -311,6 +315,55 @@ async function boot(){
  function chips(keys,action,selected){
    return '<div class="chips">'+keys.filter(hasVideo).map(k=>btn(action,esc(filters[k]),'chip','data-key="'+k+'" aria-pressed="'+(k===selected)+'"')).join('')+'</div>'
  }
+ function rememberGroup(ids){
+   const fresh=ids.filter(id=>byId.has(id)&&!saved(id))
+   if(fresh.length){
+     state.saved=[...new Set([...fresh,...state.saved])]
+     save();updateSave();notes()
+   }
+   return fresh.length
+ }
+ function rounds(group=section,keep=false){
+   if(!sections.includes(group))return
+   section=group
+   const available=pool()
+   const data=availableSets(group,available)
+   const daily=todaySet(available)
+   const card=(s,quick=false)=>{
+     const vids=s.ids.map(id=>byId.get(id))
+     const seconds=vids.reduce((sum,l)=>sum+l.seconds,0)
+     const seen=vids.filter(l=>state.seen[l.id]).length,allSaved=vids.every(l=>saved(l.id))
+     const tag='data-key="'+s.key+'"'
+     const stat=vids.length+(vids.length===1?' Video':' Videos')+' · '+secondsText(Math.round(seconds))+' min · '+seen+' gesehen'
+     const menu=btn('playRound',ic('play',15,true)+'Videos','primary',tag)+btn('quizRound',ic('quiz',17)+'Quiz','ghost',tag)+
+       btn('markRound',ic('save',17,allSaved),'ghost',tag+' aria-label="'+(allSaved?'Alle Videos gemerkt':'Alle Videos dieser Runde merken')+'"'+(allSaved?' disabled':''))
+     return '<details class="study-round'+(quick?' daily':'')+'"'+(quick?' open':'')+'><summary><span><b>'+esc(s.title)+'</b><small>'+stat+'</small></span>'+ic('next',16)+'</summary>'+
+       (quick?'<p class="small">Jeden Tag eine neue Auswahl für Mathe I und Mathematica.</p>':'')+
+       '<div class="round-menu">'+menu+'</div>'+(quick?'<p class="daily-titles">'+vids.map(l=>esc(l.heading)).join(' · ')+'</p>':'<ul>'+vids.map(l=>'<li>'+esc(l.heading)+'</li>').join('')+'</ul>')+'</details>'
+   }
+   const chips=sections.map(k=>btn('section',esc(k),'chip','data-key="'+esc(k)+'" aria-pressed="'+(k===section)+'"')).join('')
+   const html=btn('topics',ic('left',16)+'Alle Themen','link-btn')+
+     (daily.ids.length?card(daily,true):'')+'<div class="chips">'+chips+'</div>'+
+     (data.length?data.map(s=>card(s)).join(''):'<p>In diesem Bereich ist gerade kein Video verfügbar.</p>')
+   modal('rounds','Lernrunden',html,keep)
+ }
+ function openRound(key,action,el){
+   const cur=key==='today'?todaySet(pool()):availableSets(section,pool()).find(s=>s.key===key)
+   if(!cur?.ids.length){notice('Diese Auswahl ist gerade nicht verfügbar.');return}
+   if(action==='markRound'){
+     const n=rememberGroup(cur.ids)
+     el.disabled=true;el.innerHTML=ic('save',17,true);el.setAttribute('aria-label','Alle Videos gemerkt')
+     notice(n===1?'Ein weiteres Video gemerkt':n+' weitere Videos gemerkt')
+     return
+   }
+   const list=cur.ids.map(id=>byId.get(id))
+   close(false)
+   quizFirst=action==='quizRound'
+   collection={label:cur.title,ids:new Set(cur.ids),linked:true}
+   stream=new Stream(list,'all',dateKey(),null,0,now().id)
+   showClip(1)
+   notice(cur.title+' · '+(quizFirst?'Quiz':'Videos'))
+ }
  function filterMenu(){
    const selection=(upgrade?btn('applyUpdate',ic('down',16)+esc($('update').textContent),'primary wide'):'')+quizToggle()+(collection?'<p class="small">'+esc(collection.linked?'Deine Auswahl':collection.label)+' · '+stream.list.length+(stream.list.length===1?' Video':' Videos')+'</p>'+btn('shareSelection',ic('link',16)+'Link zur Auswahl kopieren','ghost wide'):'')
    if(onlyLocal&&connected){
@@ -322,7 +375,7 @@ async function boot(){
  function browse(key='topics'){
    listFilter='all';search='';recentFirst=false;unseen=false
    const titles={topics:'Themen',saved:'Gemerkt',history:'Zuletzt angesehen',repeat:'Zum Wiederholen'}
-   const header=key==='topics'?'<label class="search">'+ic('search',21)+'<input type="search" id="searchBox" placeholder="Thema, Formel oder Befehl" aria-label="Videos suchen" autocomplete="off"></label><div id="chips"></div>':''
+   const header=key==='topics'?'<div class="find-group"><label class="search">'+ic('search',21)+'<input type="search" id="searchBox" placeholder="Thema oder Formel" aria-label="Videos suchen" autocomplete="off"></label>'+btn('rounds',ic('book',17)+'Lernrunden','ghost')+'</div><div id="chips"></div>':''
    modal(key,titles[key],header+'<div id="listHead"></div><div id="list"></div>')
    if(key==='topics')$('searchBox').addEventListener('input',e=>{search=e.target.value;refreshList()})
    refreshList()
@@ -535,6 +588,9 @@ async function boot(){
      case 'choose':choose(key);break
      case 'shuffle':choose(stream.filter,true);break
      case 'selection':startSelection();break
+     case 'rounds':rounds();break
+     case 'section':rounds(key,true);break
+     case 'playRound':case 'quizRound':case 'markRound':openRound(key,act,el);break
      case 'shareSelection':if(collection)copy(location.origin+location.pathname+mixLink(stream.list.map(l=>l.id),now().id));break
      case 'questionStream':toggleQuestionStream();break
      case 'unseen':unseen=!unseen;refreshList();break

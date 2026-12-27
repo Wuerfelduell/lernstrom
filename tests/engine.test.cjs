@@ -4,6 +4,36 @@ const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
 const {searchIndex,related}=require('../docs/topics.js')
+test('Study rounds cover the full active catalogue, respect downloads and refresh daily',()=>{
+ const {sets,sections,availableSets,todaySet}=require('../docs/rounds.js')
+ const active=lessons.filter(l=>l.quiz)
+ const ids=new Set(active.map(l=>l.id))
+ assert.deepEqual(new Set(sets.flatMap(s=>s.ids)),ids)
+ for(const s of sets)assert.equal(new Set(s.ids).size,s.ids.length,s.title)
+ assert.equal(new Set(sets.map(s=>s.key)).size,sets.length)
+ assert.equal(availableSets('Übungsblätter',active).length,7)
+ assert.equal(availableSets('Mathe I',active).length,30)
+ const one=active.filter(l=>l.id==='gauss')
+ for(const group of sections){
+   for(const s of availableSets(group,one))assert.deepEqual(s.ids,['gauss'])
+   assert.deepEqual(availableSets(group,[]),[])
+ }
+ assert.deepEqual(todaySet(one).ids,['gauss'])
+ assert.deepEqual(todaySet(active.filter(l=>l.unit==='mech')).ids,[])
+ const cas=active.filter(l=>l.unit==='cas')
+ const manual=active.filter(l=>matches(l,'mathe'))
+ assert.equal(todaySet(cas).ids.length,5)
+ let last
+ for(let i=1;i<=90;i++){
+   const day=dateKey(new Date(2027,0,i)),s=todaySet(active,day)
+   assert.deepEqual(s,todaySet(active,day))
+   assert.notDeepEqual(s.ids,last)
+   assert.equal(new Set(s.ids).size,5)
+   assert.equal(cas.filter(l=>s.ids.includes(l.id)).length,2)
+   assert.equal(manual.filter(l=>s.ids.includes(l.id)).length,3)
+   last=s.ids
+ }
+})
 test('Playlist links contain only public IDs and survive missing items or stale bookmarks',()=>{
  const {mixLink,readMix}=require('../docs/engine.js')
  const ids=new Set(['gauss','rang','produkt'])

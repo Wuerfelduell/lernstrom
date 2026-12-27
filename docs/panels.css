@@ -45,6 +45,33 @@ dialog::backdrop{background:#03060bbb;backdrop-filter:blur(8px);-webkit-backdrop
 .step-actions button{flex:1}
 .step-actions button:disabled{opacity:.42}
 .solution{margin-top:17px}
+.solution li{padding:5px 0;color:var(--soft);overflow-wrap:anywhere}
+.solution .correct{font-weight:700;color:var(--mint)}
+.solution .correct svg{vertical-align:middle}
+.find-group{display:flex;align-items:center;gap:8px}
+.find-group .search{flex:1;padding:1px 10px;gap:8px;min-width:0}
+.find-group .search input{width:100%;min-width:0;font-size:16px}
+.find-group button{flex-shrink:0;color:var(--mint);padding-inline:10px;font-size:13px;border-radius:14px}
+.study-round{border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.study-round summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none;padding:17px 0}
+.study-round summary::-webkit-details-marker{display:none}
+.study-round summary svg{flex-shrink:0}
+.study-round[open] summary svg{transform:rotate(180deg)}
+.study-round summary:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.study-round summary b{display:block;font-size:16px;line-height:1.32}
+.study-round summary small{display:block;font-size:13px;color:var(--soft);margin-top:5px}
+.study-round ul{font-size:14px;color:var(--soft);line-height:1.7;padding-left:22px}
+.study-round.daily{border:1px solid #61efd040;border-radius:19px;padding:0 15px;margin-top:8px;background:linear-gradient(130deg,#61efd010,#87a8e90c)}
+.study-round.daily summary b{color:var(--mint);font-size:20px}
+.study-round.daily p{margin:0 0 15px;color:var(--soft);font-size:14px;line-height:1.44}
+.study-round.daily .daily-titles{margin:13px 0 15px;font-size:13px}
+.round-menu{display:grid;grid-template-columns:1fr 1fr 45px;gap:8px}
+.round-menu button{padding-inline:6px;min-width:0}
+.round-menu button:disabled{color:var(--mint);opacity:1}
+@media(max-width:370px){
+  .find-group .search svg,.find-group button svg{display:none}
+  .round-menu{gap:6px}
+}
 .solution summary{font-weight:600;cursor:pointer;color:var(--mint);padding:10px 0}
 .primary.wide,.ghost.wide{width:100%;margin-top:18px}
 .question{font-size:clamp(20px,4.2vw,26px);font-weight:650;line-height:1.28;margin:14px 0 20px;overflow-wrap:anywhere}

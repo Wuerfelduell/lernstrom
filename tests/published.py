@@ -13,11 +13,18 @@ ROOT=Path(__file__).absolute().parents[1]/'docs'
 POOL=threading.local()
 HOST='wuerfelduell.github.io'
 PREFIX='/lernstrom/'
+REF=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT.parent,text=True).strip() if '--head' in sys.argv else None
 
 def original(file):
-    if '--head' not in sys.argv:
+    if not REF:
         return file.read_bytes()
-    return subprocess.check_output(['git','show','HEAD:docs/'+file.name],cwd=ROOT.parent)
+    return subprocess.check_output(['git','show',REF+':docs/'+file.relative_to(ROOT).as_posix()],cwd=ROOT.parent)
+
+def sources():
+    if not REF:
+        return [f for root in (ROOT,ROOT/'fonts') for f in root.iterdir() if f.is_file()]
+    names=subprocess.check_output(['git','ls-tree','--name-only','-r','-z',REF+':docs'],cwd=ROOT.parent)
+    return [ROOT/name.decode() for name in names.split(b'\0') if name]
 
 def response(url, headers):
     if not hasattr(POOL,'client'):
@@ -27,7 +34,7 @@ def response(url, headers):
 
 def check(job):
     file,link,prefix=job
-    size=file.stat().st_size
+    size=file.stat().st_size if prefix else 0
     error=''
     for attempt in range(3):
         try:
@@ -60,9 +67,9 @@ def verify():
     stamp=hashlib.sha256(original(ROOT/'sw.js')).hexdigest()[:12]
     jobs=[]
     fresh='?rev='+stamp if '--fresh' in sys.argv else ''
-    for f in ROOT.iterdir():
-        if f.is_file() and f.suffix in {'.js','.css','.html','.json','.svg','.webmanifest'}:
-            jobs.append((f,f.name+fresh,False))
+    for f in sources():
+        if f.suffix in {'.js','.css','.html','.json','.svg','.webmanifest','.png','.woff2'}:
+            jobs.append((f,f.relative_to(ROOT).as_posix()+fresh,False))
     for lesson in ([] if '--core' in sys.argv else clips):
         for folder,ext in [('media','.mp4'),('posters','.webp'),('cards','.webp')]:
             rel=folder+'/'+lesson['id']+ext

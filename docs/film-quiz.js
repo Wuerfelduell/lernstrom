@@ -3,7 +3,7 @@
 const bounds=[402,541,680]
 export function filmQuiz(video,root,onResult,prefs,resume){
  let current,question,pick=null,scored=false,phase='hidden',buttons=[]
- let held=false,offered=false
+ let held=false,offered=false,jumpingToAnswer=false
  function hold(flag){
    held=flag
    root.classList.toggle('thinking',flag)
@@ -23,7 +23,7 @@ export function filmQuiz(video,root,onResult,prefs,resume){
  observer.observe(video);observer.observe(root)
  function reset(lesson){
    current=lesson.id;question=lesson.quiz;pick=null;scored=false;phase='hidden'
-   hold(false);offered=false
+   hold(false);offered=false;jumpingToAnswer=false
    root.dataset.phase=phase;label.textContent=''
    windowEl.replaceChildren()
    if(!question)return
@@ -44,6 +44,10 @@ export function filmQuiz(video,root,onResult,prefs,resume){
    if(!question)return
    const elapsed=video.currentTime-question.start
    const next=elapsed<0?'hidden':elapsed<question.reveal?'ask':'reveal'
+   // WebKit can report 0 for seeking, seeked and playing just after
+   // the user unmutes and resumes. Do not lose their pending answer.
+   if(jumpingToAnswer&&next==='hidden'&&video.currentTime<.5)return
+   if(next==='reveal'||next==='hidden')jumpingToAnswer=false
    if(held&&(!video.paused||!prefs.think||next!=='ask'||elapsed<question.askEnd))hold(false)
    // Let the question finish. A manual pause or seek must not start playback.
    const stop=prefs.think&&!offered&&!scored&&pick===null&&next==='ask'&&
@@ -84,6 +88,7 @@ export function filmQuiz(video,root,onResult,prefs,resume){
    label.textContent='Deine Wahl ist '+ 'ABC'[pick]+'.'
    if(held){
      hold(false)
+     jumpingToAnswer=true
      video.currentTime=Math.max(video.currentTime,question.start+question.reveal-.65)
      resume()
    }
@@ -98,5 +103,10 @@ export function filmQuiz(video,root,onResult,prefs,resume){
    return n>=0&&select(n)
  }
  for(const type of ['timeupdate','seeking','seeked','playing','ended'])video.addEventListener(type,tick)
- return {reset,select,hit,tick}
+ function beforeSeek(time){
+   // A deliberate scrub or rewind always takes precedence over that jump.
+   jumpingToAnswer=false
+   if(question&&time<question.start&&!scored)pick=null
+ }
+ return {reset,select,hit,tick,beforeSeek}
 }

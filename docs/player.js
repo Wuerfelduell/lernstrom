@@ -115,7 +115,11 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
    video.playbackRate=prefs.speed;save();update()
    notice('Tempo '+$('speed').textContent)
  }
- function seekTo(time){video.currentTime=Math.max(0,Math.min(time,video.duration||active.seconds));lastTime=video.currentTime;paint()}
+ function seekTo(time){
+   const target=Math.max(0,Math.min(time,video.duration||active.seconds))
+   inFilm.beforeSeek(target)
+   video.currentTime=target;lastTime=target;paint()
+ }
  async function full(){
    if(document.fullscreenElement){await document.exitFullscreen();return}
    if(wrapper.classList.contains('focus')){wrapper.classList.remove('focus');return}

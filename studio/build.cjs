@@ -6,6 +6,12 @@ const out=path.join(__dirname,'../docs')
 const read=(a)=>fs.readFileSync(path.join(out,a))
 const write=(a,t)=>fs.writeFileSync(path.join(out,a),t)
 async function build(){
+ for(const [name,weights] of [['manrope',[500,600,700,800]],['space-grotesk',[700]]]){
+  for(const weight of weights){
+   const filename=name+'-latin-'+weight+'-normal.woff2'
+   write('fonts/'+name+'-'+weight+'.woff2',fs.readFileSync(path.join(__dirname,'../node_modules/@fontsource',name,'files',filename)))
+  }
+ }
  for(const dim of [192,512]){
   const c=createCanvas(dim,dim)
   const big=await loadImage(Buffer.from(read('mark.svg').toString().replace('<svg ','<svg width="'+dim+'" height="'+dim+'" ')))
@@ -38,6 +44,9 @@ async function build(){
  const library={lessons:items.filter(l=>!paused(l)),archive:items.filter(paused),units:active,palettes}
  write('.nojekyll','')
  const core=fs.readdirSync(out).filter(f=>/\.(js|html|json|css|webmanifest|svg|png)$/.test(f)&&!['sw.js','library.json','release.json'].includes(f))
+ const fonts=Array.from(read('style.css').toString().matchAll(/url\(\.\/(fonts\/[\w-]+\.woff2)\)/g),m=>m[1])
+ if(!fonts.length)throw Error('Missing fonts')
+ core.push(...new Set(fonts))
  const hash=createHash('sha256')
  for(const f of core.sort())hash.update(read(f))
  hash.update(JSON.stringify(library))
