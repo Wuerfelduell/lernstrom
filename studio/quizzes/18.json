@@ -1,0 +1,92 @@
+[
+  {
+    "id": "reibung",
+    "track": "quiz-18",
+    "offset": 0,
+    "prompt": "Grenze 35 N. Zugkraft 12 N. Welche Haftreibung wirkt in Ruhe?",
+    "choices": [
+      "35 N",
+      "12 N",
+      "23 N"
+    ],
+    "correct": 1,
+    "note": "Die Haftreibung gleicht den Zug aus.",
+    "question": "Wie groß ist die Haftreibung, wenn die Zugkraft zwölf beträgt und der Klotz ruht?",
+    "solution": "B stimmt. Im Gleichgewicht gleicht die Haftreibung genau den Zug aus. Sie beträgt also zwölf Newton.",
+    "askEnd": 6.5,
+    "reveal": 10.3,
+    "duration": 17.2
+  },
+  {
+    "id": "spannung",
+    "track": "quiz-18",
+    "offset": 17.2,
+    "prompt": "300 N auf 10 mm². Welche Spannung ergibt sich?",
+    "choices": [
+      "30 MPa",
+      "3 MPa",
+      "3000 MPa"
+    ],
+    "correct": 0,
+    "note": "300 geteilt durch 10 ergibt 30.",
+    "question": "Hier siehst du die Kraft und die Fläche. Welche Spannung ergibt sich in Megapascal?",
+    "solution": "A ist richtig. Wir teilen dreihundert durch zehn. Das ergibt dreißig Megapascal.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 16.8
+  },
+  {
+    "id": "balken",
+    "track": "quiz-18",
+    "offset": 34,
+    "prompt": "Bei welcher Position ist das Biegemoment am größten?",
+    "choices": [
+      "Linkes Lager",
+      "Rechtes Lager",
+      "Balkenmitte"
+    ],
+    "correct": 2,
+    "note": "Die Steigung wechselt von plus zu minus.",
+    "question": "Denk an die mittige Einzellast. Wo ist das Biegemoment bei diesem Balken am größten?",
+    "solution": "C stimmt. In der Mitte wechselt die Querkraft ihr Vorzeichen. Dort erreicht die Momentenlinie ihren höchsten Punkt.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 17.1
+  },
+  {
+    "id": "fachwerk",
+    "track": "quiz-18",
+    "offset": 51.1,
+    "prompt": "Jetzt greift eine senkrechte äußere Kraft am Knoten an. Was gilt für S₃?",
+    "choices": [
+      "Bleibt immer null",
+      "Muss Kraft übertragen",
+      "Wird waagrecht"
+    ],
+    "correct": 1,
+    "note": "Nur S₃ kann die vertikale Kraft ausgleichen.",
+    "question": "Jetzt zieht eine äußere Kraft den Knoten nach unten. Was folgt für den schrägen Stab?",
+    "solution": "B stimmt. Nur der schräge Stab kann eine Kraft nach oben liefern. Die beiden anderen liegen waagrecht.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.2
+  },
+  {
+    "id": "kraefte",
+    "track": "quiz-18",
+    "offset": 68.3,
+    "prompt": "Was ergibt (4, 1) N + (−4, 2) N?",
+    "choices": [
+      "(0, 3) N",
+      "(8, 3) N",
+      "(0, −1) N"
+    ],
+    "correct": 0,
+    "note": "Waagrecht heben sich die Kräfte auf.",
+    "question": "Addiere die Komponenten der beiden neuen Kräfte. Wohin zeigt die Resultierende?",
+    "solution": "A stimmt. Die waagrechten Kräfte heben sich auf. Beide senkrechten Anteile zeigen nach oben.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 16.6
+  }
+]

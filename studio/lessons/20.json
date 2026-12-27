@@ -1,0 +1,388 @@
+[
+  {
+    "id": "balkenopt",
+    "unit": "m9",
+    "title": "Welches Rechteck gewinnt im Kreis?",
+    "heading": "Optimierung im Kreis",
+    "level": "Klausur",
+    "idea": "In einen Kreis passt genau ein Rechteck mit einer gegebenen Breite und maximaler Höhe. In diesem Rechenmodell zählt die Höhe doppelt als Faktor.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "T = b · h²",
+        "speech": "Welches Rechteck passt am besten in diesen Kreis? Die Höhe zählt dabei quadratisch."
+      },
+      {
+        "start": 6.4,
+        "end": 11.5,
+        "formula": "b² + h² = 6²",
+        "speech": "Die Diagonale ist der Durchmesser. In unserem Beispiel hat sie die Länge sechs."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "h² = 36 − b²",
+        "speech": "Zieh das Quadrat der Breite von sechsunddreißig ab. Damit erhältst du das Höhenquadrat."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "T(b) = 36b − b³",
+        "speech": "Einsetzen und ausmultiplizieren. Jetzt hängt der Wert nur noch von der Breite ab."
+      },
+      {
+        "start": 23.5,
+        "end": 28.8,
+        "formula": "T′(b) = 36 − 3b²",
+        "speech": "Die Ableitung verschwindet, wenn das Quadrat der Breite zwölf ist. Nimm die positive Wurzel."
+      },
+      {
+        "start": 29.3,
+        "end": 34.9,
+        "formula": "b = 2√3     h = 2√6",
+        "speech": "Damit ist die Höhe größer als die Breite. Ein Quadrat wäre hier schlechter."
+      },
+      {
+        "start": 35.4,
+        "end": 40.9,
+        "formula": "T″(b) = −6b < 0",
+        "speech": "Im Inneren ist die zweite Ableitung negativ. An den Rändern ist die Wertung null."
+      }
+    ],
+    "seconds": 41.8,
+    "code": "Maximize[{b (36 - b^2), 0 <= b <= 6}, b]",
+    "answer": "{48√3, {b → 2√3}}",
+    "extra": "Bei b² = 12 ergibt sich h² = 36 − 12 = 24. Daher ist das Verhältnis h/b gleich √2. Die Zielfunktion beschreibt eine abstrakte Optimierungsaufgabe. Sie ist kein Tragfähigkeitsnachweis für ein Bauteil.",
+    "questions": [
+      {
+        "q": "Bei Durchmesser d gilt für die optimale Breite b² = …",
+        "choices": [
+          "d²/3",
+          "d²/2",
+          "d²/4"
+        ],
+        "why": "Die Ableitung d² − 3b² muss null sein. Löse nach b² auf."
+      },
+      {
+        "q": "Warum brauchen wir keine Wurzel beim Einsetzen für h?",
+        "choices": [
+          "Die Wertung enthält bereits h²",
+          "Die Höhe ist immer eins",
+          "Breite und Höhe sind gleich"
+        ],
+        "why": "Der Satz des Pythagoras liefert h² unmittelbar. Erst ganz am Ende bestimmst du die Höhe."
+      }
+    ]
+  },
+  {
+    "id": "silo",
+    "unit": "m9",
+    "title": "Wenig Oberfläche trotz Kuppel?",
+    "heading": "Zylinder mit Halbkugel optimieren",
+    "level": "Klausur",
+    "idea": "Ein geschlossener Modellkörper besteht aus Boden, Zylindermantel und Halbkugel. Das Volumen ist fest, die gesamte äußere Fläche soll minimal sein.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "V = 360π",
+        "speech": "Ein Zylinder trägt eine Halbkugel. Wie verteilst du das feste Volumen auf beide Teile?"
+      },
+      {
+        "start": 6.4,
+        "end": 11.9,
+        "formula": "V = πr²h + ⅔πr³",
+        "speech": "Zum Zylindervolumen kommt das halbe Kugelvolumen. Die Höhe bezeichnet nur den geraden Abschnitt."
+      },
+      {
+        "start": 12.4,
+        "end": 17.7,
+        "formula": "h = 360/r² − 2r/3",
+        "speech": "Stelle die Gleichung nach der Höhe um. Dazu teilst du zuerst durch die Grundfläche."
+      },
+      {
+        "start": 18.2,
+        "end": 23.6,
+        "formula": "A = 2πrh + 3πr²",
+        "speech": "Für die Außenfläche zählen Mantel, Boden und Kuppel. Die gemeinsame Kreisfläche liegt innen."
+      },
+      {
+        "start": 24.1,
+        "end": 29.6,
+        "formula": "A/π = 720/r + 5r²/3",
+        "speech": "Setze die Höhe ein. Nach dem Zusammenfassen bleibt nur der Radius als Variable."
+      },
+      {
+        "start": 30.1,
+        "end": 35.8,
+        "formula": "−720/r² + 10r/3 = 0",
+        "speech": "Setze die Ableitung gleich null und multipliziere beide Seiten mit dem Quadrat des Radius."
+      },
+      {
+        "start": 36.3,
+        "end": 41.9,
+        "formula": "r³ = 216     ⇒     r = 6",
+        "speech": "Die dritte Wurzel ergibt sechs. Links davon fällt die Fläche, rechts davon steigt sie."
+      },
+      {
+        "start": 42.4,
+        "end": 47.9,
+        "formula": "r = 6     h = 6     H = 12",
+        "speech": "Einsetzen liefert die Zylinderhöhe sechs. Mit der Kuppel ist der Körper insgesamt zwölf Einheiten hoch."
+      }
+    ],
+    "seconds": 48.8,
+    "code": "Reduce[D[720/r + 5 r^2/3, r] == 0 && r > 0, r, Reals]",
+    "answer": "r = 6",
+    "extra": "Es gilt r > 0 und h ≥ 0, also r³ ≤ 540. Die gefundene Stelle ist zulässig. Die zweite Ableitung von A/π ist 1440/r³ + 10/3 und positiv. Bei r = h = 6 ergeben sich 180π Flächeneinheiten. Alle Außenflächen zählen gleich viel.",
+    "questions": [
+      {
+        "q": "Warum kommt die Kreisfläche zwischen den Teilen nicht in A vor?",
+        "choices": [
+          "Sie ist keine Außenfläche",
+          "Der Kreis hat Radius null",
+          "Die Kuppel ist ein Kegel"
+        ],
+        "why": "Beide Körper sind verbunden. Nur die von außen sichtbaren Flächen einschließlich des Bodens zählen."
+      },
+      {
+        "q": "Was ist die äußere Kuppelfläche bei Radius 3?",
+        "choices": [
+          "18π",
+          "9π",
+          "27π"
+        ],
+        "why": "Die halbe Kugeloberfläche ist 2πr². Bei r = 3 ergibt das 18π."
+      }
+    ]
+  },
+  {
+    "id": "kruemmung",
+    "unit": "m8",
+    "title": "Welcher Kreis schmiegt sich an die Parabel?",
+    "heading": "Krümmungskreis im Scheitel",
+    "level": "Klausur",
+    "idea": "Am Scheitel teilen sich viele Kreise dieselbe Tangente. Genau einer hat dort dieselbe Krümmung wie die Parabel.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "f(x) = x²/4",
+        "speech": "Diese Kreise berühren dieselbe Parabel im Ursprung. Welcher passt in der Nähe am besten?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.5,
+        "formula": "f′(x) = x/2     f′(0) = 0",
+        "speech": "Die Tangente ist waagrecht. Der Mittelpunkt liegt deshalb genau über oder unter dem Ursprung."
+      },
+      {
+        "start": 12,
+        "end": 17.4,
+        "formula": "f″(x) = 1/2",
+        "speech": "Die zweite Ableitung ist positiv. Die Parabel öffnet sich nach oben."
+      },
+      {
+        "start": 17.9,
+        "end": 23.3,
+        "formula": "R = (1 + f′²)^(3/2) / ∣f″∣",
+        "speech": "Für den Krümmungsradius brauchst du beide Ableitungen. Hier ist die Steigung besonders praktisch."
+      },
+      {
+        "start": 23.8,
+        "end": 29.1,
+        "formula": "R = 1 / (1/2) = 2",
+        "speech": "Oben bleibt eins stehen. Geteilt durch ein Halb ergibt das den Radius zwei."
+      },
+      {
+        "start": 29.6,
+        "end": 35,
+        "formula": "M = (0, 2)",
+        "speech": "Folge der Normalen zwei Einheiten nach oben. Dort liegt der Mittelpunkt."
+      },
+      {
+        "start": 35.5,
+        "end": 40.9,
+        "formula": "x² + (y − 2)² = 4",
+        "speech": "Nahe am Ursprung schmiegen sich die Kurven aneinander. Weiter weg trennen sich ihre Wege."
+      }
+    ],
+    "seconds": 41.8,
+    "code": "With[{f = x^2/4}, ((1 + D[f, x]^2)^(3/2)/Abs[D[f, {x, 2}]]) /. x -> 0]",
+    "answer": "2",
+    "extra": "Die Radiusformel für einen Funktionsgraphen gilt hier bei nichtverschwindender zweiter Ableitung. Der Mittelpunkt liegt auf der Seite, zu der sich die Kurve biegt. Bei y = −x²/4 wäre der Radius ebenfalls 2, der Mittelpunkt aber (0, −2).",
+    "questions": [
+      {
+        "q": "Wie groß ist R für f(x) = x² bei x = 0?",
+        "choices": [
+          "1/2",
+          "1",
+          "2"
+        ],
+        "why": "Die erste Ableitung ist dort null, die zweite ist zwei. Deshalb ist R gleich 1/2."
+      },
+      {
+        "q": "Wo liegt der Mittelpunkt des Krümmungskreises?",
+        "choices": [
+          "Auf der Normalen",
+          "Immer auf der x-Achse",
+          "Auf der Tangente"
+        ],
+        "why": "Der Radius steht am Berührpunkt senkrecht auf der gemeinsamen Tangente."
+      }
+    ]
+  },
+  {
+    "id": "beschleunigung",
+    "unit": "m8",
+    "title": "Tempoänderung gleich Beschleunigung?",
+    "heading": "Bahnkurve und Beschleunigung",
+    "level": "Klausur",
+    "idea": "Eine gekrümmte Bahn verändert die Richtung der Geschwindigkeit. Ihr Betrag allein beschreibt die Bewegung nur teilweise.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "r(t) = (3t, 2t²)",
+        "speech": "Ein Punkt wandert auf einer Parabel. Beschleunigt er nur entlang seiner Bewegungsrichtung?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.7,
+        "formula": "v(t) = (3, 4t)",
+        "speech": "Leite beide Koordinaten einzeln ab. Der Geschwindigkeitsvektor zeigt entlang der Tangente."
+      },
+      {
+        "start": 12.2,
+        "end": 17.5,
+        "formula": "v(1) = (3, 4)     ∣v(1)∣ = 5",
+        "speech": "Nach einer Zeiteinheit erhältst du drei und vier. Pythagoras liefert das Tempo fünf."
+      },
+      {
+        "start": 18,
+        "end": 23.6,
+        "formula": "a(t) = (0, 4)",
+        "speech": "Wir bilden die zweite Ableitung. Die Beschleunigung zeigt nach oben und hat Länge vier."
+      },
+      {
+        "start": 24.1,
+        "end": 29.6,
+        "formula": "∣v(t)∣ = √(9 + 16t²)",
+        "speech": "Leitest du nur das Tempo ab, erhältst du die Beschleunigung entlang der Bahn."
+      },
+      {
+        "start": 30.1,
+        "end": 35.5,
+        "formula": "d∣v∣/dt = 16t / √(9 + 16t²)",
+        "speech": "Setzen wir für die Zeit eins ein, ergibt sich drei Komma zwei. Das ist weniger als vier."
+      },
+      {
+        "start": 36,
+        "end": 41.3,
+        "formula": "aₜ = 3,2     ∣a∣ = 4",
+        "speech": "Der übrige Anteil ändert die Richtung. Beide Anteile stehen senkrecht aufeinander."
+      }
+    ],
+    "seconds": 42.2,
+    "code": "With[{r = {3 t, 2 t^2}}, {D[r, t], D[r, {t, 2}], D[Sqrt[9 + 16 t^2], t]} /. t -> 1]",
+    "answer": "{{3, 4}, {0, 4}, 16/5}",
+    "extra": "Die Projektion von (0, 4) auf den Einheitstangentenvektor (3/5, 4/5) hat den skalaren Wert 16/5. Der Normalanteil hat den Betrag 12/5. Über Pythagoras ergeben diese beiden Komponenten zusammen den Betrag 4.",
+    "questions": [
+      {
+        "q": "Was gibt die erste Ableitung des Ortsvektors an?",
+        "choices": [
+          "Geschwindigkeitsvektor",
+          "Betrag der Beschleunigung",
+          "Radius der Kreisbahn"
+        ],
+        "why": "Komponentenweises Ableiten liefert die momentane Geschwindigkeitsrichtung und ihren Betrag."
+      },
+      {
+        "q": "Was gilt bei gleichförmiger Kreisbewegung mit positivem Tempo?",
+        "choices": [
+          "Die Beschleunigung zeigt zum Zentrum",
+          "Die Beschleunigung ist null",
+          "Es gibt keine Richtungsänderung"
+        ],
+        "why": "Bei einer gleichförmigen Kreisbewegung ändert sich nur die Richtung des Geschwindigkeitsvektors."
+      }
+    ]
+  },
+  {
+    "id": "zeitpunkt",
+    "unit": "cas",
+    "title": "Wann ist das halbe Grenztempo erreicht?",
+    "heading": "Zeitpunkt mit ArcTanh",
+    "level": "Mathematica",
+    "idea": "Verwende das Fallmodell mit Grenztempo acht und ermittle den Zeitpunkt, an dem das Tempo zum ersten Mal vier beträgt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "v(t) = 8 tanh(t)",
+        "speech": "Die Kurve nähert sich acht. Wann hat sie genau die Hälfte erreicht?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.3,
+        "formula": "8 Tanh[t] == 4",
+        "speech": "Schreibe die Bedingung als Gleichung mit zwei Gleichheitszeichen. Teile beide Seiten durch acht."
+      },
+      {
+        "start": 11.8,
+        "end": 17,
+        "formula": "Tanh[t] == 1/2",
+        "speech": "Wir suchen die Zeit zur vorgegebenen Höhe auf dem Geschwindigkeitsdiagramm."
+      },
+      {
+        "start": 17.5,
+        "end": 22.9,
+        "formula": "t = ArcTanh[1/2]",
+        "speech": "Wende die Umkehrfunktion an. Achte beim Tippen auf das kleine h am Ende."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "t = Log[3]/2",
+        "speech": "Die Zeit entspricht genau der Hälfte des natürlichen Logarithmus von drei."
+      },
+      {
+        "start": 29.2,
+        "end": 34.6,
+        "formula": "N[ArcTanh[1/2], 5]",
+        "speech": "Jetzt wechseln wir zur Näherung. Das Ergebnis liegt knapp über einer halben Zeiteinheit."
+      },
+      {
+        "start": 35.1,
+        "end": 40.4,
+        "formula": "8 Tanh[Log[3]/2] == 4",
+        "speech": "Setze die exakte Zeit zur Probe ein. Die Geschwindigkeit beträgt tatsächlich vier."
+      }
+    ],
+    "seconds": 41.3,
+    "code": "With[{u = ArcTanh[1/2]}, {N[u, 5], FullSimplify[8 Tanh[u]]}]",
+    "answer": "{0.54931, 4}",
+    "extra": "Für reelle t steigt tanh(t) streng monoton. Der Wert 1/2 wird genau einmal erreicht. Aus tanh(t) = (exp(2t) − 1)/(exp(2t) + 1) folgt exp(2t) = 3 und damit t = ln(3)/2. Das Grenztempo selbst wird zu keiner endlichen Zeit erreicht.",
+    "questions": [
+      {
+        "q": "Welche Eingabe liefert die Zeit für v = 2?",
+        "choices": [
+          "ArcTanh[1/4]",
+          "Tanh[1/4]",
+          "ArcTan[1/4]"
+        ],
+        "why": "Erst 2 durch 8 teilen und anschließend die Umkehrfunktion ArcTanh verwenden."
+      },
+      {
+        "q": "Wann erreicht dieses Modell exakt das Tempo 8?",
+        "choices": [
+          "Zu keiner endlichen Zeit",
+          "Bei t = 8",
+          "Bei t = 1"
+        ],
+        "why": "Für jeden endlichen reellen Wert bleibt tanh(t) kleiner als eins."
+      }
+    ]
+  }
+]

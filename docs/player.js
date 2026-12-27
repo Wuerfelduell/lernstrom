@@ -2,7 +2,7 @@ import {icon} from './icons.js'
 import {secondsText, speeds} from './engine.js'
 import {filmQuiz} from './film-quiz.js'
 const $=id=>document.getElementById(id)
-export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline,onFilmResult}){
+export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline,onFilmResult,questionStream}){
  const video=$('film'),screen=$('screen'),wrapper=$('movie'),seek=$('seek'),glass=$('glass')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const prefs=state.settings
@@ -60,7 +60,7 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
  }
  async function start(){
    if(!active||!$('error').hidden||$('sheet').open||document.hidden)return
-   if(video.ended){inFilm.reset(active);video.currentTime=0}
+   if(video.ended){inFilm.reset(active);video.currentTime=initialTime()}
    ended=false
    const ref=seq
    try{await video.play();blocked=false}
@@ -133,13 +133,19 @@ export function makePlayer({state,save,move,watched,onStart,notice,cachedMovie,o
  })
  video.addEventListener('ended',()=>{
    ended=true;update()
-   if(prefs.loop){inFilm.reset(active);seekTo(0);start();return}
+   if(prefs.loop){inFilm.reset(active);seekTo(initialTime());start();return}
    if(prefs.advance&&!$('sheet').open&&!document.hidden)move(1)
  })
  video.addEventListener('pause',()=>{hideLoader();update()})
  video.addEventListener('playing',()=>{hideLoader();update()})
  video.addEventListener('waiting',showLoader)
- video.addEventListener('loadedmetadata',()=>{video.playbackRate=prefs.speed;paint()})
+ function initialTime(){return questionStream()&&active?.quiz?active.quiz.start+.05:0}
+ video.addEventListener('loadedmetadata',()=>{
+   video.playbackRate=prefs.speed
+   const point=initialTime()
+   if(point>0)seekTo(point)
+   paint()
+ })
  video.addEventListener('error',showError)
  video.addEventListener('volumechange',mainSound)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()})

@@ -1,0 +1,358 @@
+[
+  {
+    "id": "reibung",
+    "unit": "mech",
+    "title": "Wie viel Reibung wirkt wirklich?",
+    "heading": "Haftreibung und Grenzwert",
+    "level": "Basis",
+    "idea": "Bei einem ruhenden Klotz auf einer waagrechten Fläche passt sich die Haftreibung der Zugkraft bis zu einer Grenze an.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "N = 100 N     μ₀ = 0,35",
+        "speech": "Der Klotz ruht auf dem Tisch. Die Normalkraft beträgt hundert Newton."
+      },
+      {
+        "start": 6.1,
+        "end": 11.5,
+        "formula": "Fₕ,max = μ₀ N = 35 N",
+        "speech": "Mit der Haftreibungszahl berechnen wir die Grenze. Sie liegt bei fünfunddreißig Newton."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "F = 20 N",
+        "speech": "Jetzt ziehen wir mit zwanzig Newton nach rechts. Wie groß ist die Gegenkraft?"
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "Fₕ = 20 N",
+        "speech": "Genau zwanzig Newton nach links. Nur so ist die Summe der waagrechten Kräfte null."
+      },
+      {
+        "start": 23.5,
+        "end": 28.6,
+        "formula": "F = 35 N",
+        "speech": "Fünfunddreißig Newton erreichen die Grenze. Der Klotz kann gerade noch ruhen."
+      },
+      {
+        "start": 29.1,
+        "end": 34.5,
+        "formula": "F = 40 N > 35 N",
+        "speech": "Bei vierzig Newton reicht die Haftreibung nicht mehr. Der Klotz beginnt zu gleiten."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "Ein ruhender Körper hat eine Normalkraft von 80 N. Die Haftreibungszahl ist 0,5. Eine waagrechte Kraft von 12 N greift an. Wie viel Haftreibung wirkt?",
+    "answer": "12 N entgegen der Zugrichtung. Die Obergrenze beträgt 40 N.",
+    "extra": "Im vereinfachten Modell gilt für den Betrag der Haftreibung Fₕ ≤ μ₀ N. Die Gleichheit gilt an der Grenze. Für die spätere Bewegung brauchst du ein eigenes Modell der Gleitreibung.",
+    "questions": [
+      {
+        "q": "μ₀ = 0,4 und N = 50 N. Wie groß ist die maximale Haftreibung?",
+        "choices": [
+          "20 N",
+          "50 N",
+          "125 N"
+        ],
+        "why": "Multipliziere 0,4 mit 50 N. Die Obergrenze ist 20 N."
+      },
+      {
+        "q": "Ein ruhender Klotz wird waagrecht mit 6 N gezogen. Maximal wären 10 N möglich. Was wirkt?",
+        "choices": [
+          "6 N Haftreibung",
+          "10 N Haftreibung",
+          "4 N Haftreibung"
+        ],
+        "why": "Im Gleichgewicht gleicht die Haftreibung die Zugkraft aus. Die vier Newton sind die verbleibende Reserve."
+      }
+    ]
+  },
+  {
+    "id": "spannung",
+    "unit": "mech",
+    "title": "Gleiche Zugkraft, doppelte Spannung?",
+    "heading": "Normalspannung im Querschnitt",
+    "level": "Basis",
+    "idea": "Im Modell eines gleichmäßig gezogenen Stabs verteilt sich dieselbe Kraft auf unterschiedlich große Flächen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "F = 600 N",
+        "speech": "Zwei Stäbe werden gleich stark gezogen. In welchem ist die mittlere Spannung größer?"
+      },
+      {
+        "start": 6,
+        "end": 11.2,
+        "formula": "A₁ = 30 mm²     A₂ = 15 mm²",
+        "speech": "Vergleiche die Schnittflächen. Die zweite ist nur halb so groß wie die erste."
+      },
+      {
+        "start": 11.7,
+        "end": 17.1,
+        "formula": "σ = F / A",
+        "speech": "Teile die Zugkraft durch die Fläche senkrecht zur Stabachse. Das ergibt die mittlere Normalspannung."
+      },
+      {
+        "start": 17.6,
+        "end": 22.8,
+        "formula": "σ₁ = 600/30 = 20 N/mm²",
+        "speech": "Im ersten Stab verteilen sich sechshundert Newton auf dreißig Quadratmillimeter. Das ergibt zwanzig."
+      },
+      {
+        "start": 23.3,
+        "end": 28.7,
+        "formula": "σ₂ = 600/15 = 40 N/mm²",
+        "speech": "Im schmalen Stab sind es vierzig Newton pro Quadratmillimeter. Die Spannung verdoppelt sich."
+      },
+      {
+        "start": 29.2,
+        "end": 34.2,
+        "formula": "1 N/mm² = 1 MPa",
+        "speech": "Diese Einheit kannst du direkt als Megapascal lesen. Der Zahlenwert bleibt gleich."
+      }
+    ],
+    "seconds": 35.1,
+    "code": "Ein zentrisch gezogener Modellstab hat 25 mm² Querschnitt und eine Zugkraft von 500 N. Bestimme die mittlere Spannung.",
+    "answer": "500 N / 25 mm² = 20 N/mm² = 20 MPa.",
+    "extra": "Die Rechnung betrachtet eine mittlere Normalspannung bei axialer Last. Lokale Spannungen können davon abweichen. Um von N/mm² nach N/m² zu wechseln, multiplizierst du mit einer Million.",
+    "questions": [
+      {
+        "q": "Welche Spannung ergibt sich bei F = 900 N und A = 30 mm²?",
+        "choices": [
+          "30 MPa",
+          "3 MPa",
+          "27000 MPa"
+        ],
+        "why": "Teile 900 durch 30. Ein Newton pro Quadratmillimeter entspricht einem Megapascal."
+      },
+      {
+        "q": "Was passiert bei gleicher Kraft und dreifacher Fläche?",
+        "choices": [
+          "Die mittlere Spannung sinkt auf ein Drittel",
+          "Sie verdreifacht sich",
+          "Sie bleibt gleich"
+        ],
+        "why": "Die Fläche steht im Nenner des Quotienten. Dreifache Fläche bedeutet ein Drittel der Spannung."
+      }
+    ]
+  },
+  {
+    "id": "balken",
+    "unit": "mech",
+    "title": "Warum hat die Momentenlinie einen Knick?",
+    "heading": "Querkraft und Biegemoment",
+    "level": "Klausur",
+    "idea": "Ein idealisierter Balken ist an beiden Enden frei drehbar gelagert. Eine Einzelkraft greift genau in der Mitte an.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "L = 4 m     F = 120 N",
+        "speech": "Ein Balken überspannt vier Meter. In der Mitte drücken hundertzwanzig Newton nach unten."
+      },
+      {
+        "start": 6.3,
+        "end": 11.6,
+        "formula": "Aᵧ = Bᵧ = 60 N",
+        "speech": "Wegen der Symmetrie trägt jedes Lager die halbe Last. Beide Kräfte zeigen nach oben."
+      },
+      {
+        "start": 12.1,
+        "end": 17.5,
+        "formula": "Q = +60 N",
+        "speech": "Geh vom linken Lager zur Mitte. Bis zur Einzelkraft bleibt die Querkraft konstant."
+      },
+      {
+        "start": 18,
+        "end": 23.3,
+        "formula": "ΔQ = −120 N",
+        "speech": "Die Einzelkraft senkt die Querkraft um hundertzwanzig Newton. Rechts bleiben minus sechzig."
+      },
+      {
+        "start": 23.8,
+        "end": 29.3,
+        "formula": "M′(x) = Q(x)",
+        "speech": "Positive Querkraft bedeutet hier, dass das Moment steigt. Bei negativer Querkraft fällt es."
+      },
+      {
+        "start": 29.8,
+        "end": 35.2,
+        "formula": "M(2) = 60 N · 2 m = 120 Nm",
+        "speech": "Multipliziere die linke Lagerkraft mit dem Abstand zur Mitte. Das ergibt hundertzwanzig Newtonmeter."
+      },
+      {
+        "start": 35.7,
+        "end": 41,
+        "formula": "M(0) = M(4) = 0",
+        "speech": "Am rechten Lager ist das Moment wieder null. Unter der Einzelkraft liegt der Knick."
+      }
+    ],
+    "seconds": 41.9,
+    "code": "Ein einfach gelagerter Modellbalken ist sechs Meter lang. In der Mitte wirkt eine Kraft von 80 N nach unten. Wie groß ist das maximale Biegemoment?",
+    "answer": "Die Reaktionen betragen je 40 N. Mit dem halben Abstand von 3 m ergibt sich 120 Nm.",
+    "extra": "Das Eigengewicht bleibt im Modell unberücksichtigt. Mit der gezeigten Vorzeichenkonvention ist M′ = Q. Die Einzellast bewirkt einen Sprung in Q und einen Knick in M. Links gilt M(x) = 60x, rechts M(x) = 60(4 − x) in Newtonmetern für x in Metern.",
+    "questions": [
+      {
+        "q": "Welche Größe springt an einer Einzelkraft?",
+        "choices": [
+          "Querkraft",
+          "Biegemoment",
+          "Balkenlänge"
+        ],
+        "why": "Die Kraft ändert unmittelbar die Querkraft. Ohne Einzelmoment bleibt die Momentenlinie an der Stelle stetig."
+      },
+      {
+        "q": "Wie groß ist M bei x = 1 m in diesem Beispiel?",
+        "choices": [
+          "60 Nm",
+          "120 Nm",
+          "30 Nm"
+        ],
+        "why": "Links der Last gilt M = Aᵧ · x. Mit 60 N und 1 m ergibt das 60 Nm."
+      }
+    ]
+  },
+  {
+    "id": "fachwerk",
+    "unit": "mech",
+    "title": "Welcher Stab trägt hier keine Kraft?",
+    "heading": "Nullstäbe am Fachwerkknoten",
+    "level": "Klausur",
+    "idea": "Untersuche einen unbelasteten idealen Gelenkknoten mit drei Stäben. Zwei davon liegen auf einer gemeinsamen Geraden.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "ΣF = 0",
+        "speech": "Drei Stäbe treffen sich in einem Gelenk. Einer davon überträgt hier keine Kraft. Welcher?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.4,
+        "formula": "S₁, S₂ und S₃",
+        "speech": "Schneide den Knoten frei. Die Stabkräfte wirken jeweils entlang ihrer eigenen Achse."
+      },
+      {
+        "start": 11.9,
+        "end": 17.1,
+        "formula": "S₁ und S₂ liegen auf einer Linie",
+        "speech": "Zwei Stäbe liegen waagrecht. Sie können am Knoten keine senkrechte Kraft ausgleichen."
+      },
+      {
+        "start": 17.6,
+        "end": 22.9,
+        "formula": "ΣFᵧ = S₃ sin(α) = 0",
+        "speech": "Nur der schräge Stab hätte eine senkrechte Komponente. Von außen wirkt hier nichts."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "sin(α) ≠ 0    ⇒    S₃ = 0",
+        "speech": "Sein Winkel ist weder null noch hundertachtzig Grad. Also muss seine Stabkraft null sein."
+      },
+      {
+        "start": 29.1,
+        "end": 34.6,
+        "formula": "S₁ = S₂",
+        "speech": "Die waagrechten Kräfte sind gleich groß. Bei anderer Belastung kann der Nullstab Kraft übertragen."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "Ein unbelasteter Gelenkknoten verbindet genau zwei Stäbe mit verschiedenen, nicht parallelen Richtungen. Welche Stabkräfte sind möglich?",
+    "answer": "Beide Stabkräfte sind null. Zwei nicht parallele Kräfte können sich allein nicht im Gleichgewicht halten.",
+    "extra": "Das Modell setzt ideale Gelenke und reine Zug- oder Druckstäbe voraus. Eine zusätzliche äußere Kraft oder Lagerreaktion am Knoten kann die Folgerung verändern. Die Regel bezieht sich nur auf den betrachteten Lastfall.",
+    "questions": [
+      {
+        "q": "Warum ist der schräge Stab im gezeigten Lastfall kraftlos?",
+        "choices": [
+          "Seine vertikale Komponente hätte keinen Gegenspieler",
+          "Er ist kürzer",
+          "Sein Winkel ist immer 90°"
+        ],
+        "why": "Nur dieser Stab könnte eine vertikale Kraft liefern. Ohne äußere Kraft ist seine Komponente null."
+      },
+      {
+        "q": "Was muss vor Anwendung dieser Regel geprüft werden?",
+        "choices": [
+          "Ob eine äußere Kraft oder Lagerreaktion am Knoten wirkt",
+          "Ob die Stäbe gleich lang sind",
+          "Ob alle Stäbe horizontal liegen"
+        ],
+        "why": "Auch eine Lagerreaktion zählt als äußere Kraft am isolierten Knoten."
+      }
+    ]
+  },
+  {
+    "id": "kraefte",
+    "unit": "mech",
+    "title": "Zwei Pfeile, eine Resultierende",
+    "heading": "Kräfteparallelogramm",
+    "level": "Basis",
+    "idea": "Schiebe einen Kraftpfeil in der Vektorzeichnung parallel an die Spitze des anderen. Die Diagonale liefert die Summe.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "F₁ = (6, 2) N",
+        "speech": "Die erste Kraft zeigt sechs Einheiten nach rechts und zwei nach oben."
+      },
+      {
+        "start": 6.1,
+        "end": 11.1,
+        "formula": "F₂ = (−3, 2) N",
+        "speech": "Die zweite zeigt drei nach links und ebenfalls zwei nach oben."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "formula": "R = F₁ + F₂",
+        "speech": "Verschiebe den zweiten Pfeil parallel zur ersten Pfeilspitze. Länge und Richtung bleiben gleich."
+      },
+      {
+        "start": 17.4,
+        "end": 22.5,
+        "formula": "Rₓ = 6 − 3 = 3 N",
+        "speech": "Waagrecht arbeiten die Kräfte gegeneinander. Drei Newton nach rechts bleiben übrig."
+      },
+      {
+        "start": 23,
+        "end": 28.1,
+        "formula": "Rᵧ = 2 + 2 = 4 N",
+        "speech": "Senkrecht wirken beide nach oben. Zusammen sind das vier Newton."
+      },
+      {
+        "start": 28.6,
+        "end": 33.8,
+        "formula": "∣R∣ = √(3² + 4²) = 5 N",
+        "speech": "Verbinde den Startpunkt mit der letzten Spitze. Diese Diagonale hat die Länge fünf Newton."
+      }
+    ],
+    "seconds": 34.7,
+    "code": "Addiere am selben Angriffspunkt die Kräfte (5, 1) N und (−5, 3) N. Bestimme Richtung und Betrag.",
+    "answer": "Die Resultierende ist (0, 4) N. Sie zeigt nach oben und hat den Betrag 4 N.",
+    "extra": "Die Kräfte greifen am selben Punkt an. In der Vektorzeichnung darfst du sie für die Addition verschieben. Am realen starren Körper würde ein Verschieben quer zur Wirkungslinie auch das Moment ändern.",
+    "questions": [
+      {
+        "q": "Welche Gegenkraft gleicht R = (3, 4) N aus?",
+        "choices": [
+          "(−3, −4) N",
+          "(3, −4) N",
+          "(−4, −3) N"
+        ],
+        "why": "Beide Komponenten der Gegenkraft müssen entgegengesetzt sein."
+      },
+      {
+        "q": "Was passiert bei vertauschter Reihenfolge der Vektoraddition?",
+        "choices": [
+          "Die Summe bleibt gleich",
+          "Die Länge verdoppelt sich",
+          "Die Richtung kehrt sich um"
+        ],
+        "why": "Die beiden Wege führen zur gleichen Ecke des Parallelogramms."
+      }
+    ]
+  }
+]

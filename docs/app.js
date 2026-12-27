@@ -47,7 +47,7 @@ async function boot(){
  let playable=await available()
  const pool=()=>playable.length?playable:lessons
  const hasVideo=k=>pool().some(l=>matches(l,k))
- const isMath=l=>matches(l,'mathe')||l.unit==='cas'
+ const isMath=l=>matches(l,'mathe')||l.unit==='cas'||l.unit==='plus'
  const unit=l=>units[l.unit], accent=l=>palettes[unit(l)[2]][0]
  const filters={all:'Alle Fächer',pruefung:'Beide Prüfungen',mathe:'Mathe I',...Object.fromEntries(Object.entries(units).map(([k,v])=>[k,v[1]]))}
  const primaryFilters=['all','pruefung','mathe',...Object.keys(units).filter(k=>!/^m[1-9]$/.test(k))]
@@ -62,7 +62,7 @@ async function boot(){
  if(first&&!matches(first,filter))filter='all'
  if(!hasVideo(filter))filter='all'
  let stream=new Stream(pool(),filter,dateKey(),first?.id)
- let collection=null,listed=[]
+ let collection=null,listed=[],recentFirst=false,unseen=false,quizFirst=false
  function collectionName(){
    return collection?.label||filters[stream.filter]
  }
@@ -131,7 +131,7 @@ async function boot(){
  function onFilmResult(id,ok){
    recordFilm(state,id,ok);save();sideStats()
  }
- const player=makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline:()=>!connected,onFilmResult})
+ const player=makePlayer({state,save,move,watched,onStart,notice,cachedMovie,offline:()=>!connected,onFilmResult,questionStream:()=>quizFirst})
  function sideStats(){
    const days=streak(state.days),cnt=seenCount()
    $('stats').innerHTML='<span class="stat-icon">'+ic('spark',22)+'</span><span><b>'+days+(days===1?' Lerntag':' Lerntage')+'</b><small>'+cnt+' von '+lessons.length+' gesehen</small></span>'
@@ -145,7 +145,7 @@ async function boot(){
    $('quiz').innerHTML=ic('quiz',18)+'Quiz'
  }
  function updateFilters(){
-   $('pickSmall').innerHTML='<span>'+(!connected?'Offline · ':onlyLocal?'Downloads · ':'')+esc(collectionName())+'</span>'+ic('next',15)
+   $('pickSmall').innerHTML='<span>'+(quizFirst?'Quiz · ':'')+(!connected?'Offline · ':onlyLocal?'Downloads · ':'')+esc(collectionName())+'</span>'+ic('next',15)
    $('pickSmall').title=collectionName()
    $('quick').innerHTML='<div class="kicker">'+(!connected?'Offline':onlyLocal?'Nur Downloads':'Im Feed')+'</div>'+(onlyLocal&&connected?btn('localFeed',ic('left',16)+'Alle Videos'):'')+primaryFilters.filter(hasVideo).map(k=>{
      const tone=k==='all'?'#86f2d3':k==='pruefung'?'#fff':k==='mathe'?'#c5a5ff':palettes[units[k][2]][0]
@@ -153,6 +153,29 @@ async function boot(){
      return btn('choose','<span class="point" style="--dot:'+tone+'"></span>'+esc(filters[k]),'','data-key="'+k+'" aria-pressed="'+selected+'"')
    }).join('')
    if(collection)$('quick').insertAdjacentHTML('afterbegin',btn('filter',ic('shuffle',16)+'Auswahl · '+stream.list.length,'','title="'+esc(collection.label)+'"'))
+   $('quick').insertAdjacentHTML('beforeend',quizToggle(''))
+ }
+ function quizToggle(cls='ghost wide'){
+   return btn('questionStream',ic(quizFirst?'feed':'quiz',17)+(quizFirst?'Ganze Videos ansehen':'Quiz-Feed starten'),cls,'aria-pressed="'+quizFirst+'"')
+ }
+ function setQuizButton(){
+   $('quiz').innerHTML=ic(quizFirst?'feed':'quiz',18)+(quizFirst?'Video':'Quiz')
+   $('quiz').setAttribute('aria-label',quizFirst?'Quiz-Feed verlassen und ganzes Video ansehen':'Zur Frage im Video')
+   $('quiz').dataset.act=quizFirst?'questionStream':'filmquiz'
+ }
+ function toggleQuestionStream(){
+   if(sheet.open)close(false)
+   quizFirst=!quizFirst
+   setQuizButton();updateFilters()
+   if(quizFirst){
+     playQuiz()
+     notice('Jeder Clip startet mit der Frage. Mit „Video“ kommst du zurück.')
+   }else{
+     player.inFilm.reset(now())
+     if(player.video.readyState>0){player.seekTo(0);player.start()}
+     else showClip()
+     notice('Wieder im ganzen Video')
+   }
  }
  function updateSave(){
    const active=saved(now().id)
@@ -183,8 +206,7 @@ async function boot(){
    $('now').textContent=l.title
    $('prev').disabled=!stream.prev
    $('guide').innerHTML=ic('book',18)+(isMath(l)?'Rechenweg':'Erklärung')
-   $('quiz').innerHTML=ic('quiz',18)+'Quiz'
-   $('quiz').setAttribute('aria-label',l.quiz?'Zur Frage im Video':'Quiz öffnen')
+   setQuizButton()
    updateSave();updateFilters();notes();sideStats()
    history.replaceState(null,'',location.pathname+location.search+'#clip/'+l.id)
    player.load(l,dir)
@@ -220,7 +242,7 @@ async function boot(){
  function startSelection(){
    const subset=listed.filter(l=>pool().includes(l))
    if(!subset.length)return
-   const label=mode==='topics'?'Suche · '+search.trim().slice(0,64):mode==='saved'?'Gemerkt':'Wiederholen'
+   const label=mode==='topics'?(unseen?'Ungesehen · ':'Suche · ')+(search.trim().slice(0,64)||filters[listFilter]):mode==='saved'?'Gemerkt':'Wiederholen'
    collection={label,ids:new Set(subset.map(l=>l.id))}
    close(false)
    stream=new Stream(subset,'all',dateKey(),null,0,now().id)
@@ -279,7 +301,7 @@ async function boot(){
    return '<div class="chips">'+keys.filter(hasVideo).map(k=>btn(action,esc(filters[k]),'chip','data-key="'+k+'" aria-pressed="'+(k===selected)+'"')).join('')+'</div>'
  }
  function filterMenu(){
-   const selection=(upgrade?btn('applyUpdate',ic('down',16)+esc($('update').textContent),'primary wide'):'')+(collection?'<p class="small">'+esc(collection.label)+' · '+stream.list.length+(stream.list.length===1?' Video':' Videos')+'</p>':'')
+   const selection=(upgrade?btn('applyUpdate',ic('down',16)+esc($('update').textContent),'primary wide'):'')+quizToggle()+(collection?'<p class="small">'+esc(collection.label)+' · '+stream.list.length+(stream.list.length===1?' Video':' Videos')+'</p>':'')
    if(onlyLocal&&connected){
      modal('filter','Nur Downloads',selection+btn('localFeed',ic('left',18)+'Alle Videos zeigen','primary wide')+chips(primaryFilters,'choose',collection?'':stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
      return
@@ -287,7 +309,7 @@ async function boot(){
    modal('filter','Dein Feed',selection+chips(primaryFilters,'choose',collection?'':stream.filter)+'<p class="small">„Beide Prüfungen“ mischt Handrechnung und Mathematica.</p>'+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+'<hr><span class="kicker">Mathe I nach Thema</span>'+chips(Object.keys(units).filter(k=>/^m[1-9]$/.test(k)),'choose',stream.filter)+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
  }
  function browse(key='topics'){
-   listFilter='all';search=''
+   listFilter='all';search='';recentFirst=false;unseen=false
    const titles={topics:'Themen',saved:'Gemerkt',history:'Zuletzt angesehen',repeat:'Zum Wiederholen'}
    const header=key==='topics'?'<label class="search">'+ic('search',21)+'<input type="search" id="searchBox" placeholder="Thema, Formel oder Befehl" aria-label="Videos suchen" autocomplete="off"></label><div id="chips"></div>':''
    modal(key,titles[key],header+'<div id="listHead"></div><div id="list"></div>')
@@ -300,16 +322,19 @@ async function boot(){
      const selected=primaryFilters.slice()
      const math=listFilter==='mathe'||/^m[1-9]$/.test(listFilter)
      if(math)selected.push(...Object.keys(units).filter(x=>/^m[1-9]$/.test(x)))
-     $('chips').innerHTML=chips(selected,'libraryFilter',listFilter)
+     $('chips').innerHTML=chips(selected,'libraryFilter',listFilter)+
+       '<div class="list-tools">'+btn('unseen',ic('check',15)+'Ungesehen','chip','aria-pressed="'+unseen+'"')+
+       btn('recent',ic('clock',15)+'Neueste zuerst','chip','aria-pressed="'+recentFirst+'"')+'</div>'
      const fits=searchFor(search)
-     rows=lessons.filter(l=>matches(l,listFilter)&&fits(l))
+     rows=lessons.filter(l=>matches(l,listFilter)&&fits(l)&&(!unseen||!state.seen[l.id]))
+     if(recentFirst)rows.reverse()
    }
    if(mode==='saved')rows=state.saved.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='repeat')rows=lessons.filter(needsRetry)
    if((!connected||onlyLocal)&&playable.length)rows=rows.filter(l=>playable.includes(l))
    listed=rows
-   const suffix=!rows.length?'':mode==='topics'&&!search.trim()?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):
+   const suffix=!rows.length?'':mode==='topics'&&!search.trim()&&!unseen?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):
      ['topics','repeat','saved'].includes(mode)?btn('selection',ic('play',14,true)+'Als Feed starten','link-btn'):''
    $('listHead').innerHTML='<span class="dim-label">'+rows.length+(rows.length===1?' Video':' Videos')+'</span>'+suffix
    const empty=mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
@@ -382,7 +407,7 @@ async function boot(){
    let html='<div class="metric-grid">'+metric(streak(state.days),'Tage in Folge')+metric(viewed,'Gesehen')+metric(n.right+'/'+n.total,'Quiz richtig')+'</div>'
    html+='<p class="small">Ein Clip zählt ab 80 % Wiedergabe. Ein Lerntag zählt auch nach einer Quizantwort.</p>'
    if(countWrong())html+=btn('repeat',ic('redo',17)+countWrong()+' zum Wiederholen','primary wide')
-   html+='<div class="row">'+btn('history',ic('clock',18)+'Verlauf','ghost')+btn('settings',ic('gear',18)+'Einstellungen','ghost')+'</div><hr><h3>Deine Themen</h3>'
+   html+=quizToggle()+'<div class="row">'+btn('history',ic('clock',18)+'Verlauf','ghost')+btn('settings',ic('gear',18)+'Einstellungen','ghost')+'</div><hr><h3>Deine Themen</h3>'
    for(const [id,unit] of Object.entries(units)){
      const pool=lessons.filter(l=>l.unit===id),v=pool.filter(l=>state.seen[l.id]).length
      html+=btn('choose',esc(unit[1])+' '+ic('right',14),'link-btn','data-key="'+id+'"')+' <span class="label">'+v+' von '+pool.length+'</span><div class="bar"><i style="width:'+(v/pool.length*100)+'%;background:'+palettes[unit[2]][0]+'"></i></div>'
@@ -499,6 +524,9 @@ async function boot(){
      case 'choose':choose(key);break
      case 'shuffle':choose(stream.filter,true);break
      case 'selection':startSelection();break
+     case 'questionStream':toggleQuestionStream();break
+     case 'unseen':unseen=!unseen;refreshList();break
+     case 'recent':recentFirst=!recentFirst;refreshList();break
      case 'libraryFilter':listFilter=key;refreshList();break
      case 'open':{
        const repeat=mode==='repeat'

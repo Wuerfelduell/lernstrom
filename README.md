@@ -1,43 +1,73 @@
 # Lernstrom
 
-[Lernstrom im Browser öffnen](https://wuerfelduell.github.io/lernstrom/)
+[Lernstrom im Browser öffnen](https://wuerfelduell.github.io/lernstrom/) · [Mit der Produktregel einsteigen](https://wuerfelduell.github.io/lernstrom/#clip/produktregel)
 
-Kurze animierte Lernvideos mit deutscher Stimme, eingeblendeten Erklärungen und Übungen. Die App läuft ohne Nutzerkonto und speichert Fortschritt im Browser.
+Ein freier Feed mit kurzen, selbst erstellten Lernfilmen im Hochformat. Jeder aktive Film enthält eine Animation, eine synthetische deutsche Stimme, eingeblendete Erklärungen und eine Frage mit gesprochener Auflösung. Der Lernstand bleibt im Browser. Du brauchst kein Konto.
 
-## Bedienung
+## Wischen, üben, nachlesen
 
-- Wische im Video hoch oder runter. Auf dem Desktop funktionieren auch Mausrad und Pfeiltasten.
-- Tippe auf das Video zum Pausieren. „Mit Ton abspielen“ startet den Clip bei Bedarf noch einmal von vorne.
-- Unter „Rechenweg“ findest du die einzelnen Schritte, Sprungmarken und zugehörige Mathematica-Eingaben. In den weiteren Fächern gibt es Anwendungsbeispiele.
-- Im Quiz bekommst du direkt eine Begründung. Offene Fehler landen unter „Fortschritt“.
-- Unter „Gemerkt“ kannst du einzelne Videos für unterwegs speichern. Der Offline-Speicher gehört zum jeweiligen Browser.
-- Über „Fortschritt“ → „Einstellungen“ lässt sich der Lernstand exportieren und auf einem anderen Gerät importieren.
+- Wische im Video hoch oder runter. Auf dem Desktop funktionieren auch Mausrad und Pfeiltasten. Ein Tipp auf das Bild pausiert die Wiedergabe. Bei Bedarf startest du mit „Mit Ton abspielen“ von vorn.
+- Über den Fachfilter erreichst du „Beide Prüfungen“. Dort wechseln sich Mathe I für die Handrechnung und Mathematica ab. Es gibt keinen festen Prüfungstermin. Andere Fächer laufen im allgemeinen Feed und in ihren eigenen Filtern.
+- Unter „Themen“ findest du Titel, Formeln und Befehle. Wähle „Ungesehen“, „Neueste zuerst“ oder starte einen eigenen Feed aus den Treffern einer Suche. Das geht auch für deine Merkliste und deine offenen Fehler.
+- „Quiz“ springt zur Frage im laufenden Video. Tippe auf A, B oder C. Bis zur Auflösung kannst du wechseln. Bei der Auflösung zählt die letzte Wahl. Das Video erklärt die richtige Antwort auch dann, wenn du keine gewählt hast. Überspringen zählt nicht als Fehler.
+- Für mehr Zeit schaltest du unter „Fortschritt“ → „Einstellungen“ die „Denkpause beim Quiz“ ein. Die Wiedergabe wartet dann nach der Frage auf deine Wahl. Drücke Play, um ohne Antwort weiterzusehen.
+- Unter „Fortschritt“ und im Fachfilter kannst du den Quiz-Feed starten. Beim Weiterwischen beginnt jedes Video direkt mit seiner Frage. „Video“ kehrt zur vollständigen Erklärung zurück.
+- „Rechenweg“ oder „Erklärung“ zeigt eine Schrittfolge mit Bildern, ein Transkript mit Sprungmarken, die Mathematica-Eingabe oder ein Anwendungsbeispiel. Das Extra-Quiz enthält weitere Aufgaben mit Erklärungen und wechselnden Zahlen.
+- Bei einer falschen Antwort findest du die Aufgabe unter „Fortschritt“ → „Zum Wiederholen“. Eine richtige Wiederholung entfernt sie aus der Fehlerliste.
 
-Der Feed wird anhand des lokalen Datums neu gemischt. Jede Runde zeigt alle Clips des ausgewählten Filters. Die App erzeugt außerdem Rechenvarianten. Weitere vertonte Videos erscheinen mit Inhaltsupdates. Die Stimme wurde synthetisch mit Sound erzeugt.
+Die Reihenfolge hängt vom lokalen Datum ab. In einer vollständigen Runde erscheint jeder Film der gewählten Auswahl einmal. „Neu mischen“ beginnt eine neue Runde. Neue eingesprochene Filme kommen mit Inhaltsupdates. Die App prüft die veröffentlichte Version beim Öffnen und bei der Rückkehr zur Seite. Unter „Einstellungen“ kannst du die Prüfung von Hand anstoßen.
 
-## Entwicklung
+## Unterwegs
 
-Benötigt werden Node.js ab Version 22.14 und npm. Das fertige Webangebot steht unter `docs/`. Für die Wiedergabe ist kein Build nötig.
+Unter „Gemerkt“ lassen sich Videos für unterwegs speichern. Vor dem Download zeigt die App die Datenmenge. Mit „Nur Downloads abspielen“ kannst du dich auch bei bestehender Verbindung auf die gespeicherten Filme beschränken. Entfernst du eine Markierung, entfernt die App auch die lokal gespeicherten Mediendateien dieses Videos.
+
+Der Offline-Speicher gehört zum jeweiligen Browser. Er kann bei Platzmangel freigegeben werden. Wenn der Browser die gespeicherte Videodatei nicht abspielen kann, öffne „Schritt für Schritt“. Die Bildkarten und die Erklärungen kannst du unabhängig von der Videowiedergabe lesen.
+
+„Fortschritt“ → „Einstellungen“ → „Exportieren“ sichert den Lernstand inklusive Einstellungen und Merkliste als JSON-Datei. Der Import ersetzt nach Bestätigung den lokalen Lernstand. Videos müssen auf dem anderen Gerät erneut heruntergeladen werden. Die App verwendet keine eigenen Konten, keine Analyse-Skripte und keinen Server für den Lernstand. Der Abruf der Seite und der Medien erfolgt über GitHub Pages.
+
+## Tastatur
+
+| Taste | Funktion |
+| --- | --- |
+| ↑ / ↓ | Vorheriger oder nächster Film |
+| ← / → | Fünf Sekunden springen oder Bildkarte wechseln |
+| Leertaste | Abspielen und pausieren |
+| M / B / F | Ton, Lesezeichen, Vollbild |
+| Q | Zur Filmfrage |
+| 1 / 2 / 3 | Antwort A, B oder C |
+
+## Entwickeln und testen
+
+Die veröffentlichte Website liegt vollständig unter `docs/`. Für die Wiedergabe im Browser ist kein Build nötig. Zur lokalen Entwicklung werden Node.js ab 22.14 und npm benötigt.
 
 ```sh
 npm ci
 npm start
 ```
 
-Der lokale Server stellt die App unter [localhost](http://127.0.0.1:4173/lernstrom/) bereit. Für die automatisierten Browsertests wird Chrome benötigt.
+Der lokale Server stellt die App unter [localhost](http://127.0.0.1:4173/lernstrom/) bereit. Die Browserprüfungen verwenden standardmäßig Chrome in einem eigenen Profil. Für WebKit kannst du nach der Installation des Playwright-WebKit-Browsers die Umgebungsvariable `ENGINE` auf `webkit` setzen.
 
 ```sh
 npm test
+node tests/art.cjs
 npm run check
+node tests/film-quiz.cjs
+node tests/quiz-feed.cjs
+node tests/updates.cjs
+node tests/all-films.cjs
+python tests/media.py
 ```
 
-## Videos erstellen
+Die Medienprüfung braucht Python 3, FFmpeg und FFprobe. Sie prüft Container, Größe, Bildwechsel, Tonpegel, Stimmen in den einzelnen Abschnitten und die Denkpause. Auch die Synchronität zwischen Frage, Antwort und Bild sollte beim Erstellen jedes Films kontrolliert werden. Nach dem Veröffentlichen vergleicht `python tests/published.py --fresh --head` die Website mit dem letzten lokalen Commit. Dabei werden nur kleine Ausschnitte der Medien geladen.
 
-Jeder Eintrag in `studio/lessons/` enthält den Text, Zeiten in Sekunden, eine Formel je Szene und die Aufgaben mit Begründung. Im Quelldatensatz ist die erste Antwort richtig. Die App mischt die Optionen. Die zugehörigen Zeichenfunktionen in `studio/art/scene-*.cjs` zeichnen jedes Bild anhand der Zeit und des aktuellen Schrittes.
+## Neue Filme
 
-1. Lege eine eigene, passend eingesprochene WAV-Datei unter dem Namen der Clip-ID in einem separaten Ordner ab. Setze `VOICE_DIR` auf diesen Ordner. Der Renderer braucht FFmpeg und FFprobe.
-2. Erzeuge eine Vorschau mit `node studio/boards.cjs drehung`.
-3. Rendere die ausgewählten Clips mit `node studio/render.cjs drehung --replace`. Ohne `--replace` bleiben bestehende Filme erhalten.
-4. Aktualisiere den Katalog und den Offline-Speicher mit `node studio/build.cjs`. Prüfe vor dem Veröffentlichen Tests, Untertitel, Animation, Ton und die Dateiliste.
+1. Lege in `studio/lessons/` eine Lektion mit eindeutiger ID an. Zeiten sind Sekunden ab Filmbeginn. Jede Szene hat eine Formel und einen gesprochenen Text. Für die zusätzlichen Übungen steht die richtige Option im Quelltext zuerst. Die App mischt diese Optionen.
+2. Zeichne die zeitabhängigen Szenen in einem eigenen Modul unter `studio/art/scene-*.cjs`. Ergänze die Übungsvariante unter `docs/practice.js` und die Suchbegriffe und Verknüpfungen unter `docs/topics.js`.
+3. Ergänze in `studio/quizzes/` die Filmfrage, ihre drei Antworten, die Lösung und deren Zeitpunkte. `correct` ist der nullbasierte Index des richtigen Felds. Die Reihenfolge im Film ist fest. `track` benennt die Tonspur und `offset` den Beginn der Frage innerhalb der Spur.
+4. Lege die eingesprochene Lektion als `<id>.wav` und die zugehörige Quizspur als `<track>.wav` in einem separaten, lokalen Ordner ab. Setze `VOICE_DIR` auf diesen Ordner. Alternativ kann eine einzelne nachbearbeitete Quizaufnahme als `quiz-<id>-klar.wav` ohne Zeitversatz bereitliegen. Stimme, Originalunterlagen und Rohaufnahmen bleiben außerhalb des Repos.
+5. Prüfe die Motive mit `node studio/boards.cjs drehung` und die Fragen mit `node studio/quiz-board.cjs 01`. Ersetze die Beispiele durch deine ID und die Nummer der Quizdatei.
+6. Rendere mit `node studio/render.cjs drehung --replace`. Ohne `--replace` bleiben bestehende Filme erhalten. Erzeuge anschließend die Einzelbilder mit `node studio/cards.cjs drehung`.
+7. Aktualisiere Katalog, Versionskennung und Service Worker mit `node studio/build.cjs`. Das ist auch nach Änderungen am Frontend nötig. Prüfe die Tests, die erzeugten Dateien und die Git-Dateiliste vor dem Veröffentlichen.
 
-GitHub Pages stellt ausschließlich das Verzeichnis `docs/` des Branches `main` bereit. Mediadateien tragen eine Versionskennung im Abrufpfad. Für lokal ausgelieferte Schriften liegen die Lizenztexte in `docs/fonts/`.
+GitHub Pages stellt das Verzeichnis `docs/` des Branches `main` bereit. Versionskennungen dienen der Cache-Aktualisierung. Die Lizenzen der lokal eingebundenen Schriften liegen in `docs/fonts/`. Die deutsche Stimme wurde mit Sound erzeugt.

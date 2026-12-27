@@ -1,0 +1,92 @@
+[
+  {
+    "id": "hebelregel",
+    "track": "quiz-19",
+    "offset": 0,
+    "prompt": "Grenzen 20 und 80 %. Gesamtwert 50 %. Wie groß ist der linke Phasenanteil?",
+    "choices": [
+      "20 %",
+      "50 %",
+      "80 %"
+    ],
+    "correct": 1,
+    "note": "Beide Abschnitte sind gleich lang.",
+    "question": "Jetzt liegt die Probe genau in der Mitte. Welchen Anteil hat die linke Phase?",
+    "solution": "B stimmt. Beide Abschnitte sind gleich lang. Deshalb entfällt die Hälfte der Masse auf jede Phase.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.1
+  },
+  {
+    "id": "dehnung",
+    "track": "quiz-19",
+    "offset": 17.1,
+    "prompt": "100 mm werden zu 103 mm. Wie groß ist die Dehnung?",
+    "choices": [
+      "3 %",
+      "103 %",
+      "0,3 %"
+    ],
+    "correct": 0,
+    "note": "3 mm durch 100 mm ergibt 0,03.",
+    "question": "Die Messstrecke wächst von hundert auf hundertdrei Millimeter. Wie groß ist die technische Dehnung?",
+    "solution": "A ist richtig. Die Strecke wird drei Millimeter länger. Bezogen auf hundert Millimeter sind das drei Prozent.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.4
+  },
+  {
+    "id": "elastisch",
+    "track": "quiz-19",
+    "offset": 34.5,
+    "prompt": "σ = 80 MPa und ε = 0,002. Wie groß ist E?",
+    "choices": [
+      "160 GPa",
+      "4 GPa",
+      "40 GPa"
+    ],
+    "correct": 2,
+    "note": "40 000 MPa entsprechen 40 GPa.",
+    "question": "Die Spannung beträgt achtzig Megapascal. Wie groß ist hier der E-Modul?",
+    "solution": "C stimmt. Die Division ergibt vierzigtausend Megapascal. Das sind vierzig Gigapascal.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.4
+  },
+  {
+    "id": "massstab",
+    "track": "quiz-19",
+    "offset": 51.9,
+    "prompt": "Maßstab 1 ∶ 4. Gemessen sind 20 mm. Welche reale Länge gehört dazu?",
+    "choices": [
+      "5 mm",
+      "80 mm",
+      "20 mm"
+    ],
+    "correct": 1,
+    "note": "Vier mal 20 Millimeter ergibt 80.",
+    "question": "Im Maßstab eins zu vier messen wir zwanzig Millimeter. Wie lang ist das Teil wirklich?",
+    "solution": "B stimmt. Die Zeichnung ist vierfach verkleinert. Das Bauteil ist achtzig Millimeter lang.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17
+  },
+  {
+    "id": "welle",
+    "track": "quiz-19",
+    "offset": 68.9,
+    "prompt": "Wie viele Umdrehungen pro Sekunde sind 600 pro Minute?",
+    "choices": [
+      "10",
+      "60",
+      "100"
+    ],
+    "correct": 0,
+    "note": "600 / 60 = 10.",
+    "question": "Sechshundert Umdrehungen pro Minute. Wie viele sind das in einer Sekunde?",
+    "solution": "A ist richtig. Verteile die sechshundert Umdrehungen auf sechzig Sekunden. Das ergibt zehn pro Sekunde.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.6
+  }
+]

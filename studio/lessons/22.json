@@ -1,0 +1,358 @@
+[
+  {
+    "id": "hebelregel",
+    "unit": "werk",
+    "title": "Warum zählt der gegenüberliegende Abschnitt?",
+    "heading": "Hebelregel im Zweiphasengebiet",
+    "level": "Klausur",
+    "idea": "Lies die Anteile zweier Phasen aus einer waagrechten Verbindungslinie ab. Entscheidend ist der Abstand zum gegenüberliegenden Endpunkt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "cα = 20 %     cβ = 80 %",
+        "speech": "Zwei Phasen enthalten unterschiedlich viel vom zweiten Bestandteil. Die Skala zeigt Massenprozente."
+      },
+      {
+        "start": 6.2,
+        "end": 11.5,
+        "formula": "c₀ = 35 %",
+        "speech": "Die gesamte Probe liegt bei fünfunddreißig Prozent. Welcher Anteil gehört zur linken Phase?"
+      },
+      {
+        "start": 12,
+        "end": 17.3,
+        "formula": "80 − 20 = 60",
+        "speech": "Zwischen den beiden Enden liegen insgesamt sechzig Prozentpunkte."
+      },
+      {
+        "start": 17.8,
+        "end": 23,
+        "formula": "80 − 35 = 45",
+        "speech": "Für die linke Phase zählst du den rechten Abschnitt. Dieser ist fünfundvierzig Prozentpunkte lang."
+      },
+      {
+        "start": 23.5,
+        "end": 28.6,
+        "formula": "wα = 45/60 = 75 %",
+        "speech": "Fünfundvierzig durch sechzig ergibt drei Viertel. Das ist der Massenanteil der linken Phase."
+      },
+      {
+        "start": 29.1,
+        "end": 34.4,
+        "formula": "wβ = 15/60 = 25 %",
+        "speech": "Für die rechte Phase bleibt ein Viertel. Beide Massenanteile ergeben zusammen hundert Prozent."
+      },
+      {
+        "start": 34.9,
+        "end": 40.2,
+        "formula": "0,75 · 20 + 0,25 · 80 = 35",
+        "speech": "Kontrolliere durch gewichtetes Mitteln. Du landest wieder bei fünfunddreißig Prozent."
+      }
+    ],
+    "seconds": 41.1,
+    "code": "Die Begrenzungen liegen bei 10 und 70 Massenprozent, die Probe bei 40. Wie groß sind die Phasenanteile?",
+    "answer": "Beide Phasen haben einen Massenanteil von 50 %. Die Probe liegt in der Mitte der Verbindungslinie.",
+    "extra": "In einem binären Zweiphasengebiet gilt bei festgelegter Temperatur wα = (cβ − c₀)/(cβ − cα). Hier sind alle Konzentrationen Massenanteile. Verwechsle die Zusammensetzung einer Phase nicht mit ihrem Anteil an der gesamten Probe.",
+    "questions": [
+      {
+        "q": "Was passiert, wenn der Gesamtwert näher an den linken Rand wandert?",
+        "choices": [
+          "Der Anteil der linken Phase wächst",
+          "Die linke Phase verschwindet",
+          "Beide Anteile werden gleich groß"
+        ],
+        "why": "Der gegenüberliegende rechte Abschnitt wird länger. Sein Verhältnis zur gesamten Verbindungslinie wächst."
+      },
+      {
+        "q": "Was ergibt ein Massenanteil von 25 % bei insgesamt 200 g?",
+        "choices": [
+          "50 g",
+          "75 g",
+          "150 g"
+        ],
+        "why": "Ein Viertel von 200 g sind 50 g."
+      }
+    ]
+  },
+  {
+    "id": "dehnung",
+    "unit": "werk",
+    "title": "Warum sagen zwei Millimeter so wenig aus?",
+    "heading": "Technische Dehnung",
+    "level": "Basis",
+    "idea": "Bei gleicher Verlängerung wird eine kurze Probe relativ stärker gedehnt als eine lange. Die Ausgangslänge entscheidet.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "ΔL = 2 mm",
+        "speech": "Zwei Proben werden jeweils zwei Millimeter länger. Haben beide dieselbe Dehnung?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "L₀ = 50 mm     L = 52 mm",
+        "speech": "Anfangs messen wir bei der kurzen Probe fünfzig Millimeter. Nun sind es zweiundfünfzig."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "ε = (L − L₀) / L₀",
+        "speech": "Teile die Längenänderung durch die ursprüngliche Messlänge. Die Einheiten kürzen sich weg."
+      },
+      {
+        "start": 17.5,
+        "end": 22.9,
+        "formula": "ε₁ = 2/50 = 0,04",
+        "speech": "Zwei geteilt durch fünfzig ergibt vier Hundertstel. Das entspricht vier Prozent."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "ε₂ = 2/100 = 0,02",
+        "speech": "Die zweite Probe war hundert Millimeter lang. Ihre Dehnung beträgt nur zwei Prozent."
+      },
+      {
+        "start": 29.2,
+        "end": 34.6,
+        "formula": "ε₁ = 2 ε₂",
+        "speech": "Gleiche Verlängerung, halbe Ausgangslänge. Deshalb ist die erste Dehnung doppelt so groß."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "Eine Messstrecke verlängert sich von 80 auf 82 mm. Berechne die technische Dehnung.",
+    "answer": "Die Änderung beträgt 2 mm. Geteilt durch 80 mm ergibt das 0,025 oder 2,5 %.",
+    "extra": "Beziehe die gesamte Längenänderung bei der technischen Dehnung auf die ursprüngliche Messlänge. Multipliziere das dimensionslose Verhältnis mit 100, um den Prozentwert zu erhalten.",
+    "questions": [
+      {
+        "q": "L₀ = 200 mm und ΔL = 1 mm. Welche technische Dehnung ergibt sich?",
+        "choices": [
+          "0,5 %",
+          "2 %",
+          "5 %"
+        ],
+        "why": "1/200 = 0,005. In Prozent ist das 0,5 %."
+      },
+      {
+        "q": "Eine Probe verkürzt sich. Welches Vorzeichen hat die technische Längsdehnung?",
+        "choices": [
+          "Negativ",
+          "Positiv",
+          "Immer null"
+        ],
+        "why": "Bei L kleiner als L₀ ist die Differenz im Zähler negativ."
+      }
+    ]
+  },
+  {
+    "id": "elastisch",
+    "unit": "werk",
+    "title": "Welche Gerade gehört zum steiferen Material?",
+    "heading": "Elastizitätsmodul im Diagramm",
+    "level": "Basis",
+    "idea": "Untersuche im linear elastischen Bereich die Steigung im Spannungs-Dehnungs-Diagramm.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "σ = E · ε",
+        "speech": "Zwei Materialien reagieren unterschiedlich auf dieselbe Spannung. Welches dehnt sich weniger?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.4,
+        "formula": "σ = 100 MPa",
+        "speech": "Ziehe bei hundert Megapascal eine waagrechte Linie. Sie trifft beide Geraden."
+      },
+      {
+        "start": 11.9,
+        "end": 17.2,
+        "formula": "ε₁ = 0,001     ε₂ = 0,002",
+        "speech": "Die linke Probe braucht nur null Komma eins Prozent Dehnung. Rechts ist es das Doppelte."
+      },
+      {
+        "start": 17.7,
+        "end": 23.2,
+        "formula": "E = σ / ε",
+        "speech": "Im linearen Bereich gilt diese einfache Regel. Teile die Spannung durch die Dehnung."
+      },
+      {
+        "start": 23.7,
+        "end": 29,
+        "formula": "E₁ = 100 000 MPa = 100 GPa",
+        "speech": "Die erste Gerade hat eine Steigung von hundert Gigapascal."
+      },
+      {
+        "start": 29.5,
+        "end": 34.9,
+        "formula": "E₂ = 50 GPa",
+        "speech": "Beim zweiten sind es fünfzig. Der größere Modul bedeutet weniger Dehnung bei gleicher Spannung."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Im linearen Bereich misst du 60 MPa bei einer Dehnung von 0,2 %. Wie groß ist E?",
+    "answer": "0,2 % entsprechen 0,002. Also E = 60 MPa / 0,002 = 30 000 MPa = 30 GPa.",
+    "extra": "Verwende den dimensionslosen Wert der Dehnung. Der Modul beschreibt den Widerstand des Materials gegen elastische Verformung. Die Festigkeit oder die Bruchdehnung lässt sich aus dieser Steigung allein nicht bestimmen.",
+    "questions": [
+      {
+        "q": "Welchen Wert setzt du für 0,1 % Dehnung ein?",
+        "choices": [
+          "0,001",
+          "0,1",
+          "0,01"
+        ],
+        "why": "Teile die Prozentangabe durch hundert. Die Dehnung ist ein dimensionsloser Quotient."
+      },
+      {
+        "q": "Verdopple E und halte σ fest. Wie ändert sich ε im Modell?",
+        "choices": [
+          "Sie halbiert sich",
+          "Sie verdoppelt sich",
+          "Sie bleibt konstant"
+        ],
+        "why": "Nach ε = σ/E ist die Dehnung umgekehrt proportional zum Modul."
+      }
+    ]
+  },
+  {
+    "id": "massstab",
+    "unit": "tech",
+    "title": "Wie groß ist das Teil in Wirklichkeit?",
+    "heading": "Maßstab und Maßzahl",
+    "level": "Basis",
+    "idea": "Ein Maßstab beschreibt das Verhältnis der gezeichneten zur wirklichen Länge. Eingetragene Maßzahlen beziehen sich auf das Bauteil.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "M = 1 ∶ 2",
+        "speech": "Auf einer Zeichnung misst du dreißig Millimeter. Wie lang ist das Bauteil?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.6,
+        "formula": "Zeichnung / Wirklichkeit = 1/2",
+        "speech": "Eine Einheit in der Zeichnung steht hier für zwei Einheiten in der Wirklichkeit."
+      },
+      {
+        "start": 12.1,
+        "end": 17.3,
+        "formula": "L = 30 mm · 2 = 60 mm",
+        "speech": "Verdopple die gemessene Länge. Das Bauteil ist sechzig Millimeter lang."
+      },
+      {
+        "start": 17.8,
+        "end": 23,
+        "formula": "Maßzahl 60",
+        "speech": "Die Maßzahl nennt bereits die wirkliche Länge. Du rechnest sie kein zweites Mal um."
+      },
+      {
+        "start": 23.5,
+        "end": 28.9,
+        "formula": "M = 2 ∶ 1",
+        "speech": "Drehe den Maßstab um. Jetzt erscheint dasselbe Teil in der Zeichnung doppelt so groß."
+      },
+      {
+        "start": 29.4,
+        "end": 34.8,
+        "formula": "120 mm  gezeichnet     60 mm  real",
+        "speech": "Die Darstellung ist jetzt hundertzwanzig Millimeter lang. Die Maßzahl bleibt trotzdem sechzig."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "Im Maßstab 1 zu 5 ist eine Strecke auf einem maßhaltigen Ausdruck 24 mm lang. Wie lang ist sie am Teil?",
+    "answer": "24 mm · 5 = 120 mm. Die Maßzahl am Bauteil lautet 120 bei Bemaßung in Millimetern.",
+    "extra": "Eine Messung auf dem Papier funktioniert nur bei maßhaltiger Ausgabe. Zoom, verkleinertes Drucken oder Bildschirmauflösung verändern die Darstellung. Eine vorhandene Maßangabe bezieht sich direkt auf das reale Teil.",
+    "questions": [
+      {
+        "q": "Die Maßzahl lautet 75. Was ist die reale Länge bei Maßstab 1 zu 3 und Maßen in mm?",
+        "choices": [
+          "75 mm",
+          "225 mm",
+          "25 mm"
+        ],
+        "why": "Die Maßzahl nennt die reale Länge unabhängig vom Maßstab der Darstellung."
+      },
+      {
+        "q": "Ein 10 mm langes Bauteil ist bei 3 zu 1 wie lang gezeichnet?",
+        "choices": [
+          "30 mm",
+          "10 mm",
+          "3 mm"
+        ],
+        "why": "Bei einer Vergrößerung 3 zu 1 entspricht die gezeichnete Länge dem Dreifachen der realen Länge."
+      }
+    ]
+  },
+  {
+    "id": "welle",
+    "unit": "tech",
+    "title": "Doppelte Drehzahl, doppelte Leistung?",
+    "heading": "Wellenleistung aus Drehmoment",
+    "level": "Klausur",
+    "idea": "Rechne die Drehzahl erst von Umdrehungen pro Minute in Umdrehungen pro Sekunde um. Der Winkel pro Umdrehung ist zwei Pi.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "M = 12 Nm     n = 300 min⁻¹",
+        "speech": "Eine Welle überträgt ein konstantes Drehmoment. Wie bestimmst du die mechanische Leistung?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.4,
+        "formula": "300 / 60 = 5",
+        "speech": "Die Drehzahl ist pro Minute angegeben. Durch sechzig teilen ergibt fünf Umdrehungen pro Sekunde."
+      },
+      {
+        "start": 11.9,
+        "end": 17.3,
+        "formula": "ω = 2π · 5 = 10π rad/s",
+        "speech": "Jede Umdrehung entspricht zwei Pi im Bogenmaß. Die Winkelgeschwindigkeit beträgt also zehn Pi."
+      },
+      {
+        "start": 17.8,
+        "end": 23.2,
+        "formula": "P = M · ω",
+        "speech": "Multipliziere das Drehmoment mit der Winkelgeschwindigkeit. Beide beziehen sich auf dieselbe Drehachse."
+      },
+      {
+        "start": 23.7,
+        "end": 29.1,
+        "formula": "P = 120π W ≈ 377 W",
+        "speech": "Zwölf mal zehn Pi ergibt hundertzwanzig Pi. Das sind rund dreihundertsiebenundsiebzig Watt."
+      },
+      {
+        "start": 29.6,
+        "end": 35,
+        "formula": "2n    ⇒    2P  bei gleichem M",
+        "speech": "Verdoppelst du die Drehzahl bei gleichem Drehmoment, verdoppelt sich auch die Leistung."
+      }
+    ],
+    "seconds": 35.9,
+    "code": "Im Rechenmodell beträgt die Drehzahl 60 Umdrehungen pro Minute bei einem Drehmoment von 10 Nm. Welche Leistung wird übertragen?",
+    "answer": "Eine Umdrehung pro Sekunde ergibt 2π rad/s. Die Leistung ist 20π W oder ungefähr 62,8 W.",
+    "extra": "Für ein gleichgerichtetes Drehmoment gilt P = M · ω. Bei n in Umdrehungen pro Minute berechnest du ω = 2πn/60 in Radiant pro Sekunde. Eine halbe Umdrehung entspricht π Radiant.",
+    "questions": [
+      {
+        "q": "Wie viele Umdrehungen pro Sekunde sind 120 pro Minute?",
+        "choices": [
+          "2",
+          "120",
+          "7200"
+        ],
+        "why": "Eine Minute hat sechzig Sekunden. Teile 120 durch 60."
+      },
+      {
+        "q": "Was passiert bei halbem Drehmoment und doppelter Drehzahl?",
+        "choices": [
+          "Die Leistung bleibt gleich",
+          "Die Leistung verdoppelt sich",
+          "Die Leistung halbiert sich"
+        ],
+        "why": "Beide Faktoren im Produkt gleichen sich aus. Ein Halb mal zwei ist eins."
+      }
+    ]
+  }
+]

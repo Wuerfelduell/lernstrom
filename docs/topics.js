@@ -45,7 +45,20 @@ export const clusters=[
  ['Einheitskreis Hauptwert Arkussinus arcsin trigonometrische Gleichung Bogenmaß','arcsin sinus umkehrung periode'],
  ['Drehung komplexe Zahl Formel von Moivre Euler Potenz','potenz polar wurzeln drehung'],
  ['Wachstum Zerfall Halbwertszeit exponentiell','halbwert exponent logarithmus'],
- ['Taylorpolynom Mathematica Reihenentwicklung Series Normal Restglied','reihe taylor summe']
+ ['Taylorpolynom Mathematica Reihenentwicklung Series Normal Restglied','reihe taylor summe'],
+ ['Optimierung Extremwertaufgabe Zylinder Halbkugel Volumen Fläche','silo dose schachtel extrem'],
+ ['Optimum Extremwert Rechteck Nebenbedingung Pythagoras Baumstamm Balken','balkenopt zaun schachtel extrem'],
+ ['Differentialgeometrie Krümmungsradius Krümmungskreis Normale','kruemmung wende tangente beschleunigung'],
+ ['Geschwindigkeit Tempo Beschleunigung Grenzgeschwindigkeit','beschleunigung tempo tanh zeitpunkt'],
+ ['Umkehrfunktion ArcTanh Tangens hyperbolicus Grenzwert Fallbewegung','zeitpunkt tanh umkehrung'],
+ ['Statik Haftreibung Gleitreibung Normalkraft Reibungszahl','reibung freischnitt kraefte'],
+ ['Zugkraft Druckspannung Normalspannung Festigkeit Stab','spannung fachwerk feder druck'],
+ ['Biegemoment Schnittgrößen Querkraft Lagerreaktion Balken','balken hebel moment freischnitt'],
+ ['Fachwerk Gleichgewicht Knoten Zweikraftstab Resultierende','fachwerk kraefte freischnitt projektion'],
+ ['Vektorsumme Kräfteparallelogramm Betrag Vektoraddition','kraefte winkel projektion'],
+ ['Phasenanteil Hebelregel Zustandsdiagramm Werkstoffkunde Gefüge','hebelregel gitter defekt'],
+ ['Werkstoffprüfung Zugversuch Elastizitätsmodul Spannung Dehnung','elastisch dehnung spannung feder'],
+ ['Drehzahl Wellenleistung Motor Getriebe Winkelgeschwindigkeit','welle zahnrad viertakt moment']
 ].map(([label,ids])=>({label,ids:ids.split(' ')}))
 
 function words(l){

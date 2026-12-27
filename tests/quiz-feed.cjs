@@ -1,0 +1,76 @@
+const {chromium,webkit}=require('playwright')
+const assert=require('node:assert/strict')
+const server=require('../studio/serve.cjs')
+async function run(){
+ const s=server()
+ await new Promise(r=>s.listen(0,'127.0.0.1',r))
+ const base=process.env.APP_URL||'http://127.0.0.1:'+s.address().port+'/lernstrom/'
+ const browser=process.env.ENGINE==='webkit'?await webkit.launch({headless:true}):await chromium.launch({channel:'chrome',headless:true})
+ const failures=[]
+ try{
+   const p=await browser.newPage({viewport:{width:375,height:812},hasTouch:true,locale:'de-AT'})
+   p.on('pageerror',err=>failures.push(err.message))
+   p.setDefaultTimeout(16000)
+   await p.goto(base+'#clip/gauss')
+   const lessons=await p.evaluate(async()=>(await (await fetch('library.json')).json()).lessons)
+   const play=p.locator('#film')
+   const click=sel=>p.locator(sel+':visible').first().click()
+   const act=k=>click('[data-act="'+k+'"]')
+   const current=()=>p.evaluate(()=>location.hash.split('/').pop())
+   await p.waitForFunction(()=>document.querySelector('#film').readyState>=2)
+   await p.evaluate(()=>{
+     const d=JSON.parse(localStorage.getItem('lernstrom-v1')||'null')||{version:1}
+     d.seen={gauss:'2026-03-20'}
+     localStorage.setItem('lernstrom-v1',JSON.stringify(d))
+   })
+   await p.reload()
+   await act('topics')
+   const list=p.locator('#sheet .lesson-row')
+   assert.equal(await list.count(),lessons.length)
+   await act('recent')
+   assert.equal(await list.first().getAttribute('data-id'),lessons.at(-1).id)
+   await act('unseen')
+   assert.equal(await list.count(),lessons.length-1)
+   await p.locator('#searchBox').fill('LGS')
+   const ids=await list.evaluateAll(ns=>ns.map(n=>n.dataset.id))
+   assert.ok(ids.length>=2&&!ids.includes('gauss'))
+   await p.screenshot({path:'studio/out/panel-newest.png'})
+   await act('selection')
+   const first=await current()
+   assert.ok(ids.includes(first))
+   await act('filter')
+   await click('#sheet [data-act="questionStream"]')
+   const waitQuiz=async()=>{
+     await p.waitForFunction(()=>{
+       const v=document.querySelector('#film')
+       return v.currentSrc.includes('/'+location.hash.split('/').pop()+'.mp4')&&!v.seeking&&v.readyState>=2&&document.querySelector('#filmQuiz').dataset.phase==='ask'
+     })
+     const v=await play.evaluate(e=>({time:e.currentTime,paused:e.paused}))
+     const id=await current(),l=lessons.find(x=>x.id===id)
+     assert.ok(!v.paused&&v.time>=l.quiz.start&&v.time<l.quiz.start+l.quiz.reveal)
+     assert.ok(ids.includes(id))
+     assert.match(await p.locator('#quiz').innerText(),/Video/)
+     return l
+   }
+   await waitQuiz()
+   await p.keyboard.press('ArrowDown')
+   const second=await waitQuiz()
+   assert.notEqual(second.id,first)
+   await p.keyboard.press(String(second.quiz.correct+1))
+   await play.evaluate((v,t)=>{v.currentTime=t},second.quiz.start+second.quiz.reveal+.25)
+   await p.waitForFunction(()=>document.querySelector('#filmQuiz').dataset.phase==='reveal')
+   const right=await p.evaluate(id=>JSON.parse(localStorage.getItem('lernstrom-v1')).film[id].right,second.id)
+   assert.equal(right,1)
+   await play.evaluate(v=>{v.currentTime=v.duration-.25})
+   await p.waitForFunction(id=>!location.hash.endsWith('/'+id),second.id)
+   const next=await waitQuiz()
+   await click('#quiz')
+   await p.waitForFunction(()=>document.querySelector('#filmQuiz').dataset.phase==='hidden'&&document.querySelector('#film').currentTime<4)
+   assert.equal(await current(),next.id)
+   await p.keyboard.press('ArrowDown')
+   await p.waitForFunction(()=>document.querySelector('#film').currentTime<4&&!document.querySelector('#film').paused&&document.querySelector('#film').readyState>=2)
+   assert.deepEqual(failures,[])
+   console.log('Unseen and newest filters, custom selection, quiz-only playback, scoring, next clip and full video passed.')
+ }finally{await browser.close();s.close()}
+}
+run().catch(e=>{console.error(e);process.exit(1)})

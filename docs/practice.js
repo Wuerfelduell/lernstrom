@@ -167,6 +167,24 @@ export function exercise(lesson,date,n=0){
     case 'halbwert':return answers('Die Halbwertszeit beträgt '+x+' Minuten. Wann sinkt der Wert von '+2**(y+1)+' auf 2?',(x*y)+' min',(x*(y+1))+' min',(x*(y+2))+' min','Bis zum Ziel braucht es '+y+' Halbierung'+(y===1?'':'en')+'. Pro Halbierung vergehen '+x+' Minuten.')
     case 'potenz':return answers('Ein komplexer Zeiger mit Betrag '+x+' wird quadriert. Welchen Betrag hat das Ergebnis?',x*x,x,2*x*x,'Beim Quadrieren wird auch der Betrag quadriert. '+x+' · '+x+' = '+x*x+'.')
     case 'reihe':return answers('Welche Ordnung hat der höchste enthaltene Term von Normal[Series[Exp[t], {t, 0, '+x+'}]]?',x,x+1,x-1,'Bei der Exponentialfunktion sind alle Koeffizienten ungleich null. Die Ordnung '+x+' ist noch enthalten.')
+    case 'balkenopt':return answers('Im Kreismodell gilt T = b · h². Wie groß ist das optimale b² bei Durchmesser '+(3*x)+'?',3*x*x,9*x*x,6*x*x,'Aus T′ = d² − 3b² = 0 folgt b² = d²/3. Teile '+9*x*x+' durch drei.')
+    case 'silo':return answers('Zylinderhöhe '+(x+y)+', Kuppelradius '+x+'. Welche Gesamthöhe hat das Modell?',2*x+y,3*x+y,x+y,'Zur Zylinderhöhe addierst du einen Radius. Die Halbkugel ist '+x+' Einheiten hoch.')
+    case 'kruemmung':return answers('Die Tangente ist waagrecht und f″(0) = −'+x+'. Welchen Radius hat der Krümmungskreis?','1/'+x,'−1/'+x,x,'Bei waagrechter Tangente ist der Zähler eins. Der Betrag der zweiten Ableitung ist '+x+'.')
+    case 'beschleunigung':return answers('Wie groß ist das Tempo für v = ('+(3*x)+', '+(4*x)+')?',5*x,7*x,25*x*x,'Das Dreieck mit Seiten 3, 4 und 5 wurde um den Faktor '+x+' vergrößert. Die Hypotenuse ist '+5*x+' lang.')
+    case 'zeitpunkt':return answers('Wie löst du '+(x+y)+' Tanh[t] == '+y+' nach der Zeit auf?','ArcTanh['+y+'/'+(x+y)+']','ArcTanh['+(x+y)+'/'+y+']','ArcTan['+y+'/'+(x+y)+']','Teile durch '+(x+y)+'. Wende dann die Umkehrfunktion des Tangens hyperbolicus an.')
+    case 'reibung':return answers('N = '+(10*x)+' N und μ₀ = 0,3. Wie groß ist die maximale Haftreibung?',(3*x)+' N',x+' N',(10*x)+' N','Die Obergrenze ist das Produkt aus 0,3 und '+(10*x)+' N.')
+    case 'spannung':return answers('F = '+(x*y*10)+' N und A = '+(10*y)+' mm². Wie groß ist die mittlere Normalspannung?',x+' MPa',(10*x)+' MPa',(x+1)+' MPa','Teile die Zugkraft durch die Fläche. '+x+' N/mm² entspricht '+x+' MPa.')
+    case 'balken':return answers('Ein einfach gelagerter Balken ist '+(2*x)+' m lang. In der Mitte wirken '+(20*y)+' N. Wie groß ist das maximale Moment?',(10*x*y)+' Nm',(20*x*y)+' Nm',(40*x*y)+' Nm','Jede Lagerkraft beträgt '+(10*y)+' N. Der Abstand zur Mitte ist '+x+' m. Multipliziere beide Werte.')
+    case 'fachwerk':return answers('Zwei Stäbe liegen auf einer Waagrechten. Ein dritter steht senkrecht. Eine Last zieht den Knoten mit '+(10*x)+' N nach unten. Wie groß ist die Kraft im senkrechten Stab?',(10*x)+' N','0 N',(5*x)+' N','Im Gleichgewicht muss der senkrechte Stab die gesamte vertikale Kraft ausgleichen.')
+    case 'kraefte':return answers('Zwei Kräfte sind ('+x+', '+y+') N und (−'+x+', '+x+') N. Wie groß ist der Betrag ihrer Summe?',(x+y)+' N',y+' N',(3*x+y)+' N','Die waagrechten Komponenten heben sich auf. Die verbleibende Kraft zeigt mit '+(x+y)+' N nach oben.')
+    case 'hebelregel':{
+      const k=choose([1,2,3,5,6,7]),c=10+10*k
+      return answers('Die Randwerte liegen bei 10 und 90 Massenprozent, der Gesamtwert bei '+c+'. Wie groß ist der Anteil der linken Phase?',(100-12.5*k)+' %',(12.5*k)+' %','50 %','Bilde (90 − '+c+') / (90 − 10). Für die linke Phase zählt die Strecke auf der rechten Seite.')
+    }
+    case 'dehnung':return answers('Die Messlänge wächst von '+(100*y)+' mm auf '+((100+x)*y)+' mm. Wie groß ist ε?',x+' %',(100+x)+' %',x/10+' %','Die Verlängerung ist '+x*y+' mm. Dividiert durch '+100*y+' mm ergibt das '+x+' Prozent.')
+    case 'elastisch':return answers('Wie groß ist E bei '+(10*x)+' MPa und ε = 0,001 im linear elastischen Bereich?',10*x+' GPa',x+' GPa',100*x+' GPa','Teile durch 0,001 und wandle Megapascal in Gigapascal um. Das ergibt '+(10*x)+' GPa.')
+    case 'massstab':return answers('Auf einem maßhaltigen Ausdruck ist ein Teil '+(10*y)+' mm lang. Wie lang ist es tatsächlich bei Maßstab 1 zu '+x+'?',10*x*y+' mm',10*y+' mm',10*y/x%1===0?10*y/x+' mm':20*x*y+' mm','Multipliziere die Papierlänge mit '+x+'. Die Zeichnung ist verkleinert.')
+    case 'welle':return answers('Die Welle dreht sich '+60*x+' Mal pro Minute. Wie groß ist ω?',(2*x)+'π rad/s',x+'π rad/s',(120*x)+'π rad/s','Bei '+x+' Umdrehungen pro Sekunde ist ω = 2π · '+x+' rad/s.')
     default:return null
   }
 }
