@@ -4,6 +4,11 @@ import {sheetMatch,worksheets} from './rounds.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Kubisch raumzentriert krz kfz Elementarzelle Zählen Packungsdichte Gitter','innen gitter packung dichte'],
+ ['Atom Kugelmodell Flächendiagonale Radius Volumen Packungsfaktor Kristall','packung innen gitter dichte'],
+ ['Versetzungslinie Liniendefekt Stufenversetzung Gleiten plastische Verformung Halbebene Kristall','versetzung defekt koerner bleibend'],
+ ['Querkontraktion Querdehnung Längsdehnung Poisson Breitenänderung Dehnungszahl','quer dehnung elastisch stab'],
+ ['Zugfestigkeit Höchstkraft Bruchkraft Spannungs-Dehnungs-Diagramm Zugversuch','zugmaximum spannung bleibend dehnung elastisch'],
  ['Flächenschwerpunkt T-Profil Rechteck Teilflächen Symmetrie','profil schwerpunkt steiner streckenlast'],
  ['Parallelachsen Flächenträgheitsmoment Schwerpunktachse Satz von Steiner','steiner profil biegung schwerpunkt'],
  ['Biegespannung Biegung Neutrale Faser Biegemoment Druck Zug Querschnitt','biegung spannung balken steiner balkenopt'],

@@ -62,12 +62,17 @@ const groups={
     ["09 · Kräfte und Momente im Balken","streckenlast balken moment lager"],
     ["10 · Spannungen und Verformung","spaltfeder feder federreihe spannung dehnung stab elastisch profil steiner biegung torsion"]
   ],
+  'Werkstoffkunde':[
+    ["01 · Kristallgitter","gitter innen packung dichte"],
+    ["02 · Fehlstellen und Versetzungen","defekt versetzung koerner"],
+    ["03 · Gefüge und Phasen","koerner hebelregel defekt"],
+    ["04 · Zugversuch auswerten","spannung dehnung elastisch quer bleibend zugmaximum"],
+    ["05 · Werkstoff und Bauteil","dichte verbund stab dehnung biegung torsion"]
+  ],
   'Technik':[
     ['Kräfte und Gleichgewicht','disziplin hebel moment paar kraefte umlenken freischnitt gelenk schwerpunkt reibung rampe'],
     ['Balken, Stäbe und Federn','lager balken streckenlast fachwerk feder federreihe spaltfeder stab spannung dehnung elastisch'],
     ['Schwerpunkt und Biegung','schwerpunkt profil steiner biegung balken torsion'],
-    ['Werkstoffe und Gefüge','dichte gitter koerner defekt hebelregel'],
-    ['Zugversuch und Steifigkeit','bleibend dehnung elastisch verbund stab'],
     ['Konstruktion und Fertigung','massstab toleranz fraesen'],
     ['Antrieb und Förderung','welle zahnrad uebersetzung band rolle'],
     ['Energie und Druck','viertakt waerme gegenstrom gas druck hydraulik']

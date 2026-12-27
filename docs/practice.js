@@ -269,6 +269,15 @@ export function exercise(lesson,date,n=0){
     case 'biegung':return answers('Bei reiner elastischer Biegung ist der Spannungsbetrag oben '+(3*x)+' MPa. Wie groß ist er bei einem Drittel des Abstands zur neutralen Achse auf derselben Seite?',x+' MPa',3*x+' MPa',2*x+' MPa','Der Spannungsbetrag ist proportional zum Abstand. Bei einem Drittel des Abstands bleibt ein Drittel des Werts.')
     case 'torsion':return answers('Elastische Torsion eines runden Vollstabs. Bei R tritt τ = '+(4*x)+' MPa auf. Wie groß ist τ bei R/2?',2*x+' MPa',4*x+' MPa',x+' MPa','Vom Mittelpunkt zum Rand wächst der Betrag linear. Bei halbem Radius hat er die halbe Größe.')
     case 'spaltfeder':return answers('Spalt '+y+' mm, Gesamtweg '+(x+y)+' mm. Welchen Kraftbeitrag liefert die zweite Feder mit 3 N/mm?',3*x+' N',3*(x+y)+' N',x+' N','Ziehe zuerst den Spalt ab. Die verbleibenden '+x+' mm werden mit 3 N/mm multipliziert.')
+    case 'innen':return answers('Wie viele Atome zählen anteilig zu '+x+' konventionellen krz-Zellen mit je einem Atom pro Gitterpunkt?',2*x,4*x,9*x,'Pro Zelle zählen ein Beitrag aus den Ecken und einer aus der Mitte. Multipliziere die Zahl der Zellen mit zwei.')
+    case 'packung':return answers('Die Flächendiagonale einer kfz-Zelle misst '+(100*x)+' pm. Wie groß ist der Radius im Kugelmodell?',25*x+' pm',50*x+' pm',100*x+' pm','Vier Radien passen auf die Flächendiagonale. Teile durch vier.')
+    case 'versetzung':{
+      const names=['Leerstelle','Stufenversetzung','Korngrenze']
+      const n=int(0,2)
+      return answers('Welche Art von Gitterfehler ist '+['eine Leerstelle','eine Stufenversetzung','eine Korngrenze'][n]+'?',n+'D',(n+1)%3+'D',(n+2)%3+'D',names[n]+' steht hier für einen '+['Punktfehler','Linienfehler','Flächenfehler'][n]+'.')
+    }
+    case 'quer':return answers('Die einachsige Längsdehnung beträgt '+x+' ‰. Bei ν = 0,25 ist die Querdehnung im elastischen Modell wie groß?',-x/4+' ‰',x/4+' ‰',-x+' ‰','Multipliziere die Längsdehnung mit −0,25. Das Minuszeichen steht für die Abnahme der Breite.')
+    case 'zugmaximum':return answers('Die Höchstkraft beträgt '+(x*y)+' kN. Anfangsquerschnitt '+(y*10)+' mm². Zugfestigkeit?',100*x+' MPa',10*x+' MPa',1000*x+' MPa','Wandle zuerst in Newton um. Dann ergibt die Division durch den Anfangsquerschnitt die Zugfestigkeit in Megapascal.')
     default:return null
   }
 }

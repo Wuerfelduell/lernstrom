@@ -1,0 +1,352 @@
+[
+  {
+    "id": "innen",
+    "unit": "werk",
+    "title": "Wer sitzt mitten im Würfel?",
+    "heading": "Kubisch raumzentriertes Gitter",
+    "level": "Basis",
+    "idea": "In der kubisch raumzentrierten Elementarzelle teilen sich acht Nachbarn jede Ecke. Der Platz im Zentrum gehört ganz zur Zelle.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "8 Ecken + 1 Zentrum",
+        "speech": "Zähle die sichtbaren Kugeln. Acht sitzen an den Ecken und eine genau im Zentrum."
+      },
+      {
+        "start": 6.4,
+        "end": 11.5,
+        "formula": "Pro Ecke    1/8",
+        "speech": "Jede Ecke teilt sich der Würfel mit sieben Nachbarn. Ihm gehört nur ein Achtel."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "8 · 1/8 = 1",
+        "speech": "Alle acht Ecken ergeben zusammen den Beitrag eines einzigen Atoms."
+      },
+      {
+        "start": 17.7,
+        "end": 22.9,
+        "formula": "Zentrum    1",
+        "speech": "Das mittlere Atom liegt vollständig innerhalb dieses Würfels. Dafür zählt ein ganzes Atom."
+      },
+      {
+        "start": 23.4,
+        "end": 28.5,
+        "formula": "krz    1 + 1 = 2",
+        "speech": "Damit gehören zur kubisch raumzentrierten Zelle insgesamt zwei Atome."
+      },
+      {
+        "start": 29,
+        "end": 34.9,
+        "formula": "krz    2    kfz    4",
+        "speech": "Vergleiche das mit der flächenzentrierten Zelle. Dort ersetzen sechs halbe Beiträge das einzelne Zentrum."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Wie viele Atome enthält ein störungsfreier Bereich aus zwölf vollständigen konventionellen krz-Elementarzellen, wenn Randplätze anteilig zählen?",
+    "answer": "12 · 2 = 24 Atome.",
+    "extra": "Die Rechnung gilt für ein Metall mit genau einem Atom pro Gitterpunkt. krz bedeutet kubisch raumzentriert, kfz kubisch flächenzentriert. Die Bilanz bezieht sich jeweils auf die konventionelle kubische Zelle. Eine gezeichnete Position ist nicht automatisch ein voller Beitrag.",
+    "questions": [
+      {
+        "q": "Wie viel trägt ein einzelner Eckplatz zur konventionellen Zelle bei?",
+        "choices": [
+          "1/8",
+          "1/4",
+          "1/2"
+        ],
+        "why": "In einem räumlichen Würfelgitter treffen sich dort acht Zellen."
+      },
+      {
+        "q": "Welche Position unterscheidet krz vom einfachen kubischen Gitter?",
+        "choices": [
+          "Das Zentrum des Würfels",
+          "Die acht Ecken",
+          "Nur die Kantenmitten"
+        ],
+        "why": "Zusätzlich zu den Ecken besitzt das krz-Gitter einen Gitterpunkt im Inneren."
+      }
+    ]
+  },
+  {
+    "id": "packung",
+    "unit": "werk",
+    "title": "Wie viel Platz füllen die Kugeln?",
+    "heading": "Packungsdichte im kfz-Gitter",
+    "level": "Klausur",
+    "idea": "In der kubisch flächenzentrierten Struktur berühren sich die Kugeln entlang einer Flächendiagonale. Daraus folgt das Verhältnis zwischen Radius und Würfelkante.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "Modell mit gleich großen Kugeln",
+        "speech": "Was bleibt zwischen den Kugeln frei? Schau zuerst direkt auf eine Würfelfläche."
+      },
+      {
+        "start": 6.3,
+        "end": 11.8,
+        "formula": "Diagonale = a√2",
+        "speech": "Die Würfelfläche ist quadratisch. Aus der Kantenlänge a berechnest du ihre Diagonale."
+      },
+      {
+        "start": 12.3,
+        "end": 17.7,
+        "formula": "r + 2r + r = 4r",
+        "speech": "Von Ecke zu Ecke durchquerst du einen Radius, einen Durchmesser und noch einen Radius."
+      },
+      {
+        "start": 18.2,
+        "end": 23.6,
+        "formula": "a√2 = 4r    ⇒    a = 2√2 · r",
+        "speech": "Die Diagonale ist viermal so lang wie der Radius. Stelle nach der Kantenlänge um."
+      },
+      {
+        "start": 24.1,
+        "end": 29.6,
+        "formula": "η = 4 · (4πr³/3) / a³",
+        "speech": "Vier Kugeln gehören zur Zelle. Welchen Anteil am Würfelvolumen hat das Volumen dieser Kugeln?"
+      },
+      {
+        "start": 30.1,
+        "end": 35.8,
+        "formula": "η = π/(3√2) ≈ 74 %",
+        "speech": "Der Radius kürzt sich heraus. Rund vierundsiebzig Prozent sind gefüllt. Der Rest sind Zwischenräume."
+      }
+    ],
+    "seconds": 36.7,
+    "code": "Ein Würfel im kfz-Kugelmodell hat die Kantenlänge 400 pm. Welchen Radius haben die sich berührenden Kugeln?",
+    "answer": "r = a√2/4 = 100√2 pm, also etwa 141,4 pm.",
+    "extra": "Das Kugelmodell zählt vier Atome je konventioneller kfz-Zelle. Mit a = 2√2 · r erhältst du für das Würfelvolumen 16√2 · r³. Das Verhältnis ist dimensionslos. Es beschreibt einen geometrischen Volumenanteil und ist keine Massendichte.",
+    "questions": [
+      {
+        "q": "Welche Linie ist im kfz-Kugelmodell genau vier Radien lang?",
+        "choices": [
+          "Die Flächendiagonale",
+          "Eine Würfelkante",
+          "Die Raumdiagonale"
+        ],
+        "why": "Auf der Fläche berühren sich eine Eckkugel, die mittlere Kugel und die gegenüberliegende Eckkugel."
+      },
+      {
+        "q": "Welcher Anteil bleibt im idealen kfz-Kugelmodell ungefähr frei?",
+        "choices": [
+          "26 %",
+          "74 %",
+          "50 %"
+        ],
+        "why": "Ziehe den gefüllten Anteil von 100 Prozent ab."
+      }
+    ]
+  },
+  {
+    "id": "versetzung",
+    "unit": "werk",
+    "title": "Wie wandert ein Fehler durchs Gitter?",
+    "heading": "Gleiten einer Stufenversetzung",
+    "level": "Basis",
+    "idea": "Im Schnitt durch einen Kristall endet eine zusätzliche Halbebene im Inneren. Beim Gleiten wechseln die Nachbarschaften schrittweise.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "Kristall im Schnitt",
+        "speech": "Schau auf die goldene Reihe. Sie endet mitten im Kristall."
+      },
+      {
+        "start": 6.4,
+        "end": 11.9,
+        "formula": "Zusätzliche Halbebene",
+        "speech": "Denk dir die Reihe in die Tiefe fort. Dort entsteht eine zusätzliche Halbebene."
+      },
+      {
+        "start": 12.4,
+        "end": 17.7,
+        "formula": "Stufenversetzung    Liniendefekt",
+        "speech": "Diese Kante ist die Versetzungslinie. Im Schnitt siehst du sie nur als Punkt."
+      },
+      {
+        "start": 18.2,
+        "end": 23.9,
+        "formula": "Schub parallel zur Gleitebene",
+        "speech": "Bei Schub kann die Versetzung gleiten. Beobachte die Nachbarn an ihrer Spitze."
+      },
+      {
+        "start": 24.4,
+        "end": 29.8,
+        "formula": "Schritt für Schritt",
+        "speech": "Die Störung wandert weiter. Dafür müssen sich immer nur wenige Nachbarschaften gleichzeitig ändern."
+      },
+      {
+        "start": 30.3,
+        "end": 36,
+        "formula": "Bleibende Verschiebung",
+        "speech": "Läuft die Versetzung ganz hindurch, bleibt eine Stufe am Rand. Die Verformung ist plastisch."
+      }
+    ],
+    "seconds": 36.9,
+    "code": "Was ändert sich nach dem vollständigen Durchlauf einer Stufenversetzung durch einen idealen Kristall?",
+    "answer": "Die Bereiche oberhalb und unterhalb der Gleitebene sind um einen Gitterversatz gegeneinander verschoben.",
+    "extra": "Das Bild ist ein vereinfachter Schnitt durch ein Gitter. Die zusätzliche Halbebene endet an einer Linie, die aus der Bildebene herausweist. Beim Gleiten einer reinen Stufenversetzung steht die Gleitrichtung senkrecht zur Versetzungslinie. Das Bild dient der Anschauung und zeigt keine atomgenaue Bewegung.",
+    "questions": [
+      {
+        "q": "Wie wird die Stufenversetzung geometrisch eingeordnet?",
+        "choices": [
+          "Liniendefekt",
+          "Punktdefekt",
+          "Volumendefekt"
+        ],
+        "why": "Die Kante der zusätzlichen Halbebene ist eine Linie im Raum."
+      },
+      {
+        "q": "Was unterscheidet eine Leerstelle von einer Versetzung?",
+        "choices": [
+          "Ein regulärer Platz ist unbesetzt",
+          "Eine ganze Ebene fehlt immer",
+          "Zwei Körner grenzen aneinander"
+        ],
+        "why": "Eine Leerstelle gehört zu den Punktdefekten."
+      }
+    ]
+  },
+  {
+    "id": "quer",
+    "unit": "werk",
+    "title": "Wie stark wird der Stab schmaler?",
+    "heading": "Querkontraktionszahl",
+    "level": "Klausur",
+    "idea": "Ein Stab wird länger und zugleich schmaler. Vergleiche die relativen Änderungen seiner Länge und seiner Breite.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "L₀ = 100 mm    b₀ = 20 mm",
+        "speech": "Unser Probestab ist hundert Millimeter lang und zwanzig Millimeter breit. Wir ziehen daran."
+      },
+      {
+        "start": 6.1,
+        "end": 11.5,
+        "formula": "ΔL = +0,2 mm",
+        "speech": "Die Länge nimmt um zwei Zehntelmillimeter zu. Die Zeichnung übertreibt die Verformung."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "ε längs = 0,2 / 100 = 0,002",
+        "speech": "Teil die Verlängerung durch die ursprüngliche Länge. Das ergibt zwei Promille."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "ν = 0,3    ε quer = −ν · ε längs",
+        "speech": "Die Querkontraktionszahl beträgt hier null Komma drei. Die Breite nimmt also ab."
+      },
+      {
+        "start": 23.5,
+        "end": 29.1,
+        "formula": "ε quer = −0,0006",
+        "speech": "Die seitliche Dehnung beträgt minus null Komma sechs Promille. Jetzt fehlt ein Schritt."
+      },
+      {
+        "start": 29.6,
+        "end": 35.8,
+        "formula": "Δb = −0,0006 · 20 mm = −0,012 mm",
+        "speech": "Multipliziere mit der ursprünglichen Breite. Die Probe wird um zwölf Tausendstel Millimeter schmaler."
+      }
+    ],
+    "seconds": 36.7,
+    "code": "Eine Probe wird um 0,1 % länger. Ihre Querkontraktionszahl beträgt 0,25. Welche Querdehnung folgt?",
+    "answer": "−0,025 %. Die relative Breitenänderung ist ein Viertel der relativen Längenänderung und hat das umgekehrte Vorzeichen.",
+    "extra": "Im linear elastischen Modell für einen isotropen Werkstoff unter einachsigem Zug gilt ν = −ε quer / ε längs. Jede Dehnung bezieht sich auf das Ausgangsmaß in ihrer eigenen Richtung. Die neue Breite ist 19,988 mm.",
+    "questions": [
+      {
+        "q": "Welche Einheit hat die Querkontraktionszahl?",
+        "choices": [
+          "Keine",
+          "Millimeter",
+          "Megapascal"
+        ],
+        "why": "Das Verhältnis zweier Dehnungen ist dimensionslos."
+      },
+      {
+        "q": "Mit welcher Länge multiplizierst du die Querdehnung für die Breitenänderung?",
+        "choices": [
+          "Mit der ursprünglichen Breite",
+          "Mit der Ausgangslänge des Stabs",
+          "Mit dem gesamten Umfang"
+        ],
+        "why": "Die Dehnung einer Richtung bezieht sich auf das Ausgangsmaß in genau dieser Richtung."
+      }
+    ]
+  },
+  {
+    "id": "zugmaximum",
+    "unit": "werk",
+    "title": "Ist die Bruchkraft die größte Kraft?",
+    "heading": "Zugfestigkeit im Diagramm",
+    "level": "Klausur",
+    "idea": "Lies die höchste Kraft in der Messkurve ab. Für die Zugfestigkeit zählt der ursprüngliche Querschnitt der Probe.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.9,
+        "formula": "A₀ = 25 mm²",
+        "speech": "Unsere Probe hat anfangs fünfundzwanzig Quadratmillimeter Querschnitt. Verfolge die Kraft im Zugversuch."
+      },
+      {
+        "start": 6.4,
+        "end": 11.8,
+        "formula": "F maximal = 10 kN",
+        "speech": "Der höchste Punkt entspricht einer Kraft von zehntausend Newton."
+      },
+      {
+        "start": 12.3,
+        "end": 17.8,
+        "formula": "F beim Bruch = 8 kN",
+        "speech": "Die Probe verformt sich weiter und bricht erst bei einer geringeren Kraft."
+      },
+      {
+        "start": 18.3,
+        "end": 23.6,
+        "formula": "Rₘ = F maximal / A₀",
+        "speech": "Für die Zugfestigkeit brauchst du den höchsten Punkt. Teile diese Kraft durch die Anfangsfläche."
+      },
+      {
+        "start": 24.1,
+        "end": 29.8,
+        "formula": "10 kN = 10 000 N",
+        "speech": "Auf der Achse stehen Kilonewton. Für die Rechnung verwenden wir Newton."
+      },
+      {
+        "start": 30.3,
+        "end": 35.6,
+        "formula": "Rₘ = 400 N/mm² = 400 MPa",
+        "speech": "Zehntausend durch fünfundzwanzig ergibt vierhundert. Das sind vierhundert Megapascal."
+      }
+    ],
+    "seconds": 36.5,
+    "code": "Eine Zugprobe mit 40 mm² Anfangsquerschnitt erreicht 12 kN Höchstkraft. Beim Bruch sind es 9 kN. Wie groß ist ihre Zugfestigkeit?",
+    "answer": "12 000 N / 40 mm² = 300 MPa.",
+    "extra": "Die technische Spannung verwendet den ursprünglichen Querschnitt. Ihr Maximum ist die Zugfestigkeit. In diesem Beispiel sinkt die Kraft nach dem Maximum. Bruch und Höchstkraft können bei anderen Werkstoffen oder Proben auch zusammenfallen.",
+    "questions": [
+      {
+        "q": "Welchen Wert liefert bei 25 mm² Anfangsfläche die Bruchkraft 8 kN als technische Spannung?",
+        "choices": [
+          "320 MPa",
+          "400 MPa",
+          "200 MPa"
+        ],
+        "why": "Teile 8 000 N durch 25 mm². Das ergibt die technische Spannung beim Bruch."
+      },
+      {
+        "q": "Welche Größe steht für die Zugfestigkeit im Nenner?",
+        "choices": [
+          "Anfangsquerschnitt",
+          "Querschnitt an der Bruchstelle",
+          "Ursprüngliche Länge"
+        ],
+        "why": "Der Anfangsquerschnitt wird vor dem Zugversuch gemessen."
+      }
+    ]
+  }
+]

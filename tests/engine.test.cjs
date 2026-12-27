@@ -47,6 +47,7 @@ test('Study rounds cover the full active catalogue, respect downloads and refres
  assert.equal(availableSets('Übungsblätter',active).length,7)
  assert.equal(availableSets('Mathe I',active).length,30)
  assert.equal(availableSets('Mechanik',active).length,10)
+ assert.equal(availableSets('Werkstoffkunde',active).length,5)
  const one=active.filter(l=>l.id==='gauss')
  for(const group of sections){
    for(const s of availableSets(group,one))assert.deepEqual(s.ids,['gauss'])

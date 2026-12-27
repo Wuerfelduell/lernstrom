@@ -1,0 +1,92 @@
+[
+  {
+    "id": "innen",
+    "track": "quiz-35",
+    "offset": 0,
+    "prompt": "Wie viele Atome zählen pro konventioneller krz-Zelle eines reinen Metalls?",
+    "choices": [
+      "2",
+      "4",
+      "9"
+    ],
+    "correct": 0,
+    "note": "8 · ⅛ + 1 = 2",
+    "question": "Wie viele Atome zählen zu einer kubisch raumzentrierten Zelle mit einem Atom pro Gitterpunkt?",
+    "solution": "A stimmt. Ein Atom kommt aus den Ecken. Das zweite sitzt im Zentrum der Zelle.",
+    "askEnd": 6.8,
+    "reveal": 10.6,
+    "duration": 18.1
+  },
+  {
+    "id": "packung",
+    "track": "quiz-35",
+    "offset": 18.1,
+    "prompt": "Flächendiagonale im kfz-Modell 800 pm. Wie groß ist der Kugelradius?",
+    "choices": [
+      "400 pm",
+      "800 pm",
+      "200 pm"
+    ],
+    "correct": 2,
+    "note": "800 pm / 4 = 200 pm",
+    "question": "Die Diagonale einer Würfelfläche misst achthundert Pikometer. Welchen Radius haben die Kugeln?",
+    "solution": "Richtig ist C. Auf die Diagonale passen vier Radien. Jeder misst zweihundert Pikometer.",
+    "askEnd": 6.7,
+    "reveal": 10.5,
+    "duration": 17.6
+  },
+  {
+    "id": "versetzung",
+    "track": "quiz-35",
+    "offset": 35.7,
+    "prompt": "Welcher Gitterfehler ist eindimensional?",
+    "choices": [
+      "Leerstelle",
+      "Versetzung",
+      "Korngrenze"
+    ],
+    "correct": 1,
+    "note": "Die Versetzung folgt einer Linie.",
+    "question": "Welcher dieser drei Gitterfehler erstreckt sich im Kristall entlang einer Linie?",
+    "solution": "B ist richtig. Die Versetzung ist ein Linienfehler. Eine Leerstelle ist ein Punktfehler.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.6
+  },
+  {
+    "id": "quer",
+    "track": "quiz-35",
+    "offset": 53.3,
+    "prompt": "Stab unter Zug, ν = 0,3. Längsdehnung 1 ‰. Querdehnung?",
+    "choices": [
+      "−0,3 ‰",
+      "+0,3 ‰",
+      "−3 ‰"
+    ],
+    "correct": 0,
+    "note": "−0,3 · 1 ‰ = −0,3 ‰",
+    "question": "Ein Promille Längsdehnung. Wie groß ist die Querdehnung beim angegebenen Wert von null Komma drei?",
+    "solution": "A stimmt. Multipliziere mit minus null Komma drei. Die Querdehnung ist negativ, die Probe wird schmaler.",
+    "askEnd": 6.9,
+    "reveal": 10.7,
+    "duration": 18.3
+  },
+  {
+    "id": "zugmaximum",
+    "track": "quiz-35",
+    "offset": 71.6,
+    "prompt": "A₀ = 20 mm². Höchstkraft 6 kN, Bruchkraft 5 kN. Zugfestigkeit?",
+    "choices": [
+      "250 MPa",
+      "300 MPa",
+      "120 MPa"
+    ],
+    "correct": 1,
+    "note": "6 000 N / 20 mm² = 300 MPa",
+    "question": "Die höchste Kraft ist angegeben. Wie groß ist die Zugfestigkeit dieser Probe?",
+    "solution": "B stimmt. Teile sechstausend durch zwanzig. Du bekommst dreihundert Megapascal.",
+    "askEnd": 6.7,
+    "reveal": 10.5,
+    "duration": 17.9
+  }
+]
