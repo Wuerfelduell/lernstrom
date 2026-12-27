@@ -58,6 +58,20 @@ test('A complete daily pass has every lesson exactly once, with sane cycle trans
  }
  assert.notDeepEqual(round(lessons,'all','2027-01-02'),round(lessons,'all','2027-01-03'))
 })
+test('Reshuffling really starts a new round and preserves search results',()=>{
+ for(const f of ['all','mathe','m1','mech','pruefung','cas']){
+   const subset=lessons.filter(l=>matches(l,f)&&l.quiz)
+   let s=new Stream(subset,f,'2026-04-04')
+   for(let j=0;j<20;j++){
+     s.go(1)
+     const next=s.reshuffled()
+     if(subset.length>1)assert.notEqual(s.current,next.current)
+     assert.deepEqual(next.ids.slice(0,subset.length).sort(),subset.map(l=>l.id).sort())
+     assert.equal(next.prev,undefined)
+     s=next
+   }
+ }
+})
 test('Sharable link plays first exactly once. No runaway history.',()=>{
  for(const l of lessons){
   const s=new Stream(lessons,'all','2026-12-27',l.id)

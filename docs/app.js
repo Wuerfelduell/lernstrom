@@ -15,10 +15,17 @@ function notice(msg){
   toastTimer=setTimeout(()=>{el.hidden=true},2500)
 }
 async function boot(){
- const catalog=await fetch('./library.json',{cache:'no-cache'})
+ const params=new URLSearchParams(location.search)
+ const explicit=params.get('v')
+ const catalog=await fetch('./library.json?v='+(/^[a-f0-9]{16}$/.test(explicit)?explicit:dateKey()),{cache:'no-cache'})
  if(!catalog.ok)throw Error('Katalog')
  let connected=navigator.onLine&&!catalog.headers.has('X-Lernstrom-Offline')
  const lib=await catalog.json()
+ if(explicit){
+   params.delete('v')
+   const left=params.toString()
+   history.replaceState(null,'',location.pathname+(left?'?'+left:'')+location.hash)
+ }
  const {lessons,units,palettes}=lib
  const searchFor=searchIndex(lessons,units)
  const allLessons=lessons.concat(lib.archive||[])
@@ -55,6 +62,17 @@ async function boot(){
  if(first&&!matches(first,filter))filter='all'
  if(!hasVideo(filter))filter='all'
  let stream=new Stream(pool(),filter,dateKey(),first?.id)
+ let collection=null,listed=[]
+ function collectionName(){
+   return collection?.label||filters[stream.filter]
+ }
+ function listForStream(){
+   if(!collection)return pool()
+   const clips=pool().filter(l=>collection.ids.has(l.id))
+   if(clips.length)return clips
+   collection=null
+   return pool()
+ }
  const now=()=>byId.get(stream.current)
  const saved=id=>state.saved.includes(id)
  const totals=()=>lessons.flatMap(l=>[state.answers[l.id],state.film[l.id]]).filter(Boolean).reduce((s,a)=>({right:s.right+a.right,total:s.total+a.total}),{right:0,total:0})
@@ -70,7 +88,7 @@ async function boot(){
    }
    playable=next
    const current=now(),filter=hasVideo(stream.filter)?stream.filter:'all'
-   stream=new Stream(pool(),filter,dateKey(),current.id)
+   stream=new Stream(listForStream(),filter,dateKey(),current.id)
    if(stream.current!==current.id||!$('error').hidden&&connected)showClip()
    else{$('prev').disabled=true;updateFilters();notes()}
    if(mode==='topics'||mode==='saved')browse(mode)
@@ -82,6 +100,7 @@ async function boot(){
    if(!next.length){notice('Speichere zuerst ein Video für unterwegs.');return}
    if(sheet.open)close(false)
    onlyLocal=!onlyLocal
+   collection=null
    playable=next
    stream=new Stream(pool(),'all',dateKey(),now().id)
    showClip()
@@ -126,12 +145,14 @@ async function boot(){
    $('quiz').innerHTML=ic('quiz',18)+'Quiz'
  }
  function updateFilters(){
-   $('pickSmall').innerHTML='<span>'+(!connected?'Offline · ':onlyLocal?'Downloads · ':'')+esc(filters[stream.filter])+'</span>'+ic('next',15)
+   $('pickSmall').innerHTML='<span>'+(!connected?'Offline · ':onlyLocal?'Downloads · ':'')+esc(collectionName())+'</span>'+ic('next',15)
+   $('pickSmall').title=collectionName()
    $('quick').innerHTML='<div class="kicker">'+(!connected?'Offline':onlyLocal?'Nur Downloads':'Im Feed')+'</div>'+(onlyLocal&&connected?btn('localFeed',ic('left',16)+'Alle Videos'):'')+primaryFilters.filter(hasVideo).map(k=>{
      const tone=k==='all'?'#86f2d3':k==='pruefung'?'#fff':k==='mathe'?'#c5a5ff':palettes[units[k][2]][0]
-     const selected=k===stream.filter||k==='mathe'&&/^m[1-9]$/.test(stream.filter)
+     const selected=!collection&&(k===stream.filter||k==='mathe'&&/^m[1-9]$/.test(stream.filter))
      return btn('choose','<span class="point" style="--dot:'+tone+'"></span>'+esc(filters[k]),'','data-key="'+k+'" aria-pressed="'+selected+'"')
    }).join('')
+   if(collection)$('quick').insertAdjacentHTML('afterbegin',btn('filter',ic('shuffle',16)+'Auswahl · '+stream.list.length,'','title="'+esc(collection.label)+'"'))
  }
  function updateSave(){
    const active=saved(now().id)
@@ -179,19 +200,32 @@ async function boot(){
    if(sheet.open)close(false)
    if(id===stream.current){player.start();return}
    if(id===stream.next){move(1);return}
+   if(collection&&!collection.ids.has(id))collection=null
    const filter=matches(byId.get(id),stream.filter)?stream.filter:'all'
-   stream=new Stream(pool(),filter,dateKey(),id)
+   stream=new Stream(listForStream(),filter,dateKey(),id)
    showClip(1)
  }
  function choose(k,reshuffle=false){
    if(!filters[k]||!hasVideo(k)){notice('In diesem Thema ist kein Video offline gespeichert.');return}
    if(sheet.open)close(false)
-   stream=new Stream(pool(),k,dateKey())
    if(reshuffle){
-     const n=1+Math.floor(Math.random()*Math.max(1,pool().filter(l=>matches(l,k)).length-1))
-     stream.go(n)
+     stream=stream.reshuffled()
+     showClip(1)
+     return
    }
+   collection=null
+   stream=new Stream(pool(),k,dateKey())
    state.settings.filter=k;save();showClip(1)
+ }
+ function startSelection(){
+   const subset=listed.filter(l=>pool().includes(l))
+   if(!subset.length)return
+   const label=mode==='topics'?'Suche · '+search.trim().slice(0,64):mode==='saved'?'Gemerkt':'Wiederholen'
+   collection={label,ids:new Set(subset.map(l=>l.id))}
+   close(false)
+   stream=new Stream(subset,'all',dateKey(),null,0,now().id)
+   showClip(1)
+   notice(subset.length===1?'Ein Video ausgewählt':subset.length+' Videos in deiner Auswahl')
  }
  function modal(key,title,html,keep=false){
    const y=keep?content.scrollTop:0
@@ -245,11 +279,12 @@ async function boot(){
    return '<div class="chips">'+keys.filter(hasVideo).map(k=>btn(action,esc(filters[k]),'chip','data-key="'+k+'" aria-pressed="'+(k===selected)+'"')).join('')+'</div>'
  }
  function filterMenu(){
+   const selection=(upgrade?btn('applyUpdate',ic('down',16)+esc($('update').textContent),'primary wide'):'')+(collection?'<p class="small">'+esc(collection.label)+' · '+stream.list.length+(stream.list.length===1?' Video':' Videos')+'</p>':'')
    if(onlyLocal&&connected){
-     modal('filter','Nur Downloads',btn('localFeed',ic('left',18)+'Alle Videos zeigen','primary wide')+chips(primaryFilters,'choose',stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
+     modal('filter','Nur Downloads',selection+btn('localFeed',ic('left',18)+'Alle Videos zeigen','primary wide')+chips(primaryFilters,'choose',collection?'':stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
      return
    }
-   modal('filter','Dein Feed',chips(primaryFilters,'choose',stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+'<hr><span class="kicker">Mathe I nach Thema</span>'+chips(Object.keys(units).filter(k=>/^m[1-9]$/.test(k)),'choose',stream.filter)+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
+   modal('filter','Dein Feed',selection+chips(primaryFilters,'choose',collection?'':stream.filter)+'<p class="small">„Beide Prüfungen“ mischt Handrechnung und Mathematica.</p>'+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+'<hr><span class="kicker">Mathe I nach Thema</span>'+chips(Object.keys(units).filter(k=>/^m[1-9]$/.test(k)),'choose',stream.filter)+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
  }
  function browse(key='topics'){
    listFilter='all';search=''
@@ -273,7 +308,9 @@ async function boot(){
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='repeat')rows=lessons.filter(needsRetry)
    if((!connected||onlyLocal)&&playable.length)rows=rows.filter(l=>playable.includes(l))
-   const suffix=mode==='topics'&&rows.length&&!search?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):''
+   listed=rows
+   const suffix=!rows.length?'':mode==='topics'&&!search.trim()?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):
+     ['topics','repeat','saved'].includes(mode)?btn('selection',ic('play',14,true)+'Als Feed starten','link-btn'):''
    $('listHead').innerHTML='<span class="dim-label">'+rows.length+(rows.length===1?' Video':' Videos')+'</span>'+suffix
    const empty=mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
    $('list').innerHTML=rows.length?rows.map(row).join(''):'<div class="empty">'+ic(mode==='saved'?'save':'search',32)+'<h3>'+empty[0]+'</h3><p>'+empty[1]+'</p>'+btn('home','Zum Feed','ghost')+'</div>'
@@ -461,6 +498,7 @@ async function boot(){
      case 'filter':filterMenu();break
      case 'choose':choose(key);break
      case 'shuffle':choose(stream.filter,true);break
+     case 'selection':startSelection();break
      case 'libraryFilter':listFilter=key;refreshList();break
      case 'open':{
        const repeat=mode==='repeat'
@@ -500,11 +538,8 @@ async function boot(){
      case 'confirmImport':
        if(imported){Object.assign(state,imported);save();location.reload()}
        break
-     case 'refresh':
-       if(!navigator.onLine){notice('Aktualisierung braucht eine Internetverbindung.');break}
-       navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})
-       location.reload()
-       break
+     case 'refresh':checkUpdates(true);break
+     case 'applyUpdate':applyUpdate();break
      case 'offline':offline();break
      case 'localFeed':localFeed();break
    }
@@ -541,10 +576,43 @@ async function boot(){
    if(action){e.preventDefault();actions(action)}
  })
  window.addEventListener('hashchange',()=>jump(linkId()))
+ let upgrade=null,checking=false,lastCheck=0
+ function applyUpdate(){
+   if(!upgrade||!navigator.onLine){notice('Zum Aktualisieren brauchst du Internet.');return}
+   if(offlineBusy){notice('Warte kurz, bis die Downloads fertig sind.');return}
+   const target=new URL(location.href)
+   target.searchParams.set('v',upgrade.version)
+   location.replace(target.href)
+ }
+ async function checkUpdates(manual=false){
+   if(checking||document.hidden||onlyLocal&&!manual)return
+   if(!navigator.onLine){if(manual)notice('Zum Aktualisieren brauchst du Internet.');return}
+   if(!manual&&Date.now()-lastCheck<900000)return
+   checking=true;lastCheck=Date.now()
+   try{
+     const r=await fetch('./release.json?check='+Date.now(),{cache:'no-store'})
+     if(!r.ok)throw Error('release')
+     const info=await r.json()
+     if(!/^[a-f0-9]{16}$/.test(info.version)||!Number.isInteger(info.count))throw Error('release')
+     if(info.version===lib.version){
+       if(manual)notice('Du hast den aktuellen Stand · '+lessons.length+' Videos')
+       return
+     }
+     upgrade=info
+     if(manual){applyUpdate();return}
+     const extra=info.count-lessons.length
+     $('update').textContent=extra>0?'+'+extra+(extra===1?' neues Video':' neue Videos'):'Update laden'
+     $('update').hidden=false
+     notice('Update verfügbar. Öffne den Fachfilter zum Laden.')
+   }catch{
+     if(manual)notice('Update gerade nicht erreichbar. Deine Videos bleiben verfügbar.')
+   }finally{checking=false}
+ }
  // Refresh the upcoming queue when the local calendar day changes, keeping the open video.
  const checkDay=()=>{
+   if(!document.hidden)checkUpdates()
    if(!document.hidden&&stream.date!==dateKey()){
-     stream=new Stream(pool(),stream.filter,dateKey(),now().id);$('prev').disabled=true;sideStats();notes()
+     stream=new Stream(listForStream(),stream.filter,dateKey(),now().id);$('prev').disabled=true;sideStats();notes()
    }
  }
  document.addEventListener('visibilitychange',checkDay)
@@ -552,14 +620,11 @@ async function boot(){
  window.addEventListener('online',connectionChanged)
  window.addEventListener('offline',connectionChanged)
  setup();showClip()
+ if(connected)checkUpdates()
  if(!connected)notice(offlineText())
  if(warn)notice('Der Speicher deines Browsers ist eingeschränkt.')
  if('serviceWorker' in navigator&&window.isSecureContext){
-   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
-     reg.addEventListener('updatefound',()=>{const worker=reg.installing
-       worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)notice('Update bereit. Öffne Lernstrom neu.')})
-     })
-   }).catch(()=>{})
+   if(connected)navigator.serviceWorker.register('./sw.js?v='+lib.version,{updateViaCache:'none'}).catch(()=>{})
  }
 }
 boot().catch(error=>{

@@ -1,11 +1,19 @@
-const VERSION='lernstrom-shell-1bb53c100859d582'
+const VERSION='lernstrom-shell-0474a51f45c05ed1'
+const revision=VERSION.split('-').pop()
 const FAVORITES='lernstrom-saved-v1'
 const SCOPE=self.registration.scope
-const URLS=["app.js","engine.js","film-quiz.js","icon-192.png","icon-512.png","icons.js","index.html","library.json","manifest.webmanifest","mark.svg","panels.css","phone.css","player.js","practice.js","style.css","topics.js"]
+const URLS=["app.js","engine.js","film-quiz.js","icon-192.png","icon-512.png","icons.js","index.html","manifest.webmanifest","mark.svg","panels.css","phone.css","player.js","practice.js","style.css","topics.js","library.json"]
 const core=URLS.concat(['','fonts/manrope.woff2','fonts/space-grotesk.woff2','fonts/ibm-plex-mono.woff2']).map(s=>new URL(s,SCOPE).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const shell=await caches.open(VERSION)
-  await shell.addAll(core.map(url=>new Request(url,{cache:'reload'})))
+  // Use fresh, release-specific requests for installation. A partial rollout
+  // must leave the previous working offline copy in control.
+  await Promise.all(core.map(async url=>{
+    const r=await fetch(url+'?release='+revision,{cache:'reload'})
+    if(!r.ok)throw Error('Missing asset')
+    if(url.endsWith('/library.json')&&(await r.clone().json()).version!==revision)throw Error('Stale catalogue')
+    await shell.put(url,r)
+  }))
   await self.skipWaiting()
 })()))
 self.addEventListener('activate',ev=>ev.waitUntil((async()=>{

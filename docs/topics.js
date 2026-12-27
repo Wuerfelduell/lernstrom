@@ -31,7 +31,11 @@ export const clusters=[
  ['Messreihe Stützstellen Polynomfunktion InterpolatingPolynomial','interpolation taylor gerade'],
  ['Streuung Mittelwert Maßtoleranz Abweichung Präzision','toleranz mittelwert massstab'],
  ['Konstruktion Wellen Zahnrad Maßstab Toleranz Technische Zeichnung','toleranz zahnrad massstab fraesen'],
- ['Wurzel Exponentialform komplexe Potenzen','polar wurzeln drehung exponent']
+ ['Wurzel Exponentialform komplexe Potenzen','polar wurzeln drehung exponent'],
+ ['Umkehrfunktion bijektiv injektiv Verkettung Hintereinanderausführung','umkehrung verkettung kette logarithmus'],
+ ['Stückweise definierte Funktion Piecewise Fallunterscheidung Stetigkeit','fallform betrag umkehrung grenzwert'],
+ ['Übergangsfunktion Polynom Randbedingungen knickfrei Steigung','spline interpolation tangente wende'],
+ ['Grenzgeschwindigkeit Tangens hyperbolicus Luftwiderstand Kettenregel','tanh tempo kette exponent']
 ].map(([label,ids])=>({label,ids:ids.split(' ')}))
 
 function words(l){

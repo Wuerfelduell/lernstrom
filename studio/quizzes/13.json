@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mengen",
+    "track": "quiz-13",
+    "offset": 0,
+    "prompt": "Welche Schnittmenge haben [0, 4] und (2, 6]?",
+    "choices": [
+      "(2, 4)",
+      "[2, 4]",
+      "(2, 4]"
+    ],
+    "correct": 2,
+    "note": "2 < x ≤ 4",
+    "question": "Schau auf die neuen Grenzen. Welche gemeinsame Strecke bleibt mit den richtigen Klammern?",
+    "solution": "Die Zwei fehlt, die Vier gehört dazu. Also links eine runde und rechts eine eckige Klammer.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17
+  },
+  {
+    "id": "dnf",
+    "track": "quiz-13",
+    "offset": 17,
+    "prompt": "Welche Bedingung trifft nur auf A = 0 und B = 1 zu?",
+    "choices": [
+      "A ∧ ¬B",
+      "¬A ∧ B",
+      "A ∨ B"
+    ],
+    "correct": 1,
+    "note": "A aus, B an",
+    "question": "Der linke Schalter ist aus und der rechte an. Welcher Ausdruck beschreibt nur diese Zeile?",
+    "solution": "Negiere das A und verknüpfe es mit B durch ein Und. Nur dann passt genau diese Zeile.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.8
+  },
+  {
+    "id": "umkehrung",
+    "track": "quiz-13",
+    "offset": 33.8,
+    "prompt": "f(x) = x² + 1 und x ≥ 0. Was ist f⁻¹(10)?",
+    "choices": [
+      "3",
+      "9",
+      "−3"
+    ],
+    "correct": 0,
+    "note": "√(10 − 1) = 3",
+    "question": "Die Maschine liefert diesmal zehn. Welche Eingabe liegt auf dem erlaubten Ast?",
+    "solution": "Drei. Ziehe von zehn zuerst eins ab. Die Wurzel aus neun ist drei.",
+    "askEnd": 5.7,
+    "reveal": 9.5,
+    "duration": 16.6
+  },
+  {
+    "id": "verkettung",
+    "track": "quiz-13",
+    "offset": 50.4,
+    "prompt": "f(x) = 2x, g(x) = x + 3. Wie groß ist g(f(5))?",
+    "choices": [
+      "16",
+      "13",
+      "10"
+    ],
+    "correct": 1,
+    "note": "5 → 10 → 13",
+    "question": "Die Fünf läuft zuerst durch die innere Maschine. Welcher Wert kommt am Ende heraus?",
+    "solution": "Dreizehn. Verdopple fünf zu zehn. Addiere erst danach die drei.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.5
+  },
+  {
+    "id": "fallform",
+    "track": "quiz-13",
+    "offset": 66.9,
+    "prompt": "Piecewise[{{-x, x ≤ 0}}, x + 2] bei x = 0. Was kommt heraus?",
+    "choices": [
+      "2",
+      "−2",
+      "0"
+    ],
+    "correct": 2,
+    "note": "0 ≤ 0 ist wahr",
+    "question": "Die erste Bedingung enthält jetzt auch die Null. Welcher Wert folgt am Rand?",
+    "solution": "Null. Die Bedingung ist erfüllt, also gilt der erste Fall. Das Negative von null ist null.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 16.6
+  }
+]

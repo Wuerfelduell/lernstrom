@@ -94,7 +94,19 @@ async function run(){
    assert.equal(new URL(page.url()).hash,'#clip/parameter')
    await act('topics');await page.locator('#searchBox').fill('LGS')
    assert.equal(await page.locator('#sheet [data-id="gauss"]').count(),1)
-   await act('close')
+   const results=await page.locator('#sheet .lesson-row').evaluateAll(nodes=>nodes.map(el=>el.dataset.id))
+   await click('#sheet [data-act="selection"]');await ready()
+   assert.match(await page.locator('#pickSmall').textContent(),/Suche/)
+   const ids=[]
+   for(let j=0;j<results.length;j++){
+     if(j){await page.keyboard.press('ArrowDown');await ready()}
+     ids.push(new URL(page.url()).hash.substring(6))
+   }
+   assert.deepEqual([...ids].sort(),results.sort())
+   const end=page.url()
+   await act('filter');await click('#sheet [data-act="shuffle"]');await ready()
+   assert.notEqual(page.url(),end)
+   assert.ok(results.includes(new URL(page.url()).hash.substring(6)))
    await act('filter');await click('#sheet [data-key="cas"]');await ready()
    assert.ok(lessons.find(l=>l.id===new URL(page.url()).hash.substring(6)).unit==='cas')
    await act('filter');await click('#sheet [data-key="pruefung"]');await ready()

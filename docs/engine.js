@@ -61,9 +61,9 @@ export function round(lessons,filter,date,cycle=0,last=''){
   return ordered.map(l=>l.id)
 }
 export class Stream{
-  constructor(lessons,filter='all',date=dateKey(),first=null){
-    this.list=lessons;this.date=date;this.filter=filter;this.cycle=0;this.index=0
-    this.ids=round(this.list,filter,date)
+  constructor(lessons,filter='all',date=dateKey(),first=null,cycle=0,last=''){
+    this.list=lessons;this.date=date;this.filter=filter;this.cycle=cycle;this.index=0
+    this.ids=round(this.list,filter,date,cycle,last)
     if(!this.ids.length)throw Error('Keine Videos im Filter')
     if(first&&this.ids.includes(first))this.ids=[first,...this.ids.filter(id=>id!==first)]
     this.extend()
@@ -71,6 +71,9 @@ export class Stream{
   get current(){return this.ids[this.index]}
   get next(){return this.ids[this.index+1]}
   get prev(){return this.ids[this.index-1]}
+  reshuffled(){
+    return new Stream(this.list,this.filter,this.date,null,this.cycle+1,this.current)
+  }
   extend(){
     if(this.ids.length-this.index<3){
       this.ids.push(...round(this.list,this.filter,this.date,++this.cycle,this.ids.at(-1)))

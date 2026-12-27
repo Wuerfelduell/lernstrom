@@ -43,7 +43,10 @@ def check(job):
                 r=response(link,{})
                 if r.status!=200:raise ValueError('HTTP '+str(r.status))
                 expected=original(file)
-                if r.read(len(expected)+1)!=expected:raise ValueError('different version')
+                received=r.read(len(expected)+1)
+                if received!=expected:
+                    first=next((k for k,(a,b) in enumerate(zip(received,expected)) if a!=b),None)
+                    raise ValueError(f'different version. Expected {len(expected)}, received {len(received)}, first mismatch {first}, hash {hashlib.sha256(received).hexdigest()[:10]}, modified {r.getheader("Last-Modified")}')
             return None
         except Exception as exc:
             error=str(exc)

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "produktregel",
+    "track": "quiz-14",
+    "offset": 0,
+    "prompt": "u = t² und v = t². Wie lautet (uv)′?",
+    "choices": [
+      "4t²",
+      "4t³",
+      "2t³"
+    ],
+    "correct": 1,
+    "note": "Zweimal 2t³ ergibt 4t³.",
+    "question": "Beide Faktoren sind t zum Quadrat. Wie lautet die Ableitung des Produkts?",
+    "solution": "B ist richtig. Die beiden Streifen liefern je zweimal t hoch drei, zusammen also viermal t hoch drei.",
+    "askEnd": 5.6,
+    "reveal": 9.4,
+    "duration": 16.8
+  },
+  {
+    "id": "quotient",
+    "track": "quiz-14",
+    "offset": 16.8,
+    "prompt": "Was ist die Ableitung von 1 / x für x ≠ 0?",
+    "choices": [
+      "1 / x²",
+      "0",
+      "−1 / x²"
+    ],
+    "correct": 2,
+    "note": "Oben bleibt null minus eins.",
+    "question": "Leite eins durch x ab. Welcher Ausdruck stimmt für x ungleich null?",
+    "solution": "C ist richtig. Die Ableitung des Zählers ist null. Übrig bleibt minus eins durch x zum Quadrat.",
+    "askEnd": 5.5,
+    "reveal": 9.3,
+    "duration": 16.4
+  },
+  {
+    "id": "wende",
+    "track": "quiz-14",
+    "offset": 33.2,
+    "prompt": "Welche Funktion hat bei 0 einen Wendepunkt?",
+    "choices": [
+      "x⁵",
+      "x⁶",
+      "x²"
+    ],
+    "correct": 0,
+    "note": "20x³ wechselt bei null das Vorzeichen.",
+    "question": "Welche dieser drei Potenzen hat im Ursprung einen Wendepunkt?",
+    "solution": "A stimmt. Die zweite Ableitung ist zwanzigmal x hoch drei und wechselt bei null das Vorzeichen.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.9
+  },
+  {
+    "id": "spline",
+    "track": "quiz-14",
+    "offset": 50.1,
+    "prompt": "p(t) = 3t² − 2t³. Welche Steigung gilt bei t = 1?",
+    "choices": [
+      "1",
+      "3",
+      "0"
+    ],
+    "correct": 2,
+    "note": "p′(1) = 6 − 6 = 0.",
+    "question": "Wie groß ist die Steigung am rechten Ende, also bei t gleich eins?",
+    "solution": "C stimmt. In die Ableitung eingesetzt ergibt eins die Differenz sechs minus sechs. Die Tangente ist waagrecht.",
+    "askEnd": 5.6,
+    "reveal": 9.4,
+    "duration": 16.5
+  },
+  {
+    "id": "tanh",
+    "track": "quiz-14",
+    "offset": 66.6,
+    "prompt": "Welchem Wert nähert sich 5 tanh(t) für t → ∞?",
+    "choices": [
+      "1",
+      "5",
+      "∞"
+    ],
+    "correct": 1,
+    "note": "Der Vorfaktor bleibt im Grenzwert stehen.",
+    "question": "Jetzt steht vor dem Tangens hyperbolicus eine fünf. Wie groß ist der Grenzwert?",
+    "solution": "B stimmt. Der Tangens hyperbolicus nähert sich eins und fünf mal eins ergibt fünf.",
+    "askEnd": 5.6,
+    "reveal": 9.4,
+    "duration": 16.2
+  }
+]

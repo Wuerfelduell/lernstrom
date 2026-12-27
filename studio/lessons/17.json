@@ -1,0 +1,358 @@
+[
+  {
+    "id": "produktregel",
+    "unit": "m8",
+    "title": "Zwei Seiten wachsen gleichzeitig?",
+    "heading": "Produktregel als Flächenzuwachs",
+    "level": "Basis",
+    "idea": "Verfolge an einem Rechteck, weshalb die Ableitung eines Produkts aus zwei Beiträgen besteht.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "A(t) = u(t) · v(t)",
+        "speech": "Dieses Rechteck wächst nach oben und nach rechts. Wie schnell nimmt seine Fläche zu?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "ΔA₁ = v · Δu",
+        "speech": "Halte die Höhe kurz fest. Rechts entsteht ein Streifen mit der alten Höhe."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "ΔA₂ = u · Δv",
+        "speech": "Oben kommt der zweite Streifen dazu. Er ist so breit wie das ursprüngliche Rechteck."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "ΔA₃ = Δu · Δv",
+        "speech": "In der Ecke bleibt noch eine kleine Fläche. Beide Seiten schrumpfen mit dem Zeitschritt."
+      },
+      {
+        "start": 23.4,
+        "end": 28.9,
+        "formula": "A′ = u′v + uv′",
+        "speech": "Teilst du durch die Zeit, verschwindet der Eckbeitrag im Grenzwert. Beide Streifen bleiben."
+      },
+      {
+        "start": 29.4,
+        "end": 34.8,
+        "formula": "u = t    v = t²    ⇒    A′ = 3t²",
+        "speech": "Bei t mal t zum Quadrat ergibt die Summe dreimal t zum Quadrat."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "D[t t^2, t]",
+    "answer": "3t²",
+    "extra": "Für differenzierbare Seitenlängen gilt Δu/Δt → u′ und Δv → 0. Der Quotient des Eckterms ist (Δu/Δt) · Δv und strebt daher gegen null. Im Beispiel ist die Fläche t³.",
+    "questions": [
+      {
+        "q": "Wie lautet die Ableitung von t · sin(t)?",
+        "choices": [
+          "sin(t) + t cos(t)",
+          "t cos(t)",
+          "cos(t)"
+        ],
+        "why": "Im ersten Summanden leitest du t ab. Im zweiten leitest du sin(t) ab."
+      },
+      {
+        "q": "Welche direkte Kontrolle ist für das Beispiel t · t² möglich?",
+        "choices": [
+          "Erst zu t³ vereinfachen",
+          "Exponenten multiplizieren",
+          "Nur t² ableiten"
+        ],
+        "why": "Gleiche Basen werden beim Multiplizieren durch Addition der Exponenten zusammengefasst."
+      }
+    ]
+  },
+  {
+    "id": "quotient",
+    "unit": "m8",
+    "title": "Woher kommt das Minus im Bruch?",
+    "heading": "Quotientenregel und Vorzeichen",
+    "level": "Klausur",
+    "idea": "Vermeide den häufigsten Fehler bei der Quotientenregel, indem du vom Produkt ausgehst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "f = u / v      v ≠ 0",
+        "speech": "Ein Bruch mit zwei veränderlichen Teilen. Welche Ableitung kommt zuerst?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.1,
+        "formula": "f · v = u",
+        "speech": "Multipliziere mit dem Nenner. Jetzt kannst du auf der linken Seite die Produktregel anwenden."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "formula": "f′v + fv′ = u′",
+        "speech": "Die Ableitung trifft zuerst die Funktion und danach den Nenner. Rechts steht die Zählerableitung."
+      },
+      {
+        "start": 17.4,
+        "end": 22.6,
+        "formula": "f′v = u′ − fv′",
+        "speech": "Bringe den zweiten Summanden auf die andere Seite. Genau hier entsteht das Minus."
+      },
+      {
+        "start": 23.1,
+        "end": 28.3,
+        "formula": "f′ = (u′v − uv′) / v²",
+        "speech": "Setze für die Funktion wieder den Bruch ein und teile durch den Nenner."
+      },
+      {
+        "start": 28.8,
+        "end": 34.5,
+        "formula": "f(x) = x / (x + 1)",
+        "speech": "Bei diesem Beispiel hat der Zähler Ableitung eins. Auch die Ableitung des Nenners ist eins."
+      },
+      {
+        "start": 35,
+        "end": 40.2,
+        "formula": "f′(x) = 1 / (x + 1)²",
+        "speech": "Im Zähler bleibt x plus eins minus x. Das ergibt genau eins."
+      }
+    ],
+    "seconds": 41.1,
+    "code": "Together[D[x/(x+1), x]]",
+    "answer": "1/(1 + x)²",
+    "extra": "Der Nenner wird quadriert. Die Reihenfolge im Zähler ist zuerst abgeleiteter Zähler mal Nenner, dann minus Zähler mal abgeleiteter Nenner. x = −1 bleibt ausgeschlossen.",
+    "questions": [
+      {
+        "q": "Wie groß ist die Steigung von x/(x + 1) bei x = 1?",
+        "choices": [
+          "1/4",
+          "1/2",
+          "1"
+        ],
+        "why": "Setze x = 1 in 1/(x + 1)² ein. Im Nenner steht dann 4."
+      },
+      {
+        "q": "Wo ist die gezeigte Funktion nicht definiert?",
+        "choices": [
+          "−1",
+          "1",
+          "0"
+        ],
+        "why": "Dort würde der Nenner x + 1 null."
+      }
+    ]
+  },
+  {
+    "id": "wende",
+    "unit": "m8",
+    "title": "Ist jede flache Stelle ein Wendepunkt?",
+    "heading": "Wendestelle und Krümmungswechsel",
+    "level": "Klausur",
+    "idea": "Vergleiche die dritte und die vierte Potenz. Die zweite Ableitung verschwindet bei beiden im Ursprung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "f(x) = x³     g(x) = x⁴",
+        "speech": "Zwei Kurven, beide im Ursprung flach. Wo ändert sich tatsächlich die Krümmung?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.4,
+        "formula": "f″(x) = 6x",
+        "speech": "Bei der dritten Potenz ist die zweite Ableitung links negativ und rechts positiv."
+      },
+      {
+        "start": 11.9,
+        "end": 17.2,
+        "formula": "f″ wechselt das Vorzeichen",
+        "speech": "Die Kurve ändert hier ihre Biegerichtung. Im Ursprung liegt ein Wendepunkt."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "g″(x) = 12x²",
+        "speech": "Bei der vierten Potenz verschwindet die zweite Ableitung ebenfalls an der Stelle null."
+      },
+      {
+        "start": 23.5,
+        "end": 28.7,
+        "formula": "g″(−1) = 12     g″(1) = 12",
+        "speech": "Aber das Quadrat ist auf beiden Seiten positiv. Die Krümmung behält ihre Richtung."
+      },
+      {
+        "start": 29.2,
+        "end": 34.4,
+        "formula": "g″(0) = 0   ohne Wendepunkt",
+        "speech": "Also ist null nur ein Kandidat. Entscheidend ist der Wechsel der Krümmung."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "D[{x^3, x^4}, {x, 2}]",
+    "answer": "{6x, 12x²}",
+    "extra": "An den gezeigten glatten Kurven reicht ein Vorzeichenwechsel der zweiten Ableitung als Nachweis. Die dritte Potenz hat bei null einen Wendepunkt mit waagrechter Tangente. Die vierte Potenz besitzt dort einen Tiefpunkt.",
+    "questions": [
+      {
+        "q": "Welche Kurve hat bei x = 0 einen Wendepunkt?",
+        "choices": [
+          "x³",
+          "x⁴",
+          "x²"
+        ],
+        "why": "Bei x³ wechselt 6x sein Vorzeichen. Bei x⁴ bleibt 12x² auf beiden Seiten positiv."
+      },
+      {
+        "q": "Was zeigt g″(0) = 0 allein?",
+        "choices": [
+          "Die Stelle muss weiter geprüft werden",
+          "Es liegt sicher ein Wendepunkt vor",
+          "Es liegt sicher ein Minimum vor"
+        ],
+        "why": "Aus einer einzelnen verschwindenden zweiten Ableitung folgt noch kein Krümmungswechsel."
+      }
+    ]
+  },
+  {
+    "id": "spline",
+    "unit": "m9",
+    "title": "Wann gelingt ein glatter Übergang?",
+    "heading": "Kubischer Übergang ohne Knick",
+    "level": "Klausur",
+    "idea": "Verbinde zwei waagrechte Strecken durch ein kubisches Polynom. Prüfe Höhe und Steigung an beiden Enden.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "p(0) = 0     p(1) = 1",
+        "speech": "Zwei waagrechte Strecken liegen verschieden hoch. Wie verbindest du sie ohne Knick?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.2,
+        "formula": "p′(0) = p′(1) = 0",
+        "speech": "Die Steigung soll an beiden Enden null sein. Das ergibt insgesamt vier Bedingungen."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "p(t) = at³ + bt² + ct + d",
+        "speech": "Eine kubische Funktion hat vier Koeffizienten. Links entfallen der konstante und der lineare Term."
+      },
+      {
+        "start": 17.5,
+        "end": 22.9,
+        "formula": "a + b = 1     3a + 2b = 0",
+        "speech": "Setze rechts eins in Funktion und Ableitung ein. Zwei einfache Gleichungen bleiben übrig."
+      },
+      {
+        "start": 23.4,
+        "end": 28.5,
+        "formula": "a = −2    b = 3",
+        "speech": "Zieh die doppelte erste Gleichung von der zweiten ab. Das ergibt minus zwei."
+      },
+      {
+        "start": 29,
+        "end": 34.6,
+        "formula": "p(t) = 3t² − 2t³",
+        "speech": "Für einen üblichen kubischen Spline bräuchten wir zusätzlich passende zweite Ableitungen. Hier genügt Knickfreiheit."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "Solve[{a + b == 1, 3 a + 2 b == 0}, {a, b}]",
+    "answer": "{{a → −2, b → 3}}",
+    "extra": "Auf [0, 1] gilt p′(t) = 6t(1 − t). Die Steigung verschwindet an beiden Rändern. Mit den konstanten Nachbarstücken entsteht eine C¹-Verbindung. Weil p″(0) = 6 und p″(1) = −6 gilt, ist sie dort nicht C².",
+    "questions": [
+      {
+        "q": "Welche Höhe hat der kubische Übergang bei t = 1/2?",
+        "choices": [
+          "1/2",
+          "1/4",
+          "3/4"
+        ],
+        "why": "Drei Viertel minus zwei Achtel ergibt ein halb."
+      },
+      {
+        "q": "Wie viele Randbedingungen haben wir zur Bestimmung des Polynoms verwendet?",
+        "choices": [
+          "Vier",
+          "Zwei",
+          "Sechs"
+        ],
+        "why": "Zwei Höhen und zwei Steigungen ergeben vier Bedingungen."
+      }
+    ]
+  },
+  {
+    "id": "tanh",
+    "unit": "cas",
+    "title": "Immer schneller, aber wie schnell höchstens?",
+    "heading": "Grenzgeschwindigkeit mit Tanh",
+    "level": "Klausur",
+    "idea": "Leite eine vorgegebene Modellfunktion symbolisch ab. Unterscheide das Vorzeichen der Höhenänderung vom positiven Tempo.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "h(t) = 80 − 8 ln(cosh t)",
+        "speech": "Ein Modell beschreibt eine fallende Kugel. Kannst du aus der Höhenformel eine Grenzgeschwindigkeit ablesen?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.3,
+        "formula": "D[80 - 8 Log[Cosh[t]], t]",
+        "speech": "Mit dem großen D leiten wir nach der Zeit ab. Die Konstante verschwindet."
+      },
+      {
+        "start": 11.8,
+        "end": 17.1,
+        "formula": "h′(t) = −8 sinh(t) / cosh(t)",
+        "speech": "Die Kettenregel liefert die innere Ableitung geteilt durch den ursprünglichen Ausdruck im Logarithmus."
+      },
+      {
+        "start": 17.6,
+        "end": 22.9,
+        "formula": "h′(t) = −8 tanh(t)",
+        "speech": "Dieser Quotient heißt Tangens hyperbolicus. Das Minus zeigt, dass die Höhe abnimmt."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "v(t) = 8 tanh(t)    t ≥ 0",
+        "speech": "Für das Tempo nehmen wir den Betrag. Die steigende Kurve wird immer flacher."
+      },
+      {
+        "start": 29.2,
+        "end": 34.6,
+        "formula": "Limit[8 Tanh[t], t -> Infinity]",
+        "speech": "Der Tangens hyperbolicus nähert sich eins. Rechnerisch nähert sich das Tempo also acht."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "Limit[-D[80 - 8 Log[Cosh[t]], t], t -> Infinity]",
+    "answer": "8",
+    "extra": "Das Beispiel nutzt dimensionslose Modellgrößen und betrachtet den mathematischen Verlauf ohne Aufprall. Für t ≥ 0 ist tanh(t) nichtnegativ. Die Höhenänderung nähert sich −8 und der Betrag 8.",
+    "questions": [
+      {
+        "q": "Wie groß ist die Anfangsgeschwindigkeit im Modell?",
+        "choices": [
+          "0",
+          "8",
+          "−8"
+        ],
+        "why": "Der Tangens hyperbolicus von null ist null."
+      },
+      {
+        "q": "Wohin geht die vorzeichenbehaftete Höhenänderung, falls das Modell unbegrenzt weiterläuft?",
+        "choices": [
+          "−8",
+          "8",
+          "0"
+        ],
+        "why": "Die Ableitung ist negativ und tanh(t) geht gegen eins."
+      }
+    ]
+  }
+]

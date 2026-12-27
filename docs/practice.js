@@ -138,6 +138,22 @@ export function exercise(lesson,date,n=0){
       return answers('Platz '+k+' ist leer. Ein Atom springt von Platz '+(k+s)+' in diese Lücke. Welcher Platz ist jetzt leer?',k+s,k-s,k,'Die Lücke ist jetzt da, wo das Atom ursprünglich saß.')
     }
     case 'toleranz':return answers('Die Abmaße sind +'+x+' und −'+y+' µm. Wie breit ist das Intervall?',(x+y)+' µm',x+' µm',(x+y+1)+' µm','Bilde die Differenz der Abmaße. Die Subtraktion der negativen Zahl ergibt '+x+' + '+y+' µm.')
+    case 'mengen':{
+      const k=x+y
+      return answers('Welche Schnittmenge haben [0, '+k+'] und ('+x+', '+(k+1)+']?','('+x+', '+k+']','['+x+', '+k+']','('+x+', '+k+')','Die linke Grenze '+x+' gehört zur zweiten Menge nicht dazu. Die rechte Grenze '+k+' ist in beiden enthalten.')
+    }
+    case 'dnf':{
+      const a=int(0,1),b=int(0,1),term=(a,b)=>(a?'':'¬')+'A ∧ '+(b?'':'¬')+'B'
+      return answers('Welcher Term trifft genau auf die Zeile A = '+a+', B = '+b+' zu?',term(a,b),term(1-a,b),term(a,1-b),'Bei einer Null wird die Variable negiert. Bei einer Eins bleibt sie unverändert.')
+    }
+    case 'umkehrung':return answers('f(t) = t² + '+y+' mit t ≥ 0. Welches t liefert '+(x*x+y)+'?',x,-x,x*x,'Ziehe '+y+' ab und nimm die nichtnegative Wurzel aus '+(x*x)+'.')
+    case 'verkettung':return answers('f(t) = 2t und g(t) = t + '+y+'. Was ergibt g(f('+x+'))?',2*x+y,2*(x+y),x+y,'Wende zuerst die innere Funktion an. Verdopple '+x+' und addiere erst danach '+y+'.')
+    case 'fallform':return answers('Piecewise[{{-t, t < '+x+'}}, t + '+y+'] an der Stelle t = '+x+'?',x+y,-x,0,'Die strenge Ungleichung gilt am Rand nicht. Der Standardfall ergibt '+x+' + '+y+'.')
+    case 'produktregel':return answers('u(t) = '+x+'t und v(t) = t². Wie groß ist (uv)′ bei t = 1?',3*x,2*x,x,'Die Regel ergibt '+x+'t² + '+2*x+'t². Bei t = 1 bleiben '+3*x+'.')
+    case 'quotient':return answers('Wie groß ist die Ableitung von t / (t + '+x+') bei t = 0?','1/'+x,'−1/'+x,'1/'+x*x,'Der Zähler wird '+x+', der Nenner '+x*x+'. Kürze durch '+x+'.')
+    case 'wende':return answers('Die zweite Ableitung lautet '+x+'(t − '+y+'). Wo wechselt die Krümmung?',y,-y,x+y,'Der lineare Faktor wechselt bei '+y+' von negativ zu positiv.')
+    case 'spline':return answers('p(t) = '+x+'(3t² − 2t³) + '+y+'. Welche Höhe hat das rechte Ende bei t = 1?',x+y,y,x+y+1,'Für t = 1 ergibt die Klammer eins. Zur Anfangshöhe '+y+' kommt '+x+' hinzu.')
+    case 'tanh':return answers('Welchem Wert nähert sich '+x+' Tanh[t] + '+y+' für t → ∞?',x+y,y-x,y,'Tanh[t] nähert sich eins. Übrig bleiben '+x+' · 1 + '+y+'.')
     default:return null
   }
 }
