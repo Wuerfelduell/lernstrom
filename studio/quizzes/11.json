@@ -1,0 +1,92 @@
+[
+  {
+    "id": "dose",
+    "track": "quiz-11",
+    "offset": 0,
+    "prompt": "Das Volumen steigt auf 128π cm³. Welche Maße hat die optimale geschlossene Dose?",
+    "choices": [
+      "r = 8 cm, h = 2 cm",
+      "r = 4 cm, h = 8 cm",
+      "r = 2 cm, h = 32 cm"
+    ],
+    "correct": 1,
+    "note": "h = 2r   und   4² · 8 = 128",
+    "question": "Größere Dose, gleiches Prinzip. Welche dieser drei Formen hat die kleinste Oberfläche?",
+    "solution": "Vier Zentimeter Radius und acht Zentimeter Höhe. Die Höhe ist das Doppelte des Radius.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.6
+  },
+  {
+    "id": "tempo",
+    "track": "quiz-11",
+    "offset": 17.6,
+    "prompt": "r(t) = (3t, t²). Wie groß ist das Tempo bei t = 1 s?",
+    "choices": [
+      "5 m/s",
+      "√10 m/s",
+      "√13 m/s"
+    ],
+    "correct": 2,
+    "note": "√(3² + 2²) = √13",
+    "question": "Jetzt schauen wir eine Sekunde früher auf die Bahn. Wie groß ist das Tempo?",
+    "solution": "Wurzel dreizehn Meter pro Sekunde. Die Komponenten sind drei und zwei. Addiere ihre Quadrate und ziehe die Wurzel.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 17.3
+  },
+  {
+    "id": "polar",
+    "track": "quiz-11",
+    "offset": 34.9,
+    "prompt": "Gesucht sind die Lösungen von z³ = 27. Welche Winkel passen?",
+    "choices": [
+      "0°, 120°, 240°",
+      "0°, 90°, 180°",
+      "30°, 150°, 270°"
+    ],
+    "correct": 0,
+    "note": "3 · 120° = 360°",
+    "question": "Die rechte Seite ist jetzt positiv und reell. Welche drei Lösungswinkel passen dann?",
+    "solution": "Starte bei null Grad. Die nächsten Ecken liegen bei hundertzwanzig und zweihundertvierzig Grad.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.1
+  },
+  {
+    "id": "hopital",
+    "track": "quiz-11",
+    "offset": 52,
+    "prompt": "x → 0. Wohin geht (eˣ − 1) / (3x)?",
+    "choices": [
+      "0",
+      "1/3",
+      "3"
+    ],
+    "correct": 1,
+    "note": "e⁰ / 3 = 1/3",
+    "question": "Noch einmal null durch null. Welchen Grenzwert liefert die Regel bei diesem Bruch?",
+    "solution": "Ein Drittel. Der Zähler wird nach dem Ableiten bei null zu eins, der Nenner zu drei.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.9
+  },
+  {
+    "id": "interpolation",
+    "track": "quiz-11",
+    "offset": 68.9,
+    "prompt": "Welcher Wert gehört zu x = 1,5, wenn du nur (1, 2) und (2, 5) geradlinig verbindest?",
+    "choices": [
+      "3,25",
+      "4",
+      "3,5"
+    ],
+    "correct": 2,
+    "note": "(2 + 5) / 2 = 3,5",
+    "question": "Verbinde jetzt nur die beiden letzten Messpunkte mit einer Geraden. Wo liegt die Mitte?",
+    "solution": "Bei dreieinhalb. Addiere die beiden Höhen zwei und fünf. Dann teile die Summe durch zwei.",
+    "askEnd": 6.2,
+    "reveal": 10,
+    "duration": 17.2
+  }
+]

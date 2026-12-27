@@ -1,0 +1,352 @@
+[
+  {
+    "id": "sinlimit",
+    "unit": "m6",
+    "title": "Null durch null und trotzdem neun?",
+    "heading": "Sinus-Grenzwert im Bogenmaß",
+    "level": "Klausur",
+    "idea": "Mache den Standardgrenzwert sin(u)/u sichtbar. Der Faktor im Argument wird beim Quadrieren oft vergessen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "sin²(3x) / x²     x → 0",
+        "speech": "Oben wird es null, unten auch. Warum soll aus diesem Bruch ausgerechnet neun werden?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "[sin(3x) / x]²",
+        "speech": "Zieh das Quadrat um den ganzen Bruch. Jetzt sieht man besser, was noch fehlt."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "sin(u) / u  →  1",
+        "speech": "Im Bogenmaß geht Sinus von u durch u für kleine Winkel gegen eins."
+      },
+      {
+        "start": 17.5,
+        "end": 22.9,
+        "formula": "sin(3x) / (3x)",
+        "speech": "Setze für u dreimal x ein. Im Nenner brauchst du also auch dreimal x."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "[3 · sin(3x) / (3x)]²",
+        "speech": "Gleiche das mit einer Drei vor dem Bruch aus. Sie wird mit quadriert."
+      },
+      {
+        "start": 29.1,
+        "end": 34.3,
+        "formula": "3² · 1² = 9",
+        "speech": "Das macht neun. Der Bruch selbst bleibt an der Stelle null trotzdem undefiniert."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "Limit[Sin[3 x]^2/x^2, x -> 0]",
+    "answer": "9",
+    "extra": "Für x ≠ 0 darfst du sin(3x)/x in 3 · sin(3x)/(3x) umschreiben. Der Faktor 3 wird mit quadriert. Der Grenzwert füllt die Lücke, sobald du der Funktion an dieser Stelle den Wert 9 gibst.",
+    "questions": [
+      {
+        "q": "Wogegen geht sin(4x)/x für x → 0 im Bogenmaß?",
+        "choices": [
+          "4",
+          "1",
+          "16"
+        ],
+        "why": "Erweitere den Nenner auf 4x und stelle eine 4 vor den Quotienten."
+      },
+      {
+        "q": "Was gilt für sin²(3x)/x² an x = 0 ohne zusätzliche Definition?",
+        "choices": [
+          "Undefiniert",
+          "Funktionswert 9",
+          "Funktionswert 0"
+        ],
+        "why": "Der Nenner ist null. Der Grenzwert 9 beschreibt das Verhalten in der Nähe."
+      }
+    ]
+  },
+  {
+    "id": "asymptote",
+    "unit": "m6",
+    "title": "Welche Gerade verfolgt der Graph?",
+    "heading": "Schiefe Asymptote durch Division",
+    "level": "Klausur",
+    "idea": "Zerlege eine gebrochen rationale Funktion in eine Gerade und einen Rest, der im Unendlichen verschwindet.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "f(x) = (x² + 2x + 5) / (x + 1)",
+        "speech": "Dieser Graph schmiegt sich an eine schräge Gerade. Wie findest du ihre Gleichung?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.1,
+        "formula": "x² / x = x",
+        "speech": "Teile zuerst die höchsten Potenzen. Aus x zum Quadrat durch x wird x."
+      },
+      {
+        "start": 11.6,
+        "end": 17,
+        "formula": "x² + 2x + 5 − x(x + 1) = x + 5",
+        "speech": "Multipliziere zurück und ziehe ab. Übrig bleiben einmal x und die Fünf."
+      },
+      {
+        "start": 17.5,
+        "end": 22.5,
+        "formula": "(x + 5) − (x + 1) = 4",
+        "speech": "Der Nenner passt noch einmal hinein. Jetzt ist der Rest genau vier."
+      },
+      {
+        "start": 23,
+        "end": 28.3,
+        "formula": "f(x) = x + 1 + 4 / (x + 1)",
+        "speech": "Der Rest durch den Nenner ist der vertikale Abstand mit Vorzeichen. Schau nach rechts."
+      },
+      {
+        "start": 28.8,
+        "end": 34.5,
+        "formula": "y = x + 1",
+        "speech": "Bei großen Beträgen von x wird dieser Unterschied beliebig klein. Die Gerade ist die Asymptote."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "PolynomialQuotientRemainder[x^2 + 2 x + 5, x + 1, x]",
+    "answer": "{1 + x, 4}",
+    "extra": "Nach der Polynomdivision bleibt x + 1 als Geradengleichung. Der Zusatz 4/(x + 1) geht für x → ±∞ gegen null. Die senkrechte Asymptote ist x = −1, denn der Zähler hat dort den Wert 4.",
+    "questions": [
+      {
+        "q": "Was ist die senkrechte Asymptote dieser Funktion?",
+        "choices": [
+          "x = −1",
+          "x = 1",
+          "y = x + 1"
+        ],
+        "why": "Der Nenner verschwindet bei −1 und der Zähler bleibt dort von null verschieden."
+      },
+      {
+        "q": "Wie weit liegt der Funktionswert bei x = 3 über der schiefen Asymptote?",
+        "choices": [
+          "1",
+          "4",
+          "0"
+        ],
+        "why": "Der Restterm ist 4/(3 + 1) = 1."
+      }
+    ]
+  },
+  {
+    "id": "exponent",
+    "unit": "m7",
+    "title": "Zweimal x im Exponenten?",
+    "heading": "Exponentialgleichung per Substitution",
+    "level": "Klausur",
+    "idea": "Erkenne eine quadratische Gleichung und kontrolliere, ob die Ergebnisse als Potenzwerte infrage kommen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "4ˣ − 5 · 2ˣ + 4 = 0",
+        "speech": "Vier hoch x und zwei hoch x. Wie bekommst du beide auf dieselbe Basis?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.3,
+        "formula": "4ˣ = (2ˣ)²",
+        "speech": "Vier ist zwei zum Quadrat. Du kannst deshalb die gesamte Zweierpotenz quadrieren."
+      },
+      {
+        "start": 11.8,
+        "end": 16.9,
+        "formula": "u = 2ˣ     ⇒     u > 0",
+        "speech": "Setze u für zwei hoch x. Dieser Wert ist immer positiv."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "u² − 5u + 4 = (u − 1)(u − 4)",
+        "speech": "Jetzt steht da eine quadratische Gleichung. Eins und vier ergeben zusammen fünf und multipliziert vier."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "u = 1    oder    u = 4",
+        "speech": "Beide Werte sind positiv. Aber gefragt ist der ursprüngliche Exponent. Setze zurück."
+      },
+      {
+        "start": 29.1,
+        "end": 34.4,
+        "formula": "2⁰ = 1      2² = 4",
+        "speech": "Die passenden Exponenten sind null und zwei. Setze sie zur Probe oben ein."
+      }
+    ],
+    "seconds": 35.3,
+    "code": "Solve[4^x - 5 2^x + 4 == 0, x, Reals]",
+    "answer": "{{x → 0}, {x → 2}}",
+    "extra": "Schreibe 4ˣ als 2 hoch 2x. Nach der Substitution u = 2ˣ lautet die Gleichung u² − 5u + 4 = 0. Für jedes positive u erhältst du x = log₂ u, für u ≤ 0 gibt es kein reelles x.",
+    "questions": [
+      {
+        "q": "Welcher Wert ist für u = 2ˣ mit reellem x unmöglich?",
+        "choices": [
+          "−2",
+          "1/2",
+          "8"
+        ],
+        "why": "Eine Potenz mit positiver Basis ist stets positiv."
+      },
+      {
+        "q": "Für welches x ist 2ˣ = 1/4?",
+        "choices": [
+          "−2",
+          "−4",
+          "2"
+        ],
+        "why": "Ein negativer Exponent bildet den Kehrwert. Es gilt 2⁻² = 1/4."
+      }
+    ]
+  },
+  {
+    "id": "phase",
+    "unit": "m7",
+    "title": "Eine Viertelwelle nach rechts?",
+    "heading": "Phasenverschiebung herauslesen",
+    "level": "Basis",
+    "idea": "Klammere die Kreisfrequenz aus, um die horizontale Verschiebung von der Phase zu unterscheiden.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "f(t) = sin(2t − π/2)",
+        "speech": "Die helle Welle kommt später. Wie weit ist sie wirklich nach rechts verschoben?"
+      },
+      {
+        "start": 5.7,
+        "end": 10.9,
+        "formula": "g(t) = sin(2t)",
+        "speech": "Wir vergleichen mit dem Sinus von zweimal t. Seine volle Periode ist Pi."
+      },
+      {
+        "start": 11.4,
+        "end": 16.8,
+        "formula": "2t − π/2 = 2(t − π/4)",
+        "speech": "Klammere die Zwei aus der gesamten Phase aus. In der Klammer bleibt Pi Viertel."
+      },
+      {
+        "start": 17.3,
+        "end": 22.3,
+        "formula": "2t − π/2 = 0",
+        "speech": "Zur Kontrolle suche den Nulldurchgang, bei dem der Graph nach oben läuft."
+      },
+      {
+        "start": 22.8,
+        "end": 28,
+        "formula": "t = π/4",
+        "speech": "Er liegt bei Pi Viertel. Genau diese Strecke ist der helle Graph nach rechts gewandert."
+      },
+      {
+        "start": 28.5,
+        "end": 33.9,
+        "formula": "Δt = T / 4",
+        "speech": "Das entspricht einer Viertelperiode. Die doppelte Frequenz halbiert bei gleicher Phase die Zeitverschiebung."
+      }
+    ],
+    "seconds": 34.8,
+    "code": "TrigExpand[Sin[2 t - Pi/2]] // TrigReduce",
+    "answer": "-Cos[2 t]",
+    "extra": "Vergleiche f(t) = sin(ωt − φ) mit sin(ωt). Für ω > 0 verschiebt ein positives φ die Welle um φ/ω nach rechts. Weitere äquivalente Verschiebungen unterscheiden sich um ganze Perioden.",
+    "questions": [
+      {
+        "q": "Wie groß ist die Periode von sin(2t − π/2)?",
+        "choices": [
+          "π",
+          "2π",
+          "π/2"
+        ],
+        "why": "Die Frequenz im Argument ist 2, daher ist die Periode 2π / 2."
+      },
+      {
+        "q": "Wie verschiebt sich sin(t + π/3) gegenüber sin(t)?",
+        "choices": [
+          "π/3 nach links",
+          "π/3 nach rechts",
+          "π/3 nach oben"
+        ],
+        "why": "Das Plus im Argument bedeutet eine frühere Ankunft der Welle."
+      }
+    ]
+  },
+  {
+    "id": "transpose",
+    "unit": "cas",
+    "title": "Zeilen und Spalten verwechselt?",
+    "heading": "Transpose und Matrixdimensionen",
+    "level": "Basis",
+    "idea": "Prüfe die Abmessungen einer Matrix, bevor du zwei Matrizen mit dem Punktoperator multiplizierst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "a = {{1,2,3},{4,5,6}}",
+        "speech": "Zwei Zeilen, drei Spalten. Wie machst du aus der obersten Zeile die erste Spalte?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "Dimensions[a]    →    {2,3}",
+        "speech": "Dimensions zählt zuerst die Zeilen und dann die Spalten. Merke dir diese Reihenfolge."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "Transpose[a]",
+        "speech": "Mit Transpose wechselt jeder Eintrag seine beiden Indizes. Schau auf die markierte Drei."
+      },
+      {
+        "start": 17.4,
+        "end": 22.5,
+        "formula": "a[[1,3]]    →    3",
+        "speech": "Die Drei wechselt von rechts oben nach links unten. Die Plätze sind vertauscht."
+      },
+      {
+        "start": 23,
+        "end": 28.2,
+        "formula": "Dimensions[Transpose[a]]",
+        "speech": "Die neue Matrix hat drei Zeilen und zwei Spalten. Was bringt das beim Multiplizieren?"
+      },
+      {
+        "start": 28.7,
+        "end": 34.2,
+        "formula": "Dimensions[a . Transpose[a]]",
+        "speech": "Innen steht zweimal die Drei. Außen steht jeweils eine Zwei. Das Produkt ist quadratisch."
+      }
+    ],
+    "seconds": 35.1,
+    "code": "With[{a = {{1,2,3},{4,5,6}}}, {Transpose[a], Dimensions[a . Transpose[a]]}]",
+    "answer": "{{{1, 4}, {2, 5}, {3, 6}}, {2, 2}}",
+    "extra": "Beim Transponieren wird aᵢⱼ zu einem Eintrag mit vertauschten Indizes. a . Transpose[a] ist hier eine 2×2-Matrix. Andersherum ergibt Transpose[a] . a eine 3×3-Matrix.",
+    "questions": [
+      {
+        "q": "Welche Dimension hat Transpose[a], wenn Dimensions[a] die Liste {3, 5} liefert?",
+        "choices": [
+          "{5, 3}",
+          "{3, 5}",
+          "{5, 5}"
+        ],
+        "why": "Die Zeilenzahl und die Spaltenzahl tauschen ihre Rollen."
+      },
+      {
+        "q": "Welche Dimension hat Transpose[a] . a bei einer 2×3-Matrix a?",
+        "choices": [
+          "3×3",
+          "2×2",
+          "2×3"
+        ],
+        "why": "Beim Produkt einer 3×2- mit einer 2×3-Matrix bleiben außen 3 und 3."
+      }
+    ]
+  }
+]

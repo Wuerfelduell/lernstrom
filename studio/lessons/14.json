@@ -1,0 +1,358 @@
+[
+  {
+    "id": "dose",
+    "unit": "m9",
+    "title": "Wie spart eine Dose Material?",
+    "heading": "Zylinder mit minimaler Oberfläche",
+    "level": "Klausur",
+    "idea": "Halte das Volumen fest und optimiere die gesamte Oberfläche eines geschlossenen Zylinders. Falze und Materialstärke lassen wir im Modell weg.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "V = 54π cm³",
+        "speech": "Schmal und hoch oder flach und breit? Beide Dosen fassen genau gleich viel."
+      },
+      {
+        "start": 6.1,
+        "end": 11.5,
+        "formula": "A = 2πr² + 2πrh",
+        "speech": "Gesucht ist die kleinste Oberfläche. Dazu zählen Deckel, Boden und der aufgerollte Mantel."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "πr²h = 54π    ⇒    h = 54 / r²",
+        "speech": "Das feste Volumen verbindet Höhe und Radius. Löse zuerst nach der Höhe auf."
+      },
+      {
+        "start": 17.7,
+        "end": 23,
+        "formula": "A(r) = 2πr² + 108π / r",
+        "speech": "Setze das in die Mantelfläche ein. Jetzt gibt es nur noch eine Variable."
+      },
+      {
+        "start": 23.5,
+        "end": 29,
+        "formula": "A′(r) = 4πr − 108π / r²",
+        "speech": "Leite ab und setze das Ergebnis gleich null. Multipliziere dann mit dem Quadrat des Radius."
+      },
+      {
+        "start": 29.5,
+        "end": 34.9,
+        "formula": "r³ = 27    ⇒    r = 3 cm",
+        "speech": "Nach dem Kürzen bleibt der Radius hoch drei gleich siebenundzwanzig. Also drei Zentimeter."
+      },
+      {
+        "start": 35.4,
+        "end": 41,
+        "formula": "h = 6 cm = 2r",
+        "speech": "Die Dose ist so hoch wie breit. Jede andere Form braucht hier mehr Material."
+      }
+    ],
+    "seconds": 41.9,
+    "code": "Minimize[{2 Pi r^2 + 108 Pi/r, r > 0}, r]",
+    "answer": "{54π, {r → 3}}",
+    "extra": "Bei r > 0 ist A″(r) = 4π + 216π/r³ positiv. Deshalb liefert die einzige stationäre Stelle ein Minimum. Setze r = 3 in h = 54/r² ein und erhalte h = 6.",
+    "questions": [
+      {
+        "q": "Welche Fläche hat der Mantel bei Radius 3 cm und Höhe 6 cm?",
+        "choices": [
+          "36π cm²",
+          "18π cm²",
+          "54π cm²"
+        ],
+        "why": "Der Mantel ist ein Rechteck mit Breite 2πr und Höhe h. Das ergibt 2π · 3 · 6."
+      },
+      {
+        "q": "Was ändert sich, wenn die Dose oben offen ist?",
+        "choices": [
+          "Ein Kreis fällt weg",
+          "Beide Kreise fallen weg",
+          "Der Mantel fällt weg"
+        ],
+        "why": "Nur der Deckel fehlt. Damit ändert sich die Zielfunktion und auch das Optimum."
+      }
+    ]
+  },
+  {
+    "id": "tempo",
+    "unit": "m8",
+    "title": "Wie schnell ist ein Punkt auf der Kurve?",
+    "heading": "Bahngeschwindigkeit aus dem Ortsvektor",
+    "level": "Klausur",
+    "idea": "Unterscheide den Geschwindigkeitsvektor von seinem Betrag. Die Koordinaten hängen beide von der Zeit ab.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "r(t) = (3t, t²)",
+        "speech": "Ein Punkt bewegt sich auf einer gekrümmten Bahn. Wie schnell ist er nach zwei Sekunden?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "r(2) = (6, 4) m",
+        "speech": "Sechs Meter rechts, vier nach oben. Das beschreibt erst den Ort des Punktes."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "v(t) = (3, 2t)",
+        "speech": "Leite beide Koordinaten nach der Zeit ab. Jetzt hast du den Geschwindigkeitsvektor."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "v(2) = (3, 4) m/s",
+        "speech": "Nach zwei Sekunden zeigt der Pfeil drei Einheiten nach rechts und vier nach oben."
+      },
+      {
+        "start": 22.9,
+        "end": 28.2,
+        "formula": "∥v∥ = √(3² + 4²)",
+        "speech": "Die Richtungen stehen senkrecht aufeinander. Rechne also mit dem Satz des Pythagoras."
+      },
+      {
+        "start": 28.7,
+        "end": 33.9,
+        "formula": "∥v(2)∥ = 5 m/s",
+        "speech": "Fünf Meter pro Sekunde. Die Länge des Pfeils zeigt das Tempo an."
+      }
+    ],
+    "seconds": 34.8,
+    "code": "Norm[D[{3 t, t^2}, t] /. t -> 2]",
+    "answer": "5",
+    "extra": "Der Vektor v(t) = r′(t) liegt tangential zur Bahn. Das Tempo ist die Norm dieses Vektors. Die zweite Ableitung liefert hier die konstante Beschleunigung (0, 2) m/s².",
+    "questions": [
+      {
+        "q": "Was ist die Beschleunigung bei r(t) = (3t, t²)?",
+        "choices": [
+          "(0, 2)",
+          "(3, 2t)",
+          "(0, 0)"
+        ],
+        "why": "Leite v(t) = (3, 2t) einmal ab. Die Konstante 3 verschwindet."
+      },
+      {
+        "q": "Wie schnell ist der Punkt bei t = 0?",
+        "choices": [
+          "3 m/s",
+          "0 m/s",
+          "2 m/s"
+        ],
+        "why": "Zu Beginn ist v(0) = (3, 0). Der Betrag ist 3."
+      }
+    ]
+  },
+  {
+    "id": "polar",
+    "unit": "m2",
+    "title": "Drei Lösungen auf einem Kreis?",
+    "heading": "Kubikwurzeln in Polarform",
+    "level": "Klausur",
+    "idea": "Löse z³ = 8i über Radius und Winkel. Beachte beim Teilen des Winkels auch die ganzen Umdrehungen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "z³ = 8i",
+        "speech": "Welche komplexe Zahl ergibt hoch drei genau acht i? Es gibt drei Antworten."
+      },
+      {
+        "start": 5.9,
+        "end": 11.1,
+        "formula": "8i    →    8 und 90°",
+        "speech": "Acht i liegt senkrecht über dem Ursprung. Betrag acht, Winkel neunzig Grad."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "formula": "r³ = 8    ⇒    r = 2",
+        "speech": "Beim Potenzieren wird der Betrag hoch drei genommen. Alle Lösungen haben also Radius zwei."
+      },
+      {
+        "start": 17.4,
+        "end": 22.5,
+        "formula": "3φ = 90° + 360° · k",
+        "speech": "Beim Winkel kommt es auf ganze Umdrehungen an. Jede volle Runde endet am selben Punkt."
+      },
+      {
+        "start": 23,
+        "end": 28.4,
+        "formula": "φ = 30° + 120° · k",
+        "speech": "Teile alles durch drei. Starte bei dreißig Grad und gehe jeweils hundertzwanzig Grad weiter."
+      },
+      {
+        "start": 28.9,
+        "end": 34.5,
+        "formula": "30°     150°     270°",
+        "speech": "Es entsteht ein gleichseitiges Dreieck. Prüfe unten, ob minus zwei i die Gleichung erfüllt."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "Expand[({Sqrt[3] + I, -Sqrt[3] + I, -2 I})^3]",
+    "answer": "{8i, 8i, 8i}",
+    "extra": "Die drei Winkel im Bogenmaß sind π/6, 5π/6 und 3π/2. Mit z = 2(cos φ + i sin φ) ergeben sich √3 + i, −√3 + i und −2i. Bei k = 3 landest du wieder beim ersten Punkt.",
+    "questions": [
+      {
+        "q": "Wie groß ist der Abstand benachbarter Lösungswinkel bei einer dritten Wurzel aus einer Zahl ungleich null?",
+        "choices": [
+          "120°",
+          "90°",
+          "360°"
+        ],
+        "why": "Drei gleich große Winkel teilen einen vollen Umlauf in 360° / 3."
+      },
+      {
+        "q": "Was ergibt (−2i)³?",
+        "choices": [
+          "8i",
+          "−8i",
+          "8"
+        ],
+        "why": "Multipliziere −8 mit i³ = −i. Das ergibt 8i."
+      }
+    ]
+  },
+  {
+    "id": "hopital",
+    "unit": "m8",
+    "title": "L’Hôpital gleich zweimal?",
+    "heading": "Grenzwert mit der Regel von L’Hôpital",
+    "level": "Klausur",
+    "idea": "Prüfe vor jedem Schritt die unbestimmte Form. Leite Zähler und Nenner getrennt ab.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "(eˣ − 1 − x) / x²     x → 0",
+        "speech": "Ein Exponentialterm, ein Quadrat und zweimal null. Hier hilft die Regel von L’Hôpital."
+      },
+      {
+        "start": 6,
+        "end": 11.4,
+        "formula": "0 / 0",
+        "speech": "Zähler und Nenner gehen gegen null. Beide Funktionen sind hier differenzierbar."
+      },
+      {
+        "start": 11.9,
+        "end": 17.1,
+        "formula": "(eˣ − 1) / (2x)",
+        "speech": "Bilde oben und unten einzeln die Ableitung. So erhältst du einen neuen Bruch."
+      },
+      {
+        "start": 17.6,
+        "end": 22.8,
+        "formula": "0 / 0",
+        "speech": "Bevor du weitermachst, setze erneut null ein. Wieder gehen beide Teile gegen null."
+      },
+      {
+        "start": 23.3,
+        "end": 28.6,
+        "formula": "eˣ / 2",
+        "speech": "Also noch einmal. Oben bleibt die Exponentialfunktion. Aus zweimal x wird unten zwei."
+      },
+      {
+        "start": 29.1,
+        "end": 34.1,
+        "formula": "e⁰ / 2 = 1/2",
+        "speech": "Jetzt ist der Nenner ungleich null. Einsetzen liefert den Grenzwert ein halb."
+      }
+    ],
+    "seconds": 35,
+    "code": "Limit[(Exp[x] - 1 - x)/x^2, x -> 0]",
+    "answer": "1/2",
+    "extra": "Hier sind die Funktionen beidseits von null differenzierbar. Die jeweiligen Nennerableitungen 2x und 2 sind für x ≠ 0 in der Nähe von null ungleich null. Der letzte Quotient hat einen Grenzwert. Daher darfst du in beiden Schritten die Regel anwenden.",
+    "questions": [
+      {
+        "q": "Was ist der erste Quotient der Ableitungen bei diesem Beispiel?",
+        "choices": [
+          "(eˣ − 1)/(2x)",
+          "eˣ/2",
+          "(eˣ − x)/(2x)"
+        ],
+        "why": "Die Ableitung von −1 ist null, die von −x ist −1. Der Nenner wird 2x."
+      },
+      {
+        "q": "Welchen Grenzwert hat (eˣ − 1)/x für x → 0?",
+        "choices": [
+          "1",
+          "0",
+          "Unendlich"
+        ],
+        "why": "Die erste Anwendung ergibt eˣ/1. Einsetzen von null liefert 1."
+      }
+    ]
+  },
+  {
+    "id": "interpolation",
+    "unit": "cas",
+    "title": "Welcher Wert fehlt zwischen den Messpunkten?",
+    "heading": "Interpolation mit drei Punkten",
+    "level": "Klausur",
+    "idea": "Finde das eindeutige Polynom vom Grad höchstens zwei durch drei Messpunkte mit verschiedenen x-Werten.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "{0,1}    {1,2}    {2,5}",
+        "speech": "Wir kennen drei Punkte. Welchen Wert schätzt du genau zwischen dem zweiten und dritten?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.1,
+        "formula": "x = 1,5",
+        "speech": "Eine gerade Verbindung liefert dreieinhalb. Ein Polynom durch alle drei Punkte kann anders verlaufen."
+      },
+      {
+        "start": 11.6,
+        "end": 17,
+        "formula": "daten = {{0,1},{1,2},{2,5}}",
+        "speech": "Gib die Punkte als Liste von Paaren ein. Jede innere Liste enthält beide Koordinaten."
+      },
+      {
+        "start": 17.5,
+        "end": 23.2,
+        "formula": "InterpolatingPolynomial[daten, x]",
+        "speech": "Der Befehl erzeugt ein passendes Polynom. Nach dem Ausmultiplizieren steht hier eins plus x zum Quadrat."
+      },
+      {
+        "start": 23.7,
+        "end": 29.1,
+        "formula": "p(x) = 1 + x²",
+        "speech": "Prüfe die drei Messstellen. Eins, zwei und fünf. Der Graph trifft alle drei Punkte genau."
+      },
+      {
+        "start": 29.6,
+        "end": 35.1,
+        "formula": "p(3/2) = 13/4 = 3,25",
+        "speech": "Bei eineinhalb bekommst du drei Komma zwei fünf. Das Ergebnis hängt vom Modell ab."
+      }
+    ],
+    "seconds": 36,
+    "code": "With[{p = Expand[InterpolatingPolynomial[{{0,1},{1,2},{2,5}}, x]]}, {p, p /. x -> 3/2}]",
+    "answer": "{1 + x², 13/4}",
+    "extra": "Drei verschiedene Stützstellen bestimmen genau ein Polynom vom Grad höchstens zwei. Eine stückweise lineare Verbindung ist eine andere Modellannahme. Zwischen den Messpunkten kennen wir den wahren Verlauf ohne Zusatzwissen nicht.",
+    "questions": [
+      {
+        "q": "Welchen Wert hat das gefundene Polynom bei x = 1/2?",
+        "choices": [
+          "1,25",
+          "1,5",
+          "2,25"
+        ],
+        "why": "Ein halb zum Quadrat ist ein Viertel. Addiere eins."
+      },
+      {
+        "q": "Wie viele verschiedene Stützstellen brauchst du im Allgemeinen für ein eindeutiges Polynom vom Grad höchstens zwei?",
+        "choices": [
+          "Drei",
+          "Zwei",
+          "Eine"
+        ],
+        "why": "Die drei Koeffizienten von ax² + bx + c werden durch drei Punkte mit verschiedenen x-Werten festgelegt."
+      }
+    ]
+  }
+]

@@ -26,7 +26,12 @@ export const clusters=[
  ['Kurvendiskussion Extremstelle Wendestelle Sattelpunkt Hochpunkt Tiefpunkt','extrem wende erloes ableitung'],
  ['Mathematica Syntax Wolfram Language CAS Rechenbefehle','gleichheit ableitung summe pistelle ungleichung'],
  ['Mathematica Matrix Matrixrechnung Matrixmultiplikation','produkt transpose spat linsolve inverse'],
- ['Potenzreihen Polynom Summenzeichen Index','pascal summe taylor']
+ ['Potenzreihen Polynom Summenzeichen Index','pascal summe taylor'],
+ ['Geschwindigkeit Bahnkurve Tangentialvektor Beschleunigung Pythagoras','tempo tangente winkel ableitung'],
+ ['Messreihe Stützstellen Polynomfunktion InterpolatingPolynomial','interpolation taylor gerade'],
+ ['Streuung Mittelwert Maßtoleranz Abweichung Präzision','toleranz mittelwert massstab'],
+ ['Konstruktion Wellen Zahnrad Maßstab Toleranz Technische Zeichnung','toleranz zahnrad massstab fraesen'],
+ ['Wurzel Exponentialform komplexe Potenzen','polar wurzeln drehung exponent']
 ].map(([label,ids])=>({label,ids:ids.split(' ')}))
 
 function words(l){

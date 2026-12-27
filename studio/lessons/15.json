@@ -1,0 +1,352 @@
+[
+  {
+    "id": "freischnitt",
+    "unit": "mech",
+    "title": "Welches Lager trägt mehr?",
+    "heading": "Freischnitt und Lagerkräfte",
+    "level": "Basis",
+    "idea": "Ersetze die Lager eines idealisierten Balkens durch Kräfte. Wähle den Bezugspunkt so, dass zwei Unbekannte aus der Momentengleichung fallen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "L = 4 m    F = 12 N",
+        "speech": "Eine Last sitzt weit links auf einem leichten Balken. Welches Lager trägt mehr?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "A   Festlager       B   Loslager",
+        "speech": "Entferne gedanklich die Lager. Ersetze ihre Wirkung auf den Balken durch Pfeile."
+      },
+      {
+        "start": 11.7,
+        "end": 17,
+        "formula": "Ax = 0     Ay + By = 12 N",
+        "speech": "Es gibt keine waagrechte Last. Die beiden senkrechten Kräfte müssen zusammen zwölf Newton ergeben."
+      },
+      {
+        "start": 17.5,
+        "end": 23,
+        "formula": "ΣMₐ = 0",
+        "speech": "Dreh gedanklich um das linke Lager. Seine Kräfte haben dort keinen Hebelarm."
+      },
+      {
+        "start": 23.5,
+        "end": 28.9,
+        "formula": "By · 4 m = 12 N · 1 m",
+        "speech": "Rechts ist der Hebelarm viermal so lang. Drei Newton reichen für das Gleichgewicht."
+      },
+      {
+        "start": 29.4,
+        "end": 34.7,
+        "formula": "Ay = 9 N      By = 3 N",
+        "speech": "Links bleiben neun Newton. Das nähere Lager trägt hier dreimal so viel wie das andere."
+      }
+    ],
+    "seconds": 35.6,
+    "code": "Eine Last von 20 N greift in der Mitte desselben idealen Balkens an. Wie verteilt sie sich?",
+    "answer": "Beide vertikalen Lagerkräfte sind 10 N. Die waagrechte Reaktion ist null.",
+    "extra": "Das ebene Festlager liefert zwei Kraftkomponenten, das Loslager auf waagrechter Fläche eine vertikale Kraft. Das Eigengewicht des Balkens wird vernachlässigt. Für das Moment um A zählen die Abstände 1 m und 4 m.",
+    "questions": [
+      {
+        "q": "Was passiert mit der rechten Lagerkraft, wenn dieselbe Last vom linken Lager aus weiter nach rechts wandert?",
+        "choices": [
+          "Sie steigt",
+          "Sie fällt",
+          "Sie bleibt gleich"
+        ],
+        "why": "Das Moment der Last um A nimmt zu. Der Hebelarm der rechten Lagerkraft bleibt konstant."
+      },
+      {
+        "q": "Warum fällt die linke Lagerkraft bei der Momentenbilanz um A weg?",
+        "choices": [
+          "Ihr Hebelarm ist null",
+          "Sie ist immer null",
+          "Sie wirkt waagrecht"
+        ],
+        "why": "Die Wirkungslinie jeder Kraft in A geht durch den Bezugspunkt."
+      }
+    ]
+  },
+  {
+    "id": "feder",
+    "unit": "mech",
+    "title": "Zwei Federn, halber Weg?",
+    "heading": "Parallele Federn und Federsteifigkeit",
+    "level": "Basis",
+    "idea": "Vergleiche eine einzelne ideale lineare Feder mit zwei gleichen Federn, die zwischen denselben starren Platten sitzen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "F = c · s",
+        "speech": "Eine Feder wird belastet. Daneben setzen wir eine zweite. Wie weit sinkt die Platte?"
+      },
+      {
+        "start": 6,
+        "end": 11.1,
+        "formula": "c = 10 N/cm     F = 40 N",
+        "speech": "Vierzig Newton auf eine Feder. Bei zehn Newton pro Zentimeter sind das vier Zentimeter."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "formula": "s₁ = s₂",
+        "speech": "Jetzt stehen beide Federn parallel. Die Platte bewegt sich auf beiden Seiten gleich weit."
+      },
+      {
+        "start": 17.4,
+        "end": 22.6,
+        "formula": "F = c₁s + c₂s",
+        "speech": "Bei gleichem Weg addieren sich die beiden Federkräfte. Klammere den Weg aus."
+      },
+      {
+        "start": 23.1,
+        "end": 28.3,
+        "formula": "c = 10 + 10 = 20 N/cm",
+        "speech": "Gemeinsam brauchen die Federn für einen Zentimeter jetzt zwanzig Newton."
+      },
+      {
+        "start": 28.8,
+        "end": 33.9,
+        "formula": "s = 40 / 20 = 2 cm",
+        "speech": "Vierzig Newton ergeben jetzt zwei Zentimeter. Der Weg halbiert sich."
+      }
+    ],
+    "seconds": 34.8,
+    "code": "Zwei parallele Federn haben 12 und 8 N/cm. Welchen Weg erzeugen insgesamt 60 N?",
+    "answer": "Die Steifigkeit beträgt 20 N/cm und der Weg 3 cm. Die Federn tragen 36 und 24 N.",
+    "extra": "Im linearen Modell ohne Vorspannung gilt für parallele Federn c = c₁ + c₂. Beide Federn erfahren denselben Weg. Bei einer Reihenschaltung wäre dagegen die Kraft gleich und die Wege würden sich addieren.",
+    "questions": [
+      {
+        "q": "Was haben zwei parallel angeordnete Federn zwischen parallel geführten starren Platten gemeinsam?",
+        "choices": [
+          "Die Wegänderung",
+          "Immer dieselbe Kraft",
+          "Immer dieselbe Steifigkeit"
+        ],
+        "why": "Der Abstand der Platten ändert sich an beiden Federn gleich stark."
+      },
+      {
+        "q": "Zwei Federn mit 6 und 9 N/cm stehen parallel. Wie groß ist die Gesamtsteifigkeit?",
+        "choices": [
+          "15 N/cm",
+          "3 N/cm",
+          "54 N/cm"
+        ],
+        "why": "Die Einzelsteifigkeiten addieren sich."
+      }
+    ]
+  },
+  {
+    "id": "schwerpunkt",
+    "unit": "mech",
+    "title": "Wie weit rückt die Mitte?",
+    "heading": "Schwerpunkt einer Platte mit Ausschnitt",
+    "level": "Klausur",
+    "idea": "Behandle eine entnommene Teilfläche mit negativem Vorzeichen. Wir betrachten eine homogene Platte mit konstanter Dicke.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "6 cm × 4 cm",
+        "speech": "Aus dieser Platte schneiden wir rechts ein Quadrat heraus. Wohin wandert ihr Schwerpunkt?"
+      },
+      {
+        "start": 6,
+        "end": 11.3,
+        "formula": "A₁ = 24 cm²      x₁ = 3 cm",
+        "speech": "Die volle Fläche hat vierundzwanzig Quadratzentimeter. Die Mitte liegt bei drei Zentimetern."
+      },
+      {
+        "start": 11.8,
+        "end": 17.2,
+        "formula": "A₂ = 4 cm²       x₂ = 5 cm",
+        "speech": "Das herausgeschnittene Quadrat ist zwei mal zwei Zentimeter groß. Seine Mitte liegt bei fünf."
+      },
+      {
+        "start": 17.7,
+        "end": 23.2,
+        "formula": "24 · 3 − 4 · 5 = 52",
+        "speech": "Multipliziere jede Fläche mit ihrer Lage. Den Beitrag des entfernten Stücks ziehst du ab."
+      },
+      {
+        "start": 23.7,
+        "end": 29,
+        "formula": "A = 24 − 4 = 20 cm²",
+        "speech": "Auch im Nenner zählt nur die Fläche, die noch da ist. Das sind zwanzig Quadratzentimeter."
+      },
+      {
+        "start": 29.5,
+        "end": 34.9,
+        "formula": "xₛ = 52 / 20 = 2,6 cm",
+        "speech": "Der Schwerpunkt liegt bei zwei Komma sechs Zentimetern. Das ist links von der ursprünglichen Mitte."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Die gleiche Aussparung liegt am linken Rand, mit Mittelpunkt x = 1 cm. Wo liegt der Schwerpunkt?",
+    "answer": "Bei x = (24 · 3 − 4 · 1) / 20 = 3,4 cm. Die Höhe bleibt 2 cm.",
+    "extra": "Die Aussparung reicht von x = 4 bis 6 und von y = 1 bis 3. Daher bleibt die Platte zur horizontalen Mittellinie symmetrisch. Der Schwerpunkt liegt bei (2,6 ∣ 2) cm.",
+    "questions": [
+      {
+        "q": "Welche Höhe hat der Schwerpunkt bei diesem mittig angeordneten Ausschnitt?",
+        "choices": [
+          "2 cm",
+          "2,6 cm",
+          "3 cm"
+        ],
+        "why": "Die obere und untere Hälfte sind Spiegelbilder."
+      },
+      {
+        "q": "Was steht im Nenner der Schwerpunktformel?",
+        "choices": [
+          "Verbleibende Fläche",
+          "Ursprüngliche Fläche",
+          "Umfang der Platte"
+        ],
+        "why": "Für die Gewichtung zählt die Summe der vorzeichenbehafteten Teilflächen."
+      }
+    ]
+  },
+  {
+    "id": "defekt",
+    "unit": "werk",
+    "title": "Wo fehlt ein Atom?",
+    "heading": "Leerstellen und Zwischengitteratome",
+    "level": "Basis",
+    "idea": "Lies ein vereinfachtes zweidimensionales Gitterbild. Unterscheide einen leeren Gitterplatz von einem zusätzlichen Teilchen zwischen den Plätzen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.3,
+        "formula": "Ein regelmäßiges Gitter",
+        "speech": "Die Punkte sind gleichmäßig verteilt. Was verändert sich, wenn einer dieser Plätze leer bleibt?"
+      },
+      {
+        "start": 5.8,
+        "end": 10.9,
+        "formula": "Leerstelle",
+        "speech": "Dort, wo ein Atom sitzen sollte, fehlt eines. So einen Punktfehler nennen wir Leerstelle."
+      },
+      {
+        "start": 11.4,
+        "end": 16.8,
+        "formula": "Zwischengitteratom",
+        "speech": "Der gelbe Punkt sitzt zwischen vier regulären Plätzen. Hier ist ein zusätzliches Atom."
+      },
+      {
+        "start": 17.3,
+        "end": 22.6,
+        "formula": "Substitutionsatom",
+        "speech": "Jetzt ersetzen wir ein Atom durch ein fremdes. Dieses besetzt einen normalen Gitterplatz."
+      },
+      {
+        "start": 23.1,
+        "end": 28.4,
+        "formula": "Platz leer, dazwischen oder ersetzt?",
+        "speech": "Frag dich zuerst, wo der Fehler sitzt. Auf einem regulären Platz oder dazwischen?"
+      },
+      {
+        "start": 28.9,
+        "end": 34,
+        "formula": "Leerstelle → Nachbarsprung",
+        "speech": "Springt ein Nachbar in die Lücke, wandert die Leerstelle im Bild in die Gegenrichtung."
+      }
+    ],
+    "seconds": 34.9,
+    "code": "In einer Reihe ist der zweite Platz leer. Das dritte Atom springt nach links auf diesen Platz. Welcher Platz ist jetzt leer?",
+    "answer": "Der dritte. Das Atom wandert nach links und die Leerstelle nach rechts.",
+    "extra": "Das Bild ist ein ebenes Modell und bildet keine realen Atomradien ab. Bei einer Substitution ändert sich die Atomsorte am regulären Platz. Ein Zwischengitteratom besetzt einen Platz zwischen den regulären Positionen.",
+    "questions": [
+      {
+        "q": "Ein fremdes Atom ersetzt ein Wirtsatom an einem regulären Platz. Welcher Fehler liegt vor?",
+        "choices": [
+          "Substitutionsatom",
+          "Zwischengitteratom",
+          "Leerstelle"
+        ],
+        "why": "Die Position ist regulär besetzt, aber die Atomsorte hat sich geändert."
+      },
+      {
+        "q": "Ein Atom springt in die benachbarte Leerstelle. Wie viele Leerstellen bleiben im gezeigten Modell?",
+        "choices": [
+          "Eine",
+          "Keine",
+          "Zwei"
+        ],
+        "why": "Der bisherige Platz des Atoms ist nun leer."
+      }
+    ]
+  },
+  {
+    "id": "toleranz",
+    "unit": "tech",
+    "title": "Passt dieses Maß noch?",
+    "heading": "Grenzmaße und Toleranzbreite",
+    "level": "Basis",
+    "idea": "Lies ein asymmetrisch toleriertes Längenmaß aus einer vereinfachten Zeichnung. Unterscheide Grenzmaße, Abmaße und Toleranz.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.4,
+        "formula": "Nennmaß 20 mm",
+        "speech": "Auf der Zeichnung steht zwanzig. Das Messgerät zeigt etwas mehr. Ist das schon zu viel?"
+      },
+      {
+        "start": 5.9,
+        "end": 11.2,
+        "formula": "+0,04 mm     −0,02 mm",
+        "speech": "Schau auf die Abmaße. Die obere und die untere Grenze sind unterschiedlich weit entfernt."
+      },
+      {
+        "start": 11.7,
+        "end": 17.1,
+        "formula": "Gₒ = 20,04 mm",
+        "speech": "Addiere das obere Abmaß. Das größte erlaubte Maß ist zwanzig Komma null vier Millimeter."
+      },
+      {
+        "start": 17.6,
+        "end": 22.8,
+        "formula": "Gᵤ = 19,98 mm",
+        "speech": "Unten ziehst du null Komma null zwei ab. Das ergibt neunzehn Komma neun acht."
+      },
+      {
+        "start": 23.3,
+        "end": 28.6,
+        "formula": "T = 20,04 − 19,98 = 0,06 mm",
+        "speech": "Die Differenz der Grenzmaße beträgt null Komma null sechs Millimeter. Das ist die Toleranz."
+      },
+      {
+        "start": 29.1,
+        "end": 34.5,
+        "formula": "19,98 ≤ 20,03 ≤ 20,04",
+        "speech": "Zwanzig Komma null drei liegt im Intervall. Das Maß erfüllt die Vorgabe in unserem Rechenbeispiel."
+      }
+    ],
+    "seconds": 35.4,
+    "code": "Welches Intervall gehört zu 12 mm mit Abmaßen +0,03 und −0,01 mm?",
+    "answer": "Von 11,99 bis 12,03 mm. Die Toleranzbreite beträgt 0,04 mm.",
+    "extra": "Beide Abmaße werden mit ihrem Vorzeichen zum Nennmaß addiert. Die Toleranz ist stets die Differenz aus oberem und unterem Grenzmaß. Das Beispiel betrachtet nur Zahlenwerte und lässt die Messunsicherheit außer Betracht.",
+    "questions": [
+      {
+        "q": "Welches Maß liegt außerhalb von 19,98 bis 20,04 mm?",
+        "choices": [
+          "20,05 mm",
+          "19,99 mm",
+          "20,00 mm"
+        ],
+        "why": "20,05 mm überschreitet das obere Grenzmaß um 0,01 mm."
+      },
+      {
+        "q": "Wie breit ist ein Intervall mit Abmaßen +0,02 und −0,02 mm?",
+        "choices": [
+          "0,04 mm",
+          "0,02 mm",
+          "0,00 mm"
+        ],
+        "why": "Die beiden Abstände zum Nennmaß addieren sich hier zu vier Hundertstel."
+      }
+    ]
+  }
+]

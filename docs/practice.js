@@ -114,6 +114,30 @@ export function exercise(lesson,date,n=0){
     case 'parallel':return answers('Wie groß ist der Abstand zwischen 3x + 4y = '+y+' und 6x + 8y = '+2*(y+5*x)+'?',x,5*x,2*x,'Halbiere die zweite Gleichung. Die Differenz der rechten Seiten wird '+(5*x)+'. Die gemeinsame Norm ist 5.')
     case 'punktlinie':return answers('Welcher Wert t liefert auf (t, t) den nächsten Punkt zu ('+(2*x+y)+', '+y+')?',x+y,y,2*x+y,'Für die Diagonale gilt t = ('+(2*x+y)+' + '+y+') / 2 = '+(x+y)+'.')
     case 'schnitt':return answers('Gegeben sind x + y = '+(x+y)+', y + z = '+(y+1)+', x + z = '+(x+1)+'. Wie groß ist x?',x,x+1,x+y+1,'Addiere Gleichung eins und drei und ziehe die zweite ab. Dann bleibt 2x = '+2*x+'.')
+    case 'sinlimit':return answers('Welchen Grenzwert hat sin²('+x+'t) / t² für t → 0 im Bogenmaß?',x*x,x,1,'Schreibe den Quotienten als ['+x+' · sin('+x+'t)/('+x+'t)]². Die innere Sinusfraktion geht gegen 1.')
+    case 'asymptote':return answers('Welche schräge Asymptote hat f(t) = '+x+'t + '+y+' + 5/(t + 1)?','y = '+x+'t + '+y,'y = '+x+'t','y = '+x+'t − '+y,'Der Bruch verschwindet im Grenzwert. Auch das konstante Glied '+y+' gehört zur Asymptote.')
+    case 'exponent':return answers('Du substituierst u = 2ˣ und findest u = '+2**x+'. Welches x gehört dazu?',x,x-1,2**x,'Es gilt 2 hoch '+x+' = '+2**x+'. Die Hilfsvariable ist der Funktionswert, x der Exponent.')
+    case 'phase':return answers('Welche der drei Strecken verschiebt sin('+x+'t) nach rechts zu sin('+x+'t − π)?','π/'+x,'π/'+(2*x),'π/'+(x+1),'Klammere '+x+' aus. Das Argument ist dann '+x+'(t − π/'+x+').')
+    case 'transpose':{
+      const k=x+y
+      return answers('a ist eine '+x+'×'+k+'-Matrix. Welche Form hat Transpose[a] . a?',k+'×'+k,x+'×'+x,x+'×'+k,'Die inneren Abmessungen stimmen mit '+x+' überein. Außen bleibt zweimal die '+k+'.')
+    }
+    case 'dose':return answers('Eine ideale geschlossene Dose mit festem Inhalt hat die kleinstmögliche Oberfläche. Ihr Radius ist '+x+' cm. Wie hoch ist sie?',2*x+' cm',x+' cm',4*x+' cm','Im Optimum ist die Höhe gleich dem Durchmesser, also zweimal der Radius.')
+    case 'tempo':{
+      const k=x*x+y*y
+      return answers('Der Geschwindigkeitsvektor ist ('+x+', '+y+') m/s. Wie groß ist das Tempo?','√'+k+' m/s',(x+y)+' m/s',k+' m/s','Quadriere die Komponenten, addiere sie und ziehe aus '+k+' die Wurzel.')
+    }
+    case 'polar':return answers('Welchen Betrag haben die komplexen Lösungen von z³ = '+x**3+'i?',x,x*x,x**3,'Ziehe die dritte Wurzel aus dem Betrag '+x**3+'. Das ergibt '+x+'.')
+    case 'hopital':return answers('Grenzwert von (e^t − 1) / ('+x+'t) für t → 0?','1/'+x,x,0,'Die getrennten Ableitungen liefern e^t / '+x+'. Bei t = 0 steht im Zähler 1.')
+    case 'interpolation':return answers('Verbinde (0, '+x+') und (2, '+(x+2*y)+') durch eine Gerade. Wie hoch liegt sie bei t = 1?',x+y,x,x+2*y,'In der horizontalen Mitte genügt der Durchschnitt der beiden Höhen. Er beträgt '+(x+y)+'.')
+    case 'freischnitt':return answers('Ein leichter Balken wird an beiden Enden im Abstand von 4 m gelagert. Eine Last von '+4*x+' N greift 1 m rechts vom linken Lager an. Was trägt das rechte Lager?',x+' N',3*x+' N',4*x+' N','Bilde die Momente um das linke Lager. Rechts bleiben '+4*x+' / 4 = '+x+' N.')
+    case 'feder':return answers('Zwei parallele Federn mit je '+x+' N/cm werden zusammen mit '+2*x*y+' N belastet. Wie weit bewegen sich die Platten aufeinander zu?',y+' cm',2*y+' cm',4*y+' cm','Die Steifigkeiten addieren sich zu '+2*x+' N/cm. Teile '+2*x*y+' durch '+2*x+'.')
+    case 'schwerpunkt':return answers('Zwei gleich schwere Punktmassen liegen bei x = '+x+' cm und x = '+(x+2*y)+' cm. Wo liegt ihr Schwerpunkt?',(x+y)+' cm',x+' cm',(x+2*y)+' cm','Bei gleicher Masse liegt der Schwerpunkt in der Mitte. Addiere die beiden Positionen und halbiere.')
+    case 'defekt':{
+      const k=int(3,12),s=choose([-1,1])
+      return answers('Platz '+k+' ist leer. Ein Atom springt von Platz '+(k+s)+' in diese Lücke. Welcher Platz ist jetzt leer?',k+s,k-s,k,'Die Lücke ist jetzt da, wo das Atom ursprünglich saß.')
+    }
+    case 'toleranz':return answers('Die Abmaße sind +'+x+' und −'+y+' µm. Wie breit ist das Intervall?',(x+y)+' µm',x+' µm',(x+y+1)+' µm','Bilde die Differenz der Abmaße. Die Subtraktion der negativen Zahl ergibt '+x+' + '+y+' µm.')
     default:return null
   }
 }

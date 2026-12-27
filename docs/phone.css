@@ -89,6 +89,8 @@
  .shell{display:grid;grid-template-columns:155px 1fr}
  .rail{padding:10px;gap:10px;min-width:0;overflow:auto}
  .rail nav>#unused,.foot #stats,#quick,.notes{display:none}
+ .filter-phone{display:flex;width:100%;gap:3px;justify-content:space-between;font-size:12px;padding:7px;border-radius:12px;color:var(--mint);border:1px solid var(--line)}
+ .filter-phone span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
  .foot{margin-top:0}
  .brand{font-size:19px;gap:5px}
  .brand img{width:26px;height:26px}

@@ -4,6 +4,19 @@ const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
 const {searchIndex,related}=require('../docs/topics.js')
+test('Every animated clip has a unique renderer, including archived clips',()=>{
+ const fs=require('node:fs'),path=require('node:path')
+ const dir=path.join(__dirname,'../studio/art')
+ const drawn=new Set()
+ for(const name of fs.readdirSync(dir).filter(n=>/^scene-.*\.cjs$/.test(n))){
+   for(const [id,fn] of Object.entries(require(path.join(dir,name)))){
+     assert.equal(typeof fn,'function',id)
+     assert.equal(drawn.has(id),false,'Duplicate renderer for '+id)
+     drawn.add(id)
+   }
+ }
+ assert.deepEqual([...drawn].sort(),lessons.map(l=>l.id).sort())
+})
 test('Related videos and search alternate notation, with no links out of the selected pool',()=>{
  const active=lessons.filter(l=>l.quiz)
  const search=searchIndex(active,units)

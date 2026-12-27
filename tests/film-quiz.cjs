@@ -19,8 +19,14 @@ async function run(){
    const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lernstrom-v1')||'{}').film?.drehung)
    const ready=()=>page.waitForFunction(()=>document.querySelector('video').readyState>=2)
    const seek=async time=>{
+      await page.waitForFunction(()=>!document.querySelector('video').seeking)
       await page.locator('video').evaluate((v,t)=>{v.pause();v.currentTime=t},time)
-      await page.waitForFunction(t=>{const v=document.querySelector('video');return Math.abs(v.currentTime-t)<.12&&!v.seeking},time)
+      try{
+        await page.waitForFunction(t=>{const v=document.querySelector('video');return Math.abs(v.currentTime-t)<.12&&!v.seeking},time)
+      }catch(err){
+        console.log('Seek target',time,await page.locator('video').evaluate(v=>({time:v.currentTime,paused:v.paused,pending:v.seeking,ready:v.readyState,message:v.error?.message})))
+        throw err
+      }
    }
    const ask=async()=>{
       await page.locator('#quiz').click()
@@ -67,7 +73,7 @@ async function run(){
    await page.locator('#filmQuiz[data-phase="reveal"]').waitFor()
    assert.equal((await state()).right,2)
    assert.deepEqual(failures,[])
-   console.log(lib.lessons.length,'active lesson quizzes. Tap targets, skip, reselection, correction, natural reveal, persistence and keyboard passed.')
+   console.log(lib.lessons.length,'lessons with quiz data. Sample passed tap targets, skip, reselection, correction, natural reveal, persistence and keyboard.')
  }finally{await browser.close();s.close()}
 }
 run().catch(e=>{console.error(e);process.exit(1)})
