@@ -1,0 +1,352 @@
+[
+  {
+    "id": "rundtisch",
+    "unit": "m1",
+    "title": "Fünf Plätze am runden Tisch",
+    "heading": "Anordnungen bis auf Drehung",
+    "level": "Basis",
+    "idea": "Verfolge eine einzelne Person, um doppelt gezählte Drehungen zu erkennen. Spiegelbilder gelten in dieser Aufgabe als verschieden.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "5 Personen am Kreis",
+        "speech": "Fünf Freunde sitzen am runden Tisch. Wie viele verschiedene Sitzordnungen gibt es?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "5! = 120",
+        "speech": "Mit Platznummern wären es fünf mal vier mal drei mal zwei, also hundertzwanzig."
+      },
+      {
+        "start": 11.7,
+        "end": 17.2,
+        "formula": "Drehungen zählen nur einmal",
+        "speech": "Hier fehlen die Platznummern. Rücken alle gemeinsam einen Sitz weiter, bleiben die Nachbarn dieselben."
+      },
+      {
+        "start": 17.7,
+        "end": 23.1,
+        "formula": "120 / 5 = 24",
+        "speech": "Zu jeder Runde gehören fünf gedrehte Bilder. Teile daher durch fünf. Es bleiben vierundzwanzig."
+      },
+      {
+        "start": 23.6,
+        "end": 28.9,
+        "formula": "Eine Person festhalten",
+        "speech": "Noch einfacher geht es so. Halte die Person mit dem gelben Punkt fest."
+      },
+      {
+        "start": 29.4,
+        "end": 34.9,
+        "formula": "4! = 24",
+        "speech": "Ordne die übrigen vier an. Die gespiegelte Reihenfolge zählt hier als eigene Sitzordnung."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "With[{n = 5}, {n!/n, (n - 1)!}]",
+    "answer": "{24, 24}",
+    "extra": "Alle Personen sind verschieden. Wir zählen Sitzpläne als gleich, wenn eine gemeinsame Drehung sie zur Deckung bringt. Bei fünf besetzten Plätzen entstehen fünf nummerierte Varianten pro Kreisordnung. Fixiere eine Person als Bezugspunkt. Die restlichen vier können in 4! Reihenfolgen im Uhrzeigersinn sitzen. Wenn Platznummern wichtig wären, gäbe es 5! Möglichkeiten.",
+    "questions": [
+      {
+        "q": "Wie viele Kreisordnungen haben vier verschiedene Personen, wenn nur Drehungen gleich sind?",
+        "choices": [
+          "6",
+          "24",
+          "3"
+        ],
+        "why": "Halte eine Person fest und ordne die drei anderen in 3! Varianten an."
+      },
+      {
+        "q": "Wie viele Sitzordnungen haben vier Personen auf vier nummerierten Stühlen?",
+        "choices": [
+          "24",
+          "6",
+          "12"
+        ],
+        "why": "Jeder Platz hat seine eigene Bedeutung. Es gibt 4! Möglichkeiten."
+      }
+    ]
+  },
+  {
+    "id": "teile",
+    "unit": "cas",
+    "title": "Wie holst du die zweite Spalte?",
+    "heading": "Listen und Matrizen mit Part",
+    "level": "Basis",
+    "idea": "Lies doppelte eckige Klammern von außen nach innen. In einer Matrix kommt die Zeile vor der Spalte.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "m = {{2, 5, 8}, {4, 7, 9}}",
+        "speech": "Gesucht sind die Fünf und die Sieben aus dieser Matrix. Sie stehen direkt übereinander."
+      },
+      {
+        "start": 6.1,
+        "end": 11.5,
+        "formula": "m[[2]]",
+        "speech": "Eine einzelne Zwei wählt die zweite Zeile. Mathematica beginnt hier bei eins zu zählen."
+      },
+      {
+        "start": 12,
+        "end": 17.1,
+        "formula": "m[[2, 1]] = 4",
+        "speech": "Die zweite Zahl wählt daraus einen Eintrag. Zweite Zeile, erste Spalte ergibt vier."
+      },
+      {
+        "start": 17.6,
+        "end": 22.9,
+        "formula": "m[[All, 2]]",
+        "speech": "Für die ganze zweite Spalte nimmst du alle Zeilen und setzt hinten die Zwei."
+      },
+      {
+        "start": 23.4,
+        "end": 28.8,
+        "formula": "{5, 7}",
+        "speech": "Nun stehen die beiden Werte in einer Liste. Zuerst die Fünf, danach die Sieben."
+      },
+      {
+        "start": 29.3,
+        "end": 34.8,
+        "formula": "m[[All, −1]] = {8, 9}",
+        "speech": "Mit minus eins greifst du von hinten zu. So bekommst du die letzte Spalte."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "With[{m = {{2, 5, 8}, {4, 7, 9}}}, {m[[2]], m[[2, 1]], m[[All, 2]], m[[All, -1]]}]",
+    "answer": "{{4, 7, 9}, 4, {5, 7}, {8, 9}}",
+    "extra": "Part[m, 2, 1] und m[[2, 1]] bezeichnen denselben Eintrag. Bei m[[All, 2]] wird der zweite Eintrag aus jeder Zeile genommen. Doppelte eckige Klammern holen Teile aus einer vorhandenen Struktur. Einfache eckige Klammern stehen für Funktionsargumente.",
+    "questions": [
+      {
+        "q": "Was liefert m[[1, 3]] für die Matrix aus dem Film?",
+        "choices": [
+          "8",
+          "9",
+          "4"
+        ],
+        "why": "Die erste Zeile ist {2, 5, 8}. Ihr dritter Eintrag ist acht."
+      },
+      {
+        "q": "Wie erhältst du die letzte Zeile einer Matrix m?",
+        "choices": [
+          "m[[-1]]",
+          "m[[All, -1]]",
+          "m[[1]]"
+        ],
+        "why": "Der einzelne Index wählt eine ganze Zeile. Mit −1 zählst du vom Ende."
+      }
+    ]
+  },
+  {
+    "id": "scheinloesung",
+    "unit": "cas",
+    "title": "Welche Lösung fällt bei der Probe durch?",
+    "heading": "Wurzelgleichungen prüfen",
+    "level": "Aufbau",
+    "idea": "Beim Quadrieren kann eine zusätzliche Lösung entstehen. Filtere die Kandidaten in Mathematica mit der ursprünglichen Gleichung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "√(x + 2) = x",
+        "speech": "Unsere Gleichung hat links eine Wurzel. Was verrät das über die rechte Seite?"
+      },
+      {
+        "start": 6,
+        "end": 11.3,
+        "formula": "x ≥ 0",
+        "speech": "Sie darf nicht negativ sein. Behalte diese Bedingung für die Probe im Kopf."
+      },
+      {
+        "start": 11.8,
+        "end": 17.1,
+        "formula": "x + 2 = x²",
+        "speech": "Nimm beide Seiten zum Quadrat. Jetzt hast du eine quadratische Gleichung."
+      },
+      {
+        "start": 17.6,
+        "end": 22.9,
+        "formula": "(x − 2)(x + 1) = 0",
+        "speech": "Wir erhalten minus eins und zwei. Setze beide Kandidaten in die ursprüngliche Gleichung ein."
+      },
+      {
+        "start": 23.4,
+        "end": 28.6,
+        "formula": "√1 = 1 ≠ −1",
+        "speech": "Bei minus eins steht links eine positive Eins. Der erste Kandidat fällt durch."
+      },
+      {
+        "start": 29.1,
+        "end": 34.9,
+        "formula": "Select[k, Sqrt[# + 2] == # &]",
+        "speech": "Mathematica filtert die Liste. Nur zwei bleibt übrig, denn die Wurzel aus vier ist zwei."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "With[{k = Sort[x /. Solve[x + 2 == x^2, x, Reals]]}, {k, Select[k, Sqrt[# + 2] == # &]}]",
+    "answer": "{{−1, 2}, {2}}",
+    "extra": "Solve liefert Regeln. Mit x /. erhältst du die Kandidaten als Zahlenliste. In der Testfunktion steht # für die jeweils betrachtete Zahl. Das Zeichen & schließt die Funktion ab. Direkt geht es mit Solve[Sqrt[x + 2] == x, x, Reals]. Prüfe immer die ursprüngliche Gleichung, wenn ein Schritt zusätzliche Lösungen zulassen kann.",
+    "questions": [
+      {
+        "q": "Welche Zahlen erfüllen √(x²) = x für reelle x?",
+        "choices": [
+          "Alle x ≥ 0",
+          "Alle reellen x",
+          "Nur x = 0"
+        ],
+        "why": "Die linke Seite ist der Betrag. Genau für nichtnegative Zahlen ist er gleich x."
+      },
+      {
+        "q": "Welche Zahl löst √(x + 6) = x?",
+        "choices": [
+          "3",
+          "−2",
+          "2"
+        ],
+        "why": "Für drei gilt √9 = 3. Minus zwei scheitert am Vorzeichen und für zwei ist √8 größer als zwei."
+      }
+    ]
+  },
+  {
+    "id": "entwicklung",
+    "unit": "m8",
+    "title": "Wie groß ist der Logarithmus von 1,1?",
+    "heading": "Taylorpolynom um eins",
+    "level": "Aufbau",
+    "idea": "Wähle die Entwicklungsstelle nahe am Ziel. Setze in die Potenzen des Taylorpolynoms den Abstand zur Entwicklungsstelle ein.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "f(x) = ln(x)    x₀ = 1",
+        "speech": "Wir schätzen den natürlichen Logarithmus von eins Komma eins. Ausgangspunkt ist die Eins."
+      },
+      {
+        "start": 6.2,
+        "end": 11.4,
+        "formula": "f(1) = 0     f′(1) = 1",
+        "speech": "Der Graph geht dort durch null. Seine Tangente steigt mit Steigung eins."
+      },
+      {
+        "start": 11.9,
+        "end": 17.4,
+        "formula": "f″(1) = −1",
+        "speech": "Die zweite Ableitung beträgt minus eins. Der Graph krümmt sich unter die Tangente."
+      },
+      {
+        "start": 17.9,
+        "end": 23.5,
+        "formula": "T₂(x) = (x − 1) − (x − 1)²/2",
+        "speech": "Beim quadratischen Term teilen wir durch zwei. Beide Terme verwenden den Abstand zur Eins."
+      },
+      {
+        "start": 24,
+        "end": 29.1,
+        "formula": "h = 1,1 − 1 = 0,1",
+        "speech": "Dieser Abstand ist ein Zehntel. Sein Quadrat ist ein Hundertstel."
+      },
+      {
+        "start": 29.6,
+        "end": 35.2,
+        "formula": "0,1 − 0,005 = 0,095",
+        "speech": "Zieh die Hälfte davon ab. Unsere Näherung ist null Komma null neun fünf."
+      }
+    ],
+    "seconds": 36.1,
+    "code": "With[{p = Normal[Series[Log[x], {x, 1, 2}]]}, {p, p /. x -> 11/10, N[Log[11/10], 6]}]",
+    "answer": "(x − 1) − (x − 1)²/2, dann 19/200 und etwa 0,0953102",
+    "extra": "Für f(x) = ln x sind f′(x) = 1/x und f″(x) = −1/x². Mit h = x − 1 ergibt sich T₂(1 + h) = h − h²/2. Der exakte Funktionswert bei 1,1 ist ungefähr 0,0953102. Die lineare Näherung 0,1 liegt darüber, die quadratische 0,095 liegt knapp darunter.",
+    "questions": [
+      {
+        "q": "Welches h brauchst du bei x = 0,8 und Entwicklung um 1?",
+        "choices": [
+          "−0,2",
+          "0,8",
+          "0,2"
+        ],
+        "why": "Ziehe den Entwicklungspunkt vom Ziel ab. Links von der Entwicklungsstelle ist h negativ."
+      },
+      {
+        "q": "Welchen Wert hat der quadratische Koeffizient bei f″(1) = −1?",
+        "choices": [
+          "−1/2",
+          "−1",
+          "1/2"
+        ],
+        "why": "Im Taylorpolynom teilst du die zweite Ableitung durch zwei Fakultät."
+      }
+    ]
+  },
+  {
+    "id": "zeiger",
+    "unit": "m7",
+    "title": "Zwei Wellen, eine Phase",
+    "heading": "Sinus und Kosinus zusammenfassen",
+    "level": "Aufbau",
+    "idea": "Nutze die beiden Koeffizienten als Koordinaten eines Zeigers. Seine Länge ist die Amplitude. Seine Richtung verrät das Vorzeichen der Phase.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.7,
+        "formula": "s(t) = sin(t) − √3 cos(t)",
+        "speech": "Aus diesen beiden Schwingungen soll eine einzige Sinuswelle werden. Welche Phase braucht sie?"
+      },
+      {
+        "start": 6.2,
+        "end": 11.4,
+        "formula": "A sin(t + φ)",
+        "speech": "Zerlege die gesuchte Welle mit dem Additionstheorem. Der Sinus bekommt den Kosinus der Phase."
+      },
+      {
+        "start": 11.9,
+        "end": 17.3,
+        "formula": "A cos φ = 1    A sin φ = −√3",
+        "speech": "Vergleiche die beiden Faktoren. Der erste ist eins, der zweite minus Wurzel drei."
+      },
+      {
+        "start": 17.8,
+        "end": 23.3,
+        "formula": "A = √(1² + 3) = 2",
+        "speech": "Zeichne den Pfeil nach rechts unten. Seine Länge ist zwei. Damit kennst du die Amplitude."
+      },
+      {
+        "start": 23.8,
+        "end": 29.1,
+        "formula": "cos φ = 1/2    sin φ = −√3/2",
+        "speech": "Teile beide Koordinaten durch zwei. Der Winkel liegt sechzig Grad unter der waagerechten Achse."
+      },
+      {
+        "start": 29.6,
+        "end": 35.3,
+        "formula": "s(t) = 2 sin(t − π/3)",
+        "speech": "Die Phase ist minus Pi Drittel. Zur Probe ist der Startwert minus Wurzel drei."
+      }
+    ],
+    "seconds": 36.2,
+    "code": "FullSimplify[TrigExpand[2 Sin[t - Pi/3]] - (Sin[t] - Sqrt[3] Cos[t])]",
+    "answer": "0",
+    "extra": "Entwickle A sin(t + φ) = A cos(φ) sin(t) + A sin(φ) cos(t). Der Pfeil (1, −√3) hat die Länge zwei und liegt im vierten Quadranten. Mit A > 0 gilt φ = −π/3 bis auf ganze Vielfache von 2π. Die Form als einzelne Schwingung setzt hier dieselbe Frequenz voraus.",
+    "questions": [
+      {
+        "q": "Welche Amplitude hat 5 sin(t) − 12 cos(t)?",
+        "choices": [
+          "13",
+          "17",
+          "7"
+        ],
+        "why": "Der Betrag des Zeigers ist √(25 + 144) = 13. Das Minuszeichen verschwindet beim Quadrieren."
+      },
+      {
+        "q": "Was ist der Startwert von 2 sin(t − π/3)?",
+        "choices": [
+          "−√3",
+          "√3",
+          "0"
+        ],
+        "why": "Setze t = 0 ein. Der Sinus von −π/3 ist −√3/2. Mit dem Faktor zwei bleibt −√3."
+      }
+    ]
+  }
+]

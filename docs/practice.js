@@ -288,6 +288,16 @@ export function exercise(lesson,date,n=0){
     case 'annehmen':return answers('Vereinfache √((t − '+x+')²) für t < '+x+'.',x+' − t','t − '+x,'t + '+x,'t − '+x+' ist negativ. Der Betrag kehrt sein Vorzeichen um.')
     case 'wertemenge':return answers('Welche Höhe fehlt im Bild von '+x+' + '+y+'/t für reelle t ≠ 0?',x,-x,0,'Der Bruch '+y+'/t kann nie null werden. Jede andere Höhe lässt sich durch Auflösen nach t erreichen.')
     case 'messfolge':return answers('Differences[{0, '+x+', '+(2*x+y)+'}] liefert welche Liste?', '{'+x+', '+(x+y)+'}', '{'+x+', '+(2*x+y)+'}', '{'+(x+y)+', '+x+'}', 'Ziehe jeweils den vorigen Wert ab. Die beiden Differenzen sind '+x+' und '+(x+y)+'.')
+    case 'strahl':return answers('Ein Strahl trifft mit Richtung ('+x+', −'+y+') auf y = 0. Neue Richtung?', '('+x+', '+y+')', '(−'+x+', '+y+')', '(−'+x+', −'+y+')','Am waagerechten Spiegel ändert nur die Komponente senkrecht zur Fläche ihr Vorzeichen.')
+    case 'impedanz':return answers('Welches Produkt erhältst du aus '+x+' + '+y+'i und der konjugierten Zahl?',x*x+y*y,x*x-y*y,x*x+y*y+1,'Das Produkt ist die Summe der beiden Quadrate. Die gemischten Terme fallen weg.')
+    case 'wuerfelwinkel':{const k=int(91,179);return answers('Zwei Richtungsvektoren bilden '+k+'°. Kleinerer Geradenwinkel?',180-k+'°',k+'°',181-k+'°','Bei einem stumpfen Winkel nimmst du den Ergänzungswinkel. Ziehe '+k+'° von 180° ab.')}
+    case 'dreipunkte':return answers('Wo trifft '+x+'u + v + z = '+(x*y)+' die u-Achse?', 'u = '+y,'u = '+x*y,'u = '+(-y),'Auf der u-Achse sind v und z gleich null. Teile die rechte Seite durch '+x+'.')
+    case 'wurzelh':return answers('Steigung von √x an der Stelle '+x*x+'?', '1/'+(2*x),'1/'+x,'1/'+(2*x+1),'Setze in 1/(2√x) ein. Die Wurzel ist '+x+', der Nenner also '+(2*x)+'.')
+    case 'rundtisch':{const k=int(4,7),f=[1,1,2,6,24,120,720,5040];return answers(k+' verschiedene Personen sitzen im Kreis. Nur Drehungen zählen als gleich. Wie viele Anordnungen?',f[k-1],f[k],f[k-1]/2,'Halte eine Person fest. Die übrigen '+(k-1)+' ordnest du in '+f[k-1]+' Reihenfolgen an.')}
+    case 'teile':return answers('Was ergibt m[[2, 1]] für m = {{1, 0}, {'+x+', '+(x+y)+'}}?',x,1,x+y,'Zuerst die zweite Zeile auswählen. Ihr erster Eintrag ist '+x+'.')
+    case 'scheinloesung':return answers('Welche Zahl erfüllt √(t + '+(x*x-x)+') = t?',x,1-x,0,'Die rechte Seite muss nichtnegativ sein. Nur bei '+x+' gibt es eine Übereinstimmung. Die Wurzel aus '+x*x+' ist '+x+'.')
+    case 'entwicklung':return answers('Ziel x = '+(x+y)+', Entwicklung um '+x+'. Was ist h?',y,-y,x+y,'Berechne h als Differenz aus Ziel und Entwicklungsstelle. Der Schritt beträgt '+y+'.')
+    case 'zeiger':return answers('Amplitude von '+3*x+' sin(t) − '+4*x+' cos(t)?',5*x,7*x,x,'Die Koeffizienten bilden ein skaliertes Dreieck mit den Seiten 3, 4 und 5. Der Betrag ist '+5*x+'.')
     default:return null
   }
 }

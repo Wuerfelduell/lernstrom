@@ -10,7 +10,7 @@ Ein freier Feed mit kurzen, selbst erstellten Lernfilmen im Hochformat. Jeder ak
 - Über den Fachfilter erreichst du „Beide Prüfungen“. Dort wechseln sich Mathe I für die Handrechnung und Mathematica ab. Es gibt keinen festen Prüfungstermin. Andere Fächer laufen im allgemeinen Feed und in ihren eigenen Filtern.
 - Unter „Themen“ findest du Titel, Formeln und Befehle. Wähle „Ungesehen“, „Neueste zuerst“ oder starte einen eigenen Feed aus den Treffern einer Suche. Das geht auch für deine Merkliste und deine offenen Fehler.
 - In „Themen“ → „Lernrunden“ findest du sieben Übungsblätter, 30 Mathe-I-Einheiten, zehn Mechanikrunden, fünf Runden zur Werkstoffkunde und weitere Runden für Mathematica, Technik und Mathe plus. „Heute üben“ kombiniert täglich drei Aufgaben für die Handrechnung und zwei für Mathematica. Die Runden lassen sich als Videos oder als Quiz starten. Über das Lesezeichen merkst du die ganze Runde auf einmal. Wenn du nur Downloads abspielst, beschränkt sich die Auswahl auf die verfügbaren Videos.
-- Der [kurze Selbsttest](https://wuerfelduell.github.io/lernstrom/#selbsttest) nutzt die Filmfragen aus „Heute üben“. Du kannst ihn auch über „Fortschritt“ oder „Themen“ → „Lernrunden“ starten. Er wechselt zwischen Handrechnung und Mathematica. Nach jeder Frage wartet das Video auf deine Wahl. Mit Play hörst du die Lösung ohne Antwort. Die erste gewertete Antwort zählt, auch wenn du zurückwischst.
+- Der [kurze Selbsttest](https://wuerfelduell.github.io/lernstrom/#selbsttest) nutzt die Filmfragen aus „Heute üben“. Du kannst ihn auch über „Fortschritt“ oder „Themen“ → „Lernrunden“ starten. Er wechselt zwischen Handrechnung und Mathematica. Nach jeder Frage wartet das Video auf deine Wahl. Mit Play hörst du die Lösung ohne Antwort. Die erste gewertete Antwort zählt, auch wenn du zurückwischst. Wenn du im Selbsttest ein Lesezeichen setzt oder den Link teilst, öffnet er den jeweiligen Tagestest. Er enthält weder deine Antworten noch deine Auswertung.
 - Nach dem letzten Film zeigt die Auswertung richtige, falsche und ausgelassene Antworten getrennt. Tippe auf eine beantwortete Frage, um die Lösung nachzulesen. Du kannst nur die Fehler, die ausgelassenen Fragen oder den ganzen Test wiederholen. Über den Zähler im Video erreichst du die Auswertung auch vorher. „Zurück zum Feed“ bringt dich wieder zum vorherigen Video. Die übliche Wiedergabe und deine Einstellungen bleiben erhalten.
 - Öffne im eigenen Feed den Fachfilter und wähle „Link zur Auswahl kopieren“. Auf einem zweiten Gerät startet damit dieselbe Auswahl beim aktuellen Video. Im Link stehen nur die öffentlichen Video-IDs. Ein Beispiel ist [Gauß, Rang und Matrixprodukte](https://wuerfelduell.github.io/lernstrom/#mix/gauss,rang,produkt). Wähle „Alle Fächer“, um die Auswahl zu verlassen.
 - „Quiz“ springt zur Frage im laufenden Video. Tippe auf A, B oder C. Bis zur Auflösung kannst du wechseln. Bei der Auflösung zählt die letzte Wahl. Das Video erklärt die richtige Antwort auch dann, wenn du keine gewählt hast. Überspringen zählt nicht als Fehler.
@@ -62,6 +62,7 @@ node tests/pause.cjs
 node tests/quiz-feed.cjs
 node tests/selection.cjs
 node tests/rounds.cjs
+node tests/selftest.cjs
 node tests/updates.cjs
 node tests/all-films.cjs
 python tests/media.py
@@ -82,7 +83,7 @@ Für die Werkstoffkunde findest du die geometrischen Grundlagen im Kapitel [Atom
 ## Neue Filme
 
 1. Lege in `studio/lessons/` eine Lektion mit eindeutiger ID an. Zeiten sind Sekunden ab Filmbeginn. Jede Szene hat eine Formel und einen gesprochenen Text. Für die zusätzlichen Übungen steht die richtige Option im Quelltext zuerst. Die App mischt diese Optionen.
-2. Zeichne die zeitabhängigen Szenen in einem eigenen Modul unter `studio/art/scene-*.cjs`. Ergänze die Übungsvariante unter `docs/practice.js` und die Suchbegriffe und Verknüpfungen unter `docs/topics.js`.
+2. Zeichne die zeitabhängigen Szenen in einem eigenen Modul unter `studio/art/scene-*.cjs`. Ergänze die Übungsvariante unter `docs/practice.js` und die Suchbegriffe und Verknüpfungen unter `docs/topics.js`. Ordne den Film in `docs/rounds.js` mindestens einer passenden Lernrunde zu. In `docs/worksheets.js` kannst du ihn bei Bedarf einer konkreten Aufgabe zuordnen.
 3. Ergänze in `studio/quizzes/` die Filmfrage, ihre drei Antworten, die Lösung und deren Zeitpunkte. `correct` ist der nullbasierte Index des richtigen Felds. Die Reihenfolge im Film ist fest. `track` benennt die Tonspur und `offset` den Beginn der Frage innerhalb der Spur.
 4. Lege die eingesprochene Lektion als `<id>.wav` und die zugehörige Quizspur als `<track>.wav` in einem separaten, lokalen Ordner ab. Setze `VOICE_DIR` auf diesen Ordner. Alternativ kann eine einzelne nachbearbeitete Quizaufnahme als `quiz-<id>-klar.wav` ohne Zeitversatz bereitliegen. Stimme, Originalunterlagen und Rohaufnahmen bleiben außerhalb des Repos.
 5. Prüfe die Motive mit `node studio/boards.cjs drehung` und die Fragen mit `node studio/quiz-board.cjs 01`. Ersetze die Beispiele durch deine ID und die Nummer der Quizdatei.

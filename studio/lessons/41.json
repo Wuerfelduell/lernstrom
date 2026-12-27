@@ -1,0 +1,352 @@
+[
+  {
+    "id": "strahl",
+    "unit": "m4",
+    "title": "Wohin geht der Lichtstrahl?",
+    "heading": "Einfallsrichtung spiegeln",
+    "level": "Aufbau",
+    "idea": "Zerlege einen einfallenden Richtungsvektor in zwei Anteile. Bei der Spiegelung wechselt nur die Komponente senkrecht zur Fläche ihr Vorzeichen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "P = (−2, 3)     O = (0, 0)",
+        "speech": "Ein Lichtstrahl trifft im Ursprung auf einen waagerechten Spiegel. Wohin läuft er weiter?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "v = O − P = (2, −3)",
+        "speech": "Treffpunkt minus Startpunkt. Wir gehen zwei nach rechts und drei nach unten."
+      },
+      {
+        "start": 11.7,
+        "end": 17.2,
+        "formula": "v = (2, 0) + (0, −3)",
+        "speech": "Zerlege die Richtung in einen Anteil entlang des Spiegels und einen senkrecht dazu."
+      },
+      {
+        "start": 17.7,
+        "end": 22.8,
+        "formula": "vₙ = (0, −3)",
+        "speech": "Ziehst du den senkrechten Anteil einmal ab, bleibt nur die Bewegung nach rechts."
+      },
+      {
+        "start": 23.3,
+        "end": 28.5,
+        "formula": "r = v − 2vₙ = (2, 3)",
+        "speech": "Zieh ihn noch einmal ab. Jetzt zeigt der Strahl drei Einheiten nach oben."
+      },
+      {
+        "start": 29,
+        "end": 34.3,
+        "formula": "g(t) = t · (2, 3),  t ≥ 0",
+        "speech": "Der Strahl fällt genauso steil ein, wie er zurückgeworfen wird. Beide Pfeile bleiben gleich lang."
+      }
+    ],
+    "seconds": 35.2,
+    "code": "With[{v = {2, -3}, n = {0, 1}}, v - 2 (v.n)/(n.n) n]",
+    "answer": "{2, 3}",
+    "extra": "Für eine Ebene mit Normalenvektor n ≠ 0 ist vₙ = ((v · n) / (n · n)) n. Die Reflexionsrichtung r = v − 2vₙ funktioniert ebenso im Raum. Der Film zeigt den Schnitt in der Einfallsebene. Soll ein zweiter Spiegel den Strahl senkrecht auffangen, kannst du r als dessen Normale nehmen.",
+    "questions": [
+      {
+        "q": "Was wird aus der Richtung (4, −1) bei Reflexion an y = 0?",
+        "choices": [
+          "(4, 1)",
+          "(−4, −1)",
+          "(−4, 1)"
+        ],
+        "why": "Die Komponente entlang der x-Achse bleibt erhalten. Der y-Anteil wechselt sein Vorzeichen."
+      },
+      {
+        "q": "Was passiert bei genau senkrechtem Einfall auf einen ebenen Spiegel?",
+        "choices": [
+          "Der Strahl läuft zurück.",
+          "Der Strahl läuft entlang des Spiegels.",
+          "Seine Richtung bleibt unverändert."
+        ],
+        "why": "Bei vₙ = v wird r = v − 2v = −v."
+      }
+    ]
+  },
+  {
+    "id": "impedanz",
+    "unit": "m2",
+    "title": "Zwei komplexe Widerstände",
+    "heading": "Parallele Impedanzen",
+    "level": "Aufbau",
+    "idea": "Verbinde die Formel für zwei parallele Impedanzen mit dem konjugierten Nenner. So findest du Realteil und Imaginärteil in einem Rechengang.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "Z₁ = 2 Ω     Z₂ = 2i Ω",
+        "speech": "Eine reelle und eine imaginäre Impedanz sind parallel geschaltet. Was ergibt sich zusammen?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.6,
+        "formula": "Z = Z₁ Z₂ / (Z₁ + Z₂)",
+        "speech": "Für zwei parallele Impedanzen teilst du das Produkt durch die Summe."
+      },
+      {
+        "start": 12.1,
+        "end": 17.3,
+        "formula": "Z = 4i / (2 + 2i) Ω",
+        "speech": "Im Zähler stehen vier i. Im Nenner steht zwei plus zwei i."
+      },
+      {
+        "start": 17.8,
+        "end": 23.2,
+        "formula": "(2 + 2i)(2 − 2i) = 8",
+        "speech": "Erweitere mit dem konjugierten Nenner. Unten erhältst du vier plus vier, also acht."
+      },
+      {
+        "start": 23.7,
+        "end": 29.1,
+        "formula": "4i · (2 − 2i) = 8 + 8i",
+        "speech": "Oben entsteht acht i minus acht mal i zum Quadrat. Das ergibt einen positiven Realteil."
+      },
+      {
+        "start": 29.6,
+        "end": 34.6,
+        "formula": "Z = (1 + i) Ω",
+        "speech": "Teile beide Teile durch acht. Realteil und Imaginärteil sind jeweils ein Ohm."
+      }
+    ],
+    "seconds": 35.5,
+    "code": "With[{a = 2, b = 2 I}, ReIm[(a b)/(a + b)]]",
+    "answer": "{1, 1}",
+    "extra": "Für zwei parallele Zweige addieren sich die Kehrwerte. Im Beispiel ist 1/Z = 1/2 + 1/(2i) = (1 − i)/2 in 1/Ω. Der Kehrwert ist (1 + i) Ω. Die Formel für das Produkt geteilt durch die Summe setzt Z₁ + Z₂ ≠ 0 voraus.",
+    "questions": [
+      {
+        "q": "Was ist die konjugierte Zahl zu 3 + 4i?",
+        "choices": [
+          "3 − 4i",
+          "−3 + 4i",
+          "−3 − 4i"
+        ],
+        "why": "Der Realteil bleibt unverändert. Nur der Imaginärteil wechselt das Vorzeichen."
+      },
+      {
+        "q": "Wie groß ist der Betrag von (1 + i) Ω?",
+        "choices": [
+          "√2 Ω",
+          "2 Ω",
+          "1 Ω"
+        ],
+        "why": "Realteil und Imaginärteil sind beide eins. Der Betrag ist die Wurzel aus der Summe ihrer Quadrate."
+      }
+    ]
+  },
+  {
+    "id": "wuerfelwinkel",
+    "unit": "m3",
+    "title": "Zwei Diagonalen, zwei Winkel?",
+    "heading": "Kleinerer Schnittwinkel",
+    "level": "Aufbau",
+    "idea": "Beim Winkel zwischen zwei Geraden darfst du einen Richtungspfeil umkehren. Bei zwei vorgegebenen Vektoren ist diese Entscheidung bereits gefallen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.5,
+        "formula": "a = (1, 1, 1)",
+        "speech": "Wir ziehen eine Raumdiagonale durch den Würfel und eine zweite durch seine Mitte."
+      },
+      {
+        "start": 6,
+        "end": 11.5,
+        "formula": "b = (−1, −1, 1)",
+        "speech": "Beim zweiten Pfeil wechseln die ersten beiden Vorzeichen. Beide Längen sind Wurzel drei."
+      },
+      {
+        "start": 12,
+        "end": 17.1,
+        "formula": "a · b = −1 − 1 + 1 = −1",
+        "speech": "Das Skalarprodukt ist negativ. Der Winkel zwischen den Pfeilen ist größer als neunzig Grad."
+      },
+      {
+        "start": 17.6,
+        "end": 23.2,
+        "formula": "α = arccos(−1/3) ≈ 109,47°",
+        "speech": "Teile durch das Produkt der Längen. Der Arkuskosinus liefert rund hundertneun Grad."
+      },
+      {
+        "start": 23.7,
+        "end": 28.9,
+        "formula": "−b = (1, 1, −1)",
+        "speech": "Eine Gerade hat keine feste Pfeilrichtung. Dreh den zweiten Pfeil einfach um."
+      },
+      {
+        "start": 29.4,
+        "end": 34.8,
+        "formula": "β = arccos(1/3) ≈ 70,53°",
+        "speech": "Der kleinere Schnittwinkel beträgt knapp einundsiebzig Grad. Zusammen sind es hundertachtzig Grad."
+      }
+    ],
+    "seconds": 35.7,
+    "code": "With[{a = {1, 1, 1}, b = {-1, -1, 1}}, N[{VectorAngle[a, b], VectorAngle[a, -b]}/Degree, 6]]",
+    "answer": "Ungefähr 109,471° und 70,5288°",
+    "extra": "Die beiden Geraden schneiden sich im Würfelmittelpunkt. Der kleinere Schnittwinkel β liegt zwischen 0 und 90 Grad. Berechne dafür den Betrag des Skalarprodukts im Zähler. Der Winkel zwischen zwei gerichteten Vektoren darf dagegen größer als 90 Grad sein.",
+    "questions": [
+      {
+        "q": "Zwei Richtungspfeile bilden 120°. Wie groß ist der kleinere Geradenwinkel?",
+        "choices": [
+          "60°",
+          "120°",
+          "30°"
+        ],
+        "why": "Drehe einen Pfeil um. Der Ergänzungswinkel ist 180° − 120° = 60°."
+      },
+      {
+        "q": "Was ist das Skalarprodukt senkrechter Richtungsvektoren?",
+        "choices": [
+          "0",
+          "1",
+          "−1"
+        ],
+        "why": "Der Kosinus von 90 Grad ist null. Beide Vektoren sollen von null verschieden sein."
+      }
+    ]
+  },
+  {
+    "id": "dreipunkte",
+    "unit": "m4",
+    "title": "Aus drei Punkten wird eine Ebene",
+    "heading": "Normalenvektor aus zwei Kanten",
+    "level": "Basis",
+    "idea": "Verwandle drei Punkte in zwei Richtungen und eine Normale. Nutze anschließend einen Punkt, um die rechte Seite der Ebenengleichung zu bestimmen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "A = (1, 0, 0)    B = (0, 2, 0)",
+        "speech": "Die Ebene schneidet jede Achse einmal. Wie findest du aus den Schnittpunkten ihre Gleichung?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.5,
+        "formula": "C = (0, 0, 2)",
+        "speech": "Starte zweimal in A. Ziehe seine Koordinaten von den anderen Punkten ab."
+      },
+      {
+        "start": 12,
+        "end": 17.2,
+        "formula": "u = (−1, 2, 0)   v = (−1, 0, 2)",
+        "speech": "Beide Kanten liegen in der Ebene. Wir suchen die gemeinsame Normale."
+      },
+      {
+        "start": 17.7,
+        "end": 23.1,
+        "formula": "u × v = (4, 2, 2)",
+        "speech": "Das Kreuzprodukt liefert vier, zwei, zwei. Seine Richtung bestimmt die Lage der Ebene."
+      },
+      {
+        "start": 23.6,
+        "end": 28.7,
+        "formula": "n = (2, 1, 1)",
+        "speech": "Halbiere alle Komponenten. Jetzt stehen die drei Koeffizienten deiner Gleichung fest."
+      },
+      {
+        "start": 29.2,
+        "end": 34.7,
+        "formula": "2x + y + z = 2",
+        "speech": "Setze A ein. Die rechte Seite ist zwei. Auch die anderen Punkte passen."
+      }
+    ],
+    "seconds": 35.6,
+    "code": "With[{a = {1, 0, 0}, b = {0, 2, 0}, c = {0, 0, 2}}, With[{n = Cross[b - a, c - a]/2}, {n, n.a, n.b, n.c}]]",
+    "answer": "{{2, 1, 1}, 2, 2, 2}",
+    "extra": "Berechne u = B − A und v = C − A. Da u × v ≠ 0, legen die drei Punkte genau eine Ebene fest. Die Probe 2 · 1 + 0 + 0 = 2 klappt für A. Für B bleibt nur y = 2 und für C nur z = 2. Die umgekehrte Reihenfolge im Kreuzprodukt kehrt alle Vorzeichen um.",
+    "questions": [
+      {
+        "q": "Welcher Punkt liegt auf 2x + y + z = 2?",
+        "choices": [
+          "(1, 1, −1)",
+          "(0, 1, 0)",
+          "(1, 1, 1)"
+        ],
+        "why": "Setze die Koordinaten ein. Die erste Wahl liefert 2 + 1 − 1 = 2."
+      },
+      {
+        "q": "Was passiert, wenn alle drei Punkte auf einer Geraden liegen?",
+        "choices": [
+          "Die Ebene ist nicht eindeutig.",
+          "Es gibt keine Ebene durch die Punkte.",
+          "Es gibt genau eine Ebene."
+        ],
+        "why": "Das Kreuzprodukt der Kanten ist null. Durch die Gerade kannst du beliebig viele Ebenen legen."
+      }
+    ]
+  },
+  {
+    "id": "wurzelh",
+    "unit": "m8",
+    "title": "Ableiten ohne Potenzregel",
+    "heading": "Differenzenquotient einer Wurzel",
+    "level": "Aufbau",
+    "idea": "Multipliziere eine Wurzeldifferenz mit der passenden Summe. Erst dadurch wird der Faktor sichtbar, den du für den Grenzwert kürzen darfst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.6,
+        "formula": "f(x) = √x     x₀ = 4",
+        "speech": "Wir suchen die Steigung der Wurzelfunktion bei vier. Geht das ohne Ableitungsregel?"
+      },
+      {
+        "start": 6.1,
+        "end": 11.2,
+        "formula": "(√(4 + h) − 2) / h",
+        "speech": "Der zweite Punkt liegt um h weiter rechts. Teile den Höhenunterschied durch h."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "h ≠ 0",
+        "speech": "Bei null stünde oben und unten null. Deshalb formen wir zuerst um."
+      },
+      {
+        "start": 17.4,
+        "end": 22.9,
+        "formula": "(√(4 + h) − 2)(√(4 + h) + 2)",
+        "speech": "Erweitere mit der passenden Summe. Differenz mal Summe ergibt eine Differenz von Quadraten."
+      },
+      {
+        "start": 23.4,
+        "end": 28.7,
+        "formula": "(4 + h) − 4 = h",
+        "speech": "Oben bleibt genau h. Unten steht derselbe Faktor. Jetzt darfst du kürzen."
+      },
+      {
+        "start": 29.2,
+        "end": 34.9,
+        "formula": "1 / (√(4 + h) + 2) → 1/4",
+        "speech": "Lass h gegen null gehen. Unten bleibt zwei plus zwei. Die Steigung ist ein Viertel."
+      }
+    ],
+    "seconds": 35.8,
+    "code": "Limit[1/(Sqrt[4 + h] + 2), h -> 0]",
+    "answer": "1/4",
+    "extra": "Für h ≠ 0 nahe null gilt nach dem Erweitern h / (h(√(4 + h) + 2)) = 1/(√(4 + h) + 2). Die rechte Seite ist bei h = 0 stetig. Allgemein ist die Ableitung von √x an jeder positiven Stelle x gleich 1/(2√x).",
+    "questions": [
+      {
+        "q": "Wie groß ist die Steigung von √x bei x = 9?",
+        "choices": [
+          "1/6",
+          "1/3",
+          "3"
+        ],
+        "why": "Die beiden Wurzeln im Nenner ergeben je drei. Eins durch sechs ist die gesuchte Steigung."
+      },
+      {
+        "q": "Womit vereinfachst du √(9 + h) − 3 im Zähler?",
+        "choices": [
+          "√(9 + h) + 3",
+          "√(9 + h) − 3",
+          "9 + h"
+        ],
+        "why": "Mit der zugehörigen Summe erhältst du beim Multiplizieren 9 + h − 9 = h."
+      }
+    ]
+  }
+]

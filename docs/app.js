@@ -246,12 +246,13 @@ async function boot(){
    const l=now()
    document.documentElement.style.setProperty('--accent',accent(l))
    document.title=l.heading+' · Lernstrom'
+   $('share').setAttribute('aria-label',test?'Täglichen Selbsttest teilen':'Video teilen')
    $('now').textContent=l.title
    $('prev').disabled=!stream.prev
    $('guide').innerHTML=ic('book',18)+(isMath(l)?'Rechenweg':'Erklärung')
    setQuizButton()
    updateSave();updateFilters();notes();sideStats()
-   const fragment=collection?.linked?mixLink(collection.ids,l.id):'#clip/'+l.id
+   const fragment=test?'#selbsttest':collection?.linked?mixLink(collection.ids,l.id):'#clip/'+l.id
    history.replaceState(null,'',location.pathname+location.search+fragment)
    player.load(l,dir)
  }
@@ -750,8 +751,8 @@ async function boot(){
    }
  }
  async function share(){
-   const url=new URL(location.href);url.search='';url.hash='clip/'+now().id
-   if(navigator.share){try{await navigator.share({title:now().title,url:url.href});return}catch(e){if(e.name==='AbortError')return}}
+   const url=new URL(location.href);url.search='';url.hash=test?'selbsttest':'clip/'+now().id
+   if(navigator.share){try{await navigator.share({title:test?'Lernstrom · Selbsttest':now().title,url:url.href});return}catch(e){if(e.name==='AbortError')return}}
    await copy(url.href)
  }
  function toggleSave(){

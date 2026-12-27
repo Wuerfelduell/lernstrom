@@ -1,0 +1,92 @@
+[
+  {
+    "id": "strahl",
+    "track": "quiz-38",
+    "offset": 0,
+    "prompt": "Spiegel y = 0. Aus (3, −2) wird …",
+    "choices": [
+      "(−3, 2)",
+      "(3, 2)",
+      "(−3, −2)"
+    ],
+    "correct": 1,
+    "note": "Nur der senkrechte Anteil kehrt um",
+    "question": "Drei nach rechts, zwei nach unten. Wie geht es am waagerechten Spiegel weiter?",
+    "solution": "Drei nach rechts und zwei nach oben. Der waagerechte Anteil bleibt gleich. Nur der senkrechte dreht sich um.",
+    "askEnd": 6.8,
+    "reveal": 10.6,
+    "duration": 18
+  },
+  {
+    "id": "impedanz",
+    "track": "quiz-38",
+    "offset": 18,
+    "prompt": "(2 + 2i) mal (2 − 2i) ergibt …",
+    "choices": [
+      "0",
+      "4",
+      "8"
+    ],
+    "correct": 2,
+    "note": "2² + 2² = 8",
+    "question": "Zwei plus zwei i mal die zweite Klammer, zwei minus zwei i. Was kommt heraus?",
+    "solution": "Acht. Die gemischten Terme heben sich auf. Vier plus vier ergibt acht.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.7
+  },
+  {
+    "id": "wuerfelwinkel",
+    "track": "quiz-38",
+    "offset": 34.7,
+    "prompt": "Pfeile bei 115°. Kleiner Winkel?",
+    "choices": [
+      "65°",
+      "75°",
+      "115°"
+    ],
+    "correct": 0,
+    "note": "180° − 115° = 65°",
+    "question": "Der Winkel zwischen zwei Pfeilen beträgt hundertfünfzehn Grad. Was ist der kleinere Geradenwinkel?",
+    "solution": "Fünfundsechzig Grad. Dreh einen Pfeil um und zieh hundertfünfzehn von hundertachtzig ab.",
+    "askEnd": 7,
+    "reveal": 10.8,
+    "duration": 17.9
+  },
+  {
+    "id": "dreipunkte",
+    "track": "quiz-38",
+    "offset": 52.6,
+    "prompt": "2x + y + z = 2. Schnitt mit z-Achse?",
+    "choices": [
+      "z = 1",
+      "z = 2",
+      "z = 4"
+    ],
+    "correct": 1,
+    "note": "x und y sind hier null",
+    "question": "Wo trifft die Ebene zweimal x plus Ypsilon plus z gleich zwei die senkrechte z-Achse?",
+    "solution": "Bei zwei. Setze für die ersten beiden Koordinaten null ein. Dann bleibt nur z gleich zwei.",
+    "askEnd": 6.6,
+    "reveal": 10.4,
+    "duration": 17.4
+  },
+  {
+    "id": "wurzelh",
+    "track": "quiz-38",
+    "offset": 70,
+    "prompt": "Steigung von √x an der Stelle 16?",
+    "choices": [
+      "1/4",
+      "4",
+      "1/8"
+    ],
+    "correct": 2,
+    "note": "1 / (4 + 4) = 1/8",
+    "question": "Wie groß ist die Steigung der Wurzelfunktion an der Stelle sechzehn?",
+    "solution": "Ein Achtel. Beide Wurzeln im Nenner ergeben vier. Eins durch vier plus vier in Klammern ergibt ein Achtel.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 18.9
+  }
+]

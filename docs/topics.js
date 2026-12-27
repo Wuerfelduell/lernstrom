@@ -4,6 +4,16 @@ import {sheetMatch,worksheets} from './rounds.js'
 // A clip can bridge hand calculation, the same method in Mathematica and
 // an application. Nearby entries give preference to closely related skills.
 export const clusters=[
+ ['Sitzordnung Kreis Permutation Rundtisch Anordnungen Fakultät Rotation Drehung','rundtisch sitzplan pascal'],
+ ['Part Mathematica Spalten Zeilen einzelne Elemente wählen Listenzugriff Index All','teile produkt skalar transpose pistelle'],
+ ['Scheinlösung Wurzelgleichung Quadrieren Probe Lösungen auswählen Select Kandidaten Vorzeichen','scheinloesung annehmen regel gleichheit'],
+ ['Taylorpolynom Logarithmus Entwicklungspunkt Entwicklung Näherung um eins Linearisierung','entwicklung taylor reihe tangente'],
+ ['Phasenwinkel Additionstheorem Sinus Kosinus Schwingung Amplitude Zeigerdarstellung','zeiger amplitude phase polar wellenbild'],
+ ['Spiegel Reflexion Lichtstrahl Einfall Lot Normalanteil Ausfallswinkel Vektor','strahl spiegelebene projektion schatten'],
+ ['Impedanz komplexer Widerstand Parallelschaltung Realteil Imaginärteil Konjugation','impedanz konjugiert reellimag quotientpolar'],
+ ['Raumdiagonalen Würfel Schnittwinkel stumpf spitz Ergänzungswinkel Skalarprodukt','wuerfelwinkel winkel gradmass skalar'],
+ ['Drei Punkte Ebenengleichung Koordinatenform Normale Kanten Kreuzprodukt','dreipunkte kreuz ebene schatten'],
+ ['Wurzel ableiten Definition der Ableitung h Methode Differenzenquotient rationalisieren erweitern','wurzelh tangente kette grenzwert annehmen'],
  ['Wahrheitstabelle Implikation Umkehrschluss Kontraposition Equivalent TautologyQ Logik','logiktest dnf demorgan gleichheit'],
  ['Winkel VectorAngle Degree Gradmaß Bogenmaß Radiant Grad Umrechnung','gradmass winkel sinus arcsin'],
  ['Betrag Annahmen Wurzel Quadrat vereinfachen Vorzeichen FullSimplify Assumptions Abs','annehmen betrag umkehrung vorzeichen'],

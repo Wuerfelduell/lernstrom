@@ -20,13 +20,16 @@ async function main(){
  const v=p.locator('#film')
  const ready=()=>p.waitForFunction(()=>{
     const v=document.querySelector('video')
-    return v.currentSrc.includes('/'+location.hash.split('/').pop()+'.mp4')&&v.readyState>=2&&!v.seeking&&v.videoWidth>0
+    const active=location.hash==='#selbsttest'?v.currentSrc.includes('/media/'):v.currentSrc.includes('/'+location.hash.split('/').pop()+'.mp4')
+    return active&&v.readyState>=2&&!v.seeking&&v.videoWidth>0
  })
  async function question(j,n){
    await p.waitForFunction(text=>document.getElementById('quiz').textContent.trim()===text,j+' / '+n)
    await ready()
    await p.waitForFunction(()=>document.querySelector('#filmQuiz').dataset.phase==='ask')
-   return lessons.find(l=>l.id===new URL(p.url()).hash.split('/').pop())
+   assert.equal(new URL(p.url()).hash,'#selbsttest')
+   const src=await v.evaluate(e=>e.currentSrc)
+   return lessons.find(l=>src.includes('/'+l.id+'.mp4'))
  }
  const snap=(name)=>p.screenshot({path:'studio/out/self-'+name+'-'+engine+'.png'})
  async function answer(l,correct){
@@ -116,6 +119,11 @@ async function main(){
    await p.goto(base+'?smoke#selbsttest')
    const direct=await question(1,5)
    assert.equal(direct.id,used[0])
+   await p.reload()
+   assert.equal((await question(1,5)).id,direct.id)
+   await p.evaluate(()=>Object.defineProperty(navigator,'share',{value:data=>{window.sharedTest=data;return Promise.resolve()}}))
+   await act('share')
+   assert.equal(await p.evaluate(()=>window.sharedTest.url),base+'#selbsttest')
    await p.setViewportSize({width:1440,height:900})
    await snap('desktop')
    await p.setViewportSize({width:390,height:844})
