@@ -31,25 +31,29 @@ export function shuffle(items,rng=Math.random){
   return list
 }
 export function matches(lesson,filter){
-  return filter==='all'||lesson.unit===filter||(filter==='mathe'&&/^m[1-9]$/.test(lesson.unit))
+  const manual=/^m[1-9]$/.test(lesson.unit)
+  return filter==='all'||lesson.unit===filter||(filter==='mathe'&&manual)||(filter==='pruefung'&&(manual||lesson.unit==='cas'))
+}
+// Spread less frequent subjects throughout the queue, while avoiding a run
+// of the same maths unit when others are still available.
+function mix(pool){
+  const math=pool.filter(l=>matches(l,'mathe')),cas=pool.filter(l=>l.unit==='cas')
+  const others=pool.filter(l=>!matches(l,'pruefung'))
+  const groups=[math,cas,others],size=groups.map(g=>g.length),ordered=[]
+  const countdown=[math.length?0:Infinity,...[cas,others].map((g,k)=>g.length?(k ? .68 : .27)*pool.length/g.length:Infinity)]
+  while(ordered.length<pool.length){
+    const n=countdown.indexOf(Math.min(...countdown)),g=groups[n]
+    const first=g.findIndex(l=>l.unit!==ordered.at(-1)?.unit)
+    ordered.push(...g.splice(Math.max(0,first),1))
+    countdown[n]=g.length?countdown[n]+pool.length/size[n]:Infinity
+  }
+  return ordered
 }
 export function round(lessons,filter,date,cycle=0,last=''){
   const rng=randomFrom([date,filter,cycle].join('/'))
   const pool=shuffle(lessons.filter(l=>matches(l,filter)),rng)
   if(!pool.length)return []
-  let ordered=[]
-  if(filter==='all'){
-    const math=pool.filter(l=>matches(l,'mathe')),cas=pool.filter(l=>l.unit==='cas')
-    const others=pool.filter(l=>l.unit!=='cas'&&!matches(l,'mathe'))
-    // A maths clip opens the mix. Rotate topics within each pass without hiding any lesson.
-    while (math.length||cas.length||others.length){
-      if (math.length)ordered.push(math.shift())
-      if (cas.length)ordered.push(cas.shift())
-      if (math.length)ordered.push(math.shift())
-      if (math.length)ordered.push(math.shift())
-      if (others.length)ordered.push(others.shift())
-    }
-  }else ordered=pool
+  const ordered=['all','pruefung','mathe'].includes(filter)?mix(pool):pool
   if(ordered[0].id===last&&ordered.length>1){
     const j=Math.max(1,ordered.findIndex(x=>x.id!==last&&matches(x,'mathe')))
     ;[ordered[0],ordered[j]]=[ordered[j],ordered[0]]
@@ -85,7 +89,7 @@ export const initial=()=>({version:1,saved:[],days:[],seen:{},answers:{},film:{}
 export const speeds=[.75,1,1.25,1.5,1.75,2]
 export function sanitize(src,lessons){
   if(!src||src.version!==1)throw Error('Ungültiges Format')
-  const s=initial(),ids=new Set(lessons.map(l=>l.id)),units=new Set(lessons.map(l=>l.unit).concat(['all','mathe']))
+  const s=initial(),ids=new Set(lessons.map(l=>l.id)),units=new Set(lessons.map(l=>l.unit).concat(['all','mathe','pruefung']))
   const arr=x=>Array.isArray(x)?x:[]
   const validDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&dateKey(new Date(x+'T12:00:00'))===x
   const count=x=>Number.isSafeInteger(x)&&x>=0&&x<1e8?x:0

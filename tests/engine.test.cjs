@@ -3,6 +3,21 @@ const assert=require('node:assert/strict')
 const {lessons,units}=require('../studio/catalog.cjs')
 const {round,Stream,dateKey,yesterday,streak,matches,initial,sanitize,recordAnswer,shuffle}=require('../docs/engine.js')
 const {exercise}=require('../docs/practice.js')
+const {searchIndex,related}=require('../docs/topics.js')
+test('Related videos and search alternate notation, with no links out of the selected pool',()=>{
+ const active=lessons.filter(l=>l.quiz)
+ const search=searchIndex(active,units)
+ const ids=q=>active.filter(search(q)).map(l=>l.id)
+ for(const query of ['Gauß','gauss','LGS','Zeilenumformung'])assert.ok(ids(query).includes('gauss'),query)
+ assert.ok(ids('x^2').includes('extrem'))
+ assert.ok(ids('√2').includes('newton'))
+ for(const l of active){
+   const list=related(l,active,{},'2027-01-03')
+   assert.ok(list.length<=3&&!list.some(m=>m.id===l.id))
+   assert.equal(new Set(list.map(m=>m.id)).size,list.length)
+   assert.deepEqual(related(l,[l],{},'2027-01-04'),[])
+ }
+})
 test('Every active clip includes a self-contained question, pause and explanation',()=>{
  for(const l of lessons.filter(l=>!['mm','chem'].includes(l.unit))){
    const q=l.quiz
@@ -13,7 +28,7 @@ test('Every active clip includes a self-contained question, pause and explanatio
  }
 })
 test('A complete daily pass has every lesson exactly once, with sane cycle transitions',()=>{
- for(const f of ['all','mathe',...Object.keys(units)]){
+ for(const f of ['all','pruefung','mathe',...Object.keys(units)]){
   const pool=lessons.filter(l=>matches(l,f))
   if(!pool.length)continue
   for(let day=1;day<=30;day++){
@@ -38,6 +53,14 @@ test('Sharable link plays first exactly once. No runaway history.',()=>{
   for(let j=0;j<600;j++)s.go(1)
   assert.ok(s.ids.length<170+lessons.length)
  }
+})
+test('Exam filter includes both formats. One-subject offline sets always advance.',()=>{
+ const L=lessons.filter(l=>!['mm','chem'].includes(l.unit))
+ const questions=round(L,'pruefung','2027-01-03')
+ assert.ok(questions.some(id=>L.find(l=>l.id===id).unit==='cas'))
+ assert.ok(questions.every(id=>matches(L.find(l=>l.id===id),'pruefung')))
+ assert.ok(matches(L.find(l=>l.id===questions[0]),'mathe'))
+ for(const l of L)assert.deepEqual(round([l],'all','2027-01-01'),[l.id])
 })
 test('Dates handle leap days and daylight changes using local time',()=>{
  assert.equal(yesterday('2024-03-01'),'2024-02-29')

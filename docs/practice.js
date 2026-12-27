@@ -62,6 +62,50 @@ export function exercise(lesson,date,n=0){
       return answers('Das Rad mit 20 Zähnen dreht sich '+k*x*100+' Mal pro Minute. Wie oft dreht sich das angetriebene Rad mit '+k*20+' Zähnen in dieser Zeit?',x*100,k*x*100,k*k*x*100,'Das große Rad hat '+k+'-mal so viele Zähne. Teile die Eingangsdrehzahl durch '+k+'.')
     }
     case 'viertakt':return answers('Wie viele Arbeitstakte pro Minute hat ein einzelner Viertaktzylinder bei '+x*600+' Kurbelwellenumdrehungen pro Minute?',x*300,x*600,x*150,'In jedem Zyklus mit zwei Umdrehungen gibt es einen Arbeitstakt. Teile durch zwei.')
+    case 'rang':{
+      const k=choose([0,1])
+      return answers('Wie viele Lösungen hat x + y = '+x+' zusammen mit 2x + 2y = '+(2*x+k)+'?',k?'Keine':'Unendlich viele',k?'Unendlich viele':'Keine','Genau eine','Subtrahiere die doppelte erste Zeile. Es bleibt 0 = '+k+'. '+(k?'Das ist ein Widerspruch.':'Beide beschreiben dieselbe Gerade.'))
+    }
+    case 'gerade':return answers('Für welche Schrittzahl t schneidet z(t) = '+x+' + '+y+'t die Ebene z = '+(x+2*y)+'?',2,3,4,'Nach Abziehen von '+x+' bleibt '+(2*y)+'. Teile durch '+y+'.')
+    case 'grenzwert':return answers('Welchen Grenzwert hat (x² − '+x*x+') / (x − '+x+') für x → '+x+'?',2*x,x,0,'Kürze x − '+x+' und setze in x + '+x+' ein.')
+    case 'kette':return answers('Was ist die Steigung von sin('+x+'x) im Ursprung?',x,1,0,'Die Ableitung lautet '+x+' cos('+x+'x). Bei null ist der Kosinus eins.')
+    case 'summe':{
+      const n=x*(x+1)/2
+      return answers('Was ist Sum[k^2, {k, 1, '+x+'}]?',n*(2*x+1)/3,n,n*n,'Berechne die ersten '+x+' Quadrate einzeln und addiere sie. Die Summe ist '+n*(2*x+1)/3+'.')
+    }
+    case 'parameter':return answers('Für welches a ist (a − '+x+')y = '+y+' unlösbar?',x,-x,x+1,'Bei a = '+x+' wird die linke Seite für jedes y zu null.')
+    case 'inverse':return answers('Die Scherung addiert das Doppelte der Höhe zur x-Koordinate. Welcher x-Wert gehört vor der Scherung zu ('+(x+2*y)+', '+y+')?',x,x+2*y,x+4*y,'Subtrahiere von '+(x+2*y)+' zweimal '+y+'. Die Höhe bleibt gleich.')
+    case 'produkt':return answers('Welches Skalarprodukt ergibt die Zeile ('+x+', '+y+') mit der Spalte (1, 3)ᵀ?',x+3*y,x+y,x+2*y,'Rechne '+x+' · 1 + '+y+' · 3.')
+    case 'konjugiert':return answers('Welches Produkt erhältst du aus '+x+' + '+y+'i und der konjugierten Zahl?',x*x+y*y,x*x-y*y,2*x*x+y*y,'Die gemischten Terme heben sich auf. Übrig bleiben '+x*x+' + '+y*y+'.')
+    case 'periode':return answers('Kleinste positive Periode in Sekunden von sin('+(2*x)+'t), wenn t in Sekunden läuft?','π/'+x,'π/'+(2*x),'π/'+(x+1),'Teile 2π durch '+(2*x)+' und kürze mit zwei.')
+    case 'sitzplan':{
+      const k=int(4,8),n=Array.from({length:k-1},(_,i)=>i+1).reduce((a,b)=>a*b,1)
+      return answers(k+' Personen in einer Reihe, ein bestimmtes Paar sitzt zusammen. Wie viele Anordnungen?',2*n,n,k*n,'Behandle das Paar als einen Block. Es gibt '+n+' Anordnungen der '+(k-1)+' Einheiten und jeweils zwei Reihenfolgen innerhalb des Paars.')
+    }
+    case 'demorgan':{
+      const a=int(0,1),b=int(0,1),v=choose([true,false]),c=Number(!(v?a&&b:a||b))
+      return answers('A = '+a+', B = '+b+'. Welchen Wert hat ¬(A '+(v?'∧':'∨')+' B)?',c,1-c,'Unbestimmt','Die Klammer liefert '+(1-c)+'. Die Negation kehrt das Ergebnis um.')
+    }
+    case 'kreuz':return answers('Zwei Kanten sind ('+2*x+', 0, 0) und (1, '+y+', 0). Wie groß ist das zugehörige Dreieck?',x*y,2*x*y,4*x*y,'Das Kreuzprodukt hat die Länge '+(2*x*y)+'. Halbiere diese Zahl.')
+    case 'spiegel':return answers('Ein Punkt bei y = '+(x+2*y)+' wird an der Geraden y = '+x+' gespiegelt. Neue Höhe?',x-2*y,x+2*y,x-y,'Vom Ausgangspunkt geht es zweimal '+2*y+' Schritte nach unten.')
+    case 'pascal':{
+      const k=int(4,10),n=k*(k-1)/2
+      return answers('Welcher Wert steht in Zeile '+k+' des Pascalschen Dreiecks an dritter Stelle, wenn die Spitze Zeile null ist?',n,k,2*n,'Der Binomialkoeffizient für zwei aus '+k+' ist '+k+' · '+(k-1)+' / 2 = '+n+'.')
+    }
+    case 'schachtel':{
+      const k=2*(x+y),s=2*x,v=s*s*y
+      return answers('Quadrat mit Seite '+k+' cm. Du schneidest an jeder Ecke ein Quadrat mit Seite '+y+' cm weg und faltest hoch. Volumen in cm³?',v,(k-y)**2*y,v*2,'Bodenkante '+k+' − 2 · '+y+' = '+s+' cm. Multipliziere ihr Quadrat mit der Höhe '+y+' cm.')
+    }
+    case 'erloes':{
+      const p=2*(x+y)
+      return answers('Preis p(t) = '+p+' − t in Euro. Welcher Absatz t maximiert den Erlös bei 0 ≤ t ≤ '+p+'?',x+y,p,x+y+1,'Die Ableitung ist '+p+' − 2t. Sie wechselt bei '+(x+y)+' von Plus zu Minus.')
+    }
+    case 'extrem':{
+      const s=choose([true,false]),n=2*x+(s?1:0)
+      return answers('Welche Art von Punkt hat f(t) = (t − '+y+')^'+n+' bei t = '+y+'?',s?'Terrassenpunkt':'Tiefpunkt','Hochpunkt',s?'Tiefpunkt':'Terrassenpunkt',s?'Die Potenz ist ungerade und größer als eins. Die Kurve steigt auf beiden Seiten mit waagrechter Tangente in der Mitte.':'Die gerade Potenz ist nie negativ und erreicht dort null.')
+    }
+    case 'newton':return answers('Newton für t² − '+(x*x-2*x+2*x*y)+' = 0 vom Startwert '+x+'. Was ist der nächste Wert?',x-1+y,x+y+1,x+y,'Setze in (t + c/t) / 2 mit c = '+(x*x-2*x+2*x*y)+' ein. Der neue Wert ist '+(x-1+y)+'.')
+    case 'ableitung':return answers('Was ergibt D[t^2 + '+x+' t, t] /. t -> '+y+'?',2*y+x,2*y,2*y+x+1,'Die Ableitung ist 2t + '+x+'. Setze anschließend '+y+' ein.')
     default:return null
   }
 }

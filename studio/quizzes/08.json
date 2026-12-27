@@ -1,0 +1,92 @@
+[
+  {
+    "id": "schachtel",
+    "track": "quiz-08",
+    "offset": 0,
+    "prompt": "Du schneidest je 1 cm weg. Wie groß ist das Volumen beim 12-cm-Quadrat?",
+    "choices": [
+      "100 cm³",
+      "121 cm³",
+      "144 cm³"
+    ],
+    "correct": 0,
+    "note": "1 · (12 − 2)² = 100 cm³",
+    "question": "Gleicher Karton, aber nur ein Zentimeter je Ecke. Wie viel passt jetzt hinein?",
+    "solution": "Hundert Kubikzentimeter. Der Boden misst zehn mal zehn Zentimeter, die Höhe genau einen.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17.6
+  },
+  {
+    "id": "erloes",
+    "track": "quiz-08",
+    "offset": 17.6,
+    "prompt": "p(x) = 20 − 0,1x. Welchen Erlös bringen 60 Karten?",
+    "choices": [
+      "840 €",
+      "1 200 €",
+      "360 €"
+    ],
+    "correct": 0,
+    "note": "60 · (20 − 6) = 840",
+    "question": "Das Kino verkauft sechzig Karten. Wie hoch ist der Erlös jetzt?",
+    "solution": "Achthundertvierzig Euro. Sechzig Karten zu jeweils vierzehn Euro. Das liegt unter dem Maximum.",
+    "askEnd": 5.6,
+    "reveal": 9.4,
+    "duration": 16.9
+  },
+  {
+    "id": "extrem",
+    "track": "quiz-08",
+    "offset": 34.5,
+    "prompt": "f′ ist links von a positiv und rechts negativ. Was hat die stetige Funktion bei a?",
+    "choices": [
+      "Tiefpunkt",
+      "Terrassenpunkt",
+      "Hochpunkt"
+    ],
+    "correct": 2,
+    "note": "Erst steigend, dann fallend",
+    "question": "Vor der Stelle ist die Steigung positiv, danach negativ. Was entsteht hier?",
+    "solution": "Ein Hochpunkt. Erst gehst du bergauf, dann bergab. Dazwischen liegt der Gipfel.",
+    "askEnd": 6.1,
+    "reveal": 9.9,
+    "duration": 16.8
+  },
+  {
+    "id": "newton",
+    "track": "quiz-08",
+    "offset": 51.3,
+    "prompt": "f(x) = x² − 9. Wo landest du von x₀ = 5 nach einem Schritt?",
+    "choices": [
+      "4,5",
+      "3,4",
+      "3"
+    ],
+    "correct": 1,
+    "note": "5 − 16 / 10 = 3,4",
+    "question": "Jetzt geht es um die Wurzel aus neun. Wo landest du von fünf aus nach einem Schritt?",
+    "solution": "Bei drei Komma vier. Zieh von fünf den Funktionswert sechzehn geteilt durch die Steigung zehn ab.",
+    "askEnd": 6.4,
+    "reveal": 10.2,
+    "duration": 17.8
+  },
+  {
+    "id": "ableitung",
+    "track": "quiz-08",
+    "offset": 69.1,
+    "prompt": "Was liefert D[x^3, x] /. x -> 2 in Mathematica?",
+    "choices": [
+      "8",
+      "6",
+      "12"
+    ],
+    "correct": 2,
+    "note": "3 · 2² = 12",
+    "question": "Was bekommst du, wenn du die dritte Potenz ableitest und dann zwei einsetzt?",
+    "solution": "Zwölf. Erst kommt dreimal x zum Quadrat. Mit der Zwei wird daraus drei mal vier.",
+    "askEnd": 6.3,
+    "reveal": 10.1,
+    "duration": 17.1
+  }
+]

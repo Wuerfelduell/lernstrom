@@ -1,7 +1,7 @@
-const VERSION='lernstrom-shell-6632d64853a5f195'
+const VERSION='lernstrom-shell-0e0b4df943210780'
 const FAVORITES='lernstrom-saved-v1'
 const SCOPE=self.registration.scope
-const URLS=["app.js","engine.js","film-quiz.js","icon-192.png","icon-512.png","icons.js","index.html","library.json","manifest.webmanifest","mark.svg","panels.css","phone.css","player.js","practice.js","style.css"]
+const URLS=["app.js","engine.js","film-quiz.js","icon-192.png","icon-512.png","icons.js","index.html","library.json","manifest.webmanifest","mark.svg","panels.css","phone.css","player.js","practice.js","style.css","topics.js"]
 const core=URLS.concat(['','fonts/manrope.woff2','fonts/space-grotesk.woff2','fonts/ibm-plex-mono.woff2']).map(s=>new URL(s,SCOPE).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const shell=await caches.open(VERSION)

@@ -1,7 +1,8 @@
 import {icon as ic} from './icons.js'
 import {makePlayer} from './player.js'
-import {dateKey, secondsText, Stream, streak, sanitize, cleanText, initial, shuffle, activeDay, recordAnswer, recordFilm, matches, randomFrom} from './engine.js'
+import {dateKey, secondsText, Stream, streak, sanitize, initial, shuffle, activeDay, recordAnswer, recordFilm, matches, randomFrom} from './engine.js'
 import {exercise} from './practice.js'
+import {searchIndex,related} from './topics.js'
 const $=id=>document.getElementById(id)
 const storeName='lernstrom-v1'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -19,6 +20,7 @@ async function boot(){
  let connected=navigator.onLine&&!catalog.headers.has('X-Lernstrom-Offline')
  const lib=await catalog.json()
  const {lessons,units,palettes}=lib
+ const searchFor=searchIndex(lessons,units)
  const allLessons=lessons.concat(lib.archive||[])
  const byId=new Map(lessons.map(l=>[l.id,l]))
  const mediaURL=l=>new URL('./media/'+l.id+'.mp4?v='+l.rev,location.href).href
@@ -38,8 +40,8 @@ async function boot(){
  const hasVideo=k=>pool().some(l=>matches(l,k))
  const isMath=l=>matches(l,'mathe')||l.unit==='cas'
  const unit=l=>units[l.unit], accent=l=>palettes[unit(l)[2]][0]
- const filters={all:'Alle Fächer',mathe:'Mathe I',...Object.fromEntries(Object.entries(units).map(([k,v])=>[k,v[1]]))}
- const primaryFilters=['all','mathe',...Object.keys(units).filter(k=>!/^m[1-9]$/.test(k))]
+ const filters={all:'Alle Fächer',pruefung:'Beide Prüfungen',mathe:'Mathe I',...Object.fromEntries(Object.entries(units).map(([k,v])=>[k,v[1]]))}
+ const primaryFilters=['all','pruefung','mathe',...Object.keys(units).filter(k=>!/^m[1-9]$/.test(k))]
  let state=initial(),warn=false
  try{const x=localStorage.getItem(storeName);if(x)state=sanitize(JSON.parse(x),allLessons)}catch{warn=true}
  if(!filters[state.settings.filter])state.settings.filter='all'
@@ -109,7 +111,7 @@ async function boot(){
  function updateFilters(){
    $('pickSmall').innerHTML='<span>'+(connected?'':'Offline · ')+esc(filters[stream.filter])+'</span>'+ic('next',15)
    $('quick').innerHTML='<div class="kicker">'+(connected?'Im Feed':'Offline')+'</div>'+primaryFilters.filter(hasVideo).map(k=>{
-     const tone=k==='all'?'#86f2d3':k==='mathe'?'#c5a5ff':palettes[units[k][2]][0]
+     const tone=k==='all'?'#86f2d3':k==='pruefung'?'#fff':k==='mathe'?'#c5a5ff':palettes[units[k][2]][0]
      const selected=k===stream.filter||k==='mathe'&&/^m[1-9]$/.test(stream.filter)
      return btn('choose','<span class="point" style="--dot:'+tone+'"></span>'+esc(filters[k]),'','data-key="'+k+'" aria-pressed="'+selected+'"')
    }).join('')
@@ -194,7 +196,9 @@ async function boot(){
    const l=now()
    const cue=s=>btn('cue','<span>'+secondsText(s.start)+'</span><span><b>'+esc(s.formula)+'</b>'+esc(s.speech)+'</span>','cue','data-time="'+s.start+'"')
    const tail=l.quiz?btn('filmquiz',ic('quiz',18)+'Quiz im Video · '+secondsText(l.quiz.start),'ghost wide')+'<details class="solution"><summary>Auflösung nachlesen</summary><h3>'+esc(l.quiz.prompt)+'</h3><p>'+esc(l.quiz.solution)+'</p></details>':''
-   modal('guide',l.heading,'<p>'+esc(l.idea)+'</p>'+btn('steps',ic('feed',18)+'Schritt für Schritt','ghost wide')+switcher(l)+'<hr><div class="pair"><h3>Im Video</h3>'+btn('quiz',ic('quiz',16)+'Extra-Quiz','link-btn')+'</div>'+l.scenes.map(cue).join('')+tail+btn('quiz','Weiterüben '+ic('arrow',19),'primary wide'),keep)
+   const more=related(l,pool(),state.seen,dateKey())
+   const links=more.length?'<hr><h3>Passende Videos</h3>'+more.map(row).join(''):''
+   modal('guide',l.heading,'<p>'+esc(l.idea)+'</p>'+btn('steps',ic('feed',18)+'Schritt für Schritt','ghost wide')+switcher(l)+'<hr><div class="pair"><h3>Im Video</h3>'+btn('quiz',ic('quiz',16)+'Extra-Quiz','link-btn')+'</div>'+l.scenes.map(cue).join('')+tail+btn('quiz','Weiterüben '+ic('arrow',19),'primary wide')+links,keep)
  }
  function steps(index=0){
    const l=now(),len=l.scenes.length
@@ -241,8 +245,8 @@ async function boot(){
      const math=listFilter==='mathe'||/^m[1-9]$/.test(listFilter)
      if(math)selected.push(...Object.keys(units).filter(x=>/^m[1-9]$/.test(x)))
      $('chips').innerHTML=chips(selected,'libraryFilter',listFilter)
-     const words=cleanText(search.trim()).split(/\s+/)
-     rows=lessons.filter(l=>matches(l,listFilter)&&words.every(w=>cleanText([l.title,l.idea,l.heading,l.extra,l.code,unit(l)[1],...l.scenes.map(s=>s.formula)].join(' ')).includes(w)))
+     const fits=searchFor(search)
+     rows=lessons.filter(l=>matches(l,listFilter)&&fits(l))
    }
    if(mode==='saved')rows=state.saved.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)

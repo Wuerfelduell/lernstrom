@@ -1,0 +1,92 @@
+[
+  {
+    "id": "parameter",
+    "track": "quiz-06",
+    "offset": 0,
+    "prompt": "Bei welchem a darfst du in (a − 4)y = 7 nicht dividieren?",
+    "choices": [
+      "0",
+      "7",
+      "4"
+    ],
+    "correct": 2,
+    "note": "a − 4 = 0  ⇒  a = 4",
+    "question": "Welchen Wert musst du vor dem Teilen gesondert untersuchen?",
+    "solution": "Die Vier. Der Faktor vor der Unbekannten verschwindet. Null mal eine Zahl kann nie sieben ergeben.",
+    "askEnd": 5.1,
+    "reveal": 8.9,
+    "duration": 16.4
+  },
+  {
+    "id": "inverse",
+    "track": "quiz-06",
+    "offset": 16.4,
+    "prompt": "Wohin muss (5, 2) zurück, wenn zuvor x ↦ x + 2y galt?",
+    "choices": [
+      "(1, 2)",
+      "(3, 2)",
+      "(9, 2)"
+    ],
+    "correct": 0,
+    "note": "5 − 2 · 2 = 1",
+    "question": "Der verschobene Punkt liegt bei fünf und zwei. Wo lag er vor der Verschiebung?",
+    "solution": "Bei eins und zwei. Zieh von der Fünf zweimal die Höhe ab. Die Höhe bleibt zwei.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 16.8
+  },
+  {
+    "id": "produkt",
+    "track": "quiz-06",
+    "offset": 33.2,
+    "prompt": "Zeile (3, 2) mal Spalte (1, 4)ᵀ. Welcher Eintrag entsteht?",
+    "choices": [
+      "8",
+      "11",
+      "10"
+    ],
+    "correct": 1,
+    "note": "3 · 1 + 2 · 4 = 11",
+    "question": "Multipliziere diese Zeile mit dieser Spalte. Welchen Eintrag bekommst du?",
+    "solution": "Elf. Drei mal eins ergibt drei, zwei mal vier ergibt acht. Addiere die beiden Ergebnisse.",
+    "askEnd": 5.3,
+    "reveal": 9.1,
+    "duration": 16
+  },
+  {
+    "id": "konjugiert",
+    "track": "quiz-06",
+    "offset": 49.2,
+    "prompt": "Welcher Faktor zu 2 + 5i ist der konjugierte Nenner?",
+    "choices": [
+      "−2 − 5i",
+      "2 + 5i",
+      "2 − 5i"
+    ],
+    "correct": 2,
+    "note": "(2 + 5i)(2 − 5i) = 29",
+    "question": "Der neue Nenner ist zwei plus fünf i. Womit erweiterst du?",
+    "solution": "Mit zwei minus fünf i. Nur beim Imaginärteil wechselt das Vorzeichen. Unten bleibt neunundzwanzig.",
+    "askEnd": 5.4,
+    "reveal": 9.2,
+    "duration": 16.3
+  },
+  {
+    "id": "periode",
+    "track": "quiz-06",
+    "offset": 65.5,
+    "prompt": "Wie groß ist die Periode von 7 sin(8t)?",
+    "choices": [
+      "π / 4",
+      "π / 7",
+      "4π"
+    ],
+    "correct": 0,
+    "note": "2π / 8 = π / 4",
+    "question": "Ändere die Amplitude auf sieben und die Kreisfrequenz auf acht. Welche Periode folgt daraus?",
+    "solution": "Ein Viertel von Pi. Teile zweimal Pi durch acht. Die Sieben spielt hier keine Rolle.",
+    "askEnd": 5.8,
+    "reveal": 9.6,
+    "duration": 16.5
+  }
+]

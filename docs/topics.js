@@ -1,0 +1,64 @@
+import {cleanText,randomFrom,shuffle} from './engine.js'
+
+// A clip can bridge hand calculation, the same method in Mathematica and
+// an application. Nearby entries give preference to closely related skills.
+export const clusters=[
+ ['Lineare Gleichungssysteme LGS Zeilenumformung Gauß Gauss Matrix Rang Lösbarkeit','gauss rang parameter linsolve schnitt'],
+ ['Matrizen Vektoren linear unabhängig singulär Determinante Invertierbarkeit','parameter determinante inverse produkt transpose spat'],
+ ['Ebenengleichung Raumgeometrie Normalvektor Lotfuß parallel Schnittpunkt Abstand','gerade ebene spiegel parallel punktlinie schnitt'],
+ ['Vektorrechnung Winkel Orthogonalität Fläche Orientierung Vektorprodukt','projektion winkel kreuz spat moment'],
+ ['Drehmoment Kraft Hebelgesetz Statik Gleichgewicht','hebel moment freischnitt rolle schwerpunkt'],
+ ['Kraft Druck Mechanik hydrostatisch Wassersäule Energie Arbeit','druck rolle hebel feder'],
+ ['Zylinder Motor Antrieb Maschinenbau Mechanik Drehzahl','viertakt zahnrad rolle'],
+ ['Werkstoffkunde Metall Kristallgitter Elementarzelle','gitter defekt hebelregel'],
+ ['Wurzeln Drehung Polarform Betrag Argument imaginäre Zahl Gaußsche Zahlenebene','drehung wurzeln polar konjugiert'],
+ ['Trigonometrie Winkel Sinus Kosinus Cosinus Schwingung Frequenz Phasenverschiebung','sinus periode amplitude phase kette'],
+ ['Kombinatorik Permutation Fakultät Anordnung Binomialkoeffizient','sitzplan pascal'],
+ ['Zahlensysteme Stellenwert Nachkommastelle Ziffern Zahlenbasis','binaer pistelle'],
+ ['Aussagenlogik Negation Mengenlehre Vereinigung Disjunktion Konjunktion','demorgan mengen dnf'],
+ ['Gleichungen Ungleichungen Lösungsmenge Definitionsmenge Betragsfunktion','betrag ungleichung gleichheit logarithmus'],
+ ['Wachstum Exponentialfunktion Logarithmen Substitution','logarithmus exponent halbwert'],
+ ['Definitionsbereich Bruchfunktion gebrochen rational Asymptote Lücke Definitionslücke','polstelle grenzwert asymptote ungleichung'],
+ ['Grenzwert Limit unbestimmter Ausdruck Stetigkeit Differenzenquotient','grenzwert sinlimit hopital tangente'],
+ ['Differentialrechnung Differenzialrechnung Ableitung Ableitungsregel Steigung','tangente ableitung kette produktregel quotient'],
+ ['Näherung Linearisierung Näherungsverfahren Nullstellensuche','taylor newton tangente'],
+ ['Extremwertaufgabe Optimierung Maximum Minimum Nebenbedingung Volumen','zaun schachtel dose erloes extrem'],
+ ['Kurvendiskussion Extremstelle Wendestelle Sattelpunkt Hochpunkt Tiefpunkt','extrem wende erloes ableitung'],
+ ['Mathematica Syntax Wolfram Language CAS Rechenbefehle','gleichheit ableitung summe pistelle ungleichung'],
+ ['Mathematica Matrix Matrixrechnung Matrixmultiplikation','produkt transpose spat linsolve inverse'],
+ ['Potenzreihen Polynom Summenzeichen Index','pascal summe taylor']
+].map(([label,ids])=>({label,ids:ids.split(' ')}))
+
+function words(l){
+ return [l.heading,l.title,l.idea,l.extra,l.code,l.level,l.id,l.quiz?.prompt,
+   ...l.scenes.flatMap(s=>[s.formula,s.speech]),...l.questions.map(q=>q.q)]
+}
+function fold(s){
+ return cleanText(s).replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c)))
+   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'^'+'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+   .replace(/[×·]/g,'*').replace(/π/g,'pi').replace(/√/g,'sqrt')
+}
+export function searchIndex(lessons,units){
+ const index=new Map()
+ for(const l of lessons){
+   const tags=clusters.filter(g=>g.ids.includes(l.id)).map(g=>g.label)
+   const terms=fold([...words(l),...units[l.unit].slice(0,2),...tags].join(' '))
+   index.set(l.id,terms+' '+terms.replace(/\s/g,''))
+ }
+ return query=>{
+   const tokens=fold(query).trim().split(/\s+/).filter(Boolean)
+   return l=>tokens.every(t=>index.get(l.id)?.includes(t))
+ }
+}
+
+export function related(current,pool,seen,date){
+ const weights=new Map()
+ for(const {ids} of clusters){
+   const n=ids.indexOf(current.id)
+   if(n<0)continue
+   ids.forEach((id,j)=>weights.set(id,(weights.get(id)||0)+10-Math.abs(j-n)))
+ }
+ const score=l=>(weights.get(l.id)||0)+(l.unit===current.unit?2:0)+(seen[l.id]?0:1)
+ return shuffle(pool.filter(l=>l.id!==current.id&&weights.has(l.id)),randomFrom(current.id+'/'+date))
+   .sort((a,b)=>score(b)-score(a)).slice(0,3)
+}

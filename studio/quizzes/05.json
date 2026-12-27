@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rang",
+    "track": "quiz-05",
+    "offset": 0,
+    "prompt": "Wie viele Lösungen haben x + y = 4 und 2x + 2y = 9?",
+    "choices": [
+      "Eine",
+      "Keine",
+      "Unendlich viele"
+    ],
+    "correct": 1,
+    "note": "II − 2 · I   ⇒   0 = 1",
+    "question": "Schau auf die rechten Seiten. Wie viele Lösungen hat dieses neue System?",
+    "solution": "Keine. Wenn du das Doppelte der ersten Gleichung abziehst, bleibt null gleich eins. Das ist ein Widerspruch.",
+    "askEnd": 6,
+    "reveal": 9.8,
+    "duration": 17.7
+  },
+  {
+    "id": "gerade",
+    "track": "quiz-05",
+    "offset": 17.7,
+    "prompt": "Ein Strahl hat z(t) = 1 + 2t. Wann trifft er z = 9?",
+    "choices": [
+      "t = 4",
+      "t = 5",
+      "t = 8"
+    ],
+    "correct": 0,
+    "note": "1 + 2t = 9   ⇒   t = 4",
+    "question": "Wann erreicht dieser Strahl die Höhe neun? Suche den passenden Wert des Parameters.",
+    "solution": "Nach vier Schritten. Eins abziehen und durch zwei teilen. Die Hälfte von acht ist vier.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.9
+  },
+  {
+    "id": "grenzwert",
+    "track": "quiz-05",
+    "offset": 34.6,
+    "prompt": "Wohin geht (x² − 25) / (x − 5) für x → 5?",
+    "choices": [
+      "0",
+      "5",
+      "10"
+    ],
+    "correct": 2,
+    "note": "x + 5 → 10",
+    "question": "Gleicher Trick, andere Zahl. Was ist der Grenzwert an der Stelle fünf?",
+    "solution": "Zehn. Nach dem Kürzen bleibt x plus fünf. Nähert sich x der Fünf, geht die Summe gegen zehn.",
+    "askEnd": 5.5,
+    "reveal": 9.3,
+    "duration": 16.8
+  },
+  {
+    "id": "kette",
+    "track": "quiz-05",
+    "offset": 51.4,
+    "prompt": "Wie lautet die Ableitung von sin(4x)?",
+    "choices": [
+      "cos(4x)",
+      "4 cos(4x)",
+      "4 sin(4x)"
+    ],
+    "correct": 1,
+    "note": "Innen 4, außen Kosinus",
+    "question": "Wie lautet die Ableitung vom Sinus mit viermal x im Argument?",
+    "solution": "Vier mal Kosinus von vier x. Die innere Ableitung liefert den zusätzlichen Faktor vier.",
+    "askEnd": 5.6,
+    "reveal": 9.4,
+    "duration": 16.3
+  },
+  {
+    "id": "summe",
+    "track": "quiz-05",
+    "offset": 67.7,
+    "prompt": "Was liefert Sum[k^2, {k, 1, 3}]?",
+    "choices": [
+      "14",
+      "6",
+      "36"
+    ],
+    "correct": 0,
+    "note": "1 + 4 + 9 = 14",
+    "question": "Welche Zahl liefert dieser Befehl für die ersten drei Quadrate?",
+    "solution": "Vierzehn. Addiere eins, vier und neun. Sechsunddreißig wäre das Quadrat der Summe.",
+    "askEnd": 5.9,
+    "reveal": 9.7,
+    "duration": 16.9
+  }
+]

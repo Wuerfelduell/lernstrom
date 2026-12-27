@@ -1,0 +1,352 @@
+[
+  {
+    "id": "rang",
+    "unit": "m5",
+    "title": "Null gleich null. Und jetzt?",
+    "heading": "Gauß und die Zahl der Lösungen",
+    "level": "Prüfung",
+    "idea": "Unterscheide eine überflüssige Zeile von einem Widerspruch und erkenne freie Variablen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.7,
+        "formula": "x + y = 5",
+        "speech": "Zwei Gleichungen, zwei Unbekannte. Gibt es dann immer genau eine Lösung?"
+      },
+      {
+        "start": 5.2,
+        "end": 10.1,
+        "formula": "2x + 2y = 10",
+        "speech": "Vergleiche die zweite Zeile mit der ersten. Jeder Eintrag ist doppelt so groß."
+      },
+      {
+        "start": 10.6,
+        "end": 15.3,
+        "formula": "II − 2 · I   ⇒   0 = 0",
+        "speech": "Zieh zweimal die erste Zeile ab. Übrig bleibt null gleich null."
+      },
+      {
+        "start": 15.8,
+        "end": 20.8,
+        "formula": "y = 5 − x",
+        "speech": "Eine Zeile ist überflüssig. Wähle die erste Zahl frei. Die zweite ergänzt auf fünf."
+      },
+      {
+        "start": 21.3,
+        "end": 26.7,
+        "formula": "2x + 2y = 12",
+        "speech": "Ändere rechts die Zehn in eine Zwölf. Die zweite Gerade verschiebt sich parallel."
+      },
+      {
+        "start": 27.2,
+        "end": 32.1,
+        "formula": "0 = 2   ⇒   keine Lösung",
+        "speech": "Diesmal bleibt null gleich zwei. Das geht nie. Die Geraden treffen sich nicht."
+      }
+    ],
+    "seconds": 33,
+    "code": "Reduce[x + y == 5 && 2 x + 2 y == 10, {x, y}, Reals]",
+    "answer": "y = 5 − x, wobei x frei ist",
+    "extra": "Zähle nach dem Eliminieren die führenden Einträge in den Variablenspalten. Gibt es eine Widerspruchszeile, ist das System unlösbar. Andernfalls bleibt für jede Spalte ohne führenden Eintrag eine freie Variable. Eine Nullzeile allein reicht für die Entscheidung also nicht aus.",
+    "questions": [
+      {
+        "q": "Was bedeutet eine Zeile 0x + 0y = 7?",
+        "choices": [
+          "Widerspruch",
+          "Beliebig viele Lösungen",
+          "x = y = 0"
+        ],
+        "why": "Die linke Seite ist für alle Zahlen null und kann nie sieben sein."
+      },
+      {
+        "q": "Was folgt aus x + y = 5, wenn du x = 8 einsetzt?",
+        "choices": [
+          "y = −3",
+          "y = 3",
+          "y = 13"
+        ],
+        "why": "Stelle nach y um. 5 − 8 = −3."
+      }
+    ]
+  },
+  {
+    "id": "gerade",
+    "unit": "m4",
+    "title": "Wo trifft der Strahl die Wand?",
+    "heading": "Gerade und Ebene schneiden",
+    "level": "Prüfung",
+    "idea": "Berechne den Zeitpunkt, an dem eine Bewegung die Ebene x + y + z = 9 erreicht.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "P = (1, 2, 0)",
+        "speech": "Ein Lichtstrahl startet in diesem Punkt. Wo trifft er auf die schräge Wand?"
+      },
+      {
+        "start": 5.6,
+        "end": 10.8,
+        "formula": "v = (2, 0, 1)",
+        "speech": "Pro Schritt geht er zwei Einheiten in die erste Richtung und eine nach oben."
+      },
+      {
+        "start": 11.3,
+        "end": 16.2,
+        "formula": "g(t) = (1 + 2t, 2, t)",
+        "speech": "Nach beliebig vielen Schritten steht seine Position als Funktion des Parameters da."
+      },
+      {
+        "start": 16.7,
+        "end": 22.1,
+        "formula": "1 + 2t + 2 + t = 9",
+        "speech": "Auf der Wand ist die Summe der Koordinaten neun. Setze alle drei Ausdrücke ein."
+      },
+      {
+        "start": 22.6,
+        "end": 27.4,
+        "formula": "3 + 3t = 9   ⇒   t = 2",
+        "speech": "Drei plus dreimal der Parameter ergibt neun. Du brauchst genau zwei Schritte."
+      },
+      {
+        "start": 27.9,
+        "end": 33.5,
+        "formula": "S = (5, 2, 2)",
+        "speech": "Setze zwei in die Gerade ein. Fünf plus zwei plus zwei ergibt neun. Treffer!"
+      }
+    ],
+    "seconds": 34.4,
+    "code": "With[{p = {1, 2, 0} + t {2, 0, 1}}, p /. First[Solve[Total[p] == 9, t]]]",
+    "answer": "{5, 2, 2}",
+    "extra": "Aus n · (P + t v) = d folgt t = (d − n · P) / (n · v), wenn der Nenner ungleich null ist. Sonst liegt die Gerade in der Ebene oder ist parallel zu ihr. Bei einem Strahl prüfst du zusätzlich t ≥ 0.",
+    "questions": [
+      {
+        "q": "Was heißt n · v = 0, wenn der Startpunkt außerhalb der Ebene liegt?",
+        "choices": [
+          "Kein Schnitt",
+          "Ein Schnitt bei t = 0",
+          "Die ganze Gerade liegt in der Ebene."
+        ],
+        "why": "Die Richtung ist parallel zur Ebene und der Startpunkt liegt außerhalb."
+      },
+      {
+        "q": "Eine Gerade hat z(t) = 2 + 3t. Wann trifft sie z = 14?",
+        "choices": [
+          "t = 4",
+          "t = 6",
+          "t = 12"
+        ],
+        "why": "Subtrahiere zwei und teile zwölf durch drei."
+      }
+    ]
+  },
+  {
+    "id": "grenzwert",
+    "unit": "m6",
+    "title": "Null durch null. Was fehlt?",
+    "heading": "Grenzwert durch Kürzen",
+    "level": "Basis",
+    "idea": "Verwandle einen scheinbar unbestimmten Bruch in eine Funktion, deren Grenzwert du ablesen kannst.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.3,
+        "formula": "(x² − 9) / (x − 3)",
+        "speech": "Lass die Zahl unten immer näher an null heranrücken. Muss der Bruch riesig werden?"
+      },
+      {
+        "start": 5.8,
+        "end": 10.6,
+        "formula": "x → 3   ⇒   0 / 0",
+        "speech": "Oben geht der Wert auch gegen null. Direktes Einsetzen verrät uns hier noch nichts."
+      },
+      {
+        "start": 11.1,
+        "end": 16.4,
+        "formula": "x² − 9 = (x − 3)(x + 3)",
+        "speech": "Nutze die Differenz zweier Quadrate. Im Zähler taucht der ganze Nenner als Faktor auf."
+      },
+      {
+        "start": 16.9,
+        "end": 21.7,
+        "formula": "x ≠ 3   ⇒   f(x) = x + 3",
+        "speech": "Solange du neben der Drei bleibst, darfst du ihn kürzen. Übrig bleibt die Summe."
+      },
+      {
+        "start": 22.2,
+        "end": 27.6,
+        "formula": "2,99 → 5,99     3,01 → 6,01",
+        "speech": "Egal von welcher Seite du kommst, die Werte rücken immer näher an die Sechs."
+      },
+      {
+        "start": 28.1,
+        "end": 33.1,
+        "formula": "lim f(x) = 6   für x → 3",
+        "speech": "Sechs ist der Grenzwert. Genau bei drei bleibt der ursprüngliche Bruch trotzdem undefiniert."
+      }
+    ],
+    "seconds": 34,
+    "code": "Limit[(x^2 - 9)/(x - 3), x -> 3]",
+    "answer": "6",
+    "extra": "Ein Grenzwert beschreibt das Verhalten in der Nähe einer Stelle. Die betrachtete Funktion braucht dort selbst keinen Wert zu besitzen. Links und rechts musst du zum gleichen Ergebnis kommen.",
+    "questions": [
+      {
+        "q": "Welchen Grenzwert hat (x² − 16) / (x − 4) für x → 4?",
+        "choices": [
+          "8",
+          "4",
+          "0"
+        ],
+        "why": "Nach dem Kürzen bleibt x + 4. Das geht gegen acht."
+      },
+      {
+        "q": "Was bedeutet 0/0 bei direktem Einsetzen in einen Grenzwert?",
+        "choices": [
+          "Weitere Untersuchung nötig",
+          "Der Grenzwert ist eins.",
+          "Der Grenzwert ist null."
+        ],
+        "why": "Null durch null ist eine unbestimmte Form. Unterschiedliche Funktionen können völlig verschiedene Grenzwerte haben."
+      }
+    ]
+  },
+  {
+    "id": "kette",
+    "unit": "m8",
+    "title": "Welcher Faktor fehlt noch?",
+    "heading": "Kettenregel mit einer Sinusfunktion",
+    "level": "Prüfung",
+    "idea": "Die innere Ableitung verändert die Steigung. Vergleiche sin x mit sin(3x) direkt im Ursprung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.7,
+        "formula": "f(x) = sin(3x)",
+        "speech": "Beide Kurven gehen durch null. Welche steigt dort steiler an?"
+      },
+      {
+        "start": 5.2,
+        "end": 10.4,
+        "formula": "u = 3x",
+        "speech": "Schau nach innen. Gehst du einen kleinen Schritt, wächst das Argument um das Dreifache."
+      },
+      {
+        "start": 10.9,
+        "end": 16.1,
+        "formula": "d sin(u) / du = cos(u)",
+        "speech": "Die äußere Funktion ist der Sinus. Seine Ableitung nach dem Argument ist der Kosinus."
+      },
+      {
+        "start": 16.6,
+        "end": 21.2,
+        "formula": "u′ = 3",
+        "speech": "Jetzt fehlt die innere Ableitung. Dreimal die Variable hat die Steigung drei."
+      },
+      {
+        "start": 21.7,
+        "end": 26.6,
+        "formula": "f′(x) = 3 cos(3x)",
+        "speech": "Multipliziere beide Faktoren. Die Drei im Argument bleibt dabei ebenfalls stehen."
+      },
+      {
+        "start": 27.1,
+        "end": 31.7,
+        "formula": "f′(0) = 3 · 1 = 3",
+        "speech": "Am Ursprung ist der Kosinus eins. Die Kurve steigt also dreimal so steil."
+      }
+    ],
+    "seconds": 32.6,
+    "code": "D[Sin[3 x], x]",
+    "answer": "3 Cos[3 x]",
+    "extra": "Für f(g(x)) lautet die Ableitung f′(g(x)) · g′(x). Der Faktor g′(x) beschreibt, wie stark sich das innere Argument mit x verändert. Die üblichen Ableitungen trigonometrischer Funktionen gelten im Bogenmaß.",
+    "questions": [
+      {
+        "q": "Was ist die Ableitung von sin(5x)?",
+        "choices": [
+          "5 cos(5x)",
+          "cos(5x)",
+          "5 cos(x)"
+        ],
+        "why": "Der innere Faktor ist fünf, das Argument bleibt 5x."
+      },
+      {
+        "q": "Wie lautet die Ableitung von (2x + 1)³?",
+        "choices": [
+          "6(2x + 1)²",
+          "3(2x + 1)²",
+          "6x²"
+        ],
+        "why": "Die äußere Potenz liefert 3(2x + 1)² und die innere Funktion liefert den Faktor zwei."
+      }
+    ]
+  },
+  {
+    "id": "summe",
+    "unit": "cas",
+    "title": "Wie addierst du hundert Quadrate?",
+    "heading": "Sum und Table in Mathematica",
+    "level": "Basis",
+    "idea": "Unterscheide die Liste der Quadrate von ihrer Summe und ändere die obere Grenze.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.3,
+        "formula": "1² + 2² + 3² + 4²",
+        "speech": "Erst quadrieren, dann addieren. Wie würdest du das für hundert Zahlen schreiben?"
+      },
+      {
+        "start": 5.8,
+        "end": 10.8,
+        "formula": "Table[k^2, {k, 1, 4}]",
+        "speech": "Probier zuerst vier Zahlen aus. Mit Table siehst du die einzelnen Quadrate als Liste."
+      },
+      {
+        "start": 11.3,
+        "end": 16.2,
+        "formula": "{1, 4, 9, 16}",
+        "speech": "Eins, vier, neun, sechzehn. Die Schleifenvariable läuft dabei von eins bis vier."
+      },
+      {
+        "start": 16.7,
+        "end": 21.8,
+        "formula": "Sum[k^2, {k, 1, 4}]",
+        "speech": "Ersetze Table durch Sum. Dieselbe Vorschrift liefert jetzt die Summe aller Einträge."
+      },
+      {
+        "start": 22.3,
+        "end": 26.5,
+        "formula": "1 + 4 + 9 + 16 = 30",
+        "speech": "Bei vier Quadraten bekommst du dreißig. Das kannst du von Hand prüfen."
+      },
+      {
+        "start": 27,
+        "end": 32.5,
+        "formula": "Sum[k^2, {k, 1, 100}]",
+        "speech": "Ändere die obere Grenze auf hundert. Schon berechnet Mathematica die Summe aller hundert Quadrate."
+      }
+    ],
+    "seconds": 33.4,
+    "code": "Sum[k^2, {k, 1, 100}]",
+    "answer": "338350",
+    "extra": "Table erzeugt eine Liste, Sum addiert die Summanden. Die beiden Grenzen gehören dazu. Für ganze Zahlen n ab eins kannst du mit n(n + 1)(2n + 1)/6 gegenprüfen. Die Summe der Quadrate ist im Allgemeinen verschieden vom Quadrat der Summe.",
+    "questions": [
+      {
+        "q": "Welcher Befehl erzeugt die Liste {1, 4, 9}?",
+        "choices": [
+          "Table[k^2, {k, 1, 3}]",
+          "Sum[k^2, {k, 1, 3}]",
+          "Sum[k, {k, 1, 3}]"
+        ],
+        "why": "Table sammelt die drei einzelnen Ergebnisse in einer Liste."
+      },
+      {
+        "q": "Was ergibt Sum[k^2, {k, 2, 4}]?",
+        "choices": [
+          "29",
+          "30",
+          "9"
+        ],
+        "why": "Nur 4, 9 und 16 werden addiert. Die Eins fehlt."
+      }
+    ]
+  }
+]

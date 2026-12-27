@@ -1,0 +1,364 @@
+[
+  {
+    "id": "schachtel",
+    "unit": "m9",
+    "title": "Wie groß müssen die Ecken sein?",
+    "heading": "Offene Schachtel optimieren",
+    "level": "Prüfung",
+    "idea": "Falte aus einem Quadrat mit zwölf Zentimetern Seitenlänge eine offene Schachtel mit größtmöglichem Volumen.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "12 cm × 12 cm",
+        "speech": "Aus einem Quadrat wird eine Schachtel. Wie groß schneidest du die Ecken?"
+      },
+      {
+        "start": 5.6,
+        "end": 11.2,
+        "formula": "0 < x < 6",
+        "speech": "Je größer die ausgeschnittenen Ecken sind, desto höher wird die Schachtel. Gleichzeitig schrumpft ihr Boden."
+      },
+      {
+        "start": 11.7,
+        "end": 17.2,
+        "formula": "Bodenlänge = 12 − 2x",
+        "speech": "An jeder Seite verlierst du zweimal die Schnittlänge. Die Grundfläche ist wieder ein Quadrat."
+      },
+      {
+        "start": 17.7,
+        "end": 23.5,
+        "formula": "V(x) = x(12 − 2x)²",
+        "speech": "Multipliziere diese Fläche mit der Höhe. Jetzt hängt das Volumen nur noch von einer Zahl ab."
+      },
+      {
+        "start": 24,
+        "end": 29.8,
+        "formula": "V′(x) = (12 − 2x)(12 − 6x)",
+        "speech": "Leite mit der Produktregel ab und klammere aus. Welche beiden Werte machen die Ableitung null?"
+      },
+      {
+        "start": 30.3,
+        "end": 35.8,
+        "formula": "x = 2   oder   x = 6",
+        "speech": "Zwei und sechs. Bei sechs ist der Boden weg. An beiden Rändern ist das Volumen null."
+      },
+      {
+        "start": 36.3,
+        "end": 41.1,
+        "formula": "V(2) = 2 · 8² = 128 cm³",
+        "speech": "Bei zwei Zentimetern bekommst du das Maximum. Hundertachtundzwanzig Kubikzentimeter passen hinein."
+      }
+    ],
+    "seconds": 42,
+    "code": "Maximize[{x (12 - 2 x)^2, 0 <= x <= 6}, x]",
+    "answer": "{128, {x → 2}}",
+    "extra": "Die Produktregel ergibt V′ = (12 − 2x)² − 4x(12 − 2x). Klammere 12 − 2x aus. Zwischen den beiden Rändern bleibt nur eine innere kritische Stelle. Dort ist das Volumen positiv, an beiden Rändern gleich null.",
+    "questions": [
+      {
+        "q": "Wie lang ist der Boden bei 12 cm Seitenlänge und x = 1,5 cm?",
+        "choices": [
+          "9 cm",
+          "10,5 cm",
+          "6 cm"
+        ],
+        "why": "An beiden Enden fehlen je 1,5 cm. Es bleiben neun Zentimeter."
+      },
+      {
+        "q": "Welche Höhe hat die gefaltete Schachtel?",
+        "choices": [
+          "x",
+          "2x",
+          "12 − 2x"
+        ],
+        "why": "Beim Falten werden die Randstreifen der Breite x zu den Seitenwänden."
+      }
+    ]
+  },
+  {
+    "id": "erloes",
+    "unit": "m9",
+    "title": "Bringt mehr Absatz immer mehr Erlös?",
+    "heading": "Erlösmaximum und Scheitelpunkt",
+    "level": "Prüfung",
+    "idea": "Modelliere den Erlös eines kleinen Kinos aus der verkauften Kartenmenge und einem davon abhängigen Preis.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "E = Menge · Preis",
+        "speech": "Ein Kino verkauft mehr Karten, wenn der Preis sinkt. Steigt deshalb auch der Erlös?"
+      },
+      {
+        "start": 5.7,
+        "end": 11.3,
+        "formula": "p(x) = 20 − 0,1x",
+        "speech": "In unserem Modell kostet die Karte bei hundert Verkäufen zehn Euro. Das bringt tausend Euro."
+      },
+      {
+        "start": 11.8,
+        "end": 17.1,
+        "formula": "150 · 5 € = 750 €",
+        "speech": "Bei hundertfünfzig Karten sind es nur noch fünf Euro pro Stück. Der Erlös sinkt."
+      },
+      {
+        "start": 17.6,
+        "end": 22.4,
+        "formula": "E(x) = 20x − 0,1x²",
+        "speech": "Multipliziere die Anzahl mit der Preisfunktion. Die Erlöskurve ist eine nach unten offene Parabel."
+      },
+      {
+        "start": 22.9,
+        "end": 28.2,
+        "formula": "E′(x) = 20 − 0,2x",
+        "speech": "Am höchsten Punkt ist die Steigung null. Setze die Ableitung gleich null."
+      },
+      {
+        "start": 28.7,
+        "end": 34.1,
+        "formula": "x = 100   ⇒   E = 1 000 €",
+        "speech": "Hundert Karten liefern den größten Erlös. Für den Gewinn müssten wir noch die Kosten abziehen."
+      }
+    ],
+    "seconds": 35,
+    "code": "Maximize[{x (20 - x/10), 0 <= x <= 200}, x]",
+    "answer": "{1000, {x → 100}}",
+    "extra": "Löse 20 − 0,2x = 0. Die zweite Ableitung ist überall −0,2. Der innere stationäre Punkt ist also das Maximum. Die Randwerte bei 0 und 200 Karten liefern jeweils null Euro. Das Modell zählt hier nur Einnahmen.",
+    "questions": [
+      {
+        "q": "Welcher Kartenpreis gilt bei 80 verkauften Karten im Modell p(x) = 20 − 0,1x?",
+        "choices": [
+          "12 €",
+          "8 €",
+          "20 €"
+        ],
+        "why": "Zehn Prozent von achtzig sind acht. Ziehe acht von zwanzig ab."
+      },
+      {
+        "q": "Welche Größe musst du vom Erlös abziehen, um den Gewinn im Modell zu erhalten?",
+        "choices": [
+          "Kosten",
+          "Stückzahl",
+          "Stückpreis"
+        ],
+        "why": "Gewinn ist Erlös abzüglich Kosten."
+      }
+    ]
+  },
+  {
+    "id": "extrem",
+    "unit": "m8",
+    "title": "Steigung null und kein Hochpunkt?",
+    "heading": "Extrema und Terrassenpunkt",
+    "level": "Prüfung",
+    "idea": "Vergleiche x² und x³ am Ursprung. Achte auf den Vorzeichenwechsel der Ableitung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "f(x) = x²     g(x) = x³",
+        "speech": "Zwei Kurven mit waagrechter Tangente im Ursprung. Haben beide dort einen Tiefpunkt?"
+      },
+      {
+        "start": 5.6,
+        "end": 10.6,
+        "formula": "f′(x) = 2x",
+        "speech": "Die Parabel fällt links und steigt rechts. Ihre Ableitung wechselt von Minus zu Plus."
+      },
+      {
+        "start": 11.1,
+        "end": 15.8,
+        "formula": "f′(0) = 0    ⇒    hier Minimum",
+        "speech": "Am Ursprung liegt tatsächlich ein Minimum. Schau jetzt auf die andere Kurve."
+      },
+      {
+        "start": 16.3,
+        "end": 21.3,
+        "formula": "g′(x) = 3x²",
+        "speech": "Ihre Ableitung ist dreimal x zum Quadrat. Links und rechts von null ist sie positiv."
+      },
+      {
+        "start": 21.8,
+        "end": 26.7,
+        "formula": "+     0     +",
+        "speech": "Die Kurve wird flach und steigt danach weiter. Sie dreht an dieser Stelle nicht um."
+      },
+      {
+        "start": 27.2,
+        "end": 32.4,
+        "formula": "g′(0) = 0    ohne Extremum",
+        "speech": "Das ist ein Terrassenpunkt. Prüfe also immer, was die Steigung auf beiden Seiten macht."
+      }
+    ],
+    "seconds": 33.3,
+    "code": "D[{x^2, x^3}, x]",
+    "answer": "{2x, 3x²}",
+    "extra": "An einer inneren Extremstelle einer differenzierbaren Funktion muss die erste Ableitung null sein. Für ein strenges lokales Minimum genügt der Wechsel von Minus zu Plus. Bei x³ wechselt die Krümmung am Ursprung das Vorzeichen, die Steigung bleibt auf beiden Seiten positiv.",
+    "questions": [
+      {
+        "q": "Die Ableitung wechselt von Plus zu Minus. Was liegt an der Stelle der stetigen Funktion vor?",
+        "choices": [
+          "Hochpunkt",
+          "Tiefpunkt",
+          "Immer ein Wendepunkt"
+        ],
+        "why": "Die Funktion steigt zuerst und fällt danach."
+      },
+      {
+        "q": "Was zeigt f′(a) = 0 für sich allein?",
+        "choices": [
+          "Eine waagrechte Tangente",
+          "Sicher ein Maximum",
+          "Sicher ein Minimum"
+        ],
+        "why": "Du brauchst weitere Informationen, etwa über die Ableitung links und rechts von a."
+      }
+    ]
+  },
+  {
+    "id": "newton",
+    "unit": "m8",
+    "title": "Wo trifft die Tangente die Achse?",
+    "heading": "Newton-Verfahren für √2",
+    "level": "Aufbau",
+    "idea": "Verfolge zwei Schritte des Newton-Verfahrens, um die positive Nullstelle von x² − 2 zu finden.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "f(x) = x² − 2",
+        "speech": "Wir suchen die Wurzel aus zwei. Wie hilft dir dabei eine Gerade?"
+      },
+      {
+        "start": 5.7,
+        "end": 10.9,
+        "formula": "x₀ = 2     f(2) = 2",
+        "speech": "Starte bei zwei. Der Punkt auf der Parabel liegt zwei Einheiten über der Achse."
+      },
+      {
+        "start": 11.4,
+        "end": 16.7,
+        "formula": "f′(2) = 4",
+        "speech": "Die Tangente hat hier Steigung vier. Folge ihr bis zur waagrechten Achse."
+      },
+      {
+        "start": 17.2,
+        "end": 22.2,
+        "formula": "x₁ = 2 − 2 / 4 = 1,5",
+        "speech": "Für zwei Einheiten nach unten gehst du eine halbe nach links. Du landest bei eineinhalb."
+      },
+      {
+        "start": 22.7,
+        "end": 28.1,
+        "formula": "x₂ = 1,5 − 0,25 / 3",
+        "speech": "Wiederhole das am neuen Punkt. Der Funktionswert ist ein Viertel, die Steigung drei."
+      },
+      {
+        "start": 28.6,
+        "end": 33.6,
+        "formula": "x₂ = 17 / 12 ≈ 1,4167",
+        "speech": "Schon beim zweiten Schritt liegst du nahe bei der gesuchten Wurzel."
+      },
+      {
+        "start": 34.1,
+        "end": 39.5,
+        "formula": "xₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)",
+        "speech": "Zieh also den Funktionswert geteilt durch die Steigung ab. Bei Steigung null geht dieser Schritt nicht."
+      }
+    ],
+    "seconds": 40.4,
+    "code": "NestList[(# + 2/#)/2 &, 2, 2]",
+    "answer": "{2, 3/2, 17/12}",
+    "extra": "Die Tangente in xₙ hat die Gleichung y = f(xₙ) + f′(xₙ)(x − xₙ). Setze y gleich null und löse nach x auf. Ein ungeeigneter Startwert kann das Verfahren scheitern lassen. Hier sind die ersten beiden Schritte exakt als Brüche berechnet.",
+    "questions": [
+      {
+        "q": "Was ist der erste Newton-Schritt für x² − 2 vom Startwert 1 aus?",
+        "choices": [
+          "1,5",
+          "0,5",
+          "2"
+        ],
+        "why": "Der Funktionswert ist −1 und die Steigung 2. Rechne 1 − (−1)/2."
+      },
+      {
+        "q": "Wann kannst du den gewöhnlichen Newton-Schritt nicht direkt ausführen?",
+        "choices": [
+          "Bei Steigung null",
+          "Bei positiver Steigung",
+          "Bei negativem Funktionswert"
+        ],
+        "why": "Die Steigung steht im Nenner und darf nicht null sein."
+      }
+    ]
+  },
+  {
+    "id": "ableitung",
+    "unit": "cas",
+    "title": "Warum liefert D eine Fehlermeldung?",
+    "heading": "Ableiten und Einsetzen mit D",
+    "level": "Prüfung",
+    "idea": "Bestimme die Steigung einer kubischen Funktion an einem konkreten Punkt. Die Reihenfolge ist entscheidend.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "f(x) = x³ − 2x",
+        "speech": "Gesucht ist die Steigung bei zwei. Sollst du zuerst einsetzen oder zuerst ableiten?"
+      },
+      {
+        "start": 5.7,
+        "end": 10.7,
+        "formula": "2^3 - 2*2 = 4",
+        "speech": "Setzt du sofort ein, verschwindet die Variable. Nach einer Zahl kannst du nicht ableiten."
+      },
+      {
+        "start": 11.2,
+        "end": 16.8,
+        "formula": "D[x^3 - 2 x, x]",
+        "speech": "Lass die Variable stehen. Mit dem großen D leitest du den Ausdruck nach ihr ab."
+      },
+      {
+        "start": 17.3,
+        "end": 22.4,
+        "formula": "3 x^2 - 2",
+        "speech": "Die dritte Potenz liefert dreimal x zum Quadrat. Aus dem linearen Teil bleibt minus zwei."
+      },
+      {
+        "start": 22.9,
+        "end": 28.5,
+        "formula": "D[x^3 - 2 x, x] /. x -> 2",
+        "speech": "Erst hinter der Ableitung kommt die Ersetzungsregel. Jetzt darfst du die Zwei einsetzen."
+      },
+      {
+        "start": 29,
+        "end": 33.7,
+        "formula": "3*2^2 - 2 = 10",
+        "speech": "Drei mal vier minus zwei ergibt zehn. Das ist die Steigung an dieser Stelle."
+      }
+    ],
+    "seconds": 34.6,
+    "code": "D[x^3 - 2 x, x] /. x -> 2",
+    "answer": "10",
+    "extra": "Eine Zuweisung wie x = 2 vor dem Ableiten kann dazu führen, dass Mathematica die Zahl 2 als Ableitungsvariable erhält. Entferne eine alte Zuweisung bei Bedarf mit Clear[x]. Die Ersetzungsregel hinter /. ändert den Ausdruck, ohne x dauerhaft zu belegen.",
+    "questions": [
+      {
+        "q": "Welcher Ausdruck wertet die Ableitung von x² bei x = 3 aus?",
+        "choices": [
+          "D[x^2, x] /. x -> 3",
+          "D[3^2, x]",
+          "D[x^2, 3]"
+        ],
+        "why": "Erst symbolisch ableiten, dann mit einer Regel ersetzen."
+      },
+      {
+        "q": "Welchen Wert hat D[x^2, x] /. x -> 3?",
+        "choices": [
+          "6",
+          "9",
+          "3"
+        ],
+        "why": "Die Ableitung ist 2x. Bei x = 3 ergibt das sechs."
+      }
+    ]
+  }
+]

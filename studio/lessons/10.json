@@ -1,0 +1,352 @@
+[
+  {
+    "id": "sitzplan",
+    "unit": "m1",
+    "title": "Vier Plätze, zwei Freunde",
+    "heading": "Kombinatorik mit Blockbildung",
+    "level": "Prüfung",
+    "idea": "Ordne vier verschiedene Personen in einer Reihe an. Wie viele Sitzpläne lassen zwei bestimmte Personen nebeneinander sitzen?",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.8,
+        "formula": "A   B   C   D",
+        "speech": "Vier Freunde suchen Plätze in einer Reihe. Zwei wollen unbedingt nebeneinandersitzen."
+      },
+      {
+        "start": 5.3,
+        "end": 10.1,
+        "formula": "4! = 24",
+        "speech": "Ohne diese Bedingung gibt es vier mal drei mal zwei mal eins Sitzpläne."
+      },
+      {
+        "start": 10.6,
+        "end": 15.6,
+        "formula": "[AB]   C   D",
+        "speech": "Schnapp dir das Paar und binde es gedanklich zusammen. Jetzt sortierst du drei Einheiten."
+      },
+      {
+        "start": 16.1,
+        "end": 20.6,
+        "formula": "3! = 6",
+        "speech": "Für den Block und die beiden anderen gibt es sechs Anordnungen."
+      },
+      {
+        "start": 21.1,
+        "end": 25.5,
+        "formula": "AB   ↔   BA",
+        "speech": "Innerhalb des Blocks können die beiden aber noch die Plätze tauschen."
+      },
+      {
+        "start": 26,
+        "end": 30.7,
+        "formula": "2 · 3! = 12",
+        "speech": "Verdopple die sechs. Genau zwölf Sitzpläne erfüllen den Wunsch des Paares."
+      }
+    ],
+    "seconds": 31.6,
+    "code": "2 Factorial[3]",
+    "answer": "12",
+    "extra": "Das Paar bildet einen Block. Bei n verschiedenen Personen in einer Reihe gibt es 2 · (n − 1)! Anordnungen, in denen das fest gewählte Paar nebeneinandersitzt. Für ein Verbot dieser Nachbarschaft ziehst du die Zahl von n! ab.",
+    "questions": [
+      {
+        "q": "Bei fünf Personen soll ein bestimmtes Paar zusammensitzen. Wie viele Reihenfolgen sind erlaubt?",
+        "choices": [
+          "48",
+          "24",
+          "120"
+        ],
+        "why": "Vier Einheiten lassen sich auf 24 Arten anordnen. Das Paar hat zwei interne Reihenfolgen."
+      },
+      {
+        "q": "Wie viele verschiedene Reihenfolgen gibt es für vier verschiedene Personen ohne Bedingung?",
+        "choices": [
+          "24",
+          "16",
+          "12"
+        ],
+        "why": "Die Zahl der Wahlmöglichkeiten sinkt von vier über drei und zwei auf eins."
+      }
+    ]
+  },
+  {
+    "id": "demorgan",
+    "unit": "m1",
+    "title": "Was bedeutet „nicht beide“?",
+    "heading": "De Morgan und Schaltalgebra",
+    "level": "Basis",
+    "idea": "Teste alle vier Zustände zweier Schalter und leite die richtige Negation einer UND-Verknüpfung her.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.9,
+        "formula": "¬(A ∧ B)",
+        "speech": "Die Warnlampe soll leuchten, solange nicht beide Schalter an sind. Was heißt das?"
+      },
+      {
+        "start": 5.4,
+        "end": 10.2,
+        "formula": "A = 1    B = 1",
+        "speech": "Nur wenn beide Schalter an sind, darf die Lampe dunkel bleiben."
+      },
+      {
+        "start": 10.7,
+        "end": 15.6,
+        "formula": "A = 0    B = 1",
+        "speech": "Schalte den ersten aus. Schon reicht ein einziger ausgeschalteter Schalter für die Warnung."
+      },
+      {
+        "start": 16.1,
+        "end": 20.7,
+        "formula": "A = 1    B = 0",
+        "speech": "Genauso geht es mit dem zweiten. Beide dürfen sogar gleichzeitig aus sein."
+      },
+      {
+        "start": 21.2,
+        "end": 26.9,
+        "formula": "¬A ∨ ¬B",
+        "speech": "Du brauchst also ein Oder zwischen den verneinten Aussagen. Mindestens einer ist aus."
+      },
+      {
+        "start": 27.4,
+        "end": 32.2,
+        "formula": "¬(A ∧ B) = ¬A ∨ ¬B",
+        "speech": "So funktioniert die Regel von De Morgan. Die Negation tauscht Und und Oder."
+      }
+    ],
+    "seconds": 33.1,
+    "code": "BooleanConvert[Not[a && b], \"DNF\"]",
+    "answer": "¬a ∨ ¬b",
+    "extra": "Das logische Oder ist hier einschließend. Auch zwei falsche Eingänge erfüllen „nicht beide an“. Die zweite Regel lautet ¬(A ∨ B) = ¬A ∧ ¬B. Die Negation muss auf beide Teilformeln wirken.",
+    "questions": [
+      {
+        "q": "Was ist gleichwertig zu „nicht A oder B“ mit der Negation um die ganze Klammer ¬(A ∨ B)?",
+        "choices": [
+          "¬A ∧ ¬B",
+          "¬A ∨ ¬B",
+          "A ∧ B"
+        ],
+        "why": "Damit das Oder falsch ist, müssen beide Eingänge falsch sein."
+      },
+      {
+        "q": "Bei welchem Eingang ist ¬(A ∧ B) falsch?",
+        "choices": [
+          "A = 1 und B = 1",
+          "A = 0 und B = 1",
+          "A = 0 und B = 0"
+        ],
+        "why": "Ein UND ist nur bei zwei wahren Eingängen wahr. Die Negation kehrt das um."
+      }
+    ]
+  },
+  {
+    "id": "kreuz",
+    "unit": "m3",
+    "title": "Wie groß ist das schräge Dreieck?",
+    "heading": "Kreuzprodukt und Dreiecksfläche",
+    "level": "Prüfung",
+    "idea": "Bestimme aus zwei Kanten erst die Fläche des Parallelogramms und daraus die des Dreiecks.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "a = (4, 0, 0)    b = (1, 3, 0)",
+        "speech": "Zwei Pfeile beginnen im selben Punkt. Wie groß ist das Dreieck zwischen ihnen?"
+      },
+      {
+        "start": 5.6,
+        "end": 10.7,
+        "formula": "a × b",
+        "speech": "Ergänze die beiden fehlenden Seiten zum Parallelogramm. Sein Flächeninhalt steckt im Kreuzprodukt."
+      },
+      {
+        "start": 11.2,
+        "end": 16.2,
+        "formula": "4 · 3 − 0 · 1 = 12",
+        "speech": "Beide Pfeile liegen in der waagrechten Ebene. Für die dritte Komponente bleibt vier mal drei."
+      },
+      {
+        "start": 16.7,
+        "end": 21.6,
+        "formula": "a × b = (0, 0, 12)",
+        "speech": "Der neue Pfeil zeigt senkrecht nach oben. Seine Länge ist zwölf."
+      },
+      {
+        "start": 22.1,
+        "end": 27.1,
+        "formula": "A = ½ ∥a × b∥",
+        "speech": "Die Diagonale teilt das Parallelogramm in zwei gleich große Dreiecke."
+      },
+      {
+        "start": 27.6,
+        "end": 32.4,
+        "formula": "A = 12 / 2 = 6",
+        "speech": "Halbiere also die zwölf. Das gesuchte Dreieck hat sechs Flächeneinheiten."
+      }
+    ],
+    "seconds": 33.3,
+    "code": "Norm[Cross[{4, 0, 0}, {1, 3, 0}]]/2",
+    "answer": "6",
+    "extra": "Sind drei Eckpunkte P, Q und R gegeben, bilde zuerst Q − P und R − P. Das Kreuzprodukt dieser Vektoren steht bei nicht kollinearen Punkten auf beiden senkrecht. Seine Länge ist Grundseite mal senkrechte Höhe.",
+    "questions": [
+      {
+        "q": "Was ändert sich bei der Vertauschung der beiden Vektoren im Kreuzprodukt?",
+        "choices": [
+          "Das Vorzeichen aller Komponenten",
+          "Die Länge verdoppelt sich.",
+          "Die Dreiecksfläche wird negativ."
+        ],
+        "why": "b × a ist das Negative von a × b. Die Norm bleibt gleich."
+      },
+      {
+        "q": "Die Norm eines Kreuzprodukts ist 18. Wie groß ist die Fläche des zugehörigen Dreiecks?",
+        "choices": [
+          "9",
+          "18",
+          "36"
+        ],
+        "why": "Die Norm liefert die Fläche des ganzen Parallelogramms."
+      }
+    ]
+  },
+  {
+    "id": "spiegel",
+    "unit": "m4",
+    "title": "Wo liegt das Spiegelbild?",
+    "heading": "Punkt an einer Geraden spiegeln",
+    "level": "Aufbau",
+    "idea": "Nutze den Lotfuß als Mittelpunkt zwischen einem Punkt und seinem Spiegelbild.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "P = (2, 4)    g ∶ y = 1",
+        "speech": "Du spiegelst einen Punkt an einer waagrechten Geraden. Wo landet er?"
+      },
+      {
+        "start": 5.6,
+        "end": 10.2,
+        "formula": "H = (2, 1)",
+        "speech": "Gehe zuerst senkrecht zur Spiegelachse. Der Lotfuß liegt auf Höhe eins."
+      },
+      {
+        "start": 10.7,
+        "end": 15.7,
+        "formula": "H − P = (0, −3)",
+        "speech": "Vom Punkt bis zur Achse waren es drei Schritte nach unten."
+      },
+      {
+        "start": 16.2,
+        "end": 21.4,
+        "formula": "P′ = P + 2(H − P)",
+        "speech": "Gehe jetzt noch einmal denselben Weg in dieselbe Richtung. Du landest unter der Achse."
+      },
+      {
+        "start": 21.9,
+        "end": 26.8,
+        "formula": "P′ = (2, −2)",
+        "speech": "Vier minus sechs ergibt minus zwei. Die erste Koordinate bleibt unverändert."
+      },
+      {
+        "start": 27.3,
+        "end": 32.7,
+        "formula": "P′ = 2H − P",
+        "speech": "Zur Kontrolle liegt der Lotfuß genau in der Mitte. Deshalb funktioniert diese Formel auch im Raum."
+      }
+    ],
+    "seconds": 33.6,
+    "code": "2 {2, 1} - {2, 4}",
+    "answer": "{2, −2}",
+    "extra": "Bei einer schrägen Spiegelachse muss der Weg zum Lotfuß senkrecht zu ihrem Richtungsvektor sein. Berechne H zuerst durch Projektion und setze danach P′ = 2H − P ein. Bei der Spiegelung an einer Ebene ist die Verbindung parallel zur Normalen.",
+    "questions": [
+      {
+        "q": "P hat die Höhe 7 und wird an y = 2 gespiegelt. Welche Höhe hat P′?",
+        "choices": [
+          "−3",
+          "−7",
+          "5"
+        ],
+        "why": "Zweimal die Achsenhöhe minus die ursprüngliche Höhe ergibt 4 − 7."
+      },
+      {
+        "q": "Was passiert mit einem Punkt auf der Spiegelachse?",
+        "choices": [
+          "Er bleibt an seinem Ort.",
+          "Er wandert zum Ursprung.",
+          "Beide Koordinaten wechseln das Vorzeichen."
+        ],
+        "why": "Der Lotfuß und der Punkt sind identisch."
+      }
+    ]
+  },
+  {
+    "id": "pascal",
+    "unit": "m1",
+    "title": "Warum steht dort eine Sechs?",
+    "heading": "Pascal und Binomialkoeffizienten",
+    "level": "Basis",
+    "idea": "Finde den mittleren Koeffizienten von (a + b)⁴ im Pascalschen Dreieck.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.3,
+        "formula": "(a + b)⁴",
+        "speech": "Wie oft entsteht beim Ausmultiplizieren ein Term mit zweimal a und zweimal b?"
+      },
+      {
+        "start": 5.8,
+        "end": 10.2,
+        "formula": "1",
+        "speech": "Starte mit einer Eins. Auch an beiden Rändern stehen immer Einsen."
+      },
+      {
+        "start": 10.7,
+        "end": 15.7,
+        "formula": "1   3   3   1",
+        "speech": "Im Inneren addierst du die beiden Zahlen schräg darüber. So entsteht jede neue Zeile."
+      },
+      {
+        "start": 16.2,
+        "end": 21.2,
+        "formula": "1   4   6   4   1",
+        "speech": "Zähle die oberste Zeile als null. In Zeile vier treffen sich zwei Dreien."
+      },
+      {
+        "start": 21.7,
+        "end": 26.1,
+        "formula": "3 + 3 = 6",
+        "speech": "Ihre Summe ist sechs. Das ist der Faktor vor dem gesuchten Term."
+      },
+      {
+        "start": 26.6,
+        "end": 31.7,
+        "formula": "6a²b²",
+        "speech": "Du kannst auch zählen, auf welchen zwei der vier Plätze du das b auswählst."
+      }
+    ],
+    "seconds": 32.6,
+    "code": "Binomial[4, 2]",
+    "answer": "6",
+    "extra": "Der k-te Eintrag der Zeile n, jeweils ab null gezählt, lautet n! / (k! (n − k)!). Im Binom (a + b)ⁿ steht er vor a hoch n − k mal b hoch k.",
+    "questions": [
+      {
+        "q": "Wie lautet die nächste Zeile nach 1, 3, 3, 1?",
+        "choices": [
+          "1, 4, 6, 4, 1",
+          "1, 3, 6, 3, 1",
+          "1, 4, 8, 4, 1"
+        ],
+        "why": "Am Rand steht jeweils eine Eins. Innen addierst du 1 + 3, 3 + 3 und 3 + 1."
+      },
+      {
+        "q": "Wie viele Möglichkeiten gibt es für vier aus vier ohne Reihenfolge?",
+        "choices": [
+          "1",
+          "4",
+          "24"
+        ],
+        "why": "Alle vier werden gewählt. Nur eine Teilmenge erfüllt das."
+      }
+    ]
+  }
+]
