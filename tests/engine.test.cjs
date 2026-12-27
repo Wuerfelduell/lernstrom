@@ -60,6 +60,7 @@ test('Every exercise has three distinct answers and every scene has voice and co
    assert.ok(units[lesson.unit])
    assert.ok(lesson.seconds>=15&&lesson.seconds<=150)
    assert.ok(lesson.questions.length>=2)
+   assert.ok(exercise(lesson,'2027-01-01',0),lesson.id+' needs a practice variant')
    let end=0
    for(const scene of lesson.scenes){
      assert.ok(scene.start>=end&&scene.end>scene.start&&scene.end<lesson.seconds,lesson.id)

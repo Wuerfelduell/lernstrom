@@ -16,7 +16,20 @@ function notice(msg){
 async function boot(){
  const lib=await fetch('./library.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Katalog');return r.json()})
  const {lessons,units,palettes}=lib
- const byId=new Map(lessons.map(l=>[l.id,l])),ids=lessons.map(l=>l.id)
+ const byId=new Map(lessons.map(l=>[l.id,l]))
+ const mediaURL=l=>new URL('./media/'+l.id+'.mp4?v='+l.rev,location.href).href
+ const posterURL=l=>new URL('./posters/'+l.id+'.webp?v='+l.rev,location.href).href
+ const cacheKey='lernstrom-saved-v1'
+ async function available(){
+   if(navigator.onLine||!('caches' in window))return lessons
+   try{
+     const keys=new Set((await (await caches.open(cacheKey)).keys()).map(k=>k.url))
+     return lessons.filter(l=>keys.has(mediaURL(l)))
+   }catch{return []}
+ }
+ let playable=await available()
+ const pool=()=>playable.length?playable:lessons
+ const hasVideo=k=>pool().some(l=>matches(l,k))
  const isMath=l=>matches(l,'mathe')||l.unit==='cas'
  const unit=l=>units[l.unit], accent=l=>palettes[unit(l)[2]][0]
  const filters={all:'Alle Fächer',mathe:'Mathe I',...Object.fromEntries(Object.entries(units).map(([k,v])=>[k,v[1]]))}
@@ -29,14 +42,25 @@ async function boot(){
  const first=byId.get(linkId())
  let filter=state.settings.filter
  if(first&&!matches(first,filter))filter='all'
- if(!lessons.some(l=>matches(l,filter)))filter='all'
- let stream=new Stream(lessons,filter,dateKey(),first?.id)
+ if(!hasVideo(filter))filter='all'
+ let stream=new Stream(pool(),filter,dateKey(),first?.id)
  const now=()=>byId.get(stream.current)
  const saved=id=>state.saved.includes(id)
  const totals=()=>Object.values(state.answers).reduce((s,a)=>({right:s.right+a.right,total:s.total+a.total}),{right:0,total:0})
  const countWrong=()=>Object.values(state.answers).filter(a=>a.review).length
- const mediaURL=l=>new URL('./media/'+l.id+'.mp4?v='+l.rev,location.href).href
- const posterURL=l=>new URL('./posters/'+l.id+'.webp?v='+l.rev,location.href).href
+ async function connectionChanged(){
+   const next=await available()
+   playable=next
+   const current=now(),filter=hasVideo(stream.filter)?stream.filter:'all'
+   stream=new Stream(pool(),filter,dateKey(),current.id)
+   if(stream.current!==current.id||!$('error').hidden&&navigator.onLine)showClip()
+   else{$('prev').disabled=true;updateFilters();notes()}
+   if(mode==='topics'||mode==='saved')browse(mode)
+   notice(navigator.onLine?'Wieder online':offlineText())
+ }
+ function offlineText(){
+   return playable.length?'Offline · '+playable.length+(playable.length===1?' Video verfügbar':' Videos verfügbar'):'Offline · Erklärungen und Quiz bleiben verfügbar.'
+ }
  function save(){
    try{localStorage.setItem(storeName,JSON.stringify(state))}
    catch{if(!warn)notice('Dauerhaftes Speichern ist in diesem Browser nicht verfügbar.');warn=true}
@@ -61,8 +85,8 @@ async function boot(){
    $('quiz').innerHTML=ic('quiz',18)+'Quiz'
  }
  function updateFilters(){
-   $('pickSmall').innerHTML='<span>'+esc(filters[stream.filter])+'</span>'+ic('next',15)
-   $('quick').innerHTML='<div class="kicker">Im Feed</div>'+primaryFilters.map(k=>{
+   $('pickSmall').innerHTML='<span>'+(navigator.onLine?'':'Offline · ')+esc(filters[stream.filter])+'</span>'+ic('next',15)
+   $('quick').innerHTML='<div class="kicker">'+(navigator.onLine?'Im Feed':'Offline')+'</div>'+primaryFilters.filter(hasVideo).map(k=>{
      const tone=k==='all'?'#86f2d3':k==='mathe'?'#c5a5ff':palettes[units[k][2]][0]
      const selected=k===stream.filter||k==='mathe'&&/^m[1-9]$/.test(stream.filter)
      return btn('choose','<span class="point" style="--dot:'+tone+'"></span>'+esc(filters[k]),'','data-key="'+k+'" aria-pressed="'+selected+'"')
@@ -108,19 +132,20 @@ async function boot(){
  }
  function jump(id){
    if(!byId.has(id))return
+   if(!pool().includes(byId.get(id))){notice('Dieses Video ist nicht offline gespeichert.');return}
    if(sheet.open)close(false)
    if(id===stream.current){player.start();return}
    if(id===stream.next){move(1);return}
    const filter=matches(byId.get(id),stream.filter)?stream.filter:'all'
-   stream=new Stream(lessons,filter,dateKey(),id)
+   stream=new Stream(pool(),filter,dateKey(),id)
    showClip(1)
  }
  function choose(k,reshuffle=false){
-   if(!filters[k]||!lessons.some(l=>matches(l,k)))return
+   if(!filters[k]||!hasVideo(k)){notice('In diesem Thema ist kein Video offline gespeichert.');return}
    if(sheet.open)close(false)
-   stream=new Stream(lessons,k,dateKey())
+   stream=new Stream(pool(),k,dateKey())
    if(reshuffle){
-     const n=1+Math.floor(Math.random()*Math.max(1,lessons.filter(l=>matches(l,k)).length-1))
+     const n=1+Math.floor(Math.random()*Math.max(1,pool().filter(l=>matches(l,k)).length-1))
      stream.go(n)
    }
    state.settings.filter=k;save();showClip(1)
@@ -148,7 +173,7 @@ async function boot(){
 
 
  function chips(keys,action,selected){
-   return '<div class="chips">'+keys.map(k=>btn(action,esc(filters[k]),'chip','data-key="'+k+'" aria-pressed="'+(k===selected)+'"')).join('')+'</div>'
+   return '<div class="chips">'+keys.filter(hasVideo).map(k=>btn(action,esc(filters[k]),'chip','data-key="'+k+'" aria-pressed="'+(k===selected)+'"')).join('')+'</div>'
  }
  function filterMenu(){
    modal('filter','Dein Feed',chips(primaryFilters,'choose',stream.filter)+btn('shuffle',ic('shuffle',18)+'Neu mischen','ghost wide')+'<hr><span class="kicker">Mathe I nach Thema</span>'+chips(Object.keys(units).filter(k=>/^m[1-9]$/.test(k)),'choose',stream.filter)+btn('settings',ic('gear',18)+'Einstellungen','link-btn'))
@@ -174,11 +199,12 @@ async function boot(){
    if(mode==='saved')rows=state.saved.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='history')rows=state.history.map(id=>byId.get(id)).filter(Boolean)
    if(mode==='repeat')rows=lessons.filter(l=>state.answers[l.id]?.review)
+   if(!navigator.onLine&&playable.length)rows=rows.filter(l=>playable.includes(l))
    const suffix=mode==='topics'&&rows.length&&!search?btn('choose',ic('play',14,true)+'Im Feed öffnen','link-btn','data-key="'+listFilter+'"'):''
    $('listHead').innerHTML='<span class="dim-label">'+rows.length+(rows.length===1?' Video':' Videos')+'</span>'+suffix
    const empty=mode==='topics'?['Kein Treffer','Versuch einen anderen Suchbegriff oder wähle alle Fächer.']:mode==='saved'?['Noch nichts gemerkt','Tippe beim Video auf „Merken“. Hier findest du es später wieder.']:mode==='repeat'?['Alles erledigt','Nach einer falschen Antwort findest du hier das passende Video.']:['Noch keine Videos','Sobald du einen Clip ansiehst, erscheint er hier.']
    $('list').innerHTML=rows.length?rows.map(row).join(''):'<div class="empty">'+ic(mode==='saved'?'save':'search',32)+'<h3>'+empty[0]+'</h3><p>'+empty[1]+'</p>'+btn('home','Zum Feed','ghost')+'</div>'
-   if(mode==='saved'&&rows.length)$('list').insertAdjacentHTML('beforebegin','<div class="row">'+btn('offline',ic('down',17)+'Offline speichern · '+(rows.reduce((s,l)=>s+l.bytes,0)/1e6).toFixed(1).replace('.',',')+' MB','ghost')+'</div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
+   if(mode==='saved'&&rows.length&&navigator.onLine)$('list').insertAdjacentHTML('beforebegin','<div class="row">'+btn('offline',ic('down',17)+'Offline speichern · '+(rows.reduce((s,l)=>s+l.bytes,0)/1e6).toFixed(1).replace('.',',')+' MB','ghost')+'</div><p id="cacheStatus" class="status" role="status"></p><progress id="downloadProgress" hidden></progress>')
  }
  function quiz(force=false){
    const l=now()
@@ -246,7 +272,7 @@ async function boot(){
    offlineBusy=true;let done=0
    const list=state.saved.map(id=>byId.get(id)).filter(Boolean)
    try{
-     const cache=await caches.open('lernstrom-saved-v1')
+     const cache=await caches.open(cacheKey)
      progress.hidden=false;progress.max=list.length;progress.value=0
      for(const l of list){
        status.textContent='Speichere '+(done+1)+' von '+list.length+' …'
@@ -286,7 +312,7 @@ async function boot(){
    const l=now()
    if(saved(l.id)){
      state.saved=state.saved.filter(id=>id!==l.id)
-     if('caches' in window)caches.open('lernstrom-saved-v1').then(c=>Promise.all([c.delete(mediaURL(l)),c.delete(posterURL(l))])).catch(()=>{})
+     if('caches' in window)caches.open(cacheKey).then(c=>Promise.all([c.delete(mediaURL(l)),c.delete(posterURL(l))])).then(()=>{if(!navigator.onLine)connectionChanged()}).catch(()=>{})
      notice('Aus der Merkliste entfernt')
    }else{state.saved.unshift(l.id);notice('Video gemerkt')}
    save();updateSave();notes()
@@ -368,12 +394,15 @@ async function boot(){
  // Refresh the upcoming queue when the local calendar day changes, keeping the open video.
  const checkDay=()=>{
    if(!document.hidden&&stream.date!==dateKey()){
-     stream=new Stream(lessons,stream.filter,dateKey(),now().id);$('prev').disabled=true;sideStats();notes()
+     stream=new Stream(pool(),stream.filter,dateKey(),now().id);$('prev').disabled=true;sideStats();notes()
    }
  }
  document.addEventListener('visibilitychange',checkDay)
  window.addEventListener('pageshow',checkDay)
+ window.addEventListener('online',connectionChanged)
+ window.addEventListener('offline',connectionChanged)
  setup();showClip()
+ if(!navigator.onLine)notice(offlineText())
  if(warn)notice('Der Speicher deines Browsers ist eingeschränkt.')
  if('serviceWorker' in navigator&&window.isSecureContext){
    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{

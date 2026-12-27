@@ -21,6 +21,26 @@ export function exercise(lesson,date,n=0){
     case 'tangente':return answers('Welche Steigung hat f(x) = '+x+'x² an der Stelle '+y+'?',2*x*y,x*y,2*x*y+2,'f′(x) = '+(2*x)+'x. Einsetzen von '+y+' ergibt '+(2*x*y)+'.')
     case 'gleichheit':return answers('Welche Regel liefert Solve['+x+' x + 1 == '+(x*y+1)+', x]?', 'x → '+y,'x → '+(y+1),'x → '+(y*x+1),'Ziehe zuerst eins ab und teile durch '+x+'.')
     case 'polstelle':return answers('Welche Lücke hat (x² − '+(x*x)+') / (x − '+x+')?', 'Loch bei ('+x+', '+(2*x)+')','Pol bei '+x,'Loch bei ('+x+', 0)','Nach dem Kürzen bleibt x + '+x+'. An der verbotenen Stelle wäre der Wert '+(2*x)+'.')
+    case 'wurzeln':{
+      const k=choose([3,4,5,6,8,9,10,12,15])
+      return answers('Wie groß ist der Winkel zwischen zwei benachbarten Lösungen von z^'+k+' = 1?',360/k+'°',180/k+'°',720/k+'°','Teile die volle Drehung von 360° in '+k+' gleich große Schritte.')
+    }
+    case 'determinante':return answers('Wann hat die Matrix mit Zeilen ('+x+', '+x*y+') und (1, a) keine Inverse?',y,y+1,-y,'Die Determinante '+x+'a − '+x*y+' verschwindet für a = '+y+'.')
+    case 'pistelle':{
+      const d='3141592653589793238462643383279',pos=int(1,d.length-1)
+      return answers('Welche Listenposition brauchst du in RealDigits[Pi, 10, 31][[1]] für Nachkommastelle '+pos+'?',pos+1,pos,pos+2,'Die Ziffer 3 steht auf Position eins. Die gesuchte Ziffer auf Position '+(pos+1)+' ist '+d[pos]+'.')
+    }
+    case 'ungleichung':return answers('Welche Zahl erfüllt (x − '+x+') / x > 0?',-y,0,x,'Bei einem negativen x sind Zähler und Nenner negativ. Die Stellen 0 und '+x+' sind ausgeschlossen.')
+    case 'hebel':return answers('Wie groß ist der Momentbetrag bei '+10*x+' N und '+10*y+' cm senkrechtem Abstand?',x*y+' Nm',10*x*y+' Nm',100*x*y+' Nm','Rechne zuerst in Meter um. '+fmt(y/10)+' m mal '+10*x+' N ergibt '+x*y+' Nm.')
+    case 'ion':{
+      const [name,p,delta]=choose([['Natrium',11,1],['Calcium',20,2],['Kalium',19,1],['Chlor',17,-1],['Sauerstoff',8,-2],['Fluor',9,-1],['Aluminium',13,3],['Magnesium',12,2]])
+      return answers('Ein Ion von '+name+' hat '+p+' Protonen und '+(p-delta)+' Elektronen. Wie lautet die Ladungszahl?',delta,-delta,0,'Protonen minus Elektronen ergibt '+p+' − '+(p-delta)+' = '+fmt(delta)+'.')
+    }
+    case 'gitter':return answers('Wie viele Atome entfallen rechnerisch auf '+x+' konventionelle, vollständig besetzte kfz-Zellen eines reinen Metalls?',4*x,14*x,2*x,'Jede Zelle trägt rechnerisch vier Atome bei. Geteilte Randpositionen sind anteilig gezählt.')
+    case 'swot':{
+      const [q,a,b,c,why]=choose([['Eine eigene hochwertige Maschine','Stärke','Chance','Risiko','intern und günstig'],['Zu wenige eigene Lieferfahrzeuge','Schwäche','Risiko','Stärke','intern und ungünstig'],['Wachsende Nachfrage im Markt','Chance','Stärke','Schwäche','extern und günstig'],['Ein neuer Preiskampf unter Mitbewerbern','Risiko','Schwäche','Chance','extern und ungünstig'],['Ein eigenes, erfahrenes Verkaufsteam','Stärke','Schwäche','Chance','intern und günstig']])
+      return answers(q+'. In welches SWOT-Feld passt das?',a,b,c,'Die Beobachtung ist '+why+'.')
+    }
     default:return null
   }
 }

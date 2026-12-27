@@ -1,0 +1,282 @@
+[
+  {
+    "id": "hebel",
+    "unit": "mech",
+    "title": "Wo drückst du die Tür auf?",
+    "heading": "Drehmoment und Hebelarm",
+    "level": "Basis",
+    "idea": "An einer Tür kannst du sehen, welcher Abstand bei einem Drehmoment zählt.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 4.9,
+        "formula": "M = F · d",
+        "speech": "Wo schiebst du eine schwere Tür auf? Direkt am Scharnier oder am Griff?"
+      },
+      {
+        "start": 5.4,
+        "end": 10.3,
+        "formula": "F = 10 N    d = 0,8 m",
+        "speech": "Von oben gesehen drückst du mit zehn Newton senkrecht auf die Tür."
+      },
+      {
+        "start": 10.8,
+        "end": 15.2,
+        "formula": "10 N · 0,8 m = 8 Nm",
+        "speech": "Achtzig Zentimeter vom Scharnier entfernt sind das acht Newtonmeter."
+      },
+      {
+        "start": 15.7,
+        "end": 20.6,
+        "formula": "10 N · 0,4 m = 4 Nm",
+        "speech": "Wandere zur Mitte. Mit derselben Kraft erzeugst du nur halb so viel Drehmoment."
+      },
+      {
+        "start": 21.1,
+        "end": 26.9,
+        "formula": "d = 0   ⇒   M = 0",
+        "speech": "Und jetzt schieb genau in Richtung Scharnier. Die Wirkungslinie läuft durch den Drehpunkt."
+      },
+      {
+        "start": 27.4,
+        "end": 31.9,
+        "formula": "∣M∣ = r · F · sin α",
+        "speech": "Der senkrechte Abstand ist null. Deshalb dreht deine Kraft die Tür nicht."
+      }
+    ],
+    "seconds": 32.8,
+    "code": "Ein Schraubenschlüssel ist 25 cm lang. Du drückst am Ende senkrecht mit 40 N.",
+    "answer": "Das Moment hat den Betrag 40 N · 0,25 m = 10 Nm.",
+    "extra": "Verlängere den Kraftpfeil in beide Richtungen. Fälle vom Drehpunkt das Lot auf diese Wirkungslinie. Die Länge dieses Lots ist der Hebelarm d. Für das Vorzeichen in der Ebene kannst du etwa gegen den Uhrzeigersinn positiv wählen.",
+    "questions": [
+      {
+        "q": "Wie groß ist der Betrag bei 30 N und 0,2 m senkrechtem Abstand?",
+        "choices": [
+          "6 Nm",
+          "150 Nm",
+          "60 Nm"
+        ],
+        "why": "30 mal 0,2 ergibt sechs. Der Abstand muss in Metern eingesetzt werden."
+      },
+      {
+        "q": "Wo liegt die Wirkungslinie bei einem Hebelarm von null?",
+        "choices": [
+          "Durch den Drehpunkt",
+          "Immer waagrecht",
+          "Immer senkrecht"
+        ],
+        "why": "Maßgeblich ist der kürzeste Abstand der Linie vom Drehpunkt."
+      }
+    ]
+  },
+  {
+    "id": "ion",
+    "unit": "chem",
+    "title": "Wie wird ein Atom positiv?",
+    "heading": "Ladung von Ionen",
+    "level": "Basis",
+    "idea": "Zähle Protonen und Elektronen. Der Unterschied bestimmt die Ionenladung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.2,
+        "formula": "11 p⁺    11 e⁻",
+        "speech": "Ein Natriumatom hat elf Protonen und elf Elektronen. Welche Ladung bleibt übrig?"
+      },
+      {
+        "start": 5.7,
+        "end": 10.2,
+        "formula": "11 − 11 = 0",
+        "speech": "Keine. Plus und Minus gleichen sich genau aus. Jetzt geht ein Elektron weg."
+      },
+      {
+        "start": 10.7,
+        "end": 15.8,
+        "formula": "11 p⁺    10 e⁻",
+        "speech": "Im Kern ändert sich nichts. Elf positive Ladungen stehen zehn negativen gegenüber."
+      },
+      {
+        "start": 16.3,
+        "end": 21.1,
+        "formula": "Na → Na⁺ + e⁻",
+        "speech": "Ein Plus bleibt übrig. Damit hast du ein positiv geladenes Ion, ein Kation."
+      },
+      {
+        "start": 21.6,
+        "end": 27.2,
+        "formula": "Cl + e⁻ → Cl⁻",
+        "speech": "Beim Chloratom geht es auch andersherum. Nimmt es ein Elektron auf, entsteht ein negatives Ion."
+      },
+      {
+        "start": 27.7,
+        "end": 32.6,
+        "formula": "17 − 18 = −1",
+        "speech": "Siebzehn minus achtzehn ergibt minus eins. Dieses Anion heißt Chlorid."
+      }
+    ],
+    "seconds": 33.5,
+    "code": "Ein Ion besitzt zwölf Protonen und zehn Elektronen. Zu welchem Element gehört es?",
+    "answer": "Zwölf Protonen bedeuten Magnesium. Die Ladungszahl ist +2, also Mg²⁺.",
+    "extra": "Die Protonenzahl bestimmt das Element. Elektronen tragen je eine negative Elementarladung. Ziehe deshalb die Elektronenzahl von der Protonenzahl ab, um die Ladungszahl zu erhalten. Neutronen sind elektrisch neutral.",
+    "questions": [
+      {
+        "q": "Wie viele Elektronen besitzt ein einfach positiv geladenes Natriumion mit elf Protonen?",
+        "choices": [
+          "10",
+          "11",
+          "12"
+        ],
+        "why": "Ein Elektron fehlt gegenüber dem neutralen Atom."
+      },
+      {
+        "q": "Welche Teilchenzahl bleibt bei der Bildung eines Ions aus einem Atom gleich?",
+        "choices": [
+          "Protonenzahl",
+          "Elektronenzahl",
+          "Differenz aus Protonen und Elektronen"
+        ],
+        "why": "Der Kern bleibt bei diesem Vorgang unverändert."
+      }
+    ]
+  },
+  {
+    "id": "gitter",
+    "unit": "werk",
+    "title": "Vierzehn Kugeln oder vier Atome?",
+    "heading": "Kubisch flächenzentriertes Gitter",
+    "level": "Aufbau",
+    "idea": "Zähle die Atomanteile in einer konventionellen kubisch flächenzentrierten Elementarzelle.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.1,
+        "formula": "8 Ecken + 6 Flächenmitten",
+        "speech": "An diesem Würfel siehst du vierzehn Atompositionen. Wie viele Atome zählen wirklich zur Zelle?"
+      },
+      {
+        "start": 5.6,
+        "end": 10.8,
+        "formula": "1 Ecke → ⅛",
+        "speech": "Schau zuerst auf eine Ecke. Dort treffen acht benachbarte Würfel aufeinander."
+      },
+      {
+        "start": 11.3,
+        "end": 15.8,
+        "formula": "8 · ⅛ = 1",
+        "speech": "Jede Ecke zählt nur zu einem Achtel. Alle acht ergeben zusammen ein Atom."
+      },
+      {
+        "start": 16.3,
+        "end": 21.1,
+        "formula": "1 Fläche → ½",
+        "speech": "In der Mitte einer Fläche teilen sich genau zwei Würfel ein Atom."
+      },
+      {
+        "start": 21.6,
+        "end": 26.3,
+        "formula": "6 · ½ = 3",
+        "speech": "Sechs Flächen liefern also sechs Hälften. Das macht drei weitere Atome."
+      },
+      {
+        "start": 26.8,
+        "end": 32.1,
+        "formula": "kfz     1 + 3 = 4",
+        "speech": "Eins plus drei ergibt vier. Das ist die Bilanz für die kubisch flächenzentrierte Zelle."
+      }
+    ],
+    "seconds": 33,
+    "code": "Vergleiche das mit einem kubisch raumzentrierten Gitter. Was trägt ein Atom im Würfelinneren bei?",
+    "answer": "Im Inneren zählt das ganze Atom. Mit acht Eckanteilen sind das insgesamt zwei Atome je konventioneller Zelle.",
+    "extra": "Zähle für ein einatomiges Gitter jede besetzte Position mit dem passenden Anteil. Eine Ecke gehört zu acht Zellen, eine Kantenmitte zu vier und eine Flächenmitte zu zwei. Eine Position ganz im Inneren gehört nur einer Zelle.",
+    "questions": [
+      {
+        "q": "Welchen Anteil liefert ein Atom auf der Mitte einer Würfelkante?",
+        "choices": [
+          "¼",
+          "½",
+          "⅛"
+        ],
+        "why": "An einer Kante treffen vier Würfel zusammen."
+      },
+      {
+        "q": "Wie viele Atome entfallen auf die sechs Flächenmitten zusammen?",
+        "choices": [
+          "3",
+          "6",
+          "1"
+        ],
+        "why": "Jede der sechs Positionen zählt zur Hälfte."
+      }
+    ]
+  },
+  {
+    "id": "swot",
+    "unit": "mm",
+    "title": "Stärke oder Chance?",
+    "heading": "SWOT am Fahrradladen",
+    "level": "Basis",
+    "idea": "Ordne vier Beobachtungen eines Fahrradladens nach Herkunft und Wirkung.",
+    "scenes": [
+      {
+        "start": 0.35,
+        "end": 5.8,
+        "formula": "Innen oder außen?",
+        "speech": "Vor einem Fahrradladen entsteht ein neuer Radweg. Ist das eine Stärke oder eine Chance?"
+      },
+      {
+        "start": 6.3,
+        "end": 11.2,
+        "formula": "außen · günstig",
+        "speech": "Der Radweg entsteht außerhalb des Betriebs und bringt womöglich mehr Kundschaft. Eine Chance."
+      },
+      {
+        "start": 11.7,
+        "end": 16.9,
+        "formula": "innen · günstig",
+        "speech": "Im Laden schafft die Werkstatt Reparaturen am selben Tag. Das ist eine eigene Stärke."
+      },
+      {
+        "start": 17.4,
+        "end": 22.4,
+        "formula": "innen · ungünstig",
+        "speech": "Der Laden hat aber zu wenig Ersatzteile auf Lager. Das ist eine interne Schwäche."
+      },
+      {
+        "start": 22.9,
+        "end": 27.4,
+        "formula": "außen · ungünstig",
+        "speech": "Öffnet nebenan ein günstiger Konkurrent, kommt das Risiko von außen."
+      },
+      {
+        "start": 27.9,
+        "end": 33.5,
+        "formula": "Stärke + Chance → Maßnahme",
+        "speech": "Verknüpfe Stärke und Chance. Bewirb den schnellen Reparaturservice direkt bei den neuen Radfahrern."
+      }
+    ],
+    "seconds": 34.4,
+    "code": "Ein Café hat eine eigene Rösterei. In der Nachbarschaft entsteht ein Bürozentrum. Welches Angebot passt dazu?",
+    "answer": "Die Rösterei ist eine mögliche Stärke. Zusätzliche Gäste von außen sind eine Chance. Teste eine schnelle Abholung für die Mittagspause.",
+    "extra": "Die beiden Achsen sind Herkunft und Wirkung. Stärken und Schwächen liegen im betrachteten Betrieb, Chancen und Risiken in seiner Umwelt. Formuliere aus einer Kombination eine überprüfbare Maßnahme, etwa einen Versuch mit anschließender Auswertung der Aufträge.",
+    "questions": [
+      {
+        "q": "Ein eigener, schlecht gepflegter Onlineshop ist im Modell eine …",
+        "choices": [
+          "Schwäche",
+          "Chance",
+          "Stärke"
+        ],
+        "why": "Der Shop gehört zum Unternehmen und erschwert Bestellungen."
+      },
+      {
+        "q": "Eine neue Bahnstation bringt zusätzliche Laufkundschaft. Wo ordnest du das ein?",
+        "choices": [
+          "Chance",
+          "Stärke",
+          "Schwäche"
+        ],
+        "why": "Ein günstiger Einfluss aus der Umgebung ist eine Chance."
+      }
+    ]
+  }
+]

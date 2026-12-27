@@ -23,7 +23,10 @@ async function run(){
    await ready()
    await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
    await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
-   assert.equal(await page.locator('#film').evaluate(e=>e.videoWidth),720)
+   // Windows WebKit exposes the decoded surface dimensions after scaling.
+   const [w,h]=await page.locator('#film').evaluate(e=>[e.videoWidth,e.videoHeight])
+   assert.ok(w>300&&Math.abs(w/h-9/16)<.005)
+   if(process.env.ENGINE!=='webkit')assert.deepEqual([w,h],[720,1280])
    assert.equal(await page.locator('#film').evaluate(e=>e.muted),true)
    await click('#unlock')
    assert.equal(await page.locator('#film').evaluate(e=>e.muted),false)
@@ -107,7 +110,16 @@ async function run(){
    assert.equal(await page.locator('#save').getAttribute('aria-pressed'),'true')
    await page.locator('video').evaluate(v=>{v.currentTime=21})
    await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>=21})
+   // Opening the site from a bookmark or an unavailable link must select
+   // a locally stored lesson, regardless of today's order or last filter.
+   await page.goto(base+'?offline-test=1#clip/gauss',{waitUntil:'domcontentloaded'})
+   await page.waitForFunction(()=>document.querySelector('video').readyState>=2)
+   assert.equal(new URL(page.url()).hash,'#clip/drehung')
+   await act('topics')
+   assert.equal(await page.locator('#sheet .lesson-row').count(),1)
+   await act('close')
    await ctx.setOffline(false)
+   await page.waitForFunction(()=>!document.getElementById('pickSmall').textContent.includes('Offline'))
    await page.reload();await ready()
    console.log('Mobile playback, seeking, controls, shareable URLs, both swipe directions, search, topic feed, autoplay, quiz, retry, export/import and offline range requests passed')
    await page.setViewportSize({width:1440,height:900})
